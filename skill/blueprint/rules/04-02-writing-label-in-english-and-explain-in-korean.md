@@ -21,7 +21,7 @@ tags: writing, labels, vocabulary
 | 상태 낱말 칸 머리 `대기`, `빈 값`, `실패` | 한국어. 테스트 제목과 같은 낱말 |
 | 카드의 대상 표 머리 `To`, `Blocks`, `Where`와 항목 이름(`question-write-cards-with-options-and-one-pick`의 표) | 영어 |
 | 상태 배지 | 영어 |
-| frontmatter `name`, `group` | 영어 |
+| frontmatter `name` | 영어 |
 | 본문, 캡션 | 한국어 |
 | frontmatter `label`, `:::details` 제목 | 한국어 |
 

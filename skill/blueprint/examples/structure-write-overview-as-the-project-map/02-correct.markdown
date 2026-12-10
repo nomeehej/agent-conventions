@@ -1,8 +1,6 @@
 ---
 name: Overview
 label: 관리자 콘솔 지도. 화면, 라우트, API 정답, 재료, 규약
-group: Project
-order: 10
 created: 2026-10-02
 ---
 
@@ -57,7 +55,7 @@ admin/
 
 - 없음
 
-## Site
+## Docs
 
-- `npm run docs:dev`, `npm run docs:build`
-- 주소: 사내 정적 호스트 `/admin-console-docs/`
+- 설계 폴더: `docs/design/`
+- 검사: `node script/blueprint/check-docs.mjs`

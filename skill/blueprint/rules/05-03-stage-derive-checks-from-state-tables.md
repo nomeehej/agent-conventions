@@ -26,7 +26,7 @@ tags: stage, check, testing, story, scenario
 | `Scenarios` 표 한 줄 | `ID`, `Region`, `Scenario`, `Tag`, `Layer` | 케이스 하나. 제목 `[ID] 문장` |
 | Plan 표의 `Check` | 그 단계의 케이스를 고르는 명령 | `--grep` |
 
-`Scenarios`는 `::part[Check]` 아래 테스트 파일마다 표 하나입니다. 표 안은 구역 순서로 둡니다.
+`Scenarios`는 `# Check` 부분 아래 테스트 파일마다 표 하나입니다. 표 안은 구역 순서로 둡니다.
 
 | 칸 | 쓰는 법 |
 | --- | --- |

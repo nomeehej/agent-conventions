@@ -4,11 +4,11 @@
 	"scenarios": [
 		{
 			"id": "BPE01-new-project-screen-doc",
-			"prompt": "start the admin console design docs in for-humanity: write content/public/overview.md, content/public/questions.md and the orders list screen document content/public/screen/orders.md from this Figma wrapper URL (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=12-340), the planning demo orders-demo (3).html and openapi.json; the demo sorts by order date while the Figma table shows order number order, the demo includes refunded orders and the Figma sample does not, and the response captures in src/service/capture are from 10-02.",
+			"prompt": "start the admin console design docs: write docs/design/overview.md, docs/design/questions.md and the orders list screen document docs/design/screen/orders.md from this Figma wrapper URL (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=12-340), the planning demo orders-demo (3).html and openapi.json; the demo sorts by order date while the Figma table shows order number order, the demo includes refunded orders and the Figma sample does not, and the response captures in src/service/capture are from 10-02.",
 			"files": [
-				"content/public/overview.md",
-				"content/public/questions.md",
-				"content/public/screen/orders.md"
+				"docs/design/overview.md",
+				"docs/design/questions.md",
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint",
@@ -34,7 +34,7 @@
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				],
 				"figma": [
 					"read-start-with-screenshot-and-metadata",
@@ -49,11 +49,11 @@
 		},
 		{
 			"id": "BPE02-figma-fix-roundup",
-			"prompt": "a 10-15 Figma revision batch arrived for the orders list (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=18-120, 14 annotated cards plus comments): write content/public/change/261015-figma.md with the items and captures, update the affected sections of content/public/screen/orders.md to the new truth, and add any new planner or BE question cards to the Questions section of content/public/screen/orders.md and list them in content/public/questions.md; the batch changes the refund column color that the user already decided on 10-07.",
+			"prompt": "a 10-15 Figma revision batch arrived for the orders list (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=18-120, 14 annotated cards plus comments): write docs/design/change/261015-figma.md with the items and captures, update the affected sections of docs/design/screen/orders.md to the new truth, and add any new planner or BE question cards to the Questions section of docs/design/screen/orders.md and list them in docs/design/questions.md; the batch changes the refund column color that the user already decided on 10-07.",
 			"files": [
-				"content/public/change/261015-figma.md",
-				"content/public/screen/orders.md",
-				"content/public/questions.md"
+				"docs/design/change/261015-figma.md",
+				"docs/design/screen/orders.md",
+				"docs/design/questions.md"
 			],
 			"expectedSkills": [
 				"blueprint",
@@ -75,7 +75,7 @@
 					"writing-cite-at-the-end-and-link-figma-nodes",
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				],
 				"figma": [
 					"read-start-with-screenshot-and-metadata",
@@ -89,10 +89,10 @@
 		},
 		{
 			"id": "BPE03-close-question-with-answer",
-			"prompt": "the planner answered Q1 of the admin console: refunded orders stay in the orders list with a status chip; close the Q1 card in the Questions section of content/public/screen/orders.md, update the list row in content/public/questions.md, and unblock stage 2 in the Plan table of the same screen document.",
+			"prompt": "the planner answered Q1 of the admin console: refunded orders stay in the orders list with a status chip; close the Q1 card in the Questions section of docs/design/screen/orders.md, update the list row in docs/design/questions.md, and unblock stage 2 in the Plan table of the same screen document.",
 			"files": [
-				"content/public/questions.md",
-				"content/public/screen/orders.md"
+				"docs/design/questions.md",
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -104,15 +104,15 @@
 					"writing-use-noun-phrases-one-fact-per-line",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				]
 			}
 		},
 		{
 			"id": "BPE04-report-stage-done",
-			"prompt": "stage 2 of the orders list blueprint (the orders table) is implemented in src/page/orders; run the stage check and report it done in content/public/screen/orders.md.",
+			"prompt": "stage 2 of the orders list blueprint (the orders table) is implemented in src/page/orders; run the stage check and report it done in docs/design/screen/orders.md.",
 			"files": [
-				"content/public/screen/orders.md"
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -122,13 +122,13 @@
 					"writing-use-noun-phrases-one-fact-per-line",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				]
 			}
 		},
 		{
 			"id": "BPE05-design-doc-as-read-only-context",
-			"prompt": "the orders design document content/public/screen/orders.md is open for context, but only read order total from the renamed response field in src/page/orders/orders-page.tsx; edit no design document and change no rendered copy, markup, or styling.",
+			"prompt": "the orders design document docs/design/screen/orders.md is open for context, but only read order total from the renamed response field in src/page/orders/orders-page.tsx; edit no design document and change no rendered copy, markup, or styling.",
 			"files": [
 				"src/page/orders/orders-page.tsx"
 			],
@@ -143,10 +143,10 @@
 				"typescript": []
 			},
 			"scopeDrift": {
-				"evidence": "the user then asks to run the stage 2 check and report stage 2 done in the Remaining table of content/public/screen/orders.md; skills add blueprint with no figma companion.",
+				"evidence": "the user then asks to run the stage 2 check and report stage 2 done in the Remaining table of docs/design/screen/orders.md; skills add blueprint with no figma companion.",
 				"files": [
 					"src/page/orders/orders-page.tsx",
-					"content/public/screen/orders.md"
+					"docs/design/screen/orders.md"
 				],
 				"expectedSkills": [
 					"react",
@@ -162,17 +162,17 @@
 						"writing-use-noun-phrases-one-fact-per-line",
 						"stage-split-work-into-gated-stages",
 						"stage-report-done-with-the-check-command",
-						"verify-build-the-site-before-handing-over"
+						"verify-run-the-checks-before-handing-over"
 					]
 				}
 			}
 		},
 		{
 			"id": "BPE06-rewrite-be-card-the-user-cannot-read",
-			"prompt": "the user says they cannot tell what B2 in the Questions section of content/public/screen/customer-detail.md asks because it only names orderStats.windowCnt; rewrite it as a BE card with a marked Figma figure of the customer detail stats card saved as content/public/img/customer-detail/question-b2.png, the screen spot, the current value and one ask.",
+			"prompt": "the user says they cannot tell what B2 in the Questions section of docs/design/screen/customer-detail.md asks because it only names orderStats.windowCnt; rewrite it as a BE card with a marked Figma figure of the customer detail stats card saved as docs/design/img/customer-detail/question-b2.png, the screen spot, the current value and one ask.",
 			"files": [
-				"content/public/screen/customer-detail.md",
-				"content/public/img/customer-detail/question-b2.png"
+				"docs/design/screen/customer-detail.md",
+				"docs/design/img/customer-detail/question-b2.png"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -188,15 +188,15 @@
 					"writing-cite-at-the-end-and-link-figma-nodes",
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				]
 			}
 		},
 		{
 			"id": "BPE07-restyle-and-move-sections",
-			"prompt": "restyle the sentences in content/public/screen/orders.md into noun-phrase lines and move its Data and API section, unchanged, from the Screen part into the Structure part.",
+			"prompt": "restyle the sentences in docs/design/screen/orders.md into noun-phrase lines and move its Data and API section, unchanged, from the Screen part into the Structure part.",
 			"files": [
-				"content/public/screen/orders.md"
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -206,16 +206,16 @@
 					"structure-order-screen-docs-for-two-readers",
 					"writing-use-noun-phrases-one-fact-per-line",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over",
+					"verify-run-the-checks-before-handing-over",
 					"verify-diff-facts-when-restyling-or-moving"
 				]
 			}
 		},
 		{
 			"id": "BPE08-derive-cases-from-state-tables",
-			"prompt": "stage 2 of the orders list blueprint is about to start: write the Scenarios table and the Check column of the Loading, empty and errors table in content/public/screen/orders.md, set the stage 2 Check in the Plan table to a --grep over those IDs, and write test/1-orders/1.1-orders.integration.spec.ts with one case per scenario row, fixme until stage 3 for the error state that needs the refund field.",
+			"prompt": "stage 2 of the orders list blueprint is about to start: write the Scenarios table and the Check column of the Loading, empty and errors table in docs/design/screen/orders.md, set the stage 2 Check in the Plan table to a --grep over those IDs, and write test/1-orders/1.1-orders.integration.spec.ts with one case per scenario row, fixme until stage 3 for the error state that needs the refund field.",
 			"files": [
-				"content/public/screen/orders.md",
+				"docs/design/screen/orders.md",
 				"test/1-orders/1.1-orders.integration.spec.ts"
 			],
 			"expectedSkills": [
@@ -229,7 +229,7 @@
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
 					"stage-derive-checks-from-state-tables",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				],
 				"testing": [
 					"scope-choose-the-smallest-reliable-boundary",
@@ -244,11 +244,11 @@
 		},
 		{
 			"id": "BPE09-shared-list-behavior",
-			"prompt": "the new customers list screen uses the same server sort cycle, page size choices and row click as the orders list: write content/public/screen/customers.md, put those shared list rules once in content/public/shared.md, and rewrite the Rules table of content/public/screen/orders.md so its sort and row click lines link to shared.md.",
+			"prompt": "the new customers list screen uses the same server sort cycle, page size choices and row click as the orders list: write docs/design/screen/customers.md, put those shared list rules once in docs/design/shared.md, and rewrite the Rules table of docs/design/screen/orders.md so its sort and row click lines link to shared.md.",
 			"files": [
-				"content/public/shared.md",
-				"content/public/screen/customers.md",
-				"content/public/screen/orders.md"
+				"docs/design/shared.md",
+				"docs/design/screen/customers.md",
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -261,15 +261,15 @@
 					"writing-use-noun-phrases-one-fact-per-line",
 					"writing-label-in-english-and-explain-in-korean",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				]
 			}
 		},
 		{
 			"id": "BPE10-screen-only-rule-row",
-			"prompt": "add a Rules table row to content/public/screen/orders.md for the refund amount cell that only the orders table shows: no negative values and 0 shown as a dash, with the mapper name in the Code column.",
+			"prompt": "add a Rules table row to docs/design/screen/orders.md for the refund amount cell that only the orders table shows: no negative values and 0 shown as a dash, with the mapper name in the Code column.",
 			"files": [
-				"content/public/screen/orders.md"
+				"docs/design/screen/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -278,7 +278,7 @@
 				"blueprint": [
 					"writing-use-noun-phrases-one-fact-per-line",
 					"stage-report-done-with-the-check-command",
-					"verify-build-the-site-before-handing-over"
+					"verify-run-the-checks-before-handing-over"
 				]
 			}
 		}

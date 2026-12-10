@@ -1,8 +1,6 @@
 ---
 name: 261015 Figma
 label: 10-15 Figma 수정 묶음. 주문 목록 환불 열
-group: Change
-order: 261015
 created: 2026-10-15
 ---
 

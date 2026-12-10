@@ -6,7 +6,7 @@
 2. 주문 표. 11열
 3. 행 누름 → 주문 상세
 
-::part[Screen]
+# Screen
 
 ## Orders table
 

@@ -14,7 +14,8 @@ tags: structure, screen, overview, part
 **Impact: HIGH (사람은 머리와 구역 절만 읽고 결론을 알고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다)**
 
 화면 문서는 머리와 네 부분입니다.
-머리는 `::part` 없이 두고 나머지는 `::part[Screen]`, `::part[Structure]`, `::part[Check]`, `::part[Reference]`로 엽니다.
+머리는 부분 제목 없이 두고 나머지는 `# Screen`, `# Structure`, `# Check`, `# Reference` 제목으로 엽니다.
+절 제목은 `##`, 절 안의 소제목은 `###`입니다. 다른 문서 종류는 부분 없이 `##` 절만 둡니다.
 위는 무엇을 어떤 순서로 만드는지, 아래로 갈수록 구현과 확인에만 필요한 것입니다.
 
 | 부분 | 절 | 담는 것 |

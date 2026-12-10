@@ -6,8 +6,8 @@
 
 ```sh
 pattern='[a-z-]+\.tsx?:[0-9]+|[0-9a-f]{8}|node-id=[0-9-]+|[DQBR][0-9]+|[0-9]+(급|열|건)|"[^"]+"'
-git show HEAD:content/public/screen/orders.md | grep -oE "$pattern" | sort -u > old.txt
-grep -oE "$pattern" content/public/screen/orders.md | sort -u > new.txt
+git show HEAD:docs/design/screen/orders.md | grep -oE "$pattern" | sort -u > old.txt
+grep -oE "$pattern" docs/design/screen/orders.md | sort -u > new.txt
 comm -23 old.txt new.txt
 ```
 

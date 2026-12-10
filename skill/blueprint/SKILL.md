@@ -1,6 +1,6 @@
 ---
 name: convention-blueprint
-description: Use when writing or revising a screen design document, project overview, questions page or change note in for-humanity Markdown, when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
+description: Use when writing or revising a screen design document, project overview, questions page or change note in GitHub Flavored Markdown, when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
 metadata:
   author: agent-conventions
   version: "1.0.0"
@@ -22,7 +22,7 @@ metadata:
 
 - 설계 문서 없이 코드만 바꾸는 작업
 - 설계 문서를 읽기만 하는 문맥
-- 설계 문서가 아닌 일반 문서와 저장소 루트 README. 설계 사이트의 `content/README.md`는 범위에 든다
+- 설계 문서가 아닌 일반 문서와 저장소 루트 README. 설계 폴더의 `README.md`는 범위에 든다
 
 적용되지 않는 규칙의 선택 사항을 새로 들여와 스스로 범위를 넓히지 않는다.
 
@@ -81,6 +81,6 @@ conditional companion도 다시 판정한다.
 바뀐 문서를 적용한 규칙에 비춰 다시 훑는다.
 위반이 있으면 파일과 줄, 수정안으로 보고한다.
 `completionGate` 규칙의 검사 결과와 보고 항목을 마무리 보고에 싣는다.
-사이트 빌드가 통과했다는 것은 링크와 부품이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
+검사가 통과했다는 것은 링크와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
 
 전체 검토를 명시적으로 요청받거나 index, contract가 손상됐을 때만 `rules/*.md`를 번호 순서로 읽는다.

@@ -1,8 +1,6 @@
 ---
 name: Orders list
 label: 주문 목록. 조건 팝오버, 주문 표, 상세 이동
-group: Screen
-order: 10
 created: 2026-10-02
 revised: 2026-10-08
 ---
@@ -61,7 +59,7 @@ Design. Figma 10-02, spec 10-01, 데모 3.
 | 조건 설정을 띄우는 꼴 | 버튼에 붙는 팝오버. 표를 가리지 않음 |
 :::
 
-::part[Screen]
+# Screen
 
 ## Condition popover
 
@@ -115,7 +113,7 @@ flowchart LR
 | --- | --- | --- |
 | [Orders table](#orders-table) | 빈 목록 | 조건에 맞는 주문이 없습니다. |
 
-::part[Structure]
+# Structure
 
 ## Reuse
 
@@ -164,7 +162,7 @@ flowchart LR
 └── orders-table.tsx          // 표, 페이지
 ```
 
-::part[Check]
+# Check
 
 ## Scenarios
 
@@ -175,7 +173,7 @@ flowchart LR
 | <a id="test-ord-011"></a>ORD-011 | [Loading, empty and errors](#loading-empty-and-errors) | 첫 조회 중에는 대기 행 8줄이 표시된다 | mid | integration |
 | <a id="test-ord-012"></a>ORD-012 | [Orders table](#orders-table) | 주문이 없으면 안내와 초기화 버튼이 표시된다 | mid<br>negative | integration |
 
-::part[Reference]
+# Reference
 
 ## Sources
 

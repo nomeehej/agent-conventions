@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:37fa4611bec7bcbecd629f093e42ba0e06defbe91bf0dac3df2ff437870ba80f`
+- Routing digest: `sha256:ee2501c5de6ba9aa03851cbd87f9eb4ee87cb5b796b3641fdd420e7bbdd831d8`
 
 ## Direct Companions
 
@@ -33,5 +33,5 @@
 - B05-01 | stage-split-work-into-gated-stages | 화면 문서의 Plan 절을 쓸 때. 구현 순서를 정하거나 바꿀 때. 제외: 설계 문서의 단계 표가 없는 작업 계획인 경우.
 - B05-02 | stage-report-done-with-the-check-command | 설계 문서의 단계 구현을 끝내고 보고할 때. Plan 표의 상태를 Done으로 바꿀 때. | completionGate
 - B05-03 | stage-derive-checks-from-state-tables | 설계 문서의 상태 표나 흐름도에서 테스트 케이스나 story를 뽑을 때. 화면 문서의 Scenarios 표를 쓰거나 고칠 때. Plan 표의 \`Check\` 칸을 케이스 ID로 채울 때.
-- B06-01 | verify-build-the-site-before-handing-over | 설계 문서 작업을 마무리하거나 넘길 때. 설계 문서를 고친 뒤 완료로 보고할 때. | completionGate
+- B06-01 | verify-run-the-checks-before-handing-over | 설계 문서 작업을 마무리하거나 넘길 때. 설계 문서를 고친 뒤 완료로 보고할 때. | completionGate
 - B06-02 | verify-diff-facts-when-restyling-or-moving | 설계 문서의 문체를 바꾸거나 절을 옮길 때. 설계 문서의 절 번호나 제목을 바꿀 때.
