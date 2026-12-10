@@ -30,7 +30,7 @@ tags: strategy, composition, props, variants, components
 
 참고: [Kyle Shevlin: 여러 불리언 프롭은 코드 냄새다](https://kyleshevlin.com/multiple-boolean-props-are-a-code-smell/).
 
-**Incorrect 1 (불리언 프롭 조합으로 공용 컴포넌트가 비대해집니다):**
+**Incorrect 1 (불리언 프롭 조합으로 공용 컴포넌트가 커지고 복잡해집니다):**
 
 <<< ../examples/strategy-avoid-boolean-prop-proliferation/01-incorrect.tsx
 

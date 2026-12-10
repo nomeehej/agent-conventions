@@ -47,7 +47,7 @@ tags: values, inline-style
 
 <<< ../examples/composition-do-not-style-through-the-style-attribute/03-correct.css
 
-**Correct (실행 중에만 아는 수치를 CSS 변수로 넘깁니다):**
+**Correct (실행 중에만 정해지는 수치를 CSS 변수로 넘깁니다):**
 
 <<< ../examples/composition-do-not-style-through-the-style-attribute/04-correct-1.tsx
 

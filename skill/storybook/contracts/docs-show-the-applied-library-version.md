@@ -9,7 +9,7 @@
 참고: [Storybook 문서: 테마와 brandTitle](https://storybook.js.org/docs/configure/user-interface/theming),
 [Storybook 문서: 정적 빌드](https://storybook.js.org/docs/sharing/publish-storybook).
 
-**Incorrect 1 (제목에 버전이 없어 어느 라이브러리를 반영했는지 모릅니다):**
+**Incorrect 1 (제목에 버전이 없어 어느 라이브러리를 반영했는지 알 수 없습니다):**
 
 ```ts
 // .storybook/manager.ts

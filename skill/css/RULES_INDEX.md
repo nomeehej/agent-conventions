@@ -1,7 +1,7 @@
 # CSS 컨벤션 Rule Index
 
 - Skill: `css`
-- Routing digest: `sha256:617d7452d930cd1dd82af9f317d574b9efccd82968e2aaabc75844e8a46b374c`
+- Routing digest: `sha256:dd6252c09a5afb4681cc059b301df224c4a34d3db7d0f44a1b2dc7768f93fdfb`
 
 ## Direct Companions
 
@@ -34,7 +34,7 @@
 - C05-02 | values-tokenize-repeated-visual-values | 여러 파일이 같은 색, 간격, 모서리 반경, 타이포그래피, 그림자 값을 쓸 때. 새 변수를 선언할 때. | reviewWith: composition-do-not-style-through-the-style-attribute, values-fall-back-only-outside-core-tokens
 - C05-03 | values-declare-stacking-layers-as-tokens | \`z-index\`를 새로 넣거나 값을 바꿀 때. 겹쳐 뜨는 요소를 추가할 때. | reviewWith: layout-keep-layout-intent-explicit, values-tokenize-repeated-visual-values
 - C05-04 | values-switch-themes-by-changing-token-values | 다크 모드나 테마 전환을 넣을 때. 컴포넌트 CSS에 \`prefers-color-scheme\`이나 \`\[data-theme\]\`를 쓰려 할 때. 그림자나 \`color-scheme\`처럼 테마마다 달라지는 값을 추가, 변경할 때. | reviewWith: values-fall-back-only-outside-core-tokens, values-name-tokens-by-purpose, values-tokenize-repeated-visual-values
-- C05-05 | values-name-tokens-by-purpose | 색, 그림자, 간격, 층 같은 디자인 토큰을 새로 만들거나 이름을 바꿀 때. 토큰 파일에 \`white\`, \`gray-100\`처럼 값을 말하는 이름을 넣거나 뺄 때. | reviewWith: values-switch-themes-by-changing-token-values, values-tokenize-repeated-visual-values
+- C05-05 | values-name-tokens-by-purpose | 색, 그림자, 간격, 층 같은 디자인 토큰을 새로 만들거나 이름을 바꿀 때. 토큰 파일에 \`white\`, \`gray-100\`처럼 값을 나타내는 이름을 넣거나 뺄 때. | reviewWith: values-switch-themes-by-changing-token-values, values-tokenize-repeated-visual-values
 - C06-01 | layout-group-breakpoints-at-the-file-bottom | \`@media\` 브레이크포인트를 추가하거나 옮길 때. 화면 폭에 따라 값이 달라지는 선언을 넣을 때. | reviewWith: layout-reach-for-intrinsic-sizing-before-breakpoints, layout-write-breakpoints-desktop-first, selector-declare-each-class-in-one-block, values-switch-themes-by-changing-token-values
 - C06-02 | layout-write-breakpoints-desktop-first | \`@media\` 조건을 쓰거나 브레이크포인트 숫자를 선택할 때. \`@media\` 조건에 \`min-width\`나 \`max-width\` 표기를 쓸 때. 제외: \`prefers-color-scheme\` 같은 폭이 아닌 조건을 쓰는 경우. | reviewWith: layout-group-breakpoints-at-the-file-bottom, tooling-configure-stylelint-to-enforce-these-rules
 - C06-03 | layout-keep-layout-intent-explicit | \`sticky\`, \`fixed\`를 추가, 변경할 때. 로딩 대체 화면의 컨테이너나 높이를 정할 때. 제외: 같은 요소를 기본과 수정자로 나누면서 기존 \`display\`, 여백 선언을 값 그대로 옮기는 경우. | reviewWith: values-declare-stacking-layers-as-tokens

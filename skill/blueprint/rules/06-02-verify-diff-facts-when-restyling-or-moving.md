@@ -2,7 +2,7 @@
 title: Diff Facts When Restyling or Moving
 titleKo: 문체 변경과 절 이동 시 사실 대조
 impact: HIGH
-impactDescription: 글을 고치는 동안 파일 위치, 번호, 숫자, 인용이 조용히 빠지거나 바뀌는 일을 잡습니다
+impactDescription: 글을 고치는 동안 파일 위치, 번호, 숫자, 인용이 표시 없이 빠지거나 바뀌는 일을 잡습니다
 appliesWhen:
   - 설계 문서의 문체를 바꾸거나 절을 옮길 때
   - 설계 문서의 절 번호나 제목을 바꿀 때
@@ -11,7 +11,7 @@ tags: verify, diff, facts
 
 ## Diff Facts When Restyling or Moving
 
-**Impact: HIGH (글을 고치는 동안 파일 위치, 번호, 숫자, 인용이 조용히 빠지거나 바뀌는 일을 잡습니다)**
+**Impact: HIGH (글을 고치는 동안 파일 위치, 번호, 숫자, 인용이 표시 없이 빠지거나 바뀌는 일을 잡습니다)**
 
 절을 옮길 때는 글을 고치지 않고 줄째 옮깁니다.
 문체를 바꿀 때는 옛 판과 사실을 대조합니다.
@@ -26,7 +26,7 @@ tags: verify, diff, facts
 - 옮기는 중에 손으로 새 글을 끼워 넣지 않습니다.
 - 커밋을 요청받았을 때만 옮기기와 고치기를 나눠 커밋합니다.
 
-**Incorrect 1 (옮기면서 글을 함께 고치면 출처 줄 셋이 조용히 빠집니다):**
+**Incorrect 1 (옮기면서 글을 함께 고치면 출처 줄 셋이 표시 없이 빠집니다):**
 
 <<< ../examples/verify-diff-facts-when-restyling-or-moving/01-incorrect.markdown
 

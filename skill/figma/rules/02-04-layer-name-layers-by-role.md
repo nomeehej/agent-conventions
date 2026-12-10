@@ -13,7 +13,7 @@ tags: layer, naming, bem
 
 **Impact: HIGH (레이어 이름이 코드 BEM 요소 이름과 같아 구현할 때 레이어와 요소를 바로 짝짓습니다)**
 
-master 안 레이어는 역할을 말하는 Title Case 이름으로 짓습니다.
+master 안 레이어는 역할을 나타내는 Title Case 이름으로 짓습니다.
 이름은 코드 BEM 요소와 같은 말을 씁니다. `datePicker__value`는 `Value`, `orderTable__emptyState`는 `Empty State`입니다.
 글 내용은 레이어 이름으로 두지 않습니다. 바뀌기 때문입니다.
 

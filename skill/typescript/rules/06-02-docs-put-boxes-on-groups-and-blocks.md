@@ -43,7 +43,7 @@ tags: docs, comments, declarations
 참고: [Go 블로그: 테스트로 실행되는 예시](https://go.dev/blog/examples),
 [rustdoc: 문서 테스트](https://doc.rust-lang.org/rustdoc/write-documentation/documentation-tests.html).
 
-**Incorrect 1 (이름과 코드가 말하는 내용을 선언 위 상자에 다시 적습니다):**
+**Incorrect 1 (이름과 코드로 드러나는 내용을 선언 위 상자에 다시 적습니다):**
 
 <<< ../examples/docs-put-boxes-on-groups-and-blocks/01-incorrect.ts
 

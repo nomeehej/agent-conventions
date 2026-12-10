@@ -5,7 +5,7 @@ impact: MEDIUM
 impactDescription: 값이 바뀌어도 토큰 이름이 쓰임을 나타내고 일관된 형식을 유지합니다
 appliesWhen:
   - 색, 그림자, 간격, 층 같은 디자인 토큰을 새로 만들거나 이름을 바꿀 때
-  - 토큰 파일에 `white`, `gray-100`처럼 값을 말하는 이름을 넣거나 뺄 때
+  - 토큰 파일에 `white`, `gray-100`처럼 값을 나타내는 이름을 넣거나 뺄 때
 reviewWith: values-tokenize-repeated-visual-values, values-switch-themes-by-changing-token-values
 tags: values, naming
 ---
@@ -31,7 +31,7 @@ tags: values, naming
 토큰화 대상은 `values-tokenize-repeated-visual-values`,
 테마별 값은 `values-switch-themes-by-changing-token-values`가 정합니다.
 
-참고: [Adobe Spectrum: 쓰임을 말하는 의미 토큰](https://spectrum.adobe.com/page/design-tokens/#size-s-semantic-tokens),
+참고: [Adobe Spectrum: 의미 토큰](https://spectrum.adobe.com/page/design-tokens/#size-s-semantic-tokens),
 [web.dev: `--accent-color`로 쓰임을 이름에 담기](https://web.dev/articles/prefers-color-scheme#stylesheet_architecture).
 
 **Incorrect 1 (값으로 이름을 짓습니다):**

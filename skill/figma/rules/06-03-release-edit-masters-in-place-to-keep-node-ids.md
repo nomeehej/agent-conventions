@@ -2,7 +2,7 @@
 title: Edit Masters in Place to Keep Node IDs
 titleKo: master는 지우고 다시 만들지 않고 제자리에서 고칩니다
 impact: CRITICAL
-impactDescription: 인스턴스와 Storybook design 링크가 가리키는 node id가 살아 있어 고친 뒤에도 연결이 끊기지 않습니다
+impactDescription: 인스턴스와 Storybook design 링크가 가리키는 node id가 그대로 유지되어 고친 뒤에도 연결이 끊기지 않습니다
 appliesWhen:
   - 기존 master나 variant를 고치거나 상태, 값을 더할 때
   - master를 지우거나 합치거나 이름을 바꿀 때
@@ -13,7 +13,7 @@ tags: release, node-id, link
 
 ## Edit Masters in Place to Keep Node IDs
 
-**Impact: CRITICAL (인스턴스와 Storybook design 링크가 가리키는 node id가 살아 있어 고친 뒤에도 연결이 끊기지 않습니다)**
+**Impact: CRITICAL (인스턴스와 Storybook design 링크가 가리키는 node id가 그대로 유지되어 고친 뒤에도 연결이 끊기지 않습니다)**
 
 master와 variant는 지우고 다시 만들지 않고 제자리에서 고칩니다.
 화면 파일의 인스턴스와 Storybook design 링크가 node id를 가리킵니다.

@@ -5,7 +5,7 @@
 ### 역할별 동사
 
 함수 이름은 호출 뒤 얻는 값이나 효과를 구체적으로 드러냅니다.
-첫 동사는 결과가 입력에서 어떻게 나왔는지를 말합니다.
+첫 동사는 결과가 입력에서 어떻게 나왔는지를 나타냅니다.
 한 역할에는 동사 하나만 씁니다.
 입력은 이름에 반복하지 않습니다.
 시그니처가 설명하기 때문입니다.
@@ -51,7 +51,7 @@
 
 ### 쓰지 않는 동사
 
-같은 역할에 동사를 둘 두지 않고 결과를 말하지 않는 동사는 첫 동사로 쓰지 않습니다.
+같은 역할에 동사를 둘 두지 않고 결과를 나타내지 않는 동사는 첫 동사로 쓰지 않습니다.
 아래 동사는 직접 짓는 이름에서 표의 동사로 바꿉니다.
 
 | 쓰지 않는 동사 | 바꿔 쓰는 동사 |
@@ -60,7 +60,7 @@
 | `map` | 항목마다 옮긴 결과인 `to` |
 | `update` | 저장이면 `save`, 값을 계산하면 결과의 동사 |
 | `resolve` | 출처를 선택하면 `choose`, 아니면 결과의 동사 |
-| `process`, `manage`, `do`, `perform`, `execute` | 결과나 효과를 말하는 동사 |
+| `process`, `manage`, `do`, `perform`, `execute` | 결과나 효과를 나타내는 동사 |
 
 | 모호한 이름 | 결과, 효과를 드러낸 이름 |
 | --- | --- |
@@ -88,7 +88,7 @@
 [React 문서: 컨텍스트 객체를 만드는 `createContext`](https://react.dev/reference/react/createContext),
 [naming-cheatsheet: 동작과 문맥, `is`, `has`, `should`](https://github.com/kettanaito/naming-cheatsheet).
 
-**Incorrect 1 (입력, 구현 동작, 결과를 말하지 않는 동사를 이름에 씁니다):**
+**Incorrect 1 (입력, 구현 동작, 결과를 나타내지 않는 동사를 이름에 씁니다):**
 
 ```ts
 // page/product-detail/_function/make-user-data.ts

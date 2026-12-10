@@ -14,7 +14,7 @@ tags: material, api, capture, spec
 **Impact: CRITICAL (spec과 mock만 보고 적은 응답 모양이 실제 응답과 달라 화면이 틀리는 일을 막습니다)**
 
 응답 필드의 뜻, 형식, 기준은 실제 응답 캡처로 확인하고 적습니다.
-spec이 모르는 것은 mock도 모릅니다. mock은 spec 위에 만든 값이기 때문입니다.
+spec에 없는 내용은 mock에도 없습니다. mock은 spec 위에 만든 값이기 때문입니다.
 
 ### 자료별 한계
 

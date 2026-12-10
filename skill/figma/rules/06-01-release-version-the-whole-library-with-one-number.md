@@ -2,7 +2,7 @@
 title: Version the Whole Library with One Number
 titleKo: 버전은 라이브러리 전체에 번호 하나로 붙입니다
 impact: HIGH
-impactDescription: 서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 말합니다
+impactDescription: 서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 나타냅니다
 appliesWhen:
   - Changelog 줄의 변경 종류나 릴리스 번호를 정할 때
   - 부품마다 버전 번호를 붙이려 할 때
@@ -11,7 +11,7 @@ tags: release, version, semver
 
 ## Version the Whole Library with One Number
 
-**Impact: HIGH (서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 말합니다)**
+**Impact: HIGH (서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 나타냅니다)**
 
 버전은 라이브러리 전체에 `DS 1.1.0` 하나를 붙이고 부품마다 번호를 두지 않습니다.
 Figma publish는 파일 하나를 한 번에 올립니다.

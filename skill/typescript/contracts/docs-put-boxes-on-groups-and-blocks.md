@@ -33,7 +33,7 @@
 
 **Requires selected:** `docs-write-comments-about-purpose-and-constraints` (함께 적용)
 
-**Incorrect 1 (이름과 코드가 말하는 내용을 선언 위 상자에 다시 적습니다):**
+**Incorrect 1 (이름과 코드로 드러나는 내용을 선언 위 상자에 다시 적습니다):**
 
 ```ts
 // service/user/save-user.ts

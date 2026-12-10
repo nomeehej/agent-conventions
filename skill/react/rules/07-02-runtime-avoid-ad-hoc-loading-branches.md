@@ -21,7 +21,7 @@ tags: screen, loading, suspense
 
 | 플래그 | 사용 기준 |
 | --- | --- |
-| Suspense 쿼리의 `isPending` | 타입이 `false`로 고정되어 분기가 죽은 코드입니다 |
+| Suspense 쿼리의 `isPending` | 타입이 `false`로 고정되어 분기가 실행되지 않는 코드입니다 |
 | 쿼리의 `isFetching` | 백그라운드 재조회 표시처럼 이미 렌더된 화면을 보조할 때만 씁니다 |
 | 쿼리의 `isError` | 초기 실패 대체 화면을 본문에 만들지 않습니다 |
 | 뮤테이션의 `isPending` | 버튼 비활성화, 저장 중 배지 등에 씁니다 |
@@ -33,7 +33,7 @@ tags: screen, loading, suspense
 참고: [TanStack Query 문서: Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense),
 [React 문서: Suspense](https://react.dev/reference/react/Suspense).
 
-**Incorrect 1 (`Suspense` 쿼리의 `isPending`을 다시 분기합니다. 타입이 `false`라 죽은 코드입니다):**
+**Incorrect 1 (`Suspense` 쿼리의 `isPending`을 다시 분기합니다. 타입이 `false`라 실행되지 않는 코드입니다):**
 
 <<< ../examples/runtime-avoid-ad-hoc-loading-branches/01-incorrect.tsx
 

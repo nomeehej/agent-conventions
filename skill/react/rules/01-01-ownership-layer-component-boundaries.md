@@ -15,11 +15,11 @@ tags: ownership, widget, naming
 
 **Impact: CRITICAL (공용 책임과 화면 전용 책임이 같은 레이어에 섞이지 않습니다)**
 
-컴포넌트의 레이어는 사용 횟수나 조립 규모가 아니라 **무엇을 아는지**로 나눕니다.
+컴포넌트의 레이어는 사용 횟수나 조립 규모가 아니라 **무엇에 의존하는지**로 나눕니다.
 
 ```mermaid
 flowchart LR
-	q1{"화면의 데이터, 흐름,<br>모양을 아는가?"} -- 아니요 --> q2{"도메인을 아는가?"} -- 아니요 --> r3("ui")
+	q1{"화면의 데이터, 흐름,<br>모양에 의존하는가?"} -- 아니요 --> q2{"도메인에<br>의존하는가?"} -- 아니요 --> r3("ui")
 	q1 -- 예 --> r1("page")
 	q2 -- 예 --> r2("widget")
 ```
@@ -33,11 +33,11 @@ flowchart LR
 | 해당 화면의 `Suspense` 경계, 폼 프로바이더, 모달을 여는 조건을 소유함 | `page` |
 | 그 화면 내용물의 모양을 따르는 대체 화면(스켈레톤)이거나 그 화면의 새 창 내용임 | `page` |
 
-하나도 걸리지 않으면 도메인을 아는 쪽이 `widget`, 모르는 쪽이 `ui`입니다.
-도메인을 안다는 것은 도메인 타입(`Product`, `ProductStatus`)을 프롭스로 받거나 도메인 낱말 문구를 렌더한다는 뜻입니다.
-좌표 배열처럼 어느 도메인의 값인지 모르는 입력만 받으면 모릅니다.
+하나도 걸리지 않으면 도메인에 의존하는 컴포넌트는 `widget`, 의존하지 않는 컴포넌트는 `ui`입니다.
+도메인에 의존한다는 것은 도메인 타입(`Product`, `ProductStatus`)을 프롭스로 받거나 도메인 낱말을 렌더한다는 뜻입니다.
+좌표 배열처럼 도메인이 정해지지 않은 입력만 받으면 도메인에 의존하지 않습니다.
 범용 틀이거나 한 화면에서만 쓴다는 사실은 `page`의 근거가 아닙니다.
-여러 `ui` 부품을 조립해도 도메인을 모르면 `ui`입니다.
+여러 `ui` 부품을 조립해도 도메인에 의존하지 않으면 `ui`입니다.
 파일 이름과 심볼에는 `ownership-name-component-files-after-their-symbols`를 적용합니다.
 
 참고: [TkDodo: React Query와 컴포넌트 계층의 관심사
@@ -60,14 +60,14 @@ flowchart LR
 
 <<< ../examples/ownership-layer-component-boundaries/04-correct.tsx
 
-**Incorrect 3 (도메인을 모르는 그래프 그리기를 조립 규모만 보고 `widget`에 둡니다):**
+**Incorrect 3 (도메인에 의존하지 않는 그래프 그리기를 조립 규모만 보고 `widget`에 둡니다):**
 
 <<< ../examples/ownership-layer-component-boundaries/05-incorrect.tsx
 
-**Correct 3 (도메인 지식이 없는 조합은 `ui`에 둡니다):**
+**Correct 3 (도메인에 의존하지 않는 조합은 `ui`에 둡니다):**
 
 <<< ../examples/ownership-layer-component-boundaries/06-correct.tsx
 
-**Correct (도메인을 아는 조립은 `widget`이 맡아 `ui` 부품을 씁니다):**
+**Correct (도메인에 의존하는 조립은 `widget`에 두고 `ui` 부품을 씁니다):**
 
 <<< ../examples/ownership-layer-component-boundaries/07-correct.tsx

@@ -1658,6 +1658,9 @@ test("rule discipline blocks the countable sentence faults of CONTRIBUTING 3.5 o
 	assert.match(proseMessage("값을 고르는 기준입니다."), /"선택하다"를 쓴다/);
 	assert.match(proseMessage("값 하나를 고릅니다."), /"선택하다"를 쓴다/);
 	assert.match(proseMessage("기준을 문서에 적음."), /개조식 끝맺음/);
+	assert.match(proseMessage("규약이 두 곳에서 다르게 늙습니다."), /생물의 동작/);
+	assert.match(proseMessage("질의가 사는 문서를 가리킵니다."), /생물의 동작/);
+	assert.doesNotMatch(proseMessage("검사는 값이 모자라는 경우를 막습니다."), /생물의 동작/);
 	assert.doesNotMatch(proseMessage("`a·b`와 `고르기` 이름은 코드 글자라 그대로 둡니다."), /쓰지 않는다|대신|끝맺음/);
 	assert.doesNotMatch(
 		proseMessage("간격을 고르게 맞추는 표는 다음.\n\n| 칸 | 값 |\n| --- | --- |\n| — | 없음 |"),

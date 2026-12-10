@@ -2,7 +2,7 @@
 title: Sign Dated Notes and Remove Them When Settled
 titleKo: 노란 노트는 작성자와 날짜를 달고 반영되면 지웁니다
 impact: MEDIUM
-impactDescription: 노트가 진행 중인 소통만 담아 누가 언제 남겼는지 알고 끝난 일은 Changelog 한 줄로 남습니다
+impactDescription: 노트가 진행 중인 소통만 담아 누가 언제 남겼는지 보이고 끝난 일은 Changelog 한 줄로 남습니다
 appliesWhen:
   - 노란 노트를 새로 달 때
   - 노란 노트의 내용이 반영되거나 풀렸을 때
@@ -11,7 +11,7 @@ tags: note, changelog
 
 ## Sign Dated Notes and Remove Them When Settled
 
-**Impact: MEDIUM (노트가 진행 중인 소통만 담아 누가 언제 남겼는지 알고 끝난 일은 Changelog 한 줄로 남습니다)**
+**Impact: MEDIUM (노트가 진행 중인 소통만 담아 누가 언제 남겼는지 보이고 끝난 일은 Changelog 한 줄로 남습니다)**
 
 노란 노트에는 작성자와 날짜(`YYYY-MM-DD`)를 답니다. 작성자를 모르면 `unknown`으로 둡니다.
 본문은 인사 없이 바로 시작하고 짧은 명사형으로 끝냅니다.

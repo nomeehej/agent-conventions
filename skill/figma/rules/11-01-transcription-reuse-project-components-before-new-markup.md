@@ -33,7 +33,7 @@ flowchart LR
 1번에 래퍼가 없는 라이브러리 컴포넌트는 화면에서 바로 쓰지 않고 `ui` 래퍼를 먼저 만든 뒤 그 래퍼를 설정합니다.
 래퍼의 프롭 범위는 `react/typing-narrow-library-wrapper-contracts`가 정합니다.
 
-`get_code_connect_map`을 화면 프레임에 한 번 부르면 이미 매핑된 컴포넌트를 싸게 압니다.
+`get_code_connect_map`을 화면 프레임에 한 번 부르면 이미 매핑된 컴포넌트를 적은 비용으로 확인합니다.
 응답이 비어 있어도 대응물 찾는 차례는 같습니다.
 `get_design_context`를 부를지는 `read-call-design-context-only-on-small-unmatched-nodes`가 정합니다.
 새 마크업을 만들었으면 그 요소와 이유를 보고의 컴포넌트 대응표에 적습니다.

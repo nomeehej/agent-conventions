@@ -2,7 +2,7 @@
 title: Keep Cards in the Screen Doc
 titleKo: 질의의 화면 설계서 배치와 프로젝트 단일 번호
 impact: CRITICAL
-impactDescription: 질의 번호를 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다
+impactDescription: 질의 번호를 누를 때마다 다른 문서로 이동하지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다
 appliesWhen:
   - 설계 중에 결정이나 질의가 생겨 번호를 붙일 때
   - 화면 설계서 본문에서 결정이나 질의를 가리킬 때
@@ -12,7 +12,7 @@ tags: question, numbering, questions-page, card
 
 ## Keep Cards in the Screen Doc
 
-**Impact: CRITICAL (질의 번호를 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다)**
+**Impact: CRITICAL (질의 번호를 누를 때마다 다른 문서로 이동하지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다)**
 
 질의는 그 화면 설계서의 `## Questions` 절에 둡니다.
 번호는 프로젝트 안에서 하나입니다.
@@ -45,7 +45,7 @@ flowchart LR
 | --- | --- |
 | 질의 | `<details id="q3">` 접기. 다음 줄 `<summary>`가 제목 줄. 그 뒤 빈 줄이 없으면 질의 안 표가 원문으로 보임 |
 | 같은 문서의 링크 | 번호 글자에 `#q3` 주소. 누르면 질의 제목 줄로 이동 |
-| 다른 문서의 링크 | 번호 글자에 `screen/orders.md#q3` 주소. 질의가 사는 화면 설계서를 가리킴 |
+| 다른 문서의 링크 | 번호 글자에 `screen/orders.md#q3` 주소. 질의가 있는 화면 설계서를 가리킴 |
 | 두 화면에 걸친 질의 | 질의는 한 화면에만. 다른 화면의 `Questions` 절은 번호, 상태, 위치 표로 가리킴 |
 | 화면에 묶이지 않는 질의 | `questions.md`의 `Project` 절에 질의 |
 | `questions.md` 첫머리 | 화면별 목록 표. `Screen`, `Open`, `Resolved`, `Note` 칸. 열린 번호는 링크 |

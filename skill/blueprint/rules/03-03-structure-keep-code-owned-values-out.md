@@ -2,7 +2,7 @@
 title: Keep Code-Owned Values Out of the Doc
 titleKo: 코드 정본 값의 문서 복제 금지
 impact: HIGH
-impactDescription: 코드와 문서를 둘 다 고쳐야 하는 일과 접힌 절 뒤에 숨은 비대한 문서를 막습니다
+impactDescription: 코드와 문서를 둘 다 고쳐야 하는 일과 접힌 절 속에서 길어지는 문서를 막습니다
 appliesWhen:
   - 화면 설계서에 구현용 정보를 넣을 때
   - 화면 설계서에 `<details>` 접기를 더하려 할 때
@@ -12,7 +12,7 @@ tags: structure, details, fold, source-of-truth
 
 ## Keep Code-Owned Values Out of the Doc
 
-**Impact: HIGH (코드와 문서를 둘 다 고쳐야 하는 일과 접힌 절 뒤에 숨은 비대한 문서를 막습니다)**
+**Impact: HIGH (코드와 문서를 둘 다 고쳐야 하는 일과 접힌 절 속에서 길어지는 문서를 막습니다)**
 
 문서에는 구현 전에 정해야 하는 내용만 펼쳐 둡니다.
 코드가 생긴 뒤 정본이 코드인 값은 문서에 베끼지 않습니다.
@@ -42,7 +42,7 @@ flowchart LR
 
 - 구현 상세를 `<details>`로 접지 않습니다.
 - 한두 줄을 접으면 뜻이 안 보입니다.
-- 긴 것을 접으면 길이의 핑계가 됩니다.
+- 긴 내용을 접으면 줄여야 할 내용이 그대로 남습니다.
 - 접는 것은 질의 하나하나와 `Sources` 절뿐입니다.
 - `Sources`는 `<details open>`으로 펼쳐 둡니다.
 
