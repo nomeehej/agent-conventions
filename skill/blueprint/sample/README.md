@@ -2,6 +2,27 @@
 기능, 화면, 근거 자료는 모두 가상입니다.
 근거 자료를 받아 설계 문서를 쓰고 변경 요청을 반영하는 작업의 결과물입니다.
 
+## 구조 시안
+
+문서 구조를 바꿔 본 시안이 [docs/design-next](docs/design-next/README.md)에 있습니다.
+blueprint 규칙은 이 구조를 아직 설명하지 않습니다.
+설계 문서를 쓰는 에이전트는 시안이 아니라 규칙을 따릅니다.
+쿠폰 목록 화면만 바꿨으므로 현재 문서와 나란히 놓고 비교할 수 있습니다.
+
+| 비교할 문서 | 현재 | 시안 |
+| --- | --- | --- |
+| 입구 | [docs/design/README.md](docs/design/README.md), [overview.md](docs/design/overview.md) | [docs/design-next/README.md](docs/design-next/README.md) |
+| 질의 | [docs/design/questions.md](docs/design/questions.md) | [docs/design-next/questions.md](docs/design-next/questions.md) |
+| 화면 설계서 | [docs/design/screen/coupon-list.md](docs/design/screen/coupon-list.md) | [docs/design-next/screen/coupon-list.md](docs/design-next/screen/coupon-list.md) |
+
+바뀐 점은 다섯 가지입니다.
+
+1. 질의 카드는 `questions.md` 한 곳에만 두고, 화면 설계서에는 걸린 칸마다 표시만 둡니다.
+2. overview를 폴더 `README.md`로 합쳐 화면 표와 답을 기다리는 질의 표를 맨 앞에 둡니다.
+3. 화면 설계서는 `# Screen`부터 시작하고, 구역마다 그림, 부품, 동작, 상태, 글을 한곳에 모읍니다.
+4. 비어 있는 값은 `값 (가정, B4)`와 `미정 (Q번호)` 두 표시로만 적고, 그 값을 정한 칸 한 곳에만 답니다.
+5. 표 머리와 줄 앞 이름은 한국어로 씁니다.
+
 ## 견본의 범위
 
 화면은 둘입니다. 쿠폰 목록과 쿠폰 등록입니다.

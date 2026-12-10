@@ -542,6 +542,7 @@ const sampleSkill = "blueprint";
 const sampleSiteDir = `${sampleSkill}/sample`;
 const sampleEntry = `${sampleSiteDir}/README.md`;
 const sampleDesign = `${sampleSiteDir}/docs/design/README.md`;
+const sampleDesignNext = `${sampleSiteDir}/docs/design-next/README.md`;
 const sampleMaterials = `${sampleSiteDir}/materials/README.md`;
 const sampleEntryName = "견본: 쿠폰 관리";
 
@@ -587,6 +588,14 @@ const samplePages: Record<string, SamplePage> = {
 	"docs/design/screen/coupon-list.md": {parent: sampleDesign, order: 4},
 	"docs/design/screen/coupon-form.md": {parent: sampleDesign, order: 5},
 	"docs/design/change/261208-figma.md": {parent: sampleDesign, order: 6},
+	"docs/design-next/README.md": {
+		name: "구조 시안",
+		label: "문서 구조를 바꿔 본 비교용 시안. 쿠폰 목록만 바꿈. 질의 카드는 한 곳, 입구는 README, 화면부터 시작",
+		parent: sampleEntry,
+		order: 3,
+	},
+	"docs/design-next/questions.md": {parent: sampleDesignNext, order: 1},
+	"docs/design-next/screen/coupon-list.md": {parent: sampleDesignNext, order: 2},
 };
 
 // ----------------------------------------------------------------------------------------
