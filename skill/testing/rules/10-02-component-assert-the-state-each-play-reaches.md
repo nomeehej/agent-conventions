@@ -14,7 +14,8 @@ tags: testing, component, story
 **Impact: HIGH (상호작용이 깨지면 렌더 테스트가 통과해도 story 테스트가 실패합니다)**
 
 `play`로 연 상태나 입력한 값은 같은 `play`의 끝에서 단언합니다.
-단언 없는 `play`는 상태를 재현할 뿐이라 상호작용이 깨져도 통과합니다.
+단언 없는 `play`는 상호작용이 깨져도 통과합니다.
+상태를 재현할 뿐이기 때문입니다.
 기대값은 구현에서 꺼내지 않고 부품 spec과 Figma가 정한 계약에서 가져옵니다.
 `case-derive-expectations-from-independent-contracts`가 정합니다.
 
@@ -25,7 +26,8 @@ tags: testing, component, story
 | callback 호출과 인자 | meta `args`의 `fn()`과 `toHaveBeenCalledWith` |
 | 전환 효과가 있는 요소가 보임 | `waitFor` 안의 `toBeVisible` |
 
-전환 효과가 있는 요소는 `findBy`가 풀린 순간 opacity가 0이라 `toBeVisible`이 실패합니다.
+전환 효과가 있는 요소는 `findBy`가 풀린 순간 `toBeVisible`이 실패합니다.
+opacity가 0이기 때문입니다.
 `waitFor` 안에서 단언합니다.
 `play`에는 GIVEN, WHEN, THEN 주석을 달지 않습니다.
 구간 주석은 Playwright integration, E2E만 씁니다. `case-describe-one-observable-behavior`가 정합니다.

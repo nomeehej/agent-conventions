@@ -28,7 +28,7 @@ tags: testing, data
 seed는 기본 작성 절차가 아닙니다.
 생성기가 내부에서 난수를 써도 관찰되는 입력은 명시한 값으로 정합니다.
 외부의 잘못된 입력이 대상이면 그 입력 경계에서 `unknown`이나 실제 수신 형식으로 전달합니다.
-테스트의 표본값과 기대값은 제품 정책 상수를 가져오지 않고 직접 적을 수 있습니다.
+테스트 표본값과 기대값은 제품 정책 상수를 가져오지 않고 직접 적을 수 있습니다.
 생성 DTO와 factory 위의 조립 순서는 `network-compose-generated-contracts-through-owned-builders`가 정합니다.
 
 참고: [Software Engineering at Google: 테스트 본문은 완결되고

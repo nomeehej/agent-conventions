@@ -13,13 +13,14 @@ tags: testing, network, kubb, faker, msw
 
 **Impact: HIGH (API 재생성에 맞춰 타입과 응답 형식을 유지하고 시나리오 값을 일관되게 만듭니다)**
 
-생성기의 DTO와 factory 위에 소유 endpoint handler를 두고 정상 본문을 두 곳 이상이 쓰면 소유 도메인 builder를 둡니다.
+생성기의 DTO와 factory 위에 소유 endpoint handler를 둡니다.
+정상 본문을 두 곳 이상이 쓰면 소유 도메인 builder를 둡니다.
 브라우저와 Node 연결, 사례별 덮어쓰기는 `network-share-handlers-across-browser-and-node`가 정합니다.
 
 ### 작성 순서와 소유 경계
 
 생성기를 사용하는 프로젝트에서는 다음 순서로 실제 산출물의 계약을 조립합니다.
-생성하지 않는 프로젝트는 기존의 타입 기반 테스트 데이터와 handler를 사용합니다.
+생성하지 않는 프로젝트는 기존 타입 기반 테스트 데이터와 handler를 사용합니다.
 
 1. OpenAPI와 생성 설정에서 DTO, status별 factory, handler signature를 확인합니다.
 2. 소유 도메인 builder에서 DTO faker를 호출하고 관찰되는 값과 관계를 고정합니다.
@@ -49,7 +50,8 @@ spec에서 같은 정상 본문이나 endpoint URL을 반복 작성하지 않습
 주석에 적을 근거는 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따릅니다.
 
 재생성 뒤에는 생성물 diff, 도메인 builder의 타입, handler의 응답, 실제 소비 테스트를 확인합니다.
-factory 이름과 합치기 방식은 설치 버전과 산출물에서 확인하며 예제 이름을 그대로 추측하지 않습니다.
+factory 이름과 합치기 방식은 설치 버전과 산출물에서 확인합니다.
+예제 이름을 그대로 추측하지 않습니다.
 
 참고: [Kubb 문서: MSW 플러그인 옵션](https://docs.kubb.dev/extensions/kubb-labs/plugin-msw/options),
 [Kubb 문서: Faker 플러그인 옵션](https://docs.kubb.dev/extensions/kubb-labs/plugin-faker/options),

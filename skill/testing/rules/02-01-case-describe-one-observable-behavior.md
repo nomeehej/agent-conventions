@@ -13,8 +13,9 @@ tags: testing, case
 
 **Impact: HIGH (실패한 제목만으로 깨진 동작과 필요한 사전조건을 찾을 수 있습니다)**
 
-제목은 조건과 관찰 가능한 결과를 설명하고 테스트 하나는 그 동작에 필요한 준비, 실행, 검증을 담습니다.
-하나의 표시 계약에 속한 여러 필드나 부수효과는 같은 테스트에서 함께 단언할 수 있습니다.
+제목은 조건과 관찰 가능한 결과를 설명합니다.
+테스트 하나는 그 동작에 필요한 준비, 실행, 검증을 담습니다.
+표시 계약 하나에 속한 여러 필드나 부수효과는 같은 테스트에서 함께 단언할 수 있습니다.
 
 ### 시나리오 표기
 
@@ -40,7 +41,8 @@ fixture, handler, story 선언과 러너 설정 자체에는 실행 사례처럼
 
 독립적인 실패 원인이면 테스트를 나누거나 입력별로 이름이 남는 매개변수화를 사용합니다.
 같은 여정의 여러 바퀴는 시나리오 문장이 있는 `test.step`으로 나눕니다.
-step 이름이 그 바퀴의 시나리오 문장이고 step 안은 행동과 검증이라 GIVEN, WHEN, THEN 표시를 다시 붙이지 않습니다.
+GIVEN, WHEN, THEN 표시는 step 안에 다시 붙이지 않습니다.
+step 이름이 각 바퀴의 시나리오 문장이고 step 안은 행동과 검증이기 때문입니다.
 주석과 step을 결과서로 읽는 프로젝트에서는 파서가 지원하는 형식을 유지합니다.
 GIVEN, WHEN, THEN 주석을 위해 Cucumber나 별도 BDD 러너를 추가하지 않습니다.
 
@@ -53,7 +55,7 @@ then](https://abseil.io/resources/swe-book/html/ch12.html#structure_tests_to_emp
 
 <<< ../examples/case-describe-one-observable-behavior/01-incorrect.test.ts
 
-**Correct 1 (제목이 조건과 결과를 설명하고 빈 줄로 실행과 단언을 나눕니다):**
+**Correct 1 (제목에 조건과 결과를 쓰고 빈 줄로 실행과 단언을 나눕니다):**
 
 <<< ../examples/case-describe-one-observable-behavior/02-correct.test.ts
 

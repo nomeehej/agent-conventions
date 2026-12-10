@@ -16,8 +16,10 @@ tags: file, naming, figma, export
 export 이름은 그 story가 보여 주는 Figma 속성 값을 PascalCase로 씁니다(`Value=Placeholder` → `Placeholder`).
 값 둘을 합친 story는 Figma 속성 차례대로 값을 잇습니다(`PlaceholderError`).
 Figma `examples` 칸의 모습은 칸 이름을 그대로 씁니다.
-첫 story는 meta `args`의 기본값으로 렌더하는 story이고 같은 축의 다른 story와 갈리는 값(`Filled`)으로 부릅니다.
-Figma 기본 variant는 set의 왼쪽 위라 코드의 기본 프롭과 다를 수 있습니다.
+첫 story는 meta `args`의 기본값으로 렌더하는 story입니다.
+이 story는 같은 축의 다른 story와 갈리는 값(`Filled`)으로 부릅니다.
+Figma 기본 variant는 코드 기본 프롭과 다를 수 있습니다.
+set의 왼쪽 위 variant가 Figma 기본이기 때문입니다.
 export 이름은 story id와 story 테스트 이름이 됩니다.
 
 | 이름 | 처리 |

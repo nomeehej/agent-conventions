@@ -14,7 +14,8 @@ tags: story, meta, args, types
 **Impact: HIGH (빠진 필수 프롭을 타입 검사가 잡고 story에는 그 상태가 바꾼 값만 남습니다)**
 
 meta는 `const meta = {…} satisfies Meta<typeof 부품>`으로 쓰고 story 타입은 `StoryObj<typeof meta>`로 씁니다.
-`satisfies`로 쓴 meta는 넣은 `args`를 타입에 남겨 story마다 빠진 필수 프롭을 타입 검사가 알립니다.
+`satisfies`로 쓴 meta는 넣은 `args`를 타입에 남깁니다.
+그래서 타입 검사가 story마다 빠진 필수 프롭을 알립니다.
 
 | 자리 | 둘 것 |
 | --- | --- |
@@ -30,6 +31,6 @@ meta는 `const meta = {…} satisfies Meta<typeof 부품>`으로 쓰고 story �
 
 <<< ../examples/story-type-meta-with-satisfies-and-put-defaults-in-args/01-incorrect.stories.tsx
 
-**Correct 1 (`satisfies`로 쓴 meta가 기본값과 `fn()`을 들고 story는 바꾼 값만 둡니다):**
+**Correct 1 (`satisfies`로 쓴 meta에 기본값과 `fn()`을 두고 story에는 바꾼 값만 둡니다):**
 
 <<< ../examples/story-type-meta-with-satisfies-and-put-defaults-in-args/02-correct.stories.tsx

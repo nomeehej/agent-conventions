@@ -13,10 +13,13 @@ tags: file, title, naming, figma
 
 **Impact: HIGH (Figma 페이지, 코드 폴더, 사이드바가 한 이름이라 하나만 알아도 나머지를 찾습니다)**
 
-`title`은 `component/<레이어>/<부품>`이고 끝 마디는 부품 폴더 이름이자 Figma 부품 페이지(`❖ text-field`)의 이름입니다.
-`title`을 생략하면 파일 경로에서 지은 이름이 `stories` 설정에 따라 달라지므로 직접 적습니다.
-Figma에서 다른 master에 속성으로 합쳐진 부품은 자기 페이지가 없으므로 끝 마디에 부품 폴더 이름을 씁니다.
-그 story의 design 링크는 합쳐진 master의 variant 노드에 잇습니다.
+`title`은 `component/<레이어>/<부품>`입니다.
+끝 마디는 부품 폴더 이름이자 Figma 부품 페이지(`❖ text-field`)의 이름입니다.
+`title`은 직접 적습니다.
+생략하면 파일 경로에서 지은 이름이 `stories` 설정에 따라 달라지기 때문입니다.
+Figma에서 다른 master에 속성으로 합쳐진 부품은 끝 마디에 부품 폴더 이름을 씁니다.
+그 부품은 자기 페이지가 없기 때문입니다.
+그 부품의 story는 design 링크를 합쳐진 master의 variant 노드에 잇습니다.
 
 | 바꾼 것 | 함께 할 일 |
 | --- | --- |

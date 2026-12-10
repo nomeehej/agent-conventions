@@ -23,7 +23,8 @@ flowchart LR
 ```
 
 공유 handler의 기본 응답과 덮어쓰기 handler를 구분하고 덮어쓰기 handler는 요청이 시작되기 전에 등록합니다.
-요청 필드는 handler가 검증해 잘못되면 오류 응답을 돌려주고 화면 결과로 확인합니다.
+요청 필드는 handler가 검증하고 잘못되면 오류 응답을 돌려줍니다.
+그 오류 응답은 화면 결과로 확인합니다.
 화면에 흔적이 남지 않는 요청만 직접 단언합니다.
 응답 본문을 spec에서 직접 적는 `page.route`는 생성기가 없는 프로젝트에서만 씁니다.
 생성기가 있으면 `network-compose-generated-contracts-through-owned-builders`의 handler를 `mockApi.use`로 덮습니다.

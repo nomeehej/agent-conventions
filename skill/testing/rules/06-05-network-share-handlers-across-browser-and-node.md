@@ -22,19 +22,22 @@ tags: testing, network, msw, playwright
 | Node 함수 테스트(Vitest) | `setupServer`에 같은 공유 handler 목록을 연결합니다 |
 | 브라우저 story integration | service worker를 차단하고 `page.route` 콜백에서 `getResponse`로 공유 handler 목록을 해석합니다 |
 
-worker가 켜진 앱 E2E에서는 `page.route`가 worker가 처리한 요청을 가로채지 못하므로 공유 handler의 응답을 그대로 씁니다.
+worker가 켜진 앱 E2E에서는 공유 handler의 응답을 그대로 씁니다.
+`page.route`가 worker가 처리한 요청을 가로채지 못하기 때문입니다.
 응답을 덮는 사례는 service worker를 차단한 integration에 둡니다.
 
 `page.route` 콜백은 메서드, URL, 헤더, 요청 본문과 응답 상태, 헤더, 본문을 보존합니다.
 cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 handler의 `baseUrl`도 맞춥니다.
 여러 `Set-Cookie`는 `getSetCookie`로 읽고 줄바꿈으로 이어 전달합니다.
-`route.fulfill`이 줄바꿈으로 나누는 동작은 문서에 없으므로 설치 버전에서 확인합니다.
+`route.fulfill`이 줄바꿈으로 나누는 동작은 설치 버전에서 확인합니다.
+문서에 없기 때문입니다.
 처리되지 않은 API 요청은 실패로 연결하고 실제 호출 허용 목록만 통과시킵니다.
 `passthrough`를 무조건 네트워크로 보내지 않고 프로젝트의 실제 호출 계약을 확인합니다.
 
 덮어쓰기 handler는 공유 handler보다 먼저 해석하고 요청 시작 전에 등록합니다.
 테스트별 handler 목록과 가로채기는 테스트마다 만들고 종료 시 해제합니다.
-배열 복사는 handler 인스턴스의 상태를 초기화하지 않으므로 공유 handler 목록은 상태 없는 반복 응답으로 한정합니다.
+공유 handler 목록은 상태 없는 반복 응답으로 한정합니다.
+배열 복사는 handler 인스턴스의 상태를 초기화하지 않기 때문입니다.
 `once`, generator, 변경 가능한 저장소가 필요하면 테스트마다 factory에서 새 인스턴스를 만듭니다.
 
 참고: [MSW 문서: getResponse로 handler 목록 해석](https://mswjs.io/api/get-response),

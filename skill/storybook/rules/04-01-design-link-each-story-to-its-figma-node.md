@@ -2,7 +2,7 @@
 title: Link Each Story to Its Figma Node
 titleKo: story마다 `parameters.design`으로 같은 상태의 Figma 노드를 잇습니다
 impact: HIGH
-impactDescription: Storybook design 탭이 그 story와 같은 상태의 Figma 노드를 열어 디자인과 코드를 한 화면에서 대조합니다
+impactDescription: design 탭에서 그 story와 같은 상태의 Figma 노드를 열어 디자인과 코드를 한 화면에서 대조합니다
 appliesWhen:
   - story를 추가하거나 story가 보여 주는 Figma 노드가 바뀌었을 때
   - story나 meta의 `parameters.design`을 추가하거나 바꿀 때
@@ -11,7 +11,7 @@ tags: design, figma, link
 
 ## Link Each Story to Its Figma Node
 
-**Impact: HIGH (Storybook design 탭이 그 story와 같은 상태의 Figma 노드를 열어 디자인과 코드를 한 화면에서 대조합니다)**
+**Impact: HIGH (design 탭에서 그 story와 같은 상태의 Figma 노드를 열어 디자인과 코드를 한 화면에서 대조합니다)**
 
 story마다 `parameters.design`에 그 story와 같은 상태의 Figma 노드 URL을 `node-id`까지 둡니다.
 Figma 라이브러리에 master가 없는 부품은 링크를 두지 않고 meta 위 상자에 `코드에만 있음`이라고 적습니다.

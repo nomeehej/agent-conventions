@@ -34,8 +34,10 @@ flowchart LR
 | 실제 시스템 E2E | 서버 인증, 저장까지 주장할 때 해당 서버와 저장 경계를 포함합니다 |
 
 레이아웃, 측정, 스크롤, canvas처럼 브라우저 동작이 계약이면 실제 브라우저를 사용합니다.
-Playwright gallery에서 story를 `mount`해도 앱 전체는 실행되지 않으므로 integration 경계로 봅니다.
-화면 하나의 진입, 세션 연결도 앱 경계를 검증하면 E2E이며 화면 수로 나누지 않습니다.
+Playwright gallery에서 story를 `mount`해도 integration 경계로 봅니다.
+앱 전체는 실행되지 않기 때문입니다.
+화면 하나의 진입, 세션 연결도 앱 경계를 검증하면 E2E입니다.
+화면 수로 층을 나누지 않습니다.
 
 함수의 입력 조합은 unit에, 부품 하나의 상태와 조작은 component에 둡니다.
 구역의 로딩, 빈 값, 실패와 조작은 integration에 둡니다.

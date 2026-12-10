@@ -41,8 +41,9 @@
 **TitleKo:** 네트워크 경계
 **Lead:** 응답 경계 교체, 미처리 요청 검출, 실제와 mock 경계 명시, 생성 계약 위의 도메인 builder와 handler, 브라우저와 Node 공유
 **Impact:** HIGH
-**Description:** 실제 화면 처리와 provider는 유지하며 응답 경계에서 필요한 상태를 만듭니다.
-생성 계약과 도메인 builder를 조립해 브라우저와 Node가 함께 쓰고 미처리 요청을 검출합니다.
+**Description:** 실제 화면 처리와 provider는 유지하고 응답 경계에서 필요한 상태를 만듭니다.
+생성 계약과 도메인 builder를 조립해 브라우저와 Node가 함께 쓰게 합니다.
+미처리 요청을 검출합니다.
 
 ## 7. Golden and Visual Baselines (baseline)
 **TitleKo:** 골든과 시각 비교
@@ -62,7 +63,8 @@
 **TitleKo:** Gallery story와 harness
 **Lead:** Playwright gallery의 story, 실제 provider로 상태 구성, 소비 테스트에서 검증
 **Impact:** HIGH
-**Description:** Playwright gallery의 story는 실제 화면과 provider로 구역의 재현 가능한 상태를 만들고 integration 테스트가 소비합니다.
+**Description:** Playwright gallery의 story는 실제 화면과 provider로 구역의 재현 가능한 상태를 만듭니다.
+integration 테스트가 그 story를 소비합니다.
 브라우저 경계의 프롭스, 콜백, 정리와 자동 단언의 책임을 구분합니다.
 
 ## 10. Component Tests (component)
@@ -70,4 +72,6 @@
 **Lead:** Storybook Vitest addon의 story 실행, play 단언, 접근성 검사
 **Impact:** HIGH
 **Description:** 부품 하나를 story로 렌더해 프롭스, 입력, 상호작용, 접근성을 Storybook Vitest addon으로 검증합니다.
-모든 story가 렌더 테스트이고 play가 만든 상태는 같은 play에서 단언하며 접근성 위반은 실패로 봅니다.
+모든 story는 렌더 테스트입니다.
+play가 만든 상태는 같은 play에서 단언합니다.
+접근성 위반은 실패로 봅니다.

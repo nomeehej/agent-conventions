@@ -29,14 +29,16 @@ story 파일이 있다는 이유로 자동화 integration 테스트가 있다고
 
 gallery의 `baseURL`과 앱 E2E의 `baseURL`, 두 project의 수집 패턴을 구분합니다.
 브라우저 mock의 가로채기 경계는 `network-share-handlers-across-browser-and-node`를 따릅니다.
-실패한 story 로드와 렌더가 `mount` 성공으로 숨지 않게 하고 fixture가 종료 자원을 정리합니다.
+실패한 story 로드와 렌더가 `mount` 성공으로 숨지 않게 합니다.
+종료 자원은 fixture가 정리합니다.
 
-### 상태와 여정의 분담
+### 상태와 여정 분담
 
 구역의 상태 조합은 integration에서, 실제 앱 진입과 화면 연결은 E2E에서 확인합니다.
 story에 넣은 router만으로 production 라우트 등록과 앱 초기화까지 검증했다고 하지 않습니다.
 `ui`, `widget`의 프롭스와 callback 호출은 component 층이 단언합니다(`component-assert-the-state-each-play-reaches`).
-구역이 받는 callback 결과는 브라우저에서 기록한 값을 읽고 픽셀 결과는 별도 시각 비교 사례로 둡니다.
+구역이 받는 callback 결과는 브라우저에서 기록한 값을 읽습니다.
+픽셀 결과는 별도 시각 비교 사례로 둡니다.
 수집 목록과 실행 결과의 구분은 `verification-report-failures-flakes-and-executed-scope`를 따릅니다.
 
 참고: [Playwright 문서: story를 mount하는 컴포넌트 테스트](https://playwright.dev/docs/test-components).

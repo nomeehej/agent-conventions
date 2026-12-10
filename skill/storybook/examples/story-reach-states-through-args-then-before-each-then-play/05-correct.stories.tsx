@@ -9,13 +9,13 @@ import {getToday} from "@/util/date/get-today";
 // 날짜 선택기 story
 //
 //   getToday
-//      preview에 spy로 등록한 모듈이므로 beforeEach에서 달력의 오늘 표시를 고정한다.
+//      beforeEach에서 달력 오늘 표시를 고정한다. preview에 spy로 등록한 모듈이기 때문이다.
 //
 //   Open
-//      open 프롭이 없으므로 play에서 달력 버튼을 클릭한다.
+//      play에서 달력 버튼을 클릭한다. open 프롭이 없기 때문이다.
 //
 //   screen
-//      달력은 body 포털이므로 canvas 밖에서 조회한다.
+//      canvas 밖에서 조회한다. 달력이 body 포털이기 때문이다.
 // ----------------------------------------------------------------------------------------
 const meta = {
 	title: "component/ui/date-picker",
@@ -38,7 +38,7 @@ export const Open: Story = {
 	play: async (context) => {
 		await context.userEvent.click(context.canvas.getByRole("button", {name: "달력 열기"}));
 
-		// MUI 전환 효과가 끝나야 보이므로 waitFor 안에서 확인한다.
+		// waitFor 안에서 확인한다. MUI 전환 효과가 끝나야 보이기 때문이다.
 		await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
 	},
 };

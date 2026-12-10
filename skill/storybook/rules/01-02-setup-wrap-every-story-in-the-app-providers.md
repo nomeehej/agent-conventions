@@ -14,7 +14,8 @@ tags: setup, preview, providers, decorators
 **Impact: HIGH (테마, 글꼴, 전역 CSS가 앱과 같아 story에서 본 모습이 화면에서 본 모습과 같습니다)**
 
 `.storybook/preview.tsx`의 데코레이터 하나가 앱 진입점과 같은 `AppProviders`로 모든 story를 감쌉니다.
-전역 CSS와 글꼴도 앱 진입점이 가져오는 파일을 preview에서 한 번 가져오고 story와 meta는 provider를 다시 감싸지 않습니다.
+전역 CSS와 글꼴도 앱 진입점이 가져오는 파일을 preview에서 한 번 가져옵니다.
+story와 meta는 provider를 다시 감싸지 않습니다.
 
 | 설정 | 값 |
 | --- | --- |

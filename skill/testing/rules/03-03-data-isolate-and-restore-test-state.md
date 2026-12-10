@@ -16,7 +16,8 @@ tags: testing, data
 
 ### mock 복구
 
-mock의 호출 기록 초기화, 구현 초기화, spy 복구는 서로 다른 동작이므로 바꾼 상태에 맞게 복구합니다.
+mock은 바꾼 상태에 맞게 복구합니다.
+호출 기록 초기화, 구현 초기화, spy 복구는 서로 다른 동작이기 때문입니다.
 
 ```mermaid
 flowchart LR
@@ -31,7 +32,8 @@ Vitest 설정의 `restoreMocks`가 이미 spy를 복구하면 `afterEach`를 더
 
 브라우저 context, 쿠키와 저장소, 요청 handler, provider의 캐시와 store가 각각 어디서 정리되는지 확인합니다.
 러너가 제공하는 정리를 먼저 확인하고 필요한 부분만 추가합니다.
-Playwright의 `context` fixture는 실패해도 닫히므로 세션이 없는 사례는 `storageState`를 비워 만들고 직접 열지 않습니다.
+세션이 없는 사례는 `context`를 직접 열지 않고 `storageState`를 비워 만듭니다.
+Playwright의 `context` fixture는 실패해도 닫히기 때문입니다.
 직접 연 context와 서버는 실패하더라도 `finally`나 fixture 종료 구간에서 닫습니다.
 
 context 재사용은 격리가 확인된 프로젝트의 최적화로 선택합니다.

@@ -41,8 +41,10 @@ flowchart LR
 
 타이머 동작 자체를 검증할 때만 시간을 수동으로 진행합니다.
 공유 프로세스의 타임존이나 전역 난수 상태를 병렬 테스트가 서로 바꾸지 않게 합니다.
-`sb.mock`은 `.storybook/preview`에서만 등록하고 `{ spy: true }`로 두면 값을 정하지 않은 story는 원래 구현을 씁니다.
-Storybook이 story를 시작할 때 mock을 복구하므로 복구하는 `afterEach`를 더하지 않습니다.
+`sb.mock`은 `.storybook/preview`에서만 등록합니다.
+`{ spy: true }`로 두면 값을 정하지 않은 story는 원래 구현을 씁니다.
+mock을 복구하는 `afterEach`를 더하지 않습니다.
+Storybook이 story를 시작할 때 mock을 복구하기 때문입니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
 [Vitest 문서: 날짜 mock과 복구](https://vitest.dev/guide/mocking/dates),

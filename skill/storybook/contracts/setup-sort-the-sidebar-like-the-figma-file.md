@@ -3,7 +3,8 @@
 **Impact: MEDIUM (Figma 페이지 목록과 Storybook 사이드바가 같은 차례라 한쪽에서 본 부품을 다른 쪽에서 바로 찾습니다)**
 
 `storySort`는 `{method: "alphabetical", order: ["component", ["ui", "widget"]]}` 하나로 둡니다.
-묶음은 `ui` 다음 `widget`이고 묶음 안 부품은 이름순이라 Figma 라이브러리의 부품 페이지 차례와 같습니다.
+묶음은 `ui` 다음 `widget`이고 묶음 안 부품은 이름순입니다.
+이 차례는 Figma 라이브러리의 부품 페이지 차례와 같습니다.
 `includeNames`를 켜지 않으면 한 파일의 story는 export 차례로 섭니다.
 그래서 story는 meta `args`의 기본값으로 렌더하는 story부터 Figma 속성 패널의 값 차례로 씁니다.
 
@@ -41,7 +42,7 @@ import type {Preview} from "@storybook/react-vite";
 //      component 아래에서 ui, widget 차례로 둔다.
 //
 //   method
-//      같은 묶음 안 부품은 이름순으로 두고 한 파일의 story는 export 차례를 유지한다.
+//      같은 묶음 안 부품은 이름순으로 둔다. 한 파일의 story는 export 차례를 유지한다.
 // ----------------------------------------------------------------------------------------
 const preview: Preview = {
 	parameters: {

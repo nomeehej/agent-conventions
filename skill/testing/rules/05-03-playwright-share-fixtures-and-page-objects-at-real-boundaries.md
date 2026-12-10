@@ -24,7 +24,8 @@ flowchart LR
 	q3 -- 아니요 --> r4("테스트 안에 그대로")
 ```
 
-page object는 시나리오의 기대값을 숨기지 않고 테스트가 결과를 단언하게 합니다.
+page object는 시나리오 기대값을 숨기지 않습니다.
+결과는 테스트가 단언하게 합니다.
 fixture의 의존성 이름과 scope는 실제 사용 범위에 맞추고 테스트별 상태를 worker 전역으로 올리지 않습니다.
 fixture 콜백의 매개변수 구조분해는 `typescript/values-read-objects-through-chains`의 예외를 따릅니다.
 

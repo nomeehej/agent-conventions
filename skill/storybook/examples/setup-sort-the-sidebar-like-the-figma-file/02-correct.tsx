@@ -10,7 +10,7 @@ import type {Preview} from "@storybook/react-vite";
 //      component 아래에서 ui, widget 차례로 둔다.
 //
 //   method
-//      같은 묶음 안 부품은 이름순으로 두고 한 파일의 story는 export 차례를 유지한다.
+//      같은 묶음 안 부품은 이름순으로 둔다. 한 파일의 story는 export 차례를 유지한다.
 // ----------------------------------------------------------------------------------------
 const preview: Preview = {
 	parameters: {

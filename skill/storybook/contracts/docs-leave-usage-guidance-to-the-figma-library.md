@@ -2,10 +2,12 @@
 
 **Impact: MEDIUM (사용 지침이 한 곳에만 있어 Figma와 Storybook의 설명이 서로 어긋나지 않습니다)**
 
-Storybook은 코드의 지금 모습만 보여 주고 사용 지침과 의도는 Figma 라이브러리의 안내 페이지와 master 설명에 둡니다.
-MDX 문서와 `autodocs` 태그를 두지 않고 story 파일의 주석은 코드가 말하지 않는 사실만 `//` 상자에 적습니다.
+Storybook은 코드의 지금 모습만 보여 줍니다.
+사용 지침과 의도는 Figma 라이브러리의 안내 페이지와 master 설명에 둡니다.
+MDX 문서와 `autodocs` 태그를 두지 않고 story 파일의 주석은 코드에 없는 사실만 `//` 상자에 적습니다.
 설명 페이지가 꼭 필요하면 `@storybook/addon-docs`를 다시 켤지 먼저 정합니다.
-`parameters.docs.description`은 그 addon의 Docs 블록이 읽으므로 addon 없이는 어디에도 보이지 않습니다.
+`parameters.docs.description`은 addon 없이는 어디에도 보이지 않습니다.
+`@storybook/addon-docs`의 Docs 블록이 읽기 때문입니다.
 
 | 내용 | 자리 |
 | --- | --- |
@@ -38,7 +40,7 @@ const meta = {
 export default meta;
 ```
 
-**Correct 1 (지침은 Figma에 두고 story 파일에는 코드가 말하지 않는 사실만 적습니다):**
+**Correct 1 (지침은 Figma에 두고 story 파일에는 코드에 없는 사실만 적습니다):**
 
 ```tsx
 // src/component/ui/button/button.stories.tsx

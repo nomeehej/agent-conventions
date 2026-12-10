@@ -14,9 +14,11 @@ tags: testing, component, accessibility
 **Impact: HIGH (이름 없는 dialog, label 없는 입력, 부족한 색 대비가 부품 단계에서 테스트 실패로 드러납니다)**
 
 `addon-a11y`와 Vitest addon을 함께 쓰면 story마다 axe로 접근성을 검사합니다.
-`parameters.a11y.test`가 위반의 처리를 정합니다.
-`"error"`는 위반을 테스트 실패로 올리고 `"todo"`는 Storybook 화면에 경고로만 남깁니다.
-`"off"`는 검사하지 않으므로 쓰지 않습니다.
+`parameters.a11y.test`가 위반 처리를 정합니다.
+`"error"`는 위반을 테스트 실패로 올립니다.
+`"todo"`는 Storybook 화면에 경고로만 남깁니다.
+`"off"`는 쓰지 않습니다.
+`"off"`는 검사를 끄기 때문입니다.
 규칙을 끄는 `parameters.a11y.config`와 요소를 빼는 `parameters.a11y.context`도 `"off"`처럼 쓰지 않습니다.
 설정은 `.storybook/preview`에 한 번 두고 story마다 반복하지 않습니다.
 
