@@ -23,8 +23,11 @@ flowchart LR
 `useSuspenseQuery`, `useSuspenseQueries`는 `enabled`를 받지 않습니다.
 필수 입력이 없으면 쿼리를 호출하는 자식의 렌더를 보류합니다.
 독립적인 Suspense 쿼리도 같은 컴포넌트에서 따로 호출하면 앞 요청부터 순서대로 실행됩니다.
-인라인 `combine`은 렌더마다 다시 실행되지만 결과는 구조 공유로 안정적이므로 `useCallback`을 더하지 않습니다.
-공식 문서는 안정 참조를 권하지만 이 규칙은 `perf-avoid-defensive-memoization`을 따릅니다.
+인라인 `combine`은 렌더마다 다시 실행됩니다.
+그래도 `useCallback`을 더하지 않습니다.
+결과는 구조 공유로 안정적이기 때문입니다.
+공식 문서에서는 안정 참조를 권합니다.
+다만 이 규칙은 `perf-avoid-defensive-memoization`을 따릅니다.
 무거운 `combine`만 실측 뒤에 안정 참조로 뺍니다.
 한 쿼리만 가공하면 `data-shape-query-data-with-select`를 따릅니다.
 조합을 커스텀 훅으로 옮기는 기준은 `ownership-prefer-plain-ts-for-local-react-helpers`가 정합니다.

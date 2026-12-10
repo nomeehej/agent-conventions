@@ -15,7 +15,7 @@ tags: functions, ordering
 
 **Impact: HIGH (파일을 열면 내보낸 계약과 대표 함수가 위쪽에 보이고 초기화 순서 오류가 생기지 않습니다)**
 
-내보낸 계약과 대표 함수를 위쪽에서 보여 주되 모듈 초기화 시 필요한 선언 순서를 지킵니다.
+내보낸 계약과 대표 함수를 위쪽에서 보여 주되 모듈 초기화에 필요한 선언 순서를 지킵니다.
 선언은 파일 위에서 아래로 다음 순서로 놓습니다.
 
 ```mermaid
@@ -24,9 +24,11 @@ flowchart LR
 	s3 --> s4("내보낸<br>대표 함수") --> s5("모듈을 불러올 때<br>계산하는 선언")
 ```
 
-함수 본문 참조는 호출 시점에 읽으므로 모듈 초기화가 끝난 뒤 부르면 참조 대상이 아래에 있어도 됩니다.
+모듈 초기화가 끝난 뒤 부르는 함수는 본문이 참조하는 대상이 아래에 있어도 됩니다.
+함수 본문 참조는 호출 시점에 읽기 때문입니다.
 즉시 계산하는 선언은 자기가 부르는 선언 뒤에 둡니다.
-함수 본문은 위에서 아래로 실행되므로 본문 안 지역 함수는 처음 부르는 줄보다 위에 둡니다.
+본문 안 지역 함수는 처음 부르는 줄보다 위에 둡니다.
+함수 본문은 위에서 아래로 실행되기 때문입니다.
 
 참고: [TS 코딩 가이드라인: 타입 정의가 먼저](https://github.com/microsoft/TypeScript/wiki/Coding-guidelines),
 [MDN: let, const의 일시적 사각지대](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let).
@@ -35,7 +37,7 @@ flowchart LR
 
 <<< ../examples/functions-order-declarations-top-down/01-incorrect.ts
 
-**Correct 1 (내보낸 계약 타입이 먼저 오고 그 계약을 받는 함수가 바로 아래에 옵니다):**
+**Correct 1 (내보낸 계약 타입을 먼저 두고 그 계약을 받는 함수를 바로 아래에 둡니다):**
 
 <<< ../examples/functions-order-declarations-top-down/02-correct.ts
 

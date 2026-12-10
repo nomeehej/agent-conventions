@@ -1,7 +1,7 @@
 # React 컨벤션 Rule Index
 
 - Skill: `react`
-- Routing digest: `sha256:75afd66c201619dd680be8cad82c4851b719e85a15a9c362c001b480bad8410f`
+- Routing digest: `sha256:262dda8e220066c2966259ae3541c1d59d05858a6a680f9c0a3754b5e220ff50`
 
 ## Direct Companions
 
@@ -30,7 +30,7 @@
 - R04-01 | strategy-choose-single-composition-compound-and-variants | 내보낸 공용 컴포넌트에 슬롯, 공개 부품, 공용 컨텍스트나 동작을 추가할 때. 반복되는 기본 설정이나 모드 API를 추가할 때. 공용 컴포넌트의 조립 구조를 재설계할 때. | reviewWith: screen-avoid-premature-abstraction, strategy-avoid-boolean-prop-proliferation, strategy-expose-only-assembled-compound-parts, strategy-prefer-children-over-render-props
 - R04-02 | strategy-expose-only-assembled-compound-parts | 합성 컴포넌트의 공개 부품 목록에 부품을 넣거나 뺄 때. | reviewWith: css/composition-do-not-add-wrapper-elements-for-styling, strategy-choose-single-composition-compound-and-variants
 - R04-03 | strategy-avoid-boolean-prop-proliferation | \`ui\`나 \`widget\` 컴포넌트에 불리언 모드, 표시 프롭을 추가할 때. 기존 불리언 프롭 조합과 JSX 분기가 늘어날 때. 제외: 라우트 진입 파일 안에서만 쓰는 일회성 분기인 경우. 제외: \`disabled\`, \`checked\` 같은 독립 상태 프롭만 여는 경우. | reviewWith: strategy-expose-only-assembled-compound-parts
-- R04-04 | strategy-prefer-children-over-render-props | 공용 컴포넌트에 헤더, 푸터, 동작 같은 정적 슬롯을 추가, 변경할 때. 렌더 프롭을 추가, 변경하는데 실행 환경 데이터 주입이 꼭 필요한지 불분명할 때. \`ReactNode\` 슬롯이나 렌더 함수 계약에 이름을 붙이거나 바꿀 때.
+- R04-04 | strategy-prefer-children-over-render-props | 공용 컴포넌트에 헤더, 푸터, 동작 같은 정적 슬롯을 추가, 변경할 때. 렌더 프롭을 추가, 변경하면서 실행 환경 데이터 주입이 꼭 필요한지 불분명할 때. \`ReactNode\` 슬롯이나 렌더 함수 계약에 이름을 붙이거나 바꿀 때.
 - R05-01 | composition-read-props-without-destructuring | 함수 컴포넌트의 시그니처나 본문에서 프롭스를 읽는 코드를 추가, 변경할 때. 컴포넌트 안에서 \`props\`를 구조분해하는 줄을 넣거나 뺄 때. | reviewWith: data-preserve-origin-chaining, screen-keep-derived-values-close, typescript/values-read-objects-through-chains
 - R05-02 | composition-do-not-define-components-inside-components | 컴포넌트 본문 안에 JSX를 반환하는 지역 함수, 컴포넌트를 추가하거나 옮길 때. 다시 렌더 시 재마운트, 포커스 초기화 징후를 다룰 때. | reviewWith: composition-create-components-only-when-required, screen-avoid-premature-abstraction
 - R05-03 | composition-named-handlers-over-inline | TSX 이벤트 프롭에 인라인 화살표 콜백을 추가, 수정할 때. 제외: 인자 없이 핸들러 참조만 넘기는 경우. | reviewWith: events-curry-extra-handler-arguments, events-run-user-actions-in-handlers-not-effects, typescript/functions-extract-helpers-only-when-the-boundary-is-real

@@ -24,7 +24,8 @@ flowchart LR
 	q2 -- 아니요 --> r3("orderBy")
 ```
 
-`sortBy`와 `orderBy`는 문자열을 `<`로 비교하므로 `localeCompare` 순서와 다릅니다.
+`sortBy`와 `orderBy`의 순서는 `localeCompare` 순서와 다릅니다.
+문자열을 `<`로 비교하기 때문입니다.
 로케일 순서가 필요하면 `.toSorted`에 비교 함수를 적습니다.
 같은 키의 항목도 입력 순서와 무관하게 정렬해야 하면 고유 ID를 마지막 정렬 키로 더합니다.
 입력을 수정하지 않는 정렬 함수는 `readonly` 배열을 매개변수로 받습니다.

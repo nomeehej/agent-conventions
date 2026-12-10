@@ -1,6 +1,6 @@
 before
   component/widget/chart-card/chart-card.tsx      product-detail 화면의 뷰모델 타입을 받음
-  component/widget/chart-card/chart-card.css      productDetailPage만 내부를 덮어쓰고 있었음
+  component/widget/chart-card/chart-card.css      productDetailPage만 내부를 덮어썼음
 
 after, 프레임워크 규약이 컴포넌트를 요구하는 표시가 있을 때
   page/product-detail/chart-card.tsx

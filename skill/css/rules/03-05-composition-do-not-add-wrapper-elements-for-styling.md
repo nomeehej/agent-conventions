@@ -17,8 +17,8 @@ tags: components, wrappers, layout
 **Impact: HIGH (래퍼 요소는 부모 레이아웃 계산을 바꾸고 역할 없는 클래스를 늘립니다)**
 
 스타일을 주기 위해 래퍼 요소를 추가하지 않습니다.
-래퍼를 넣으면 부모의 `flex`나 `grid` 아이템이 바뀌어
-내부의 `flex`, `grid-area`, 정렬이 부모 레이아웃에 적용되지 않습니다.
+래퍼를 넣으면 부모의 `flex`나 `grid` 아이템이 바뀝니다.
+그러면 내부의 `flex`, `grid-area`, 정렬이 부모 레이아웃에 적용되지 않습니다.
 
 ```mermaid
 flowchart LR
@@ -27,8 +27,8 @@ flowchart LR
 ```
 
 역할 없는 래퍼는 `naming-name-elements-and-modifiers-by-role`이 요구하는 이름도 지을 수 없습니다.
-로딩 대체 화면과 실제 내용이 같은 자리를 쓰도록 둘을 함께 감싸는 컨테이너는 이 규칙의 대상이 아니며
-`layout-keep-layout-intent-explicit`을 따릅니다.
+로딩 대체 화면과 실제 내용이 같은 자리를 쓰도록 둘을 함께 감싸는 컨테이너는 이 규칙의 대상이 아닙니다.
+이 컨테이너는 `layout-keep-layout-intent-explicit`을 따릅니다.
 
 참고: [BEM FAQ: 추상 래퍼 블록을 만들지 않는 이유](https://bem.info/en/methodology/faq/#why-not-create-wrapper-blocks),
 [BEM 문서: HTML 래퍼 대신 믹스나 요소로 배치한다](https://bem.info/en/methodology/css/#how-do-i-make-an-html-wrapper),

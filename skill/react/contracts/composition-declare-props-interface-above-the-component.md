@@ -18,7 +18,7 @@
 참고: [React TypeScript Cheatsheet: 타입과
 인터페이스](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/basic_type_example/).
 
-**Incorrect 1 (프롭스와 컴포넌트 사이에 상수가 끼고 프롭스를 내보내지 않습니다):**
+**Incorrect 1 (프롭스를 내보내지 않고 프롭스와 컴포넌트 사이에 상수를 둡니다):**
 
 ```tsx
 // component/widget/product-status-badge/product-status-badge.tsx

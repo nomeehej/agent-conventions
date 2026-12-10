@@ -12,7 +12,8 @@
 | 로딩 대체 화면 | 실제 내용과 같은 컨테이너 클래스 안에 넣습니다 | 대체 화면에만 높이를 주면 교체 시 그 높이가 사라져 레이아웃이 튈 수 있습니다 |
 
 `fixed`는 `transform`이 적용된 조상 아래에서 뷰포트 기준을 잃습니다.
-`sticky`는 중간 조상에 `overflow: hidden`이나 `auto`가 있으면 그 조상이 기준이 되어 뷰포트에 붙지 않습니다.
+`sticky`는 중간 조상에 `overflow: hidden`이나 `auto`가 있으면 그 조상이 기준이 됩니다.
+그러면 뷰포트에 붙지 않습니다.
 
 참고: [MDN: position sticky](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position#sticky),
 [MDN: fixed의 포함 블록](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Display/Containing_block),

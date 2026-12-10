@@ -14,7 +14,7 @@ const mutationProductSave = useProductSave({
 	},
 });
 
-// 저장 중 중복 호출만 차단하고 이동과 실패 표시는 뮤테이션 콜백이 맡는다.
+// 저장 중 중복 호출만 차단한다. 이동과 실패 표시는 뮤테이션 콜백이 맡는다.
 const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
 	if (mutationProductSave.isPending) return;
 

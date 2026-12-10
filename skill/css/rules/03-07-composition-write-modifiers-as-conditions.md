@@ -28,7 +28,8 @@ tags: clsx, className, modifiers
 | 라이브러리와 별개인 우리 모습이 필요함 | 우리 어휘로 정의한 프롭을 따로 받습니다 |
 
 수정자는 요소마다 적습니다.
-요소 클래스 하나가 그 요소의 모양을 전부 말하고 CSS에 결합자가 필요 없습니다.
+요소 클래스 하나로 그 요소의 모양을 모두 알 수 있습니다.
+CSS에도 결합자가 필요 없습니다.
 수정자를 붙일 수 있는지는 `composition-do-not-build-structural-variants-with-modifiers`가 정합니다.
 
 참고: [clsx 문서: 조건부 className 조립](https://github.com/lukeed/clsx#usage),

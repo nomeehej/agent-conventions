@@ -2,7 +2,7 @@
 // [!code error]
 // 상품 목록 조회
 //
-// 필터 섹션과 같은 쿼리 키(URL의 keyword, page)를 써서 요청은 한 번만 나간다.
+// 필터 섹션과 같은 쿼리 키(URL의 keyword, page)를 쓰므로 요청은 한 번만 나간다.
 // ----------------------------------------------------------------------------------------
 const responseProductListSuspense = useGetProductListSuspense({keyword: urlParams.keyword, page: urlParams.page});
 

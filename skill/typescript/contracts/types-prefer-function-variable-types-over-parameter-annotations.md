@@ -17,7 +17,7 @@
 참고: [React 문서: DOM 이벤트 타입 붙이기](https://react.dev/learn/typescript#typing-dom-events),
 [TS 핸드북: 함수 타입 표현식](https://www.typescriptlang.org/docs/handbook/2/functions.html#function-type-expressions).
 
-**Incorrect 1 (계약이 있는데 시그니처를 다시 적습니다):**
+**Incorrect 1 (계약이 있어도 시그니처를 다시 적습니다):**
 
 ```ts
 // 이미 있는 계약이다.

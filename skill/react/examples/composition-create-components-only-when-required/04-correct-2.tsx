@@ -1,4 +1,4 @@
-// page/products/delete-product-button.tsx: 초안 행에만 그리고 삭제 뮤테이션을 가진다.
+// page/products/delete-product-button.tsx: 초안 행에만 그리고 삭제 뮤테이션을 소유한다.
 export interface DeleteProductButtonProps {
 	productId: string;
 }

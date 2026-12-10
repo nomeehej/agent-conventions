@@ -41,7 +41,7 @@ flowchart LR
 소유자를 지워도 남는 계산은 지역 함수로 두지 않고 `functions-promote-owner-free-functions-to-root-util`을 따릅니다.
 파일로 뺀 함수는 바깥 변수, 훅, 컴포넌트 상태 없이도 뜻이 통해야 합니다.
 
-### 추출을 검토할 때
+### 추출을 검토하는 사유
 
 | 추출을 검토하는 이유 | 처리 |
 | --- | --- |
@@ -59,7 +59,7 @@ flowchart LR
 [Carson Gross: Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/),
 [Sandi Metz: 잘못된 추상화](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).
 
-**Incorrect 1 (한 자리에서만 쓰는 단계를 함수로 떼어 내 흐름이 파일 안에서 흩어집니다):**
+**Incorrect 1 (한 자리에서만 쓰는 단계를 함수로 떼어 내면 흐름이 파일 안에서 흩어집니다):**
 
 <<< ../examples/functions-extract-helpers-only-when-the-boundary-is-real/01-incorrect-1.txt
 
@@ -71,7 +71,7 @@ flowchart LR
 
 <<< ../examples/functions-extract-helpers-only-when-the-boundary-is-real/02-correct-2.ts
 
-**Incorrect 2 (한 번만 쓰는 한 줄 계산을 파일로 떼어 내 호출부가 가져옵니다):**
+**Incorrect 2 (한 번만 쓰는 한 줄 계산을 파일로 떼어 내면 호출부가 그 파일을 가져옵니다):**
 
 <<< ../examples/functions-extract-helpers-only-when-the-boundary-is-real/03-incorrect.tsx
 

@@ -32,7 +32,8 @@
 라이브러리 클래스 접두사 목록 하나를 두 규칙이 함께 씁니다.
 `selector-class-pattern`은 목록의 접두사를 문법 검사에서 뺍니다.
 `selector-disallowed-list`는 목록의 접두사로 시작하는 최상위 선택자를 막습니다.
-목록에 없는 라이브러리 클래스는 문법 위반으로 걸리므로 그 라이브러리의 접두사를 목록에 더합니다.
+라이브러리 클래스를 쓰면 그 라이브러리의 접두사를 목록에 더합니다.
+목록에 없는 라이브러리 클래스는 문법 위반으로 걸리기 때문입니다.
 `selector-max-combinators`와 `selector-max-type`은 넣지 않습니다.
 개수만으로 우리 선택자와 라이브러리 경로를 구분할 수 없습니다.
 
@@ -42,7 +43,7 @@
 | --- | --- | --- |
 | 쉼표 묶음 자체 | `disallowInList`는 단독 재선언만 검사합니다 | `css/selector-do-not-group-classes-with-commas`로 판단합니다 |
 | 최상위 요소 선택자 | `ownMarkupPatterns`는 `&`로 시작하는 형태만 검사합니다 | `selector-max-type`은 쓰지 않고 리뷰에서 확인합니다 |
-| 파일별 소유자 하나, 다른 소유자 클래스의 블록 위치 | 다른 소유자의 블록 이름은 우리 문법과 같아 구분하지 못합니다 | 같은 블록 이름을 두 파일이 쓰는지는 `hooks/check-critical-rules.sh`가 검사하고 나머지는 리뷰에서 확인합니다 |
+| 파일별 소유자 하나, 다른 소유자 클래스의 블록 위치 | 다른 소유자의 블록 이름은 우리 문법과 같아 구분하지 못합니다 | 같은 블록 이름을 두 파일이 쓰는지는 `hooks/check-critical-rules.sh`가 검사합니다. 나머지는 리뷰에서 확인합니다 |
 | 블록 이름에 넣은 레이어 이름 | `uiButton__root`도 문법에는 맞아 통과합니다 | 리뷰에서 확인합니다 |
 | 앱 상태를 잡는 `data-*` 선택자 | 라이브러리도 `data-*`로 상태를 내므로 이름만으로는 구분하지 못합니다 | `css/selector-use-pseudo-classes-for-dom-owned-states`로 판단합니다 |
 | 중첩 `@media`와 데스크톱 퍼스트 방향 | at-rule의 최상위 배치를 강제하지 못합니다 | `css/layout-group-breakpoints-at-the-file-bottom`으로 판단합니다 |
@@ -59,7 +60,8 @@
 // ----------------------------------------------------------------------------------------
 // 클래스 이름 검사
 //
-// 목록에 없는 라이브러리 클래스는 우리 문법 검사에 걸리므로 접두사를 추가한다.
+// 접두사를 목록에 추가한다.
+// 목록에 없는 라이브러리 클래스는 우리 문법 검사에 걸리기 때문이다.
 //
 //   libraryClassPrefixes
 //      우리가 이름을 정하지 않는 라이브러리 클래스의 접두사다.
@@ -68,7 +70,7 @@
 //      라이브러리 클래스는 통과시키고 나머지는 우리 문법만 통과시킨다.
 //
 //   ownMarkupPatterns
-//      우리가 마크업을 쓰는 자리에서 금지되는 형태다.
+//      우리가 마크업을 쓰는 자리에서 금지하는 형태다.
 // ----------------------------------------------------------------------------------------
 const libraryClassPrefixes = ["ant-", "rc-", "tippy-", "Mui"];
 const ownClassPattern = [
@@ -81,10 +83,10 @@ const ownClassPattern = [
 	")$",
 ].join("");
 const ownMarkupPatterns = [
-	// 상태 가상 클래스를 최상위 선택자로 다시 여는 것을 금지한다.
+	// 상태 가상 클래스를 최상위 선택자로 다시 열지 못하게 한다.
 	/^\.[\w-]+:(hover|focus|focus-visible|focus-within|active|enabled|disabled|checked|visited)/,
 
-	// 중첩 안에서 요소 선택자로 우리 마크업을 잡는 것을 금지한다.
+	// 중첩 안에서 요소 선택자로 우리 마크업을 잡지 못하게 한다.
 	// 우리가 쓰지 않는 마크업은 stylelint-disable 주석으로 예외를 표시한다.
 	/^&\s*[>+~]?\s*[a-z]/,
 ];
@@ -92,15 +94,15 @@ const ownMarkupPatterns = [
 export default {
 	extends: ["stylelint-config-standard"],
 	rules: {
-		// 최상위 @media 안의 클래스는 깊이 0이므로
 		// 브레이크포인트 안에서 상태를 한 겹 더 쓸 수 있다.
+		// 최상위 @media 안의 클래스는 깊이 0이기 때문이다.
 		"max-nesting-depth": [1, {ignoreAtRules: ["media", "supports", "container"]}],
 
-		// @keyframes 이름은 전역 범위라서 소유자 블록 이름이 필수이다.
-		// 하이픈은 클래스 --수정자 표기와 헷갈리므로 금지한다.
+		// @keyframes 이름에는 소유자 블록 이름이 필수이다. 이름이 전역 범위이기 때문이다.
+		// 하이픈은 금지한다. 클래스 --수정자 표기와 헷갈리기 때문이다.
 		"keyframes-name-pattern": "^[a-z][a-zA-Z0-9]*__[a-z][a-zA-Z0-9]*$",
 
-		// 쉼표 목록에 든 선택자를 아래에서 단독으로 다시 여는 것까지 검출한다.
+		// 쉼표 목록에 든 선택자를 아래에서 단독으로 다시 여는 경우도 검출한다.
 		"no-duplicate-selectors": [true, {disallowInList: true}],
 
 		// 움직임 감소 전역 처리 외에는 금지한다.
@@ -110,7 +112,8 @@ export default {
 		"property-disallowed-list": ["/^--/"],
 
 		// 우리 마크업의 상태는 수정자로 표현한다.
-		// 라이브러리가 상태를 data-*로 내는 경우가 있으므로 data-*는 이름으로 막지 않는다.
+		// data-*는 이름으로 막지 않는다.
+		// 라이브러리가 상태를 data-*로 내는 경우가 있기 때문이다.
 		"selector-attribute-name-disallowed-list": [/^aria-/],
 		"selector-class-pattern": ownClassPattern,
 
@@ -121,13 +124,14 @@ export default {
 		],
 		"selector-max-id": 0,
 
-		// 중첩 안의 선택자는 &로 시작하고 쉼표 목록의 각 선택자를 따로 검사한다.
+		// 중첩 안의 선택자는 &로 시작하게 한다. 쉼표 목록의 각 선택자도 따로 검사한다.
 		"selector-nested-pattern": ["^&", {splitList: true}],
 
-		// 부정 조건은 기본 블록으로 전환하고 남의 마크업만 stylelint-disable로 허용한다.
+		// 부정 조건은 기본 블록으로 전환한다. 남의 마크업만 stylelint-disable로 허용한다.
 		"selector-pseudo-class-disallowed-list": ["not"],
 
-		// 줄마다 닫은 주석 상자를 허용하므로 앞 주석 바로 뒤의 주석은 빈 줄 검사에서 제외한다.
+		// 앞 주석 바로 뒤의 주석은 빈 줄 검사에서 제외한다.
+		// 줄마다 닫은 주석 상자를 허용하기 때문이다.
 		"comment-empty-line-before": ["always", {except: ["first-nested"], ignore: ["stylelint-commands", "after-comment"]}],
 	},
 	overrides: [

@@ -35,7 +35,8 @@ flowchart LR
 | 호출 뒤 핸들러가 더 할 일이 없음 | `mutate` + `onError`, `onSuccess` |
 | 결과를 기다린 뒤 핸들러가 계속 실행되어야 함 | `mutateAsync` + `try`/`catch` |
 
-거부된 `mutateAsync` Promise는 오류 경계가 자동으로 받지 않으므로 `catch`에서 실패를 표시하거나 다시 던집니다.
+거부된 `mutateAsync` Promise는 `catch`에서 실패를 표시하거나 다시 던집니다.
+오류 경계가 자동으로 받지 않기 때문입니다.
 `throwOnError`로 렌더에서 오류를 다시 던지는 경우는 `runtime-place-error-boundaries-by-blast-radius`를 따릅니다.
 
 ### 실패와 중복 실행 처리

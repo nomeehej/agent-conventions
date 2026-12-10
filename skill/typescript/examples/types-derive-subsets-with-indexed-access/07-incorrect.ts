@@ -1,5 +1,5 @@
 // [!code error]
-// 원본에서 TableCellProps.align은 선택 필드이고 padding은 normal, checkbox, none이다.
+// 원본에서 TableCellProps.align은 선택 필드다. padding은 normal, checkbox, none이다.
 
 // ----------------------------------------------------------------------------------------
 // 주문 내보내기 표 칸 표시 계약

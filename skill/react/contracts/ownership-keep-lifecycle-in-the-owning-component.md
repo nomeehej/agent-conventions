@@ -33,7 +33,7 @@ export const ChartCard = (props: ChartCardProps) => {
 };
 ```
 
-**Correct 1 (생명주기를 소유 컴포넌트가 직접 가집니다):**
+**Correct 1 (생명주기를 소유 컴포넌트가 직접 관리합니다):**
 
 ```tsx
 // component/widget/chart-card/chart-card.tsx

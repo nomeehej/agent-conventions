@@ -17,7 +17,8 @@ tags: values, inline-style
 **Impact: HIGH (모든 시각 결정이 스타일시트에 남아 검색과 덮어쓰기가 예측대로 동작합니다)**
 
 시각 속성은 스타일시트에 선언하고 `style={{ … }}`로 직접 지정하지 않습니다.
-인라인 선언은 클래스보다 우선순위가 높고 CSS 검색에 나타나지 않으며 `:hover`, `@media`, `@container`도 쓸 수 없습니다.
+인라인 선언은 클래스보다 우선순위가 높고 CSS 검색에 나타나지 않습니다.
+인라인 선언에서는 `:hover`, `@media`, `@container`도 쓸 수 없습니다.
 
 | 값 | 전달 방법 |
 | --- | --- |
@@ -26,8 +27,9 @@ tags: values, inline-style
 
 두 번째 행만 예외입니다.
 가상 스크롤 위치, 드래그 좌표, 측정한 높이처럼 스타일시트에 미리 적을 수 없는 수치가 여기에 해당합니다.
-변수가 없을 때의 대체값은 `values-fall-back-only-outside-core-tokens`를 따릅니다.
-래퍼가 `HTMLAttributes`를 `extends`하면 `style`도 열리므로 `style`을 쓰는지는 리뷰에서 확인합니다.
+변수가 없을 때 쓰는 대체값은 `values-fall-back-only-outside-core-tokens`를 따릅니다.
+`style`을 쓰는지는 리뷰에서 확인합니다.
+래퍼가 `HTMLAttributes`를 `extends`하면 `style`도 열리기 때문입니다.
 
 참고: [React 문서: style은 동적 스타일에만 쓴다](https://react.dev/reference/react-dom/components/common),
 [MDN: 인라인 스타일은 항상 우선한다](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity),

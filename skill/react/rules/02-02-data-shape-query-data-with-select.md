@@ -26,7 +26,8 @@ tags: data, state, react-query
 | 여러 쿼리 결과를 함께 가공 | `data-combine-multiple-queries-with-combine`. `select`는 자기 쿼리 데이터만 받습니다 |
 
 `select`는 인라인으로 적습니다.
-해당 구독자가 읽는 결과만 바꾸며 쿼리 캐시의 원본을 덮어쓰지 않습니다.
+해당 구독자가 읽는 결과만 바꿉니다.
+쿼리 캐시의 원본은 덮어쓰지 않습니다.
 인라인 함수가 다시 실행된다는 이유만으로 `useCallback`, `useMemo`를 더하지 않습니다.
 실측 병목이 있을 때만 `perf-avoid-defensive-memoization`의 예외 기준을 따릅니다.
 

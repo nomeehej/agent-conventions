@@ -5,7 +5,8 @@
 `startTransition`, `useTransition`, `useDeferredValue`는 렌더 비용을 측정한 뒤 사용합니다.
 목록 행 수와 조작별 소요 시간을 확인합니다.
 예상 규모만 근거로 삼지 않습니다.
-`Suspense` 쿼리의 키를 바꾸는 갱신만 예외이며 측정 없이 `startTransition`으로 감쌉니다.
+`Suspense` 쿼리의 키를 바꾸는 갱신만 예외입니다.
+이 갱신은 측정 없이 `startTransition`으로 감쌉니다.
 
 ### 지연 도구 선택
 
@@ -25,20 +26,23 @@ flowchart LR
 | 트랜지션 진행 표시가 필요함 | 대기 상태를 주지 않는 `startTransition` 대신 `useTransition`의 `isPending`을 씁니다 |
 
 입력값 자체, 폼 오류, 즉시 비활성화 같은 급한 반응은 트랜지션에 넣지 않습니다.
-`await` 뒤에는 React가 트랜지션 문맥을 이어 가지 못하므로 상태 갱신을 다시 `startTransition`으로 감쌉니다.
-URL 상태 라이브러리에 넘기는 `startTransition` 옵션은 갱신 호출을 감싸는 것을 대신하지 않습니다.
+`await` 뒤에는 상태 갱신을 다시 `startTransition`으로 감쌉니다.
+React가 트랜지션 문맥을 이어 가지 못하기 때문입니다.
+URL 상태 라이브러리에 넘기는 `startTransition` 옵션은 갱신 호출을 감싸는 일을 대신하지 않습니다.
 그 옵션이 서버나 로더를 기다리는 동안의 진행 표시용이면 훅 자신의 상태 갱신은 감싸지 않습니다.
-옵션만 넘기면 `isPending`만 바뀌고 대체 화면은 그대로 나옵니다.
+옵션만 넘기면 `isPending`만 바뀝니다.
+이때 대체 화면은 그대로 나옵니다.
 
 ### 최적화 조건
 
 | 무거운 작업 | 최적화 조건 |
 | --- | --- |
 | 하위 트리 렌더 | 같은 프롭이면 렌더를 건너뛸 수 있어야 합니다. 컴파일러가 이를 제공하지 않으면 지연 값을 받는 컴포넌트를 `memo`로 감쌉니다 |
-| 함께 전달하는 객체, 콜백 | 매번 달라지면 `memo`가 있어도 다시 렌더되므로 참조를 확인합니다 |
+| 함께 전달하는 객체, 콜백 | 참조를 확인합니다. 매번 달라지면 `memo`가 있어도 다시 렌더되기 때문입니다 |
 | 지연 값에서 파생되는 계산 | 컴포넌트 `memo` 대신 `useMemo`로 지연 값이 바뀔 때만 재계산합니다. 측정 근거를 주석으로 남깁니다 |
 
-`startTransition`의 콜백은 즉시 실행되며 안쪽의 무거운 동기 계산이나 네트워크 요청 자체를 미루지 않습니다.
+`startTransition`의 콜백은 즉시 실행됩니다.
+안쪽의 무거운 동기 계산이나 네트워크 요청 자체를 미루지 않습니다.
 `useDeferredValue`는 고정 지연 시간이 없고 요청 횟수를 줄이는 디바운스도 아닙니다.
 
 참고: [React 문서: useTransition](https://react.dev/reference/react/useTransition),

@@ -42,8 +42,8 @@ flowchart LR
 요소 타입이 다르면 필요한 DOM 프롭을 `string`, `ChangeEventHandler<HTMLInputElement>` 같은 플랫폼 타입으로 적습니다.
 `HTMLAttributes`만 쓰면 `disabled`, `type`, `colSpan` 같은 전용 속성을 잃습니다.
 `value`, `onChange`처럼 DOM이 정한 이름은 라이브러리 고유 계약이 아닙니다.
-`HTMLAttributes`를 상속하면 `style`도 열리므로
-사용 여부는 `css/composition-do-not-style-through-the-style-attribute`를 따릅니다.
+`style`의 사용 여부는 `css/composition-do-not-style-through-the-style-attribute`를 따릅니다.
+`HTMLAttributes`를 상속하면 `style`도 열리기 때문입니다.
 
 참고: [TypeScript 위키: 교차 타입보다
 인터페이스](https://github.com/microsoft/TypeScript/wiki/Performance#preferring-interfaces-over-intersections),

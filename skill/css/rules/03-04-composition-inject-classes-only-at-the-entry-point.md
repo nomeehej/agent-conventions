@@ -5,7 +5,7 @@ impact: HIGH
 impactDescription: 클래스 주입을 한 곳으로 제한해 사용처가 내부 구조에 의존하지 않게 합니다
 appliesWhen:
   - 우리가 만든 컴포넌트에 `className`이나 클래스 관련 프롭을 추가할 때
-  - 그 컴포넌트 내부 노드의 모양을 화면마다 다르게 해야 할 때
+  - 우리가 만든 컴포넌트 내부 노드의 모양을 화면마다 다르게 해야 할 때
   - 제외: 기존 CSS 최상위 블록 아래 외부 라이브러리 선택자만 고치는 경우
 reviewWith: >-
   ownership-use-foreign-classes-only-under-your-own-root, ownership-change-other-owners-through-their-api,
@@ -65,7 +65,7 @@ flowchart LR
 
 <<< ../examples/composition-inject-classes-only-at-the-entry-point/04-correct.tsx
 
-**Correct (수정자의 선언은 소유자 CSS에 둡니다):**
+**Correct (수정자 선언은 소유자 CSS에 둡니다):**
 
 <<< ../examples/composition-inject-classes-only-at-the-entry-point/05-correct.css
 

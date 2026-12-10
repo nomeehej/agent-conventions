@@ -51,7 +51,7 @@ tags: screen
 
 <<< ../examples/screen-avoid-premature-abstraction/02-correct.tsx
 
-**Incorrect 2 (사용처가 한 화면뿐인데 공용 훅으로 먼저 빼냅니다):**
+**Incorrect 2 (한 화면만 쓰는 코드를 공용 훅으로 먼저 빼냅니다):**
 
 <<< ../examples/screen-avoid-premature-abstraction/03-incorrect.tsx
 

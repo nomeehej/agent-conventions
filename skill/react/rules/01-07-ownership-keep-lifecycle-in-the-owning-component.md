@@ -33,6 +33,6 @@ tags: ownership, hooks
 
 <<< ../examples/ownership-keep-lifecycle-in-the-owning-component/01-incorrect.tsx
 
-**Correct 1 (생명주기를 소유 컴포넌트가 직접 가집니다):**
+**Correct 1 (생명주기를 소유 컴포넌트가 직접 관리합니다):**
 
 <<< ../examples/ownership-keep-lifecycle-in-the-owning-component/02-correct.tsx

@@ -16,7 +16,8 @@ tags: screen, errors
 **Impact: HIGH (쿼리 실패를 정해진 경계에서 처리하고 필요한 화면을 유지합니다)**
 
 오류 경계는 실패 후에도 남겨야 할 화면 범위로 정합니다.
-초기 실패를 받을 경계가 없으면 화면 전체가 빈 채로 남을 수 있으므로 앱 경계는 반드시 둡니다.
+앱 경계는 반드시 둡니다.
+초기 실패를 받을 경계가 없으면 화면 전체가 빈 채로 남을 수 있기 때문입니다.
 
 ### 경계를 둘 층
 
@@ -35,7 +36,8 @@ flowchart LR
 
 목록 실패 후 옆 필터로 할 수 있는 일이 없다면 화면 경계로 충분합니다.
 로딩, 오류 경계는 같은 컴포넌트가 조립합니다.
-오류 경계 하나가 `Suspense` 경계 여럿을 함께 감쌀 수 있고 내용물은 `Suspense` 경계마다 하나입니다.
+오류 경계 하나가 `Suspense` 경계 여럿을 함께 감쌀 수 있습니다.
+내용물은 `Suspense` 경계마다 하나입니다.
 위치는 `runtime-place-suspense-boundaries-at-the-section-owner`를 따릅니다.
 
 ### 실패 상황별 처리
@@ -45,7 +47,7 @@ flowchart LR
 | Suspense 쿼리에 표시할 캐시 데이터가 없음 | 렌더 중 던진 오류를 경계가 받습니다 |
 | 기존 데이터가 있는 재조회 실패 | 기본적으로 데이터를 계속 보여 줍니다. 모든 실패를 경계로 보내야 할 때만 재조회가 끝난 뒤 명시적으로 던집니다 |
 | 일반 이벤트 핸들러, 비동기 콜백 오류 | 경계가 자동으로 받지 않습니다. 사용자 액션은 `data-handle-mutation-failure-where-it-is-called`를 따릅니다 |
-| 트랜지션 Action 오류, 라이브러리가 렌더에서 다시 던진 오류 | 렌더에서 던져지므로 경계가 받습니다. 일반 핸들러 오류와 구분합니다 |
+| 트랜지션 Action 오류, 라이브러리가 렌더에서 다시 던진 오류 | 경계가 받습니다. 렌더에서 던져지기 때문입니다. 일반 핸들러 오류와 구분합니다 |
 
 ### 경계 구현과 재시도
 
@@ -55,7 +57,8 @@ flowchart LR
 `react-error-boundary`를 쓰면 정상 화면은 유지하면서 오류 상태만 초기화하도록 URL 변경을 `resetKeys`에 연결합니다.
 경계의 `key`는 바꾸지 않습니다.
 재시도 버튼은 대체 화면에서 오류 경계의 재시도 함수를 호출합니다.
-경계의 `onReset`에는 `useQueryErrorResetBoundary`의 `reset`을 연결하고 그 훅은 경계를 놓는 컴포넌트가 직접 부릅니다.
+경계의 `onReset`에는 `useQueryErrorResetBoundary`의 `reset`을 연결합니다.
+그 훅은 경계를 놓는 컴포넌트가 직접 부릅니다.
 
 참고: [React 문서: Component, 오류 경계로 렌더 오류 잡기](https://react.dev/reference/react/Component),
 [TanStack Query 문서: Suspense와 오류 경계](https://tanstack.com/query/latest/docs/framework/react/guides/suspense),

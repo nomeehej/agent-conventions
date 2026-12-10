@@ -44,13 +44,14 @@ flowchart LR
 ### 자기 프롭 구분
 
 `IconButtonProps`의 `icon`은 래퍼만 받는 자기 프롭입니다.
-래퍼 `TableRowProps`의 `selected`는 안쪽 `MuiTableRowProps`도 받으므로 자기 프롭이 아닙니다.
+래퍼 `TableRowProps`의 `selected`는 자기 프롭이 아닙니다.
+안쪽 `MuiTableRowProps`도 받기 때문입니다.
 인덱스 접근은 이미 있는 프롭을 그대로 열 때만 씁니다.
 라이브러리 컴포넌트가 상속으로 받는 프롭도 그 공개 프롭스 타입(`MuiTableRowProps["selected"]`)으로 접근합니다.
 
 | 함께 판단할 내용 | 기준 |
 | --- | --- |
-| 값을 직접 적어 계약을 좁힘 | 의도적으로 좁힐 때만 허용하며 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다 |
+| 값을 직접 적어 계약을 좁힘 | 의도적으로 좁힐 때만 허용합니다. `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다 |
 | `ref` 공개 | `composition-open-ref-props-only-for-imperative-contracts` |
 | 프롭 전달 방식 | `typing-choose-wrapper-shape-and-forwarding` |
 

@@ -1,7 +1,7 @@
 import type {MouseEventHandler} from "react";
 
 // [!code error]
-// 목록 항목과 저장 버튼 둘 다 클릭을 받는데 이름에 대상이 없어 뒤에 번호가 붙는다.
+// 목록 항목과 저장 버튼 둘 다 클릭을 받는다. 이름에 대상이 없어 뒤에 번호가 붙는다.
 // [!code error]
 const onClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
 	toggleSelection();

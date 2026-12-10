@@ -37,8 +37,11 @@
 | 각 `src/page/<route>/**` | `@/page/**`를 막고 `!@/page/<route>/**`로 자기 라우트만 허용합니다 |
 
 라우트가 늘면 해당 `overrides`도 추가합니다.
-`overrides`는 규칙 옵션을 통째로 바꾸므로 기본 설정의 경로 패턴을 각 항목에 함께 적습니다.
-폴더 경계는 가져오는 파일의 위치에 따라 달라지므로 `noRestrictedImports`로 판정하지 못하고 GritQL 플러그인이 맡습니다.
+`overrides` 각 항목에 기본 설정의 경로 패턴을 함께 적습니다.
+`overrides`는 규칙 옵션을 통째로 바꾸기 때문입니다.
+폴더 경계는 `noRestrictedImports`로 판정하지 못합니다.
+가져오는 파일의 위치에 따라 달라지기 때문입니다.
+GritQL 플러그인이 폴더 경계를 맡습니다.
 
 ### 폴더 경계와 파일 하나에 컴포넌트 하나
 
@@ -52,7 +55,8 @@
 Biome 2.5.15까지는 `src/**`로 적은 플러그인이 어느 파일에도 실행되지 않습니다.
 
 `one-component-per-file.grit`는 화살표 함수와 `NiceModal.create`만 셉니다.
-`memo`로 감싼 컴포넌트, 타입을 붙인 `const X: FC = …`, `function` 선언은 세지 않으므로 리뷰에서 확인합니다.
+`memo`로 감싼 컴포넌트, 타입을 붙인 `const X: FC = …`, `function` 선언은 리뷰에서 확인합니다.
+`one-component-per-file.grit`는 이들을 세지 않기 때문입니다.
 
 ### 주석
 
@@ -64,7 +68,7 @@ JSX 자식 자리에 글자로 적은 `//`는 `preset: "recommended"`의 `suspic
 
 | 켜지 않는 규칙 | 이유 |
 | --- | --- |
-| `style/useFragmentSyntax` | `recommended`에 없으며 켜면 `Fragment`를 요구하는 `react/composition-name-fragments-explicitly`와 충돌합니다 |
+| `style/useFragmentSyntax` | `recommended`에 없습니다. 켜면 `Fragment`를 요구하는 `react/composition-name-fragments-explicitly`와 충돌합니다 |
 | `style/useReactFunctionComponents` | 도메인 `all`에만 있고 클래스 컴포넌트만 검사합니다(`componentDidCatch`를 구현한 클래스는 예외). 이 컨벤션에 클래스 컴포넌트를 막는 규칙이 없어 켜지 않습니다 |
 
 참고: [Biome 문서: 린터 도메인의 react 활성화와 규칙 목록](https://biomejs.dev/linter/domains/#react-activation),

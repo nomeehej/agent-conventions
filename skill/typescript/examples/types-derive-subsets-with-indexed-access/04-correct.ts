@@ -1,4 +1,4 @@
-// 이 예제의 원본에서 ProductRecord.id는 readonly이고 UserRecord.name은 선택 필드다.
+// 이 예제의 원본에서 ProductRecord.id는 readonly다. UserRecord.name은 선택 필드다.
 
 // ----------------------------------------------------------------------------------------
 // 상품 목록 한 행의 표시 계약

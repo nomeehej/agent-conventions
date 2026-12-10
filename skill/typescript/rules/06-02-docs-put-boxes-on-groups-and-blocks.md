@@ -15,8 +15,9 @@ tags: docs, comments, declarations
 **Impact: MEDIUM (주석이 코드보다 커지지 않고 설명이 필요한 자리에만 남습니다)**
 
 상자는 선언마다 달지 않고 여러 줄을 함께 설명하는 묶음과 블록 위에 둡니다.
-선언 하나에는 상자 의무가 없고 이름과 코드에 없는 사실이 있을 때만 둡니다.
-그 줄에만 해당하는 이유는 상자 대신 `//` 한 줄로 적습니다.
+선언 하나에는 상자 의무가 없습니다.
+이름과 코드에 없는 사실이 있을 때만 둡니다.
+코드 한 줄에만 해당하는 이유는 상자 대신 `//` 한 줄로 적습니다.
 적을 것이 없으면 상자도 두지 않습니다.
 
 | 자리 | 상자 |
@@ -26,7 +27,7 @@ tags: docs, comments, declarations
 | 파일 위 상수 묶음 | 묶음 바로 위에 하나만 둡니다. 상수마다 할 말이 있으면 상수 이름을 항목으로 두고 설명을 들여 씁니다 |
 | 긴 본문의 구획 | 구획 첫 줄 바로 위에 두고 제목만 두는 것을 기본으로 씁니다. `docs-keep-body-comments-for-intent-and-steps`가 정합니다 |
 | 커스텀 `type`, `interface` | `types-document-custom-types-and-shapes`가 정합니다 |
-| 코드 줄 사이 | 상자를 두지 않습니다. 그 줄만의 이유와 도구 지시를 `//` 한 줄로 적습니다 |
+| 코드 줄 사이 | 상자를 두지 않습니다. 한 줄에만 해당하는 이유와 도구 지시를 `//` 한 줄로 적습니다 |
 
 컴포넌트 본문의 상자 자리는 프레임워크 규칙이 더 정합니다.
 상자 모양과 문장은 `docs-write-comments-about-purpose-and-constraints`가 정합니다.
@@ -58,7 +59,7 @@ tags: docs, comments, declarations
 
 <<< ../examples/docs-put-boxes-on-groups-and-blocks/04-correct.ts
 
-**Incorrect 3 (공용 값 함수의 상자에 제목만 있어 반올림과 빈 값의 결과가 보이지 않습니다):**
+**Incorrect 3 (공용 값 함수의 상자에 제목만 있으면 반올림과 빈 값의 결과가 보이지 않습니다):**
 
 <<< ../examples/docs-put-boxes-on-groups-and-blocks/05-incorrect.ts
 

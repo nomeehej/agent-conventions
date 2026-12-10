@@ -3,7 +3,8 @@
 **Impact: MEDIUM (선택자 경로가 여러 중첩 블록에 흩어지지 않습니다)**
 
 선택자 블록 중첩은 **한 겹**까지, `&`는 **한 선택자에 한 번**만 씁니다.
-중첩 깊이는 `{}`로 세되 `@media`, `@supports`, `@container` 같은 at-rule 블록은 제외합니다.
+중첩 깊이는 `{}`로 셉니다.
+`@media`, `@supports`, `@container` 같은 at-rule 블록은 제외합니다.
 
 | 작성 위치 | 방법 |
 | --- | --- |
@@ -13,9 +14,12 @@
 | `.productsPage__sortIcon` 자신의 `::before` | `.productsPage__sortIcon { &::before { } }`로 씁니다 |
 | `.productsPage__sortButton`의 hover에 반응하는 `.productsPage__sortIcon::before` | `.productsPage__sortButton { &:hover .productsPage__sortIcon::before { } }`로 씁니다 |
 
-두 겹 이상 중첩하면 `.card__root .card__list .card__item` 같은 경로가 여러 블록에 흩어지고 기계 검사도 각 블록만 봅니다.
-`&` 없이 시작하면 자손 선택자가 별도 겹처럼 읽혀 표기에 따라 검사 결과가 달라집니다.
-기계 검사는 `max-nesting-depth: 1`이며 최상위는 0겹입니다.
+두 겹 이상 중첩하면 `.card__root .card__list .card__item` 같은 경로가 여러 블록에 흩어집니다.
+기계 검사도 각 블록만 봅니다.
+`&` 없이 시작하면 표기에 따라 검사 결과가 달라집니다.
+자손 선택자가 별도 겹처럼 읽히기 때문입니다.
+기계 검사는 `max-nesting-depth: 1`입니다.
+최상위는 0겹입니다.
 
 참고: [BEM 문서: 중첩 선택자는 최소로 쓴다](https://bem.info/en/methodology/css/#nested-selectors),
 [stylelint max-nesting-depth](https://stylelint.io/user-guide/rules/max-nesting-depth/).

@@ -24,7 +24,7 @@ tags: values, boundaries
 | --- | --- |
 | 포맷한 문자열을 사용처가 다시 파싱, 포맷 | 경계에서 한 번 포맷하고 그대로 사용합니다 |
 | 정리한 값을 사용처가 다시 `trim` | 경계에서 한 번 정리합니다 |
-| 두 함수가 같은 판정 함수를 호출 | 항목에 판정 결과를 담고 두 함수가 읽습니다 |
+| 두 함수가 같은 판정 함수를 호출 | 항목에 판정 결과를 담습니다. 두 함수가 그 결과를 읽습니다 |
 | 전달된 결과 옆에 `?? 다시 판정` 폴백 | 폴백을 제거합니다 |
 
 결과를 담을 필드가 없으면 소유자가 만드는 내부 항목 형태에 추가합니다.
@@ -38,7 +38,7 @@ tags: values, boundaries
 
 <<< ../examples/values-decide-once-and-carry-the-result/01-incorrect-2.ts
 
-**Correct 1 (경계에서 한 번 포맷하고 사용처는 전달된 값을 그대로 씁니다):**
+**Correct 1 (경계에서 한 번 포맷하면 사용처는 전달된 값을 그대로 씁니다):**
 
 <<< ../examples/values-decide-once-and-carry-the-result/02-correct-1.ts
 
@@ -48,6 +48,6 @@ tags: values, boundaries
 
 <<< ../examples/values-decide-once-and-carry-the-result/03-incorrect.ts
 
-**Correct 2 (경계에서 한 번 정해 항목에 담고 차트는 읽기만 합니다):**
+**Correct 2 (경계에서 한 번 정해 항목에 담으면 차트는 읽기만 합니다):**
 
 <<< ../examples/values-decide-once-and-carry-the-result/04-correct.ts

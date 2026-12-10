@@ -15,7 +15,7 @@
 | `style/useConsistentArrowReturn`의 `style: "asNeeded"` | `typescript/functions-declare-functions-as-arrow-consts`의 식 본문. 식 하나만 돌려주는 블록 본문을 고칩니다 |
 | `style/noParameterAssign`, `style/useConst`, `style/noNestedTernary` | `typescript/functions-avoid-imperative-assembly-in-wide-scopes`의 재할당, 중첩 삼항 제한 |
 | `correctness/noUnusedFunctionParameters` | `typescript/types-mark-unused-parameters-with-underscore` |
-| `complexity/useMaxParams` | `typescript/functions-use-named-object-params-for-complex-signatures`. 라이브러리 콜백이 매개변수를 다섯까지 넘기므로 `max`는 5입니다 |
+| `complexity/useMaxParams` | `typescript/functions-use-named-object-params-for-complex-signatures`. `max`는 5입니다. 라이브러리 콜백이 매개변수를 다섯까지 넘기기 때문입니다 |
 | `style/noMagicNumbers` | `typescript/values-declare-meaningful-numbers` |
 | `suspicious/noExplicitAny`, `style/noNonNullAssertion` | `typescript/types-narrow-unknown-instead-of-asserting` |
 | `plugins`의 GritQL 파일 | `typescript/absence-expose-optional-values-instead-of-silent-fallbacks`의 `??`, `\|\|` 오른쪽 리터럴과 이어진 `??`. `[]`와 조회 바로 뒤의 `0`, `""`는 통과합니다 |
@@ -29,7 +29,8 @@
 - `performance/noBarrelFile`
 - `performance/noReExportAll`
 
-기본 매개변수, 삼항, 음수 리터럴(`?? -1`), 템플릿 리터럴, 문자열 연결의 대체값은 GritQL 검사 밖이므로 리뷰합니다.
+기본 매개변수, 삼항, 음수 리터럴(`?? -1`), 템플릿 리터럴, 문자열 연결의 대체값은 리뷰합니다.
+GritQL 검사 밖이기 때문입니다.
 빈 값이 없을 때도 사실인지와 이어진 `||`도 리뷰합니다.
 `recommended`에 이미 든 규칙도 담당 컨벤션을 드러내려고 설정에 명시합니다.
 
@@ -53,7 +54,9 @@
 | `config/env.ts` 밖의 `import.meta.env`, `process.env` | 대응 검사가 없음 | `typescript/naming-read-environment-values-through-config-env`에 따라 리뷰합니다 |
 
 ESLint를 함께 쓰는 프로젝트는 `@stylistic/multiline-comment-style`을 `separate-lines`, `checkJSDoc: true`로 켭니다.
-여러 줄 블록 주석과 JSDoc을 `//` 줄 주석으로 바꾸게 하지만 한 줄 `/* */`와 상자 모양은 보지 않아 리뷰합니다.
+여러 줄 블록 주석과 JSDoc을 `//` 줄 주석으로 바꾸게 합니다.
+한 줄 `/* */`와 상자 모양은 리뷰합니다.
+`@stylistic/multiline-comment-style`이 보지 않기 때문입니다.
 
 ### 설정 예외
 

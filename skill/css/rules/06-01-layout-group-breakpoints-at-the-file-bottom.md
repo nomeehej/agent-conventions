@@ -32,7 +32,7 @@ tags: selector, responsive
 참고: [BEM 문서: DRY는 기능이 같은 컴포넌트에만 적용한다](https://bem.info/en/methodology/css/#dry),
 [Sandi Metz: 잘못된 추상화](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).
 
-**Incorrect 1 (클래스 블록 안에 중첩해서 브레이크포인트가 흩어집니다):**
+**Incorrect 1 (브레이크포인트를 클래스 블록 안에 중첩해 흩어 놓습니다):**
 
 <<< ../examples/layout-group-breakpoints-at-the-file-bottom/01-incorrect.css
 

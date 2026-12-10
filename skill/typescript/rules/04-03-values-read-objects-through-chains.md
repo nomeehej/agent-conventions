@@ -28,15 +28,15 @@ tags: values, origin, destructuring
 | 외부 러너가 콜백 매개변수로 fixture 의존성을 해석 | 그 매개변수만 구조분해를 유지하고 이유 주석은 달지 않습니다. 일반 객체와 콜백 본문까지 예외를 넓히지 않습니다 |
 | 깊어서 읽기 어려운 체인 | 값을 꺼내는 곳에서 별칭으로 끊지 않고 `select`, `combine` 같은 변환 경계에서 형태를 줄입니다 |
 
-**Incorrect 1 (이름을 바꿔 꺼내 출처와 원래 이름이 함께 사라집니다):**
+**Incorrect 1 (이름을 바꿔 꺼내면 출처와 원래 이름이 함께 사라집니다):**
 
 <<< ../examples/values-read-objects-through-chains/01-incorrect.ts
 
-**Correct 1 (체인으로 읽어 출처가 쓰는 자리마다 남습니다):**
+**Correct 1 (체인으로 읽으면 출처가 쓰는 자리마다 남습니다):**
 
 <<< ../examples/values-read-objects-through-chains/02-correct.ts
 
-**Incorrect 2 (시그니처와 본문에서 구조분해해 출처가 사라집니다):**
+**Incorrect 2 (시그니처와 본문에서 구조분해하면 출처가 사라집니다):**
 
 <<< ../examples/values-read-objects-through-chains/03-incorrect.ts
 

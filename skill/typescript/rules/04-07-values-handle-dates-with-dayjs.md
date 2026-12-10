@@ -47,7 +47,8 @@ flowchart LR
 | 서버가 표시 타임존, 형식까지 확정한 문자열 | 그대로 표시할 때는 파싱하지 않습니다. 문자열 자르기가 표시 규칙이면 유지합니다 |
 | UTC 시각을 사용자 타임존으로 표시 | 먼저 타임존을 변환합니다 |
 
-형식 문자열은 상수로 선언하며 입력 형식과 화면 표시 형식은 별도 상수로 둡니다.
+형식 문자열은 상수로 선언합니다.
+입력 형식과 화면 표시 형식은 별도 상수로 둡니다.
 배치는 `naming-place-project-constants-in-the-root-constant-folder`를 따릅니다.
 
 참고: [Moment.js 문서: 프로젝트 상태(레거시)](https://momentjs.com/docs/#/-project-status/),

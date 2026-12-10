@@ -5,7 +5,7 @@ export interface ProductStatusBadgeProps {
 	children: ReactNode;
 }
 
-// 도메인 타입만 알고 화면 타입과 훅은 모르는데 이 화면에서만 써서 page에 남아 있다.
+// 도메인 타입만 알고 화면 타입과 훅은 모른다. 이 화면에서만 쓰여 page에 남아 있다.
 // [!code error]
 export const ProductStatusBadge = (props: ProductStatusBadgeProps) => {
 	return (

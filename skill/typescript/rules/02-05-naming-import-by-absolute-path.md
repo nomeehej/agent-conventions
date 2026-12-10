@@ -19,7 +19,8 @@ tags: naming, imports
 
 심볼은 `@/` 절대경로로 가져옵니다.
 편집기의 `typescript.preferences.importModuleSpecifier`를 `non-relative`로 두면 자동 가져오기가 이 형식을 만듭니다.
-기본값 `shortest`에서는 가까운 파일에 상대경로를 만들므로 `noRestrictedImports`가 막습니다.
+`noRestrictedImports`가 상대경로를 막습니다.
+기본값 `shortest`에서는 자동 가져오기가 가까운 파일에 상대경로를 만들기 때문입니다.
 심볼 없이 같은 폴더의 파일만 불러올 때는 `./`를 허용하고 `../`는 쓰지 않습니다.
 
 ```mermaid
@@ -48,8 +49,10 @@ flowchart LR
 | `service` | 서버 통신 클라이언트 |
 | `asset` | 아이콘 등 정적 자원 |
 
-루트의 소유자는 프로젝트이며 `constant`, `type`, `hook`에도 소유자 아래 역할 폴더의 규칙을 적용합니다.
-`util`은 받는 값의 종류로 폴더를 나누며 `functions-promote-owner-free-functions-to-root-util`이 정합니다.
+루트의 소유자는 프로젝트입니다.
+`constant`, `type`, `hook`에도 소유자 아래 역할 폴더의 규칙을 적용합니다.
+`util`은 받는 값의 종류로 폴더를 나눕니다.
+이는 `functions-promote-owner-free-functions-to-root-util`이 정합니다.
 배치는 `naming-place-project-constants-in-the-root-constant-folder`와
 `functions-give-each-function-its-own-file`이 정합니다.
 

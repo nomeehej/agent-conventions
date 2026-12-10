@@ -23,12 +23,12 @@ tags: absence
 
 | 검사 대상 | 처리 |
 | --- | --- |
-| `string`의 `?.trim()`, `number`의 `typeof`, 필수 필드의 `isNil` | 타입이 보장하므로 제거합니다 |
-| `string \| null`의 `isNil` | 값이 없을 수 있으므로 유지합니다 |
+| `string`의 `?.trim()`, `number`의 `typeof`, 필수 필드의 `isNil` | 제거합니다. 타입이 보장하기 때문입니다 |
+| `string \| null`의 `isNil` | 유지합니다. 값이 없을 수 있기 때문입니다 |
 | 생성된 응답 타입이 선언한 필드 | 타입이 보장하는 값으로 봅니다 |
 | `unknown`, 타입이 없는 외부 입력(직접 파싱한 JSON, 저장소, URL, 메시지) | `types-narrow-unknown-instead-of-asserting`에 따라 검증합니다 |
 | 유한 수 여부 | JSON 문법에는 `NaN`, `Infinity`가 없어 서버 JSON 숫자는 검사하지 않습니다. 계산이나 파싱(`Number`, `parseFloat`)으로 만든 `number`는 그 경계에서 `Number.isFinite`로 검사합니다 |
-| 배열 인덱스, 열린 키 조회 | 컴파일러 옵션과 실제 길이에 따라 값이 없을 수 있으므로 필요한 검사를 남깁니다 |
+| 배열 인덱스, 열린 키 조회 | 필요한 검사를 남깁니다. 컴파일러 옵션과 실제 길이에 따라 값이 없을 수 있기 때문입니다 |
 
 ### 선택 필드의 생략
 

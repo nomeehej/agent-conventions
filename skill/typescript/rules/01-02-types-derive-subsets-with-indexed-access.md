@@ -18,7 +18,8 @@ tags: types
 ### 필드를 뽑는 방식
 
 기존 계약의 일부 필드는 `interface`에 `원본["필드"]`로 적고 `Pick`은 쓰지 않습니다.
-`Pick`은 뽑은 필드가 타입 인자 안의 문자열로만 남아 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
+`Pick`은 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
+뽑은 필드가 타입 인자 안의 문자열로만 남기 때문입니다.
 필드 선언으로 검색해도 걸리지 않습니다.
 계약 전체를 재사용할지는 `types-reuse-existing-contracts-before-new-types`가 정합니다.
 
@@ -31,9 +32,10 @@ tags: types
 
 `Omit`은 제외한 이름이 원본에서 사라져도 오류가 나지 않습니다.
 원본에서 필드 이름을 바꾸거나 지울 때는 그 이름을 뺀 `Omit`을 검색해 함께 고칩니다.
-`ReturnType`, `Parameters`, `Awaited`는 필드를 뽑는 연산이 아니므로 대상이 아닙니다.
+`ReturnType`, `Parameters`, `Awaited`는 대상이 아닙니다.
+필드를 뽑는 연산이 아니기 때문입니다.
 
-### 값을 좁혀 받을 때
+### 값을 좁혀 받는 방식
 
 값을 좁히거나 필수로 바꿀 때도 원시 타입을 다시 적지 않고 원본에서 파생해 출처를 남깁니다.
 
@@ -55,7 +57,7 @@ tags: types
 [TS 핸드북: 인덱스 접근 타입](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html),
 [TS 핸드북: 유틸리티 타입 Omit](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys).
 
-**Incorrect 1 (`Pick`으로 뽑아 필드와 선택 여부가 선언에 보이지 않습니다):**
+**Incorrect 1 (`Pick`으로 뽑으면 필드와 선택 여부가 선언에 보이지 않습니다):**
 
 <<< ../examples/types-derive-subsets-with-indexed-access/01-incorrect.ts
 

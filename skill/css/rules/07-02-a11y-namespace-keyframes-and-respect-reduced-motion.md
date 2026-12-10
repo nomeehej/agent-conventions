@@ -2,7 +2,7 @@
 title: Namespace Keyframes and Respect Reduced Motion
 titleKo: `@keyframes` 이름에 소유자를 붙이고 `prefers-reduced-motion`을 따릅니다
 impact: CRITICAL
-impactDescription: 전역 애니메이션 이름의 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다
+impactDescription: 전역 애니메이션 이름 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다
 appliesWhen:
   - `@keyframes` 이름이나 애니메이션 지속 시간, 지연 시간, 이징을 선언하거나 바꿀 때
   - `animation`, `transition`, `prefers-reduced-motion` 동작을 추가, 변경할 때
@@ -12,7 +12,7 @@ tags: values, motion
 
 ## Namespace Keyframes and Respect Reduced Motion
 
-**Impact: CRITICAL (전역 애니메이션 이름의 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다)**
+**Impact: CRITICAL (전역 애니메이션 이름 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다)**
 
 `@keyframes`에는 소유자 이름을 붙이고 움직임 감소 설정은 전역 스타일시트 한 곳에서 처리합니다.
 
@@ -46,7 +46,8 @@ tags: values, motion
 | 지속 시간과 지연 | 지속 시간은 `0.01ms`, 지연은 `0s`로 줄여 이전 상태에서 기다리지 않게 합니다 |
 | 완료 처리 | 전환 지속 시간과 지연이 모두 `0s`이면 `transitionend`가 발생하지 않습니다 |
 
-`0.01ms`도 `transitionend` 발생을 보장하지 않으므로 취소되거나 제거된 요소의 완료를 이벤트에만 맡기지 않습니다.
+취소되거나 제거된 요소의 완료를 이벤트에만 맡기지 않습니다.
+`0.01ms`도 `transitionend` 발생을 보장하지 않기 때문입니다.
 
 참고: [MDN: 같은 이름의 @keyframes](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes),
 [web.dev: 부록, 모든 animation과 transition을 줄이는 CSS](https://web.dev/articles/prefers-reduced-motion),

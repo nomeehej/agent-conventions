@@ -5,7 +5,8 @@
 ### 기준 폭 세 값
 
 기본 선언은 `1440px` 이상인 가장 넓은 화면을 기준으로 하고 좁아질 때만 덮어씁니다.
-브레이크포인트는 아래 순서로 쓰며 `(width >= ...)` 방향과 섞지 않습니다.
+브레이크포인트는 아래 순서로 씁니다.
+`(width >= ...)` 방향과는 섞지 않습니다.
 
 | 조건 | 대상 |
 | --- | --- |
@@ -14,14 +15,16 @@
 | `(width < 640px)` | 세로 태블릿 아래 |
 
 숫자는 이 셋만 씁니다.
-MUI의 테마를 쓰면 `createTheme`의 `breakpoints.values`를 같은 세 값으로 맞춥니다.
+MUI 테마를 쓰면 `createTheme`의 `breakpoints.values`를 같은 세 값으로 맞춥니다.
 좁은 화면에서 여러 조건이 함께 맞으면 뒤의 좁은 조건이 앞의 넓은 조건을 덮습니다.
-`@media` 조건에는 `var()`를 쓸 수 없으므로 이 숫자를 토큰으로 만들지 않습니다.
+브레이크포인트 세 값은 토큰으로 만들지 않습니다.
+`@media` 조건에는 `var()`를 쓸 수 없기 때문입니다.
 
 ### 범위 표기
 
 **조건은 범위 표기**로 씁니다.
-`max-width: 1024px`과 `min-width: 1024px`은 경계를 함께 포함하지만 `<`와 `>=`는 같은 경계를 소수 보정 없이 나눕니다.
+`max-width: 1024px`과 `min-width: 1024px`은 경계를 함께 포함합니다.
+반면 `<`와 `>=`는 같은 경계를 소수 보정 없이 나눕니다.
 블록 위치는 `layout-group-breakpoints-at-the-file-bottom`을 따릅니다.
 
 참고: [MDN: 미디어 쿼리 범위 문법](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using),

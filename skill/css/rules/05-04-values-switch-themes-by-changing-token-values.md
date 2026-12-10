@@ -32,8 +32,9 @@ flowchart LR
 | 색과 `box-shadow` | 테마마다 토큰 값을 정합니다. 한 파일에서만 써도 토큰으로 둡니다 |
 | 다크 모드를 지원하지 않기로 함 | `prefers-color-scheme`을 쓰지 않습니다. 일부 화면에만 적용하지 않습니다 |
 
-어두운 배경에서는 검은 그림자가 보이지 않으므로 그림자도 테마별로 조정합니다.
-색과 그림자의 토큰화는 `values-tokenize-repeated-visual-values`의 한 파일 예외보다 우선합니다.
+그림자도 테마별로 조정합니다.
+어두운 배경에서는 검은 그림자가 보이지 않기 때문입니다.
+색과 그림자 토큰화는 `values-tokenize-repeated-visual-values`의 한 파일 예외보다 우선합니다.
 토큰 이름은 `values-name-tokens-by-purpose`를 따릅니다.
 
 참고: [web.dev: 다크 모드 스타일시트 구조](https://web.dev/articles/prefers-color-scheme#stylesheet_architecture),

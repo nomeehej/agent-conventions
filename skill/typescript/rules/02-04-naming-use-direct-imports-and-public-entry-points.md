@@ -19,8 +19,8 @@ tags: naming
 
 | 형태 | 판정 |
 | --- | --- |
-| 역할 폴더나 여러 파일을 `index.ts`로 재노출 | 배럴이므로 만들지 않습니다 |
-| 같은 폴더의 부품 파일을 모은 `export const Tabs = { Root, Panel } as const` | 재노출 계층이 아닌 조립 객체이므로 허용합니다 |
+| 역할 폴더나 여러 파일을 `index.ts`로 재노출 | 만들지 않습니다. 배럴이기 때문입니다 |
+| 같은 폴더의 부품 파일을 모은 `export const Tabs = { Root, Panel } as const` | 허용합니다. 재노출 계층이 아닌 조립 객체이기 때문입니다 |
 | `default` 내보내기 | `vite.config.ts`처럼 도구가 요구하는 계약에만 씁니다 |
 | 타입만 가져오기 | `import type`으로 실행 의존과 구분합니다 |
 
@@ -39,13 +39,13 @@ tags: naming
 
 <<< ../examples/naming-use-direct-imports-and-public-entry-points/02-correct.ts
 
-**Incorrect 2 (`default`로 내보내 사용처마다 다른 이름이 생깁니다):**
+**Incorrect 2 (`default`로 내보내면 사용처마다 다른 이름이 생깁니다):**
 
 <<< ../examples/naming-use-direct-imports-and-public-entry-points/03-incorrect-1.tsx
 
 <<< ../examples/naming-use-direct-imports-and-public-entry-points/03-incorrect-2.tsx
 
-**Correct 2 (선언 앞에 `export`를 붙여 사용처가 그 이름으로 가져옵니다):**
+**Correct 2 (선언 앞에 `export`를 붙이면 사용처가 그 이름으로 가져옵니다):**
 
 <<< ../examples/naming-use-direct-imports-and-public-entry-points/04-correct-1.tsx
 

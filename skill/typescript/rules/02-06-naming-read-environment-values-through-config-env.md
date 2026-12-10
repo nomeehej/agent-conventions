@@ -19,7 +19,8 @@ tags: naming, config
 ### 값의 자리
 
 환경 값은 루트 `config/env.ts`에서만 읽고 `env_` 상수로 내보냅니다.
-다른 파일은 그 이름을 쓰며 `import.meta.env`와 `process.env`를 직접 읽지 않습니다.
+다른 파일은 그 이름을 씁니다.
+`import.meta.env`와 `process.env`는 직접 읽지 않습니다.
 
 ```mermaid
 flowchart LR
@@ -29,7 +30,8 @@ flowchart LR
 ```
 
 `feature_` 상수는 `env_` 값에서 파생합니다.
-배포 환경은 프로젝트 단위이므로 `config`는 루트에만 둡니다.
+`config`는 루트에만 둡니다.
+배포 환경은 프로젝트 단위이기 때문입니다.
 
 ### 읽을 때 확인할 것
 
@@ -37,7 +39,7 @@ flowchart LR
 | --- | --- |
 | 키가 없음 | 리터럴로 덮지 않고 `absence-expose-optional-values-instead-of-silent-fallbacks`에 따라 드러냅니다 |
 | `VITE_` 등 외부 접두사 | 읽는 자리에서 내부 이름으로 바꿔 앱 안에 퍼지지 않게 합니다 |
-| 비밀값 | 클라이언트에 노출되는 접두사로 읽지 않습니다. 해당 값은 브라우저에서 보입니다 |
+| 비밀값 | 클라이언트에 노출되는 접두사로 읽지 않습니다. 그 접두사로 읽은 값은 브라우저에서 보입니다 |
 
 참고: [Vite 문서: 환경 변수와 VITE_ 접두사](https://vite.dev/guide/env-and-mode#env-variables),
 [T3 Env 문서: 스키마로 검증하는 env.ts](https://env.t3.gg/docs/core),

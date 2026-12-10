@@ -1,11 +1,11 @@
 # TypeScript 컨벤션 Rule Index
 
 - Skill: `typescript`
-- Routing digest: `sha256:0ce19845779f4e28d3f885e76fff1b2116bdd25b93304733067103661f363794`
+- Routing digest: `sha256:5ee9ea333c45f30cb8d01fc9abfb9d5c8253006364b5077f15f23ab21c739ef3`
 
 ## Local Rules
 
-- T01-01 | types-reuse-existing-contracts-before-new-types | 뜻이 같은 기존 타입, 스키마가 있는데 형태를 새로 선언, 변경, 파생할 때. 같은 형태를 두 번 선언했다가 넣거나 뺄 때. 제외: 맞는 후보가 없거나 소유자만 옮긴 경우. 제외: 그대로인 계약을 새 자리에서 쓰는 경우. 제외: 고칠 수 없는 형태를 그대로 쓰는 경우. | reviewWith: types-derive-subsets-with-indexed-access, types-document-custom-types-and-shapes
+- T01-01 | types-reuse-existing-contracts-before-new-types | 뜻이 같은 기존 타입, 스키마가 있어도 형태를 새로 선언, 변경, 파생할 때. 같은 형태를 두 번 선언했다가 넣거나 뺄 때. 제외: 맞는 후보가 없거나 소유자만 옮긴 경우. 제외: 그대로인 계약을 새 자리에서 쓰는 경우. 제외: 고칠 수 없는 형태를 그대로 쓰는 경우. | reviewWith: types-derive-subsets-with-indexed-access, types-document-custom-types-and-shapes
 - T01-02 | types-derive-subsets-with-indexed-access | 기존 타입의 일부 필드만 담는 형태를 선언, 변경할 때. \`Pick\`, \`Omit\`, \`Partial\`, \`Required\`, \`Extract\`, \`NonNullable\`을 쓸 때. 제외: 필드 이름, 타입, 선택 여부가 모두 같아 기존 타입을 그대로 참조하는 경우. | reviewWith: types-document-custom-types-and-shapes, types-reuse-existing-contracts-before-new-types
 - T01-03 | types-prefer-function-variable-types-over-parameter-annotations | 기존 호출 계약을 이름 붙인 함수나 공용 함수 구현에 다시 쓸 때. 같은 자리에 꽂히는 여러 구현이 시그니처를 함께 쓰도록 바꿀 때. 제외: 타입 표기 없이 문맥으로 추론되는 일회성 인라인 콜백인 경우. | reviewWith: types-mark-unused-parameters-with-underscore
 - T01-04 | types-document-custom-types-and-shapes | 타입, \`interface\`, 스키마 최상단, 객체 상수, 계약 필드, 파생 별칭을 추가, 변경할 때. 이름 붙인 형태에 호출 계약 역할을 새로 얹을 때. 제외: 외부, 생성된, 읽기 전용, 공용 형태를 그대로 쓰거나 반환 타입이 익명으로 추론되는 경우.

@@ -6,7 +6,7 @@
 
 | 상황 | 이름 |
 | --- | --- |
-| `on*` 프롭에 연결하는 핸들러 | `handle` + 대상 + 프롭 이름에서 `on`을 뗀 부분. 대상은 프롭을 가진 요소나 컴포넌트 또는 그 동작이 다루는 도메인 대상입니다 (`handleTableRowSelect`, `handleProductSave`) |
+| `on*` 프롭에 연결하는 핸들러 | `handle` + 대상 + 프롭 이름에서 `on`을 뗀 부분. 대상은 프롭이 있는 요소나 컴포넌트 또는 그 동작이 다루는 도메인 대상입니다 (`handleTableRowSelect`, `handleProductSave`) |
 
 `on*`은 프롭 이름에만 씁니다.
 `onClick`을 처리하는 구현은 `handleRowClick`처럼 이름 짓습니다.
@@ -20,7 +20,7 @@
 ```ts
 import type {MouseEventHandler} from "react";
 
-// 목록 항목과 저장 버튼 둘 다 클릭을 받는데 이름에 대상이 없어 뒤에 번호가 붙는다.
+// 목록 항목과 저장 버튼 둘 다 클릭을 받는다. 이름에 대상이 없어 뒤에 번호가 붙는다.
 const onClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
 	toggleSelection();
 };

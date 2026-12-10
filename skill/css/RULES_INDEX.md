@@ -1,7 +1,7 @@
 # CSS 컨벤션 Rule Index
 
 - Skill: `css`
-- Routing digest: `sha256:46f226a061541c185cc049c0cffe0a662fcf41ddadbf8e2e8333cf88def2063b`
+- Routing digest: `sha256:617d7452d930cd1dd82af9f317d574b9efccd82968e2aaabc75844e8a46b374c`
 
 ## Direct Companions
 
@@ -19,7 +19,7 @@
 - C03-01 | composition-compose-classes-with-clsx | TSX의 \`className\`을 추가, 수정할 때. 기본 클래스, 수정자, 선택 클래스를 함께 엮을 때. | reviewWith: composition-write-modifiers-as-conditions, typescript/values-avoid-lookup-tables-for-simple-choices
 - C03-02 | composition-do-not-build-structural-variants-with-modifiers | 수정자를 추가, 변경할 때. 여러 곳에서 반복되는 모양인지 한 곳만의 보정인지 가릴 때. | reviewWith: naming-name-elements-and-modifiers-by-role
 - C03-03 | composition-keep-classes-single-purpose | 상태를 나타내는 낱말이 들어간 요소 클래스 이름을 추가, 변경할 때. 제외: 처음부터 기본 클래스와 수정자를 나눠 만드는 경우. 제외: 책임이 그대로인 이름 변경만 하는 경우.
-- C03-04 | composition-inject-classes-only-at-the-entry-point | 우리가 만든 컴포넌트에 \`className\`이나 클래스 관련 프롭을 추가할 때. 그 컴포넌트 내부 노드의 모양을 화면마다 다르게 해야 할 때. 제외: 기존 CSS 최상위 블록 아래 외부 라이브러리 선택자만 고치는 경우. | reviewWith: composition-do-not-add-wrapper-elements-for-styling, ownership-change-other-owners-through-their-api, ownership-use-foreign-classes-only-under-your-own-root
+- C03-04 | composition-inject-classes-only-at-the-entry-point | 우리가 만든 컴포넌트에 \`className\`이나 클래스 관련 프롭을 추가할 때. 우리가 만든 컴포넌트 내부 노드의 모양을 화면마다 다르게 해야 할 때. 제외: 기존 CSS 최상위 블록 아래 외부 라이브러리 선택자만 고치는 경우. | reviewWith: composition-do-not-add-wrapper-elements-for-styling, ownership-change-other-owners-through-their-api, ownership-use-foreign-classes-only-under-your-own-root
 - C03-05 | composition-do-not-add-wrapper-elements-for-styling | 스타일을 주려고 \`div\`나 \`span\`을 새로 감쌀 때. \`className\`을 받지 않는 컴포넌트에 여백이나 크기를 줘야 할 때. 제외: 로딩 대체 화면 자리를 잡는 컨테이너인 경우. | reviewWith: composition-inject-classes-only-at-the-entry-point, naming-name-elements-and-modifiers-by-role
 - C03-06 | composition-do-not-style-through-the-style-attribute | TSX의 \`style\` 속성을 추가하거나 그 안의 선언을 바꿀 때. 컴포넌트 프롭으로 \`style\`을 받아 넘길 때. | reviewWith: composition-inject-classes-only-at-the-entry-point, values-fall-back-only-outside-core-tokens, values-tokenize-repeated-visual-values
 - C03-07 | composition-write-modifiers-as-conditions | 값이나 \`variant\` 프롭으로 수정자를 선택하는 \`className\`을 추가, 변경할 때. 클래스 이름에 값을 끼워 넣는 템플릿 리터럴을 추가, 변경할 때. 제외: 불리언 하나로 수정자가 붙거나 빠지는 경우. | reviewWith: composition-compose-classes-with-clsx, typescript/values-avoid-lookup-tables-for-simple-choices

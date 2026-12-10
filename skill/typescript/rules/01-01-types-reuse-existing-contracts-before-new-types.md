@@ -4,7 +4,7 @@ titleKo: 새 타입을 선언하기 전에 이미 있는 타입과 스키마를 
 impact: HIGH
 impactDescription: 뜻이 그대로면 기존 타입이나 스키마를 그대로 참조해 같은 형태를 두 번 선언하지 않습니다
 appliesWhen:
-  - 뜻이 같은 기존 타입, 스키마가 있는데 형태를 새로 선언, 변경, 파생할 때
+  - 뜻이 같은 기존 타입, 스키마가 있어도 형태를 새로 선언, 변경, 파생할 때
   - 같은 형태를 두 번 선언했다가 넣거나 뺄 때
   - 제외: 맞는 후보가 없거나 소유자만 옮긴 경우
   - 제외: 그대로인 계약을 새 자리에서 쓰는 경우
@@ -52,7 +52,7 @@ flowchart LR
 
 <<< ../examples/types-reuse-existing-contracts-before-new-types/02-correct.ts
 
-**Incorrect 2 (선택 여부가 다른데 기존 계약을 그대로 써서 없는 값을 빈 문자열로 채웁니다):**
+**Incorrect 2 (필요한 형태와 선택 여부가 다른 기존 계약을 그대로 써서 없는 값을 빈 문자열로 채웁니다):**
 
 <<< ../examples/types-reuse-existing-contracts-before-new-types/03-incorrect.ts
 

@@ -46,7 +46,8 @@ tags: tooling, stylelint, automation
 라이브러리 클래스 접두사 목록 하나를 두 규칙이 함께 씁니다.
 `selector-class-pattern`은 목록의 접두사를 문법 검사에서 뺍니다.
 `selector-disallowed-list`는 목록의 접두사로 시작하는 최상위 선택자를 막습니다.
-목록에 없는 라이브러리 클래스는 문법 위반으로 걸리므로 그 라이브러리의 접두사를 목록에 더합니다.
+라이브러리 클래스를 쓰면 그 라이브러리의 접두사를 목록에 더합니다.
+목록에 없는 라이브러리 클래스는 문법 위반으로 걸리기 때문입니다.
 `selector-max-combinators`와 `selector-max-type`은 넣지 않습니다.
 개수만으로 우리 선택자와 라이브러리 경로를 구분할 수 없습니다.
 
@@ -56,7 +57,7 @@ tags: tooling, stylelint, automation
 | --- | --- | --- |
 | 쉼표 묶음 자체 | `disallowInList`는 단독 재선언만 검사합니다 | `css/selector-do-not-group-classes-with-commas`로 판단합니다 |
 | 최상위 요소 선택자 | `ownMarkupPatterns`는 `&`로 시작하는 형태만 검사합니다 | `selector-max-type`은 쓰지 않고 리뷰에서 확인합니다 |
-| 파일별 소유자 하나, 다른 소유자 클래스의 블록 위치 | 다른 소유자의 블록 이름은 우리 문법과 같아 구분하지 못합니다 | 같은 블록 이름을 두 파일이 쓰는지는 `hooks/check-critical-rules.sh`가 검사하고 나머지는 리뷰에서 확인합니다 |
+| 파일별 소유자 하나, 다른 소유자 클래스의 블록 위치 | 다른 소유자의 블록 이름은 우리 문법과 같아 구분하지 못합니다 | 같은 블록 이름을 두 파일이 쓰는지는 `hooks/check-critical-rules.sh`가 검사합니다. 나머지는 리뷰에서 확인합니다 |
 | 블록 이름에 넣은 레이어 이름 | `uiButton__root`도 문법에는 맞아 통과합니다 | 리뷰에서 확인합니다 |
 | 앱 상태를 잡는 `data-*` 선택자 | 라이브러리도 `data-*`로 상태를 내므로 이름만으로는 구분하지 못합니다 | `css/selector-use-pseudo-classes-for-dom-owned-states`로 판단합니다 |
 | 중첩 `@media`와 데스크톱 퍼스트 방향 | at-rule의 최상위 배치를 강제하지 못합니다 | `css/layout-group-breakpoints-at-the-file-bottom`으로 판단합니다 |

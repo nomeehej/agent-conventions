@@ -27,8 +27,10 @@ tags: accessibility, focus, interaction
 | 강제 색상 모드 | `forced-colors: active`에서는 `box-shadow`가 없어집니다. 투명한 `outline`을 함께 두거나 조건 안에서 시스템 색 외곽선을 제공합니다 |
 | 사용자 색상 설정 | `forced-color-adjust: none`으로 끄지 않습니다 |
 
-`:focus-visible`을 적용할지는 브라우저가 입력 방식과 사용자 설정으로 판단하므로 고정 규칙으로 가정하지 않습니다.
-WCAG 2.2 SC 1.4.11(AA)은 인접 색 대비를, SC 2.4.13(AAA)은 2 CSS px 둘레의 최소 면적과 3:1 대비를 요구합니다.
+`:focus-visible`을 적용할지는 고정 규칙으로 가정하지 않습니다.
+브라우저가 입력 방식과 사용자 설정으로 판단하기 때문입니다.
+인접 색 대비는 WCAG 2.2 SC 1.4.11(AA) 기준입니다.
+2 CSS px 둘레의 최소 면적과 3:1 대비는 SC 2.4.13(AAA) 기준입니다.
 
 참고: [MDN: :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible),
 [W3C: Understanding 2.4.13 Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html),
@@ -42,7 +44,7 @@ WCAG 2.2 SC 1.4.11(AA)은 인접 색 대비를, SC 2.4.13(AAA)은 2 CSS px 둘�
 
 <<< ../examples/a11y-always-provide-a-visible-focus-indicator/02-correct.css
 
-**Incorrect 2 (그림자 링만 두고 외곽선은 없애 강제 색상 모드에서 표시가 사라집니다):**
+**Incorrect 2 (그림자 링만 두고 외곽선을 없애면 강제 색상 모드에서 표시가 사라집니다):**
 
 <<< ../examples/a11y-always-provide-a-visible-focus-indicator/03-incorrect.css
 

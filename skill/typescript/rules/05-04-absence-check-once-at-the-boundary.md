@@ -28,7 +28,8 @@ tags: absence, boundaries
 | 기본값이 있음 | `number` | `absence-resolve-defaults-at-the-boundary`에 따라 채운 값을 사용합니다 |
 | 없음을 화면에 표시 | `number \| undefined` | 중간 함수는 그대로 전달하고 렌더링 위치에서 한 번 분기합니다 |
 
-없을 때 다른 화면을 렌더하는 분기는 필요한 표시 상태이므로 유지합니다.
+없을 때 다른 화면을 렌더하는 분기는 유지합니다.
+필요한 표시 상태이기 때문입니다.
 판정 결과를 전달하는 방법은 `values-decide-once-and-carry-the-result`가 정합니다.
 
 ### 다시 검사가 필요한 때
@@ -46,13 +47,13 @@ tags: absence, boundaries
 참고: [Alexis King: Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/),
 [Kotlin 문서: 없으면 일찍 반환하는 `?: return`](https://kotlinlang.org/docs/null-safety.html#elvis-operator).
 
-**Incorrect 1 (경계가 타입을 좁히지 않아 아래 함수마다 같은 값을 다시 검사합니다):**
+**Incorrect 1 (경계가 타입을 좁히지 않으면 아래 함수마다 같은 값을 다시 검사합니다):**
 
 <<< ../examples/absence-check-once-at-the-boundary/01-incorrect-1.ts
 
 <<< ../examples/absence-check-once-at-the-boundary/01-incorrect-2.ts
 
-**Correct 1 (경계가 좁힌 `number`를 받아 두 함수는 자기 판정만 남깁니다):**
+**Correct 1 (경계가 좁힌 `number`를 받으면 두 함수는 자기 판정만 남깁니다):**
 
 <<< ../examples/absence-check-once-at-the-boundary/02-correct-1.ts
 

@@ -31,19 +31,20 @@ CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블
 | `site-header__brand-link`처럼 하이픈으로 낱말을 이음 | `siteHeader__brandLink`처럼 camelCase로 잇습니다. 하이픈은 수정자 앞 `--`에만 씁니다 |
 | 블록 클래스 `.button`이 바깥 요소를 맡음 | 블록 이름만 쓴 클래스는 만들지 않고 바깥 요소도 `button__root`로 씁니다 |
 
-바깥 요소도 `__root`로 쓰면 `.table`, `.card`처럼 블록 이름만 쓴 클래스가 생기지 않아 전역 클래스와 겹치지 않습니다.
+바깥 요소도 `__root`로 쓰면 전역 클래스와 겹치지 않습니다.
+`.table`, `.card`처럼 블록 이름만 쓴 클래스가 생기지 않기 때문입니다.
 `table__`로 검색하면 한 소유자의 클래스를 모두 찾을 수 있습니다.
 
 블록 이름에는 `ui`, `wg`, `pg` 같은 레이어 이름을 넣지 않습니다.
 레이어는 파일이 놓인 폴더로 드러납니다.
-수정자의 허용 범위는 `composition-do-not-build-structural-variants-with-modifiers`가 정합니다.
+수정자 허용 범위는 `composition-do-not-build-structural-variants-with-modifiers`가 정합니다.
 기계 검사는 이 문법을 정규식으로 등록한 `selector-class-pattern`이 담당합니다.
 
 참고: [BEM 문서: 대체 표기](https://bem.info/en/methodology/naming-convention/#alternative-naming-schemes),
 [BEM 문서: 블록 이름에 접두사가 필요 없는 이유](https://bem.info/en/methodology/naming-convention/#block-name),
 [stylelint selector-class-pattern](https://stylelint.io/user-guide/rules/selector-class-pattern/).
 
-**Incorrect 1 (블록 이름에 레이어 이름을 넣고 블록에 바로 수정자를 달며 낱말을 snake_case와 kebab-case로 잇습니다):**
+**Incorrect 1 (블록 이름에 레이어 이름을 넣고 블록에 바로 수정자를 달고 낱말을 snake_case와 kebab-case로 잇습니다):**
 
 <<< ../examples/naming-use-block-element-modifier-syntax/01-incorrect.txt
 

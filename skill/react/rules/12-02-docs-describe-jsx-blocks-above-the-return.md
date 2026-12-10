@@ -34,7 +34,7 @@ JSX 자식 자리에는 주석을 두지 않습니다.
 | --- | --- |
 | 블록의 역할 | 그 블록이 맡은 책임을 짧게 적습니다. Suspense 경계처럼 블록 밖과의 관계가 있으면 덧붙입니다 |
 | 규칙이 허용한 예외의 이유 | `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따르고 그 요소의 여는 태그 안에 둡니다 |
-| 마크업이나 컴포넌트 이름 반복 | 이름은 항목 이름이 말하므로 설명에 되풀이하지 않습니다 |
+| 마크업이나 컴포넌트 이름 반복 | 설명에 되풀이하지 않습니다. 이름은 항목 이름으로 알 수 있기 때문입니다 |
 | 블록 안 데이터 흐름 | 화면 구성 상자에 적지 않습니다. 데이터 블록 상자는 `docs-explain-the-data-block-not-each-hook`이 정합니다 |
 
 참고: [Code Complete 2판 32.5절 Commenting Techniques](https://stevemcconnell.com/books/),
