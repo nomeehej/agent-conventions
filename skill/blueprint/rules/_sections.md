@@ -23,8 +23,10 @@ BE 카드에는 표시 그림을 붙이고, 닫을 때는 카드를 지우지 �
 **Lead:** 다섯 종류 문서, 두 독자 순서, 코드가 정본인 값, 본문과 변경 문서 분리, 지도 역할의 overview, 여러 화면이 쓰는 동작
 **Impact:** HIGH
 **Description:** 문서는 overview, shared, questions, 화면, 변경 다섯 종류입니다.
-화면 문서는 머리(`Overview`, `Plan`, `Questions`) 뒤에 `Screen`, `Structure`, `Check`, `Reference` 부분을 두어 사람은 위를 읽고 구현하는 쪽은 아래까지 읽습니다.
-본문은 늘 지금의 정답만 담고, 변경은 변경 문서로 받아 반영 뒤 본문을 고쳐 씁니다. 두 화면 이상이 쓰는 동작은 `shared.md`에 한 번만 적습니다.
+화면 문서는 머리(`Overview`, `Plan`, `Questions`) 뒤에 `Screen`, `Structure`, `Check`, `Reference` 부분을 둡니다.
+그래서 사람은 위를 읽고 구현하는 쪽은 아래까지 읽습니다.
+본문은 늘 지금의 정답만 담습니다. 변경은 변경 문서로 받고 반영 뒤 본문을 고쳐 씁니다.
+두 화면 이상이 쓰는 동작은 `shared.md`에 한 번만 적습니다.
 
 ## 4. Writing (writing)
 **TitleKo:** 글
@@ -40,7 +42,8 @@ BE 카드에는 표시 그림을 붙이고, 닫을 때는 카드를 지우지 �
 **Impact:** HIGH
 **Description:** 구현은 화면 문서의 Plan 절에 준비, 구역, 연동, 검증 단계로 나누고 막는 질문이 있는 단계만 Blocked로 둡니다.
 완료는 확인 명령의 결과로 보고하고 Plan 표를 갱신합니다.
-검사는 구현 전에 Scenarios 표로 적고 상태 표와 Mock 경우 표가 시나리오 ID로 가리키며, 스크립트가 문서와 테스트 제목을 대조합니다.
+검사는 구현 전에 Scenarios 표로 적습니다.
+상태 표와 Mock 경우 표에는 시나리오 ID 링크를 겁니다. 스크립트는 문서와 테스트 제목을 대조합니다.
 
 ## 6. Verification (verify)
 **TitleKo:** 확인

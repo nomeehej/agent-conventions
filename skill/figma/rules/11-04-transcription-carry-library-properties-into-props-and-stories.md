@@ -25,7 +25,7 @@ tags: transcription, props, story, library
 | `State=Disabled`, `State=Error` | boolean 프롭 `disabled`, `error` |
 | `State=Hover`, `State=Focus`, `State=Pressed` | 프롭이 아니라 CSS 의사 클래스 |
 | `TEXT`, `BOOLEAN`, `INSTANCE_SWAP`, `SLOT` 속성 | 글자, 켜기, 아이콘, `children` 같은 프롭 |
-| 프롭이 되는 속성 값 하나 | story 하나. export 이름은 그 값의 PascalCase이고 첫 story는 meta `args`의 기본값으로 렌더하는 story |
+| 프롭이 되는 속성 값 하나 | story 하나. export 이름은 그 값의 PascalCase입니다. 첫 story는 meta `args`의 기본값으로 렌더하는 story입니다 |
 | variant 노드, 예시 칸 노드 | 그 story의 `parameters.design` |
 | `코드에 없는 제안.` variant | 구현할지 정해 story 파일 위 상자와 보고에 남깁니다 |
 

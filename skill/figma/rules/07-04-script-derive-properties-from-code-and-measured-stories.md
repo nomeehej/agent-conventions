@@ -28,7 +28,7 @@ tags: script, reverse-engineering, measurement, storybook
 
 제안 상태의 표시는 `property-draw-missing-states-as-marked-proposals`가 정합니다.
 새 토큰 목록은 `script-write-one-script-at-a-time-from-one-owner`가 정합니다.
-Figma가 먼저인 부품은 이 차례를 거꾸로 밟지 않습니다.
+Figma가 먼저인 부품은 위 표의 차례를 거꾸로 밟지 않습니다.
 master에서 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
 
 **Incorrect 1 (스크린샷 하나로 짐작해 기본 상태만 그립니다):**

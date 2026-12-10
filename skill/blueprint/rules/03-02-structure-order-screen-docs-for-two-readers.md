@@ -2,7 +2,7 @@
 title: Order Screen Docs for Two Readers
 titleKo: 화면 문서는 두 독자 순서로 짭니다
 impact: HIGH
-impactDescription: 사람은 머리와 구역 절만 읽고 결론을 알고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다
+impactDescription: 사람은 머리와 구역 절만 읽고 결론을 알게 하고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다
 appliesWhen:
   - 화면 문서를 쓰거나 절을 옮길 때
   - 화면 문서에 새 절을 더할 때
@@ -11,7 +11,7 @@ tags: structure, screen, overview, part
 
 ## Order Screen Docs for Two Readers
 
-**Impact: HIGH (사람은 머리와 구역 절만 읽고 결론을 알고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다)**
+**Impact: HIGH (사람은 머리와 구역 절만 읽고 결론을 알게 하고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다)**
 
 화면 문서는 머리와 네 부분입니다.
 머리는 부분 제목 없이 두고 나머지는 `# Screen`, `# Structure`, `# Check`, `# Reference` 제목으로 엽니다.
@@ -48,7 +48,7 @@ tags: structure, screen, overview, part
 | 6 | 그 구역만의 규칙 표, Mermaid, 목록 |
 
 절 제목 바로 아래 한 줄이 그 절의 결론입니다. 그 줄만 읽고 넘어가도 되게 씁니다.
-머리 절은 `Overview`이고 `Screen` 부분과 이름을 겹치지 않습니다.
+머리 절은 `Overview`입니다. `Screen` 부분과 이름을 겹치지 않습니다.
 대기, 빈 값, 실패를 다루는 절도 `State`와 겹치지 않게 `Loading, empty and errors`입니다.
 절을 더할 때는 어느 부분에 속하는지 먼저 정합니다. 부분 밖에 절을 두지 않습니다.
 두 화면 이상이 쓰는 규칙과 글은 `structure-define-shared-behavior-once`대로 내용을 쓰고 링크를 겁니다.

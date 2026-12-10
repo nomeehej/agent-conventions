@@ -4,7 +4,7 @@ titleKo: 코드에 없는 상태도 제안으로 표시해 그립니다
 impact: HIGH
 impactDescription: 디자인 시스템에 필요한 상태가 빠지지 않고 무엇이 코드에 있고 무엇이 제안인지 개발이 바로 압니다
 appliesWhen:
-  - 코드에서 master를 그리며 코드가 정하지 않은 hover, focus, disabled 모양을 만날 때
+  - 코드에서 master를 그리다 코드가 정하지 않은 hover, focus, disabled 모양을 만날 때
   - 지금 화면이 쓰지 않는 크기나 상태를 master에 그릴 때
 tags: property, state, proposal
 ---

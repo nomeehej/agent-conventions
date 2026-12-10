@@ -26,7 +26,7 @@ tags: structure, documents
 화면 하나는 문서 하나입니다. 증분 기능도 그 화면 문서 안에서 지금의 정답으로 고쳐 씁니다.
 남은 일감 문서, 증분 문서, 화면별 질문 문서는 만들지 않습니다.
 그 정보는 화면 문서의 `Plan`, `Questions` 절과 변경 문서에 둡니다.
-frontmatter는 `name`, `label`, `created`입니다. 문서 제목은 `name`이고 본문에 제목 줄을 두지 않습니다.
+frontmatter는 `name`, `label`, `created`입니다. 문서 제목은 `name`입니다. 본문에 제목 줄을 두지 않습니다.
 `revised`는 화면 문서만 더합니다.
 `label`은 무슨 문서인지 한 줄입니다. 주제 뒤에 마침표를 찍고 핵심 항목을 쉼표로 잇습니다.
 `README.md`는 문서마다 링크 한 줄인 지도만 두고 지금 단계는 overview를 가리킵니다. 문서를 더하면 지도에도 더합니다.
@@ -45,7 +45,7 @@ frontmatter는 `name`, `label`, `created`입니다. 문서 제목은 `name`이�
 참고: [Design Docs at Google: 구현 중 갱신](https://www.industrialempathy.com/posts/design-docs-at-google/),
 [Google 문서 가이드: 최소한의 문서](https://google.github.io/styleguide/docguide/best_practices.html).
 
-**Incorrect 1 (증분 문서와 남은 일감 문서를 따로 만들어 같은 화면의 정답이 세 곳에 흩어집니다):**
+**Incorrect 1 (증분 문서와 남은 일감 문서를 따로 만들면 같은 화면의 정답이 세 곳에 흩어집니다):**
 
 <<< ../examples/structure-keep-five-document-kinds/01-incorrect.markdown
 

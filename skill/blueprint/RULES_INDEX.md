@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:b0103afa09ffcd4d5decd5dd3824bbc5449dec66f648069833450112fc1566f2`
+- Routing digest: `sha256:dec2cbcfaca4d19d3c15e109fe4df183570412925f7f361f3f1b58e28849c717`
 
 ## Direct Companions
 

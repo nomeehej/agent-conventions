@@ -14,7 +14,7 @@ tags: structure, change, revised
 **Impact: HIGH (변경을 본문에 날짜 꼬리표 절로 흡수해 문서가 지금의 정답이 아니라 이력이 되는 일을 막습니다)**
 
 전달문, 새 Figma 판, spec 새 커밋처럼 밖에서 한 건으로 들어온 변경은 `change/<YYMMDD>-<주제>.md` 한 장으로 받습니다.
-대화에서 요청받은 수정은 본문을 고치고 `revised`를 올립니다.
+대화에서 들어온 수정 요청은 본문을 고치고 `revised`를 올립니다.
 화면 문서 본문에는 날짜가 붙은 절을 만들지 않습니다.
 
 | 변경 문서 절 | 담는 것 |
@@ -28,16 +28,16 @@ tags: structure, change, revised
 반영이 끝나면 화면 문서의 그 절을 지금의 정답으로 고쳐 쓰고 `revised`를 올립니다. 옛 값은 지웁니다.
 새 질문은 그 화면 문서의 `Questions` 절에 카드로 쓰고 변경 문서는 링크만 둡니다.
 변경 문서는 `Done` 뒤에도 기록으로 남깁니다.
-어느 변경이 어느 줄을 바꿨는지는 git과 변경 문서가 답합니다. 본문에 "10-01부터"를 적지 않습니다.
+어느 변경이 어느 줄을 바꿨는지는 git과 변경 문서에서 알 수 있습니다. 본문에 "10-01부터"를 적지 않습니다.
 
 참고: [Design Docs at Google: 구현 중 갱신](https://www.industrialempathy.com/posts/design-docs-at-google/),
 [Write the Docs 원칙: 최신성](https://www.writethedocs.org/guide/writing/docs-principles/#current).
 
-**Incorrect 1 (변경을 날짜 꼬리표 소제목으로 본문에 쌓아 옛 값과 새 값이 함께 남습니다):**
+**Incorrect 1 (변경을 날짜 꼬리표 소제목으로 본문에 쌓으면 옛 값과 새 값이 함께 남습니다):**
 
 <<< ../examples/structure-keep-the-body-current-and-log-changes-apart/01-incorrect.markdown
 
-**Correct 1 (변경 문서가 받고 본문은 지금의 정답으로 고쳐 씁니다):**
+**Correct 1 (변경 문서로 받고 본문은 지금의 정답으로 고쳐 씁니다):**
 
 <<< ../examples/structure-keep-the-body-current-and-log-changes-apart/02-correct-1.markdown [change/261015-figma.md]
 

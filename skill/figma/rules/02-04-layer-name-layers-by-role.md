@@ -15,7 +15,7 @@ tags: layer, naming, bem
 
 master 안 레이어는 역할을 말하는 Title Case 이름으로 짓습니다.
 이름은 코드 BEM 요소와 같은 말을 씁니다. `datePicker__value`는 `Value`, `orderTable__emptyState`는 `Empty State`입니다.
-글 내용은 바뀌므로 레이어 이름으로 두지 않습니다.
+글 내용은 레이어 이름으로 두지 않습니다. 바뀌기 때문입니다.
 
 | 레이어 | 이름 |
 | --- | --- |

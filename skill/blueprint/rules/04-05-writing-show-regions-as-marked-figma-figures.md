@@ -15,7 +15,7 @@ tags: writing, figure, figma, capture
 **Impact: HIGH (긴 그림 한 장과 멀리 떨어진 번호 목록 대신 구역마다 그림과 부분 표를 붙여 읽게 하고 그림을 손으로 고치는 비용을 없앱니다)**
 
 구역 절마다 그 구역의 Figma 그림 하나를 두고 부분 표의 `#`을 그림의 표시 번호와 맞춥니다.
-설계 문서는 구현 전 문서라 그림의 정답은 Figma입니다. 앱 화면 캡처를 구역 그림으로 쓰지 않습니다.
+그림의 정답은 Figma입니다. 설계 문서는 구현 전 문서이기 때문입니다. 앱 화면 캡처를 구역 그림으로 쓰지 않습니다.
 
 | 자리 | 쓰는 법 |
 | --- | --- |
@@ -30,7 +30,7 @@ tags: writing, figure, figma, capture
 node 경계가 보이는 영역보다 크면 숨은 레이어 때문입니다. 그림을 보고 안쪽 node로 바꿉니다.
 Figma에 없는 상태(대기, 빈 값, 실패)는 그 상태를 그린 Figma 프레임이 있을 때만 그림을 둡니다. 없으면 표로만 씁니다.
 
-**Incorrect 1 (긴 캡처 한 장 아래에 번호 목록을 몰아 두어 구역의 설명과 그림이 멀어집니다):**
+**Incorrect 1 (긴 캡처 한 장 아래에 번호 목록을 몰아 두면 구역의 설명과 그림이 멀어집니다):**
 
 <<< ../examples/writing-show-regions-as-marked-figma-figures/01-incorrect.markdown
 

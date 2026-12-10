@@ -15,10 +15,12 @@ tags: release, publish, dev-mode
 **Impact: HIGH (화면 디자이너와 개발이 번호 하나로 어디까지 받았는지 맞추고 Dev Mode 상태가 실제 반영과 맞습니다)**
 
 publish 설명 첫 줄에 `DS 1.1.0`을, 다음 줄부터 그 릴리스 칸의 줄을 적습니다.
-설명은 버전 기록과 받는 쪽 Updates 창에 그대로 남으므로 이름 붙인 버전을 따로 만들지 않습니다.
-publish는 Plugin API에 없으므로 사람이 Figma에서 직접 하고 Done with changes도 사람이 표시합니다.
+이름 붙인 버전은 따로 만들지 않습니다. 설명이 버전 기록과 받는 쪽 Updates 창에 그대로 남기 때문입니다.
+publish는 사람이 Figma에서 직접 합니다. Plugin API에 없기 때문입니다.
+Done with changes도 사람이 표시합니다.
 새로 그린 섹션은 개발에 넘길 때 사람이 Ready for dev로 표시합니다.
-표시한 섹션을 고치면 Figma가 `Changed`로 바꾸고 릴리스 담당이 Done with changes를 눌러 Ready for dev로 되돌립니다.
+표시한 섹션을 고치면 Figma가 `Changed`로 바꿉니다.
+릴리스 담당은 Done with changes를 눌러 Ready for dev로 되돌립니다.
 `Completed`는 Education, Organization, Government, Enterprise 요금제에서만 쓸 수 있어 필수로 두지 않습니다.
 
 | 누가 | 차례 |

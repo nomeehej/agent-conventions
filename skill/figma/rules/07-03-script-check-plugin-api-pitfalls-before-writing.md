@@ -22,7 +22,7 @@ tags: script, plugin-api, pitfall
 | 작업 | 함정 | 처리 |
 | --- | --- | --- |
 | variant 복제 | `clone()` 복제본에서 글자, 켜기 속성 연결이 빠질 수 있습니다 | 복제 뒤 `componentPropertyReferences`를 다시 걸고 인스턴스에서 글자가 바뀌는지 봅니다 |
-| 속성 값 순서 바꾸기 | 속성 패널 순서는 값이 생긴 순서이고 이름만 바꾸면 자리가 그대로입니다 | 한 호출에서 그 값의 variant마다 다른 임시 이름을 주고 같은 호출에서 `componentPropertyDefinitions`를 읽은 뒤 다음 호출에서 원래 이름으로 모읍니다. 한 번에 한 값씩 옮깁니다 |
+| 속성 값 순서 바꾸기 | 속성 패널 순서는 값이 생긴 순서입니다. 이름만 바꾸면 자리가 그대로입니다 | 한 호출에서 그 값의 variant마다 다른 임시 이름을 주고 같은 호출에서 `componentPropertyDefinitions`를 읽은 뒤 다음 호출에서 원래 이름으로 모읍니다. 한 번에 한 값씩 옮깁니다 |
 | 새 속성 넣기 | 속성 순서는 variant 이름 안의 순서를 따릅니다 | variant 이름의 알맞은 자리에 새 속성을 적습니다 |
 | 인스턴스 안 숨긴 레이어, 슬롯 안 인스턴스 읽기 | `children`, `findAll`에 나오지 않을 수 있습니다. 기본값이 환경마다 달라 Dev Mode는 `true`이고 Figma와 FigJam은 `false`입니다 | 스크립트 맨 앞에서 `figma.skipInvisibleInstanceChildren = false`로 둡니다 |
 | 같은 변수를 칠하기에 다시 묶기 | 색을 다시 계산하지 않아 칠하기에 넣은 기준 색이 보일 수 있습니다 | 변수의 실제 값을 담은 칠하기에 묶습니다 |

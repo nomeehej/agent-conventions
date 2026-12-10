@@ -1,7 +1,7 @@
 # Figma 컨벤션 Rule Index
 
 - Skill: `figma`
-- Routing digest: `sha256:c1a520591fee759dae65a52e58b573d622d7e4ff5584c518a60dcb63ed57e312`
+- Routing digest: `sha256:f0909c832582f30d4d0d7e0638a3d822398422e55152ad41b9103fe38f177d10`
 
 ## Direct Companions
 
@@ -24,7 +24,7 @@
 - F02-07 | layer-grow-masters-downward-for-attached-text | 오류, 도움말 글이 붙는 입력 master를 만들거나 고칠 때. 입력칸 옆에 이름, 단위 글자를 둘 때.
 - F03-01 | property-share-axis-names-values-and-order | master에 variant 속성을 만들거나 속성 이름, 값, 순서를 바꿀 때. variant 이름을 짓거나 바꿀 때. | reviewWith: storybook/file-name-stories-after-figma-property-values
 - F03-02 | property-choose-the-type-by-what-changes | master에 속성을 더하거나 속성 종류를 바꿀 때. 아이콘이나 다른 부품이 들어갈 자리를 master에 만들 때.
-- F03-03 | property-draw-missing-states-as-marked-proposals | 코드에서 master를 그리며 코드가 정하지 않은 hover, focus, disabled 모양을 만날 때. 지금 화면이 쓰지 않는 크기나 상태를 master에 그릴 때.
+- F03-03 | property-draw-missing-states-as-marked-proposals | 코드에서 master를 그리다 코드가 정하지 않은 hover, focus, disabled 모양을 만날 때. 지금 화면이 쓰지 않는 크기나 상태를 master에 그릴 때.
 - F03-04 | property-split-states-that-break-the-grid | set에 상태나 속성 값을 더할 때. variant 수가 많아 set을 나눌지 정할 때.
 - F03-05 | property-keep-placeholder-copy-in-ui-masters | \`ui\` master나 예시 frame에 글자를 넣을 때. \`widget\` master에 업무 문구를 넣을 때.
 - F04-01 | variable-bind-visual-values-to-variables-and-styles | master의 칠하기, 테두리, 간격, 모서리, 글자, 효과를 정할 때. master에 묶인 변수나 스타일을 바꾸거나 풀 때.

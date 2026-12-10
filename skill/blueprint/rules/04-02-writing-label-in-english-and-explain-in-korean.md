@@ -25,7 +25,7 @@ tags: writing, labels, vocabulary
 | 본문, 캡션 | 한국어 |
 | frontmatter `label`, 카드 제목 줄 | 한국어 |
 
-상태 말은 고정 목록에서 선택합니다. 새 말을 만들기 전에 이 표부터 봅니다.
+상태 말은 고정 목록에서 선택합니다. 새 말을 만들기 전에 아래 표부터 봅니다.
 
 | 쓰임 | 어휘 |
 | --- | --- |
@@ -34,11 +34,12 @@ tags: writing, labels, vocabulary
 | 단계 | `Ready`, `Waiting on BE`, `Blocked`, `Done`. `Done`만 뒤에 날짜 |
 | 문서 | `Design`, `Implemented`, `Paused` |
 
-날짜는 `YYYY-MM-DD`로 상태와 같은 `<code>` 안에 씁니다. 카드의 상태는 `<summary>` 끝 `<code>`입니다.
+날짜는 `YYYY-MM-DD`로 상태와 같은 `<code>` 안에 씁니다. 카드 상태는 `<summary>` 끝 `<code>`입니다.
 `check-docs.mjs`가 카드 상태가 질문이나 결과 줄 안인지, 날짜가 맞게 붙었는지 검사합니다.
-표 머리와 절 제목에는 상태 어휘를 쓰지 않습니다. 상태 칸과 헷갈리므로 `Blocked by`가 아니라 `Depends on`입니다.
+표 머리와 절 제목에는 상태 어휘를 쓰지 않습니다.
+`Blocked by`가 아니라 `Depends on`입니다. 상태 칸과 헷갈리기 때문입니다.
 
-**Incorrect 1 (카드 항목 이름과 상태를 한국어와 지어낸 말로 써서 카드마다 다르게 읽힙니다):**
+**Incorrect 1 (카드 항목 이름과 상태를 한국어와 지어낸 말로 쓰면 카드마다 다르게 읽힙니다):**
 
 <<< ../examples/writing-label-in-english-and-explain-in-korean/01-incorrect.markdown
 

@@ -14,7 +14,8 @@ tags: question, numbering, questions-page, card
 
 **Impact: CRITICAL (질문 번호를 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 자리에서 질문과 답을 보게 합니다)**
 
-질문 카드는 그 화면 문서의 `## Questions` 절에 둡니다. 번호는 프로젝트 안에서 하나이고 답하는 사람으로 가릅니다.
+질문 카드는 그 화면 문서의 `## Questions` 절에 둡니다.
+번호는 프로젝트 안에서 하나입니다. 답하는 사람으로 번호를 가릅니다.
 
 ```mermaid
 flowchart LR

@@ -17,7 +17,8 @@ tags: release, node-id, link
 
 master와 variant는 지우고 다시 만들지 않고 제자리에서 고칩니다.
 화면 파일의 인스턴스와 Storybook design 링크가 node id를 가리킵니다.
-다시 만들면 id가 바뀌어 인스턴스가 끊기고 링크가 없는 노드를 엽니다.
+다시 만들면 id가 바뀌어 인스턴스가 끊깁니다.
+그러면 링크가 없는 노드를 엽니다.
 
 | 변경 | 처리 |
 | --- | --- |
@@ -28,7 +29,7 @@ master와 variant는 지우고 다시 만들지 않고 제자리에서 고칩니
 
 복제한 variant의 속성 연결은 `script-check-plugin-api-pitfalls-before-writing`의 함정 표대로 다시 겁니다.
 새 값은 속성 패널 순서의 맨 뒤에 붙습니다.
-끝에 오지 않을 값은 같은 표의 속성 값 순서 행대로 옮깁니다.
+끝에 오지 않을 값은 함정 표의 속성 값 순서 행대로 옮깁니다.
 스크립트가 실패해 다시 돌릴 때도 지우고 만드는 길로 우회하지 않습니다.
 
 참고: [addon-designs](https://github.com/storybookjs/addon-designs).

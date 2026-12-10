@@ -39,7 +39,7 @@ flowchart LR
 사용자가 답한 것과 정답표로 닫히는 것은 처음부터 닫힌 카드로 씁니다.
 닫힌 카드의 꼴은 `question-close-cards-in-place-with-the-result`가 정합니다.
 
-**Incorrect 1 (BE 대기를 화면 단계의 막는 질문으로 세어 구현을 시작할 수 없는 문서로 보입니다):**
+**Incorrect 1 (BE 대기를 화면 단계를 막는 질문으로 세면 구현을 시작할 수 없는 문서로 보입니다):**
 
 <<< ../examples/question-filter-what-needs-another-person/01-incorrect.markdown
 

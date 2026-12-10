@@ -34,11 +34,11 @@ flowchart LR
 래퍼의 프롭 범위는 `react/typing-narrow-library-wrapper-contracts`가 정합니다.
 
 `get_code_connect_map`을 화면 프레임에 한 번 부르면 이미 매핑된 컴포넌트를 싸게 압니다.
-응답이 비어 있어도 이 차례는 같습니다.
+응답이 비어 있어도 대응물 찾는 차례는 같습니다.
 `get_design_context`를 부를지는 `read-call-design-context-only-on-small-unmatched-nodes`가 정합니다.
 새 마크업을 만들었으면 그 요소와 이유를 보고의 컴포넌트 대응표에 적습니다.
 
-### 모양이 조금 다를 때
+### 작은 모양 차이
 
 | 차이 | 처리 |
 | --- | --- |

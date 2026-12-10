@@ -30,7 +30,7 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 | `get_code_connect_map` | 노드 id마다 매핑된 코드 컴포넌트 이름과 경로 | 측정하지 않았고 매핑 목록만 오므로 작다고 봅니다 |
 | `get_design_context` | 참고 코드, 실제 텍스트, 에셋 URL | 노드 수에 비례합니다. 같은 화면 전체가 Dev Mode 추정 약 63k입니다 |
 
-측정값은 2026년 9월 Figma 공식 MCP 플러그인(`figma/mcp-server-guide`) 2.2 계열, 원격 서버에서 화면 하나로 잰 것입니다.
+측정은 2026년 9월 Figma 공식 MCP 플러그인(`figma/mcp-server-guide`) 2.2 계열, 원격 서버에서 화면 하나로 했습니다.
 인자와 응답 필드 이름도 그 서버의 도구 스키마 기준입니다.
 수치보다 비례 관계를 기준으로 삼습니다.
 

@@ -35,6 +35,6 @@ tags: file, library, publish
 
 <<< ../examples/file-keep-the-library-apart-from-screen-files/01-incorrect.markdown
 
-**Correct 1 (master는 라이브러리에만 두고 화면 파일은 publish된 판을 받습니다):**
+**Correct 1 (master는 라이브러리에만 둡니다. 화면 파일은 publish된 판을 받습니다):**
 
 <<< ../examples/file-keep-the-library-apart-from-screen-files/02-correct.markdown

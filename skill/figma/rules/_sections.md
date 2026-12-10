@@ -7,8 +7,10 @@
 **TitleKo:** 라이브러리 파일과 페이지
 **Lead:** 화면 파일과 나눈 라이브러리 파일, 페이지 기호, 코드 이름을 따른 부품 페이지, 같은 역할 부품 합치기
 **Impact:** HIGH
-**Description:** 부품 master는 라이브러리 파일 하나에 두고 화면 파일은 publish된 라이브러리를 받아 씁니다.
-페이지 이름 앞 기호 하나가 페이지 종류를 말하고 ❖ 페이지 이름은 코드 부품 폴더 이름과 같습니다.
+**Description:** 부품 master는 라이브러리 파일 하나에 둡니다.
+화면 파일은 publish된 라이브러리를 받아 씁니다.
+페이지 종류는 이름 앞 기호 하나로 표시합니다.
+❖ 페이지 이름은 코드 부품 폴더 이름과 같습니다.
 이름이 하나로 이어지면 Figma, 코드, Storybook을 이름 대조만으로 잇습니다.
 
 ## 2. Sections and Layers (layer)
@@ -17,14 +19,16 @@
 **Impact:** HIGH
 **Description:** ❖ 페이지는 깊이 하나하나가 읽기 쉬움을 정합니다.
 섹션은 개발에 넘기는 master 묶음에만 쓰고 master는 감싸는 frame 없이 섹션 바로 아래에 둡니다.
-레이어 이름은 코드 요소와 같은 역할 이름이고 variant는 이름표를 단 행렬로 놓습니다.
+레이어 이름은 코드 요소와 같은 역할 이름입니다.
+variant는 이름표를 단 행렬로 놓습니다.
 
 ## 3. Component Properties (property)
 **TitleKo:** 부품 속성
 **Lead:** 공통 축 이름과 값과 순서, 바뀌는 것에 맞춘 속성 종류, 표시한 제안 상태, 행렬을 깨는 상태, ui master의 더미 글자
 **Impact:** CRITICAL
 **Description:** 속성 이름과 값은 코드 프롭과 story 이름의 기준입니다.
-모든 master가 같은 축 이름, 값, 순서를 쓰고 바뀌는 것에 맞춰 속성 종류를 선택합니다.
+모든 master가 같은 축 이름, 값, 순서를 씁니다.
+속성 종류는 바뀌는 것에 맞춰 선택합니다.
 코드에 없는 상태도 제안으로 표시해 그리고 모양이 행렬을 깨는 상태만 따로 master로 뺍니다.
 
 ## 4. Variables and Styles (variable)
@@ -40,7 +44,8 @@
 **Impact:** MEDIUM
 **Description:** 노트는 Figma만 봐서는 모르는 기획 변경, 알릴 것, 고민에만 답니다.
 노란 노트는 작성자와 날짜를 달고 반영되면 지웁니다.
-master 설명은 용도와 코드 경로를 싣고 목차 카드는 정해진 상태 말을 씁니다.
+master 설명은 용도와 코드 경로를 싣습니다.
+목차 카드는 정해진 상태 말을 씁니다.
 
 ## 6. Versions and Release (release)
 **TitleKo:** 버전과 배포
@@ -55,7 +60,8 @@ publish 설명 첫 줄의 번호로 화면 파일과 코드가 반영한 판을 
 **Lead:** 공식 skill과 앞서는 이름 규칙, 한 담당의 차례 쓰기, Plugin API 함정, 코드와 story 측정에서 끌어낸 속성
 **Impact:** HIGH
 **Description:** `use_figma`로 라이브러리 파일에 쓸 때의 절차입니다.
-Plugin API 문법은 공식 skill을 따르고 이름과 구조는 이 skill이 앞섭니다.
+Plugin API 문법은 공식 skill을 따릅니다.
+이름과 구조는 이 skill이 앞섭니다.
 쓰기는 한 담당이 차례로 하고 알려진 함정을 먼저 확인합니다.
 코드에서 master를 그릴 때는 코드와 Storybook 측정에서 속성을 끌어냅니다.
 

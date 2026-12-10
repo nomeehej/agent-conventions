@@ -14,7 +14,8 @@ tags: question, resolve, result, decision
 
 **Impact: CRITICAL (풀린 질문의 링크가 끊기지 않고 결정과 질문이 두 절에 겹쳐 적히지 않게 합니다)**
 
-질문이 풀리면 카드를 지우지 않고 같은 자리에서 닫힌 꼴로 고쳐 씁니다. 앵커가 남아 본문의 번호 링크가 그대로 통합니다.
+질문이 풀리면 카드를 지우지 않고 같은 자리에서 닫힌 꼴로 고쳐 씁니다.
+앵커가 남기 때문에 본문의 번호 링크가 그대로 통합니다.
 
 ```mermaid
 flowchart LR
@@ -50,7 +51,7 @@ flowchart LR
 참고: [Michael Nygard: 아키텍처 결정 문서화](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions),
 [MADR: 결정 기록 템플릿](https://adr.github.io/madr/).
 
-**Incorrect 1 (풀린 카드를 지우고 결정만 따로 모아 같은 결정이 두 절에 적히고 번호 링크가 끊깁니다):**
+**Incorrect 1 (풀린 카드를 지우고 결정만 따로 모으면 같은 결정이 두 절에 적히고 번호 링크가 끊깁니다):**
 
 <<< ../examples/question-close-cards-in-place-with-the-result/01-incorrect.markdown
 

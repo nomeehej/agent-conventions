@@ -15,9 +15,11 @@ tags: script, official-skill, use-figma
 
 `use_figma`를 부르기 전에 공식 `figma-use`와 `figma-generate-library`를 읽습니다.
 `use_figma`를 부를 때마다 `skillNames`에 읽은 공식 skill 이름(`figma-use,figma-generate-library`)을 넘깁니다.
-로깅 인자이고 MCP 리소스로 읽었으면 `resource:`를 붙입니다.
-Plugin API 문법과 작업 단계는 공식 skill을 따르고 아래 항목은 이 skill이 앞섭니다.
-공식 skill도 파일에 이미 있는 규칙을 따르라고 합니다.
+`skillNames`는 로깅 인자입니다.
+MCP 리소스로 읽었으면 `resource:`를 붙입니다.
+Plugin API 문법과 작업 단계는 공식 skill을 따릅니다.
+아래 항목은 이 skill이 앞섭니다.
+공식 skill에서도 파일에 이미 있는 규칙을 따르라고 합니다.
 
 | 항목 | 공식 skill 기본 | 이 skill |
 | --- | --- | --- |

@@ -33,7 +33,7 @@ Figma가 set과 component를 그리는 색이라 문서 표시로 읽히고 제�
 
 참고: [Figma 도움말: 컴포넌트 속성](https://help.figma.com/hc/en-us/articles/5579474826519).
 
-**Incorrect 1 (variant가 만든 순서대로 한 줄에 놓이고 이름표를 글자로 그립니다):**
+**Incorrect 1 (variant를 만든 순서대로 한 줄에 놓고 이름표를 글자로 그립니다):**
 
 <<< ../examples/layer-lay-variants-out-as-a-labeled-matrix/01-incorrect.markdown
 

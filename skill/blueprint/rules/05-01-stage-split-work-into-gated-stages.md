@@ -32,8 +32,8 @@ flowchart LR
 | 연동 | BE가 주는 대로 spec 재생성, 깨진 곳 수정, 숨긴 열 보이기 |
 | 검증 | 테스트, 캡처 대조, 사용자 확인 |
 
-표의 칸은 `Stage`, `Work`, `Depends on`, `Check`, `Status`입니다.
-`Blocked by`처럼 상태 어휘가 든 머리는 상태 칸과 헷갈리므로 쓰지 않습니다.
+표 칸은 `Stage`, `Work`, `Depends on`, `Check`, `Status`입니다.
+`Blocked by`처럼 상태 어휘가 든 머리는 쓰지 않습니다. 상태 칸과 헷갈리기 때문입니다.
 
 | 칸 | 쓰는 법 |
 | --- | --- |

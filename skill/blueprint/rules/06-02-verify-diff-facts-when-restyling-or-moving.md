@@ -23,9 +23,9 @@ tags: verify, diff, facts
 
 옛 판은 git에 있습니다. 작업 전 커밋된 판을 옛 판으로 삼고 `git show HEAD:<파일>`로 대조합니다.
 옮기는 중에 손으로 새 글을 끼워 넣지 않습니다.
-옮기기와 고치기를 나눠 커밋하는 것은 커밋을 요청받았을 때만 합니다.
+커밋을 요청받았을 때만 옮기기와 고치기를 나눠 커밋합니다.
 
-**Incorrect 1 (옮기면서 글을 함께 고쳐 출처 줄 셋이 조용히 빠집니다):**
+**Incorrect 1 (옮기면서 글을 함께 고치면 출처 줄 셋이 조용히 빠집니다):**
 
 <<< ../examples/verify-diff-facts-when-restyling-or-moving/01-incorrect.markdown
 

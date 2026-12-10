@@ -2,7 +2,7 @@
 title: Write Cards with Options and One Pick
 titleKo: 카드는 선택지와 추천 하나로 씁니다
 impact: CRITICAL
-impactDescription: 답하는 사람이 카드만 읽고 선택할 수 있게 해서 질문이 설명문이 되지 않게 합니다
+impactDescription: 답하는 사람이 카드만 읽고 선택할 수 있게 하고 질문이 설명문이 되지 않게 합니다
 appliesWhen:
   - 화면 문서나 `questions.md`에 카드를 추가하거나 고칠 때
   - 사용자가 질문을 읽고 답을 정하지 못하겠다고 할 때
@@ -11,7 +11,7 @@ tags: question, card, options
 
 ## Write Cards with Options and One Pick
 
-**Impact: CRITICAL (답하는 사람이 카드만 읽고 선택할 수 있게 해서 질문이 설명문이 되지 않게 합니다)**
+**Impact: CRITICAL (답하는 사람이 카드만 읽고 선택할 수 있게 하고 질문이 설명문이 되지 않게 합니다)**
 
 열린 카드는 제목 줄, 대상 표, 선택지 표, 항목 목록 순서입니다. 경위와 작업 이야기는 적지 않습니다.
 
@@ -31,9 +31,10 @@ tags: question, card, options
 | `Ask` | 상대에게 묻는 것 한 줄. 상대가 읽으므로 완전한 문장 |
 | `Fallback` | 답 전에 쓰는 값. 있으면 그 질문은 단계를 막지 않습니다 |
 
-제목 줄은 HTML이라 백틱, 링크, `**`가 먹지 않습니다. 강조는 `<b>`, 코드 글자는 `<code>`만 씁니다.
-항목 이름은 이 목록에서만 선택합니다. 새 항목 이름을 만들지 않습니다.
-열린 카드의 상태는 답하는 사람으로 정합니다.
+제목 줄에는 백틱, 링크, `**`가 먹지 않습니다. 제목 줄이 HTML이기 때문입니다.
+강조는 `<b>`, 코드 글자는 `<code>`만 씁니다.
+항목 이름은 `Now`, `Why`, `Evidence`, `Ask`, `Fallback`에서만 선택합니다. 새 항목 이름을 만들지 않습니다.
+열린 카드 상태는 답하는 사람으로 정합니다.
 
 | 상태 | 뜻 |
 | --- | --- |
