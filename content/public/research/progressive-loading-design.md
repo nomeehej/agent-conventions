@@ -6,7 +6,7 @@ order: 20
 ---
 
 :::note[기록 시점]
-2026-07-21 설계 당시 문서를 그대로 둡니다. 생성 핸드북과 `convention-audit` skill은 이후 없앴고 지금 산출물은 `RULES_INDEX.md`와 `contracts/*.md`입니다.
+2026-07-21 설계 당시 문서를 그대로 둡니다. 생성 핸드북과 `convention-audit` skill은 이후 없앴습니다. 지금 산출물은 `RULES_INDEX.md`와 `contracts/*.md`입니다.
 결과와 한계는 [Progressive loading](progressive-loading.md), 현재 구조는 [Tooling](../tooling.md)을 봅니다.
 :::
 
@@ -14,7 +14,7 @@ order: 20
 
 ## 배경
 
-현재 structured skill은 작은 `rules/*.md`를 source of truth로 관리하지만, 실제 activation guide는 먼저 generated `AGENTS.md` 전체를 읽고 관련 rule 원문도 다시 읽도록 안내한다. 고정한 `tiktoken==0.11.0`, `o200k_base` 실측에서 React + TypeScript + CSS entrypoint와 compiled guide 1회 로드는 38,102 token이고, 선택한 rule을 다시 읽는 비용까지 중복된다.
+현재 structured skill은 작은 `rules/*.md`를 source of truth로 관리하지만, 실제 activation guide는 먼저 generated `AGENTS.md` 전체를 읽고 관련 rule 원문도 다시 읽도록 안내한다. 고정한 `tiktoken==0.11.0`, `o200k_base` 실측에서 React + TypeScript + CSS entrypoint와 compiled guide 1회 로드는 38,102 token이다. 선택한 rule을 다시 읽는 비용까지 중복된다.
 
 문제는 skill을 세 개로 나눈 구조가 아니라 loading contract다. 프로젝트 `AGENTS.md`에 모든 규칙을 합치면 activation은 단순해지지만, 모든 작업에 모든 규칙이 상시 주입되고 규칙 정본도 프로젝트별로 복제된다. 따라서 세 domain skill은 유지하되, 각 skill을 **작은 router + compact rule index + generated selected contract + deterministic full-rule expansion** 구조로 바꾼다.
 
@@ -38,7 +38,7 @@ order: 20
 - compact `RULES_INDEX.md` 생성과 검증
 - source rule에서 생성하는 `contracts/*.md`, CRITICAL full-rule gate, missing/stale/orphan 검증
 - 세 `SKILL.md`의 router화
-- `convention-audit`의 index 기반 coverage 및 selected-rule semantic audit
+- `convention-audit`의 index 기반 coverage와 selected-rule semantic audit
 - package build, validate, test, 문서, pressure test 갱신
 - consuming project가 복사할 수 있는 짧은 `AGENTS.md` activation policy
 
@@ -53,7 +53,7 @@ order: 20
 
 ## 산출물 구조
 
-세 progressive skill은 아래 구조를 가진다.
+세 progressive skill은 아래 구조다.
 
 ```text
 skill/react/
@@ -96,17 +96,17 @@ rule body의 heading/Impact 뒤 규범과 예외는 첫 anchored `Incorrect` mar
 
 optional routing scalar는 쉼표로 구분한 stable rule id를 사용하고 다른 skill rule은 `<skill>/<rule-id>`로 적는다.
 
-- `reviewWith`: 관련 target의 `appliesWhen`을 다시 판정하는 conditional hint다. 자동 Selected가 아니며 근거 있는 N/A가 가능하다.
+- `reviewWith`: 관련 target의 `appliesWhen`을 다시 판정하는 conditional hint다. 자동 Selected가 아니다. 근거 있는 N/A가 가능하다.
 - `requiresSelected`: source rule이 final Selected이면 target도 반드시 Selected인 edge다. target companion을 활성화하고 N/A를 금지한다.
 - `requiredOnCompletion: true`: 활성 skill 전체의 완료 receipt에서 항상 Selected인 finish gate다. compact index에는 `completionGate` marker로 렌더한다.
 
-Unknown contract는 applicability 해소에만 사용하며 Unknown을 Selected/N/A로 먼저 확정한다. N/A source의 `requiresSelected`는 전이하지 않는다. final Selected contract의 mandatory target과 필수 변경만 scope evidence에 합치고, 예시, 선택적 대안, 미해소 Unknown은 제외한다. 새 surface, companion, Selected가 생기면 contract 로드와 모든 activated index/`reviewWith` 판정을 activation, partition, scope evidence가 더 이상 바뀌지 않는 고정점까지 반복한다. 같은 target을 `requiresSelected`와 `reviewWith`에 중복 선언하지 않는다.
+Unknown contract는 applicability 해소에만 사용한다. Unknown을 Selected/N/A로 먼저 확정한다. N/A source의 `requiresSelected`는 전이하지 않는다. final Selected contract의 mandatory target과 필수 변경만 scope evidence에 합치고, 예시, 선택적 대안, 미해소 Unknown은 제외한다. 새 surface, companion, Selected가 생기면 contract 로드와 모든 activated index/`reviewWith` 판정을 activation, partition, scope evidence가 더 이상 바뀌지 않는 고정점까지 반복한다. 같은 target을 `requiresSelected`와 `reviewWith`에 중복 선언하지 않는다.
 
 이 routing schema는 progressive React, TypeScript, CSS에 적용한다. 다른 structured skill은 migration 전까지 기존 schema로 계속 build할 수 있어야 한다.
 
 ### `RULES_INDEX.md`
 
-build가 `_sections.md` 순서와 rule 정렬 순서를 이용해 생성한다. token 측정에서 title/impact/tag 중복이 index 비용을 키운 것이 확인됐으므로 각 rule entry에는 selection에 필요한 다음 정보만 둔다.
+build가 `_sections.md` 순서와 rule 정렬 순서를 이용해 생성한다. token 측정에서 title/impact/tag 중복이 index 비용을 키웠다. 그래서 각 rule entry에는 selection에 필요한 다음 정보만 둔다.
 
 - stable rule id: 확장자를 뺀 filename
 - `appliesWhen`
@@ -114,7 +114,7 @@ build가 `_sections.md` 순서와 rule 정렬 순서를 이용해 생성한다. 
 - optional `reviewWith`
 - stable rule id와 같은 이름의 generated `contracts/<stable-id>.md` 결정 규칙
 
-문서 header에는 skill identity와 canonical routing/source SHA-256 digest만 생성한다. local rule 수와 section heading은 전체 entry scan에서 얻는 정보라 중복 렌더하지 않는다. 각 entry에는 현재 index 안에서만 쓰는 compact ordinal을 붙인다. `requiresSelected` 목록은 초기 token 비용을 늘리지 않도록 index에서 제외하고 selected/unknown contract에서만 읽는다. digest에는 `requiresSelected`, `requiredOnCompletion`, `reviewWith`, full source body hash, rule-index renderer version, contract renderer version이 모두 들어가므로 규범, 예시, renderer가 바뀌면 기존 receipt도 stale이다.
+문서 header에는 skill identity와 canonical routing/source SHA-256 digest만 생성한다. local rule 수와 section heading은 중복 렌더하지 않는다. 전체 entry scan에서 얻는 정보이기 때문이다. 각 entry에는 현재 index 안에서만 쓰는 compact ordinal을 붙인다. `requiresSelected` 목록은 초기 token 비용을 늘리지 않도록 index에서 제외하고 selected/unknown contract에서만 읽는다. 규범, 예시, renderer가 바뀌면 기존 receipt도 stale이다. digest에는 `requiresSelected`, `requiredOnCompletion`, `reviewWith`, full source body hash, rule-index renderer version, contract renderer version이 모두 들어가기 때문이다.
 
 예시:
 
@@ -122,11 +122,11 @@ build가 `_sections.md` 순서와 rule 정렬 순서를 이용해 생성한다. 
 - R15 | composition-named-handlers-over-inline | TSX event prop에 분기, 비동기 작업, 상태 변경 또는 두 단계 이상의 동작이 들어간다. | reviewWith: events-keep-handler-flow-inline, events-run-user-actions-in-handlers-not-effects
 ```
 
-stable identity는 filename 기반 rule id이고 ordinal은 exact set을 짧게 기록하기 위한 index-local 표현이다. rule 순서나 source body가 달라지면 digest도 달라지므로 서로 다른 index version의 ordinal을 섞을 수 없다. index에는 title/impact/tag, rule 설명, Incorrect/Correct 예시, full body를 넣지 않는다.
+stable identity는 filename 기반 rule id다. ordinal은 exact set을 짧게 기록하기 위한 index-local 표현이다. 서로 다른 index version의 ordinal을 섞을 수 없다. rule 순서나 source body가 달라지면 digest도 달라지기 때문이다. index에는 title/impact/tag, rule 설명, Incorrect/Correct 예시, full body를 넣지 않는다.
 
 ### `contracts/*.md`
 
-build가 source `rules/*.md`에서 자동 생성하고 직접 편집을 금지한다. contract는 `requiresSelected`와 completion metadata를 포함한다. non-CRITICAL contract는 heading, Impact, 첫 Incorrect 전 normative prose를 보존하고 예시는 full rule 링크로 미룬다. CRITICAL contract는 routing metadata와 짧은 redirect만 생성해 full rule을 반드시 읽게 한다. non-CRITICAL도 exact syntax, 예외 판단, unresolved Unknown, audit PASS evidence 부족이면 full rule로 확장하고 receipt에 `Expanded: ordinal + ID: reason`을 기록한다.
+build가 source `rules/*.md`에서 자동 생성한다. 직접 편집은 금지한다. contract는 `requiresSelected`와 completion metadata를 포함한다. non-CRITICAL contract는 heading, Impact, 첫 Incorrect 전 normative prose를 보존하고 예시는 full rule 링크로 미룬다. CRITICAL contract는 routing metadata와 짧은 redirect만 생성해 full rule을 반드시 읽게 한다. non-CRITICAL도 exact syntax, 예외 판단, unresolved Unknown, audit PASS evidence 부족이면 full rule로 확장하고 receipt에 `Expanded: ordinal + ID: reason`을 기록한다.
 
 ### `AGENTS.md`
 
@@ -160,13 +160,13 @@ progressive full handbook은 각 local rule heading 바로 아래에 source fron
 
 ### 2. Index scan and rule selection
 
-활성화된 각 skill의 `RULES_INDEX.md`를 처음부터 끝까지 읽는다. 요청 및 변경 증거가 `appliesWhen`과 일치하면 해당 rule을 `Selected`, 명확히 아니면 근거 있는 `N/A`, 애매하면 `Unknown`으로 분류한다.
+활성화된 각 skill의 `RULES_INDEX.md`를 처음부터 끝까지 읽는다. 요청과 변경 증거가 `appliesWhen`과 일치하면 해당 rule을 `Selected`, 명확히 아니면 근거 있는 `N/A`, 애매하면 `Unknown`으로 분류한다.
 
 - CRITICAL/HIGH라고 해서 무조건 선택하지 않는다. 적용 가능성이 애매하면 `Unknown`에 두고 contract와 필요한 full rule 증거로 완료 전 해소한다.
 - title/tag만으로 배제하지 않는다.
-- 기존 tag vocabulary는 단수/복수와 유사어가 섞여 있으므로 자동 keyword matcher의 selection 근거로 사용하지 않는다. tag는 탐색 보조 정보이고 `appliesWhen` 전체 scan과 실제 scope evidence가 판정 기준이다.
+- 기존 tag vocabulary는 자동 keyword matcher의 selection 근거로 사용하지 않는다. 단수/복수와 유사어가 섞여 있기 때문이다. tag는 탐색 보조 정보다. `appliesWhen` 전체 scan과 실제 scope evidence가 판정 기준이다.
 - companion skill은 파일과 concern 기준으로 동일하게 선택한다.
-- 활성 index의 `completionGate` entry는 항상 `Selected`이며 N/A 불가다.
+- 활성 index의 `completionGate` entry는 항상 `Selected`다. N/A는 불가다.
 - 아직 diff가 없다면 계획된 변경 surface를 기준으로 1차 선택하고, 구현 후 다시 확인한다.
 - 하나의 concern이 여러 React section과 TypeScript/CSS companion rule을 동시에 활성화할 수 있다. 첫 match에서 멈추지 않고 모든 activated index entry를 끝까지 판정한다.
 - selected rule의 `reviewWith` target은 `Selected`, 근거 있는 `N/A`, `Unknown` 중 하나로 조건부 재평가한다. Selected/Unknown contract를 읽은 뒤 Unknown을 먼저 해소한다. final Selected contract의 `requiresSelected` target만 companion까지 즉시 Selected로 두고 N/A를 금지한다. final Selected의 필수 변경만 scope evidence에 합친 뒤 새 Selected contract 로드와 activated index/`reviewWith` 판정을 고정점까지 반복한다.
@@ -196,9 +196,9 @@ Unknown: none
 Expanded: none
 ```
 
-N/A rule은 ordinal range로 exact set을 남기고, section 또는 동일 조건의 rule group별 배제 근거를 덧붙인다. index의 모든 ordinal은 `selected`, `not applicable`, `unknown` 중 정확히 하나에 있어야 하며 중복과 누락이 없어야 한다. digest가 현재 generated index와 다르면 receipt를 재사용하지 않고 selection을 다시 수행한다.
+N/A rule은 ordinal range로 exact set을 남기고, section 또는 동일 조건의 rule group별 배제 근거를 덧붙인다. index의 모든 ordinal은 `selected`, `not applicable`, `unknown` 중 정확히 하나에 있어야 한다. 중복과 누락이 없어야 한다. digest가 현재 generated index와 다르면 receipt를 재사용하지 않고 selection을 다시 수행한다.
 
-receipt는 작업 중 audit packet으로 전달되는 ephemeral artifact이며 consuming product repository에 새 파일을 만들 필요는 없다. behavioral evaluation에서만 재현을 위해 JSON snapshot으로 보존한다.
+receipt는 작업 중 audit packet으로 전달되는 ephemeral artifact다. consuming product repository에 새 파일을 만들 필요는 없다. behavioral evaluation에서만 재현을 위해 JSON snapshot으로 보존한다.
 
 ### 4. Read selected contracts and deterministic full rules
 
@@ -212,9 +212,9 @@ receipt의 selected/unknown stable ID와 같은 이름인 `contracts/<stable-id>
 
 - React는 TSX/TypeScript 언어 계약 때문에 TypeScript를 기본 companion으로 활성화한다.
 - CSS는 stylesheet, selector, class contract 또는 visual styling surface가 실제로 변경될 때 활성화한다.
-- CSS rule이 TS/TSX class contract, wrapper Props 또는 style import를 함께 다룰 때만 TypeScript를 conditional companion으로 활성화하며 pure CSS에서는 활성화하지 않는다.
+- CSS rule이 TS/TSX class contract, wrapper Props 또는 style import를 함께 다룰 때만 TypeScript를 conditional companion으로 활성화한다. pure CSS에서는 활성화하지 않는다.
 - pure TypeScript 작업은 React/CSS를 자동 활성화하지 않는다.
-- 기존 `metadata.json.extends`는 required와 conditional을 구분하지 못하므로 progressive skill의 activation 정본으로 사용하지 않는다. 대신 `metadata.json.companions`가 skill, mode, 적용 조건을 명시한다.
+- 기존 `metadata.json.extends`는 progressive skill의 activation 정본으로 사용하지 않는다. required와 conditional을 구분하지 못하기 때문이다. 대신 `metadata.json.companions`가 skill, mode, 적용 조건을 명시한다.
 - 향후 Astro, NestJS 등도 같은 index contract로 migration할 수 있지만 이번 변경의 필수 범위는 아니다.
 
 예시:
@@ -228,7 +228,7 @@ receipt의 selected/unknown stable ID와 같은 이름인 `contracts/<stable-id>
 }
 ```
 
-React는 required TypeScript와 conditional CSS를 선언한다. `convention-audit`은 React, TypeScript, CSS를 모두 conditional로 선언하고 실제 changed surface로 활성화한다. 기존 non-progressive skill의 `extends`는 호환성을 위해 유지한다. build와 validate는 한 skill 안에서 `extends`와 `companions`를 동시에 선언하지 못하게 하며, local index에 companion rule을 flatten하지 않고 companion index link와 activation mode만 생성한다.
+React는 required TypeScript와 conditional CSS를 선언한다. `convention-audit`은 React, TypeScript, CSS를 모두 conditional로 선언하고 실제 changed surface로 활성화한다. 기존 non-progressive skill의 `extends`는 호환성을 위해 유지한다. build와 validate는 한 skill 안에서 `extends`와 `companions`를 동시에 선언하지 못하게 한다. local index에는 companion rule을 flatten하지 않고 companion index link와 activation mode만 생성한다.
 
 ## Convention Audit Contract
 
@@ -237,7 +237,7 @@ React는 required TypeScript와 conditional CSS를 선언한다. `convention-aud
 1. changed files, diff, owner boundaries, runtime/visual evidence로 audit packet을 만든다.
 2. 실제 변경 surface에 해당하는 companion skill을 활성화한다.
 3. 각 activated `RULES_INDEX.md` 전체를 applicability 수준으로 scan한다.
-4. selected 및 ambiguous stable ID와 같은 이름의 contract를 읽고 CRITICAL/근거가 필요한 full rule만 확장한다.
+4. selected, ambiguous stable ID와 같은 이름의 contract를 읽고 CRITICAL/근거가 필요한 full rule만 확장한다.
 5. selected rule별 evidence와 verdict를 기록한다.
 6. coverage count와 excluded-group reason을 검증한다.
 7. `FAIL > 0` 또는 `UNKNOWN > 0`이면 구현 수정 또는 evidence 보강 후 다시 audit한다.
@@ -261,7 +261,7 @@ lint, typecheck, build, browser 확인은 중요한 verification evidence지만 
 ## Project `AGENTS.md` Policy
 
 consuming project는 규칙 본문을 복사하지 않고 아래와 같은 짧은 activation policy만 둔다.
-복사 가능한 정본은 루트 `AGENTS.frontend-conventions.md`이며, 아래는 핵심 축약본이다.
+복사 가능한 정본은 루트 `AGENTS.frontend-conventions.md`다. 아래는 핵심 축약본이다.
 
 ```md
 ## Frontend conventions
@@ -308,11 +308,11 @@ progressive 여부는 코드에 skill 이름을 흩뿌리지 않고 `metadata.js
 }
 ```
 
-이 설정이 없는 기존 structured skill은 `appliesWhen` 없이도 validate/build가 계속 통과한다. 설정된 skill은 `RULES_INDEX.md`가 필수 generated output이며 모든 local rule에 `appliesWhen`이 필요하다.
+이 설정이 없는 기존 structured skill은 `appliesWhen` 없이도 validate/build가 계속 통과한다. 설정된 skill은 `RULES_INDEX.md`가 필수 generated output이다. 설정된 skill은 모든 local rule에 `appliesWhen`이 필요하다.
 
 `isBuildableSkill`은 source인 `metadata.json`과 `_sections.md`만으로 판정한다. 아직 생성되지 않은 `RULES_INDEX.md`를 buildability 조건에 넣지 않는다. build는 index가 없는 clean fixture에서도 성공해야 한다. 기존 source `validate → build` 흐름을 깨뜨리지 않도록 stale 검출은 별도 generated-output check에서 source로 계산한 기대 문자열과 tracked output을 비교한다.
 
-현재 frontmatter reader는 YAML parser가 아니라 한 줄 `key: scalar` parser다. 이번 schema에서도 배열이나 block scalar를 허용하지 않는다. 모든 non-empty frontmatter line은 알려진 key의 단일 scalar여야 하고, duplicate key, colon 없는 continuation, unknown key를 즉시 거부한다. 따라서 줄바꿈된 `appliesWhen`이 조용히 잘리는 false green을 막는다.
+현재 frontmatter reader는 YAML parser가 아니라 한 줄 `key: scalar` parser다. 이번 schema에서도 배열이나 block scalar를 허용하지 않는다. 모든 non-empty frontmatter line은 알려진 key의 단일 scalar여야 한다. duplicate key, colon 없는 continuation, unknown key는 즉시 거부한다. 따라서 줄바꿈된 `appliesWhen`이 조용히 잘리는 false green을 막는다.
 
 ## RED-GREEN 검증 전략
 
@@ -338,7 +338,7 @@ progressive 여부는 코드에 skill 이름을 흩뿌리지 않고 `metadata.js
 - completion gate와 mandatory target의 N/A/누락, Unknown→N/A source target의 과잉 선택을 manifest/audit validator가 거부한다.
 - contract와 full handbook이 mandatory/completion metadata를 렌더하고 compact index는 `completionGate`만 표시한다.
 - index가 없는 clean fixture에서 첫 build가 성공하고, source 변경 후 rebuild하지 않은 stale index를 generated-output check가 거부한다.
-- section 및 rule 순서가 deterministic하다.
+- section과 rule 순서가 deterministic하다.
 - React/TypeScript/CSS `SKILL.md`가 scope, full index scan, selected contract/required full expansion, receipt, drift, audit를 요구한다.
 - router가 일반 작업에서 full `AGENTS.md`를 기본 로드하지 않는다.
 - convention audit가 index coverage, selected contract/full expansion, FAIL/UNKNOWN gate를 요구한다.
@@ -359,7 +359,7 @@ progressive 여부는 코드에 skill 이름을 흩뿌리지 않고 `metadata.js
 
 각 scenario에는 exact expected selected/not-applicable rule id partition과 forbidden full-handbook load를 기록한다. candidate가 impact와 관계없이 expected applicable rule을 하나라도 선택하지 못하면 실패다.
 
-기존 pressure 문서만으로는 positive routing coverage가 React 28/42, TypeScript 18/22, CSS 16/21 rule에 그친다. runtime에 로드되지 않는 `routing-evals.json` manifest를 각 progressive skill에 추가해 세 skill의 모든 rule id가 최소 한 번은 `expectedSelected`에 등장하도록 한다. fixture는 `id`, changed `files`, `expectedSkills`, exact `expectedSelected`, exact `expectedNotApplicable`, `scopeDrift`를 명시하고 두 exact set이 해당 fixture의 activated index를 완전히 partition해야 한다. 자동화 테스트는 manifest의 unknown/duplicate id, 존재하지 않는 stable-ID-matched contract, companion closure와 rule coverage 100%를 검사한다. all-rules selection은 exact-set precision과 token gate에서 실패한다.
+기존 pressure 문서만으로는 positive routing coverage가 React 28/42, TypeScript 18/22, CSS 16/21 rule에 그친다. runtime에 로드되지 않는 `routing-evals.json` manifest를 각 progressive skill에 추가해 세 skill의 모든 rule id가 최소 한 번은 `expectedSelected`에 등장하도록 한다. fixture는 `id`, changed `files`, `expectedSkills`, exact `expectedSelected`, exact `expectedNotApplicable`, `scopeDrift`를 명시한다. 두 exact set이 해당 fixture의 activated index를 완전히 partition해야 한다. 자동화 테스트는 manifest의 unknown/duplicate id, 존재하지 않는 stable-ID-matched contract, companion closure와 rule coverage 100%를 검사한다. all-rules selection은 exact-set precision과 token gate에서 실패한다.
 
 behavioral pressure 평가는 네 arm으로 비교한다.
 
@@ -370,13 +370,13 @@ behavioral pressure 평가는 네 arm으로 비교한다.
 
 candidate는 oracle보다 추가 convention `FAIL`/`UNKNOWN`을 만들면 실패다. mutation arm은 coverage mismatch 또는 `UNKNOWN`으로 반드시 완료를 차단해야 한다. 각 mixed scenario는 최소 두 번, CRITICAL scenario는 가능하면 세 번 실행한다. oracle fixture는 `appliesWhen` 작성자와 다른 reviewer가 full rule body를 기준으로 승인해 self-validating evaluation을 피한다.
 
-package test는 schema, build determinism, manifest integrity만 자동 검증할 수 있다. 실제 agent가 index를 읽고 scope drift 뒤 재선택하는 행동은 별도 behavioral run이 필요하다. protocol v3 coordinator는 child dispatch 전에 exact UTF-8 prompt를 렌더하고 raw text, SHA-256, byte length, renderer version, repository HEAD, arm/scenario/trial, generated index digest를 저장한다. child에게 prompt를 되받아 적게 하지 않고 coordinator가 run envelope에 provenance를 주입한다. progressive/full-handbook run은 completion gate, conditional `reviewWith` outcome, final-Selected `requiresSelected` addition을 포함한 routing trace를 기록하며, delta가 없는 연속 두 pass와 final receipt가 정확히 같아야 완료할 수 있다. 각 run은 model/runtime/version, reasoning level, scorer/rubric version, declared loaded files, semantic verdict와 token evidence도 `content/public/evaluations/` snapshot으로 남긴다. runtime이 file-read telemetry를 제공하지 않으면 `declared loaded files`임을 명시하며 관측하지 못한 사실을 자동 PASS로 표현하지 않는다.
+package test는 schema, build determinism, manifest integrity만 자동 검증할 수 있다. 실제 agent가 index를 읽고 scope drift 뒤 재선택하는 행동은 별도 behavioral run이 필요하다. protocol v3 coordinator는 child dispatch 전에 exact UTF-8 prompt를 렌더하고 raw text, SHA-256, byte length, renderer version, repository HEAD, arm/scenario/trial, generated index digest를 저장한다. child에게 prompt를 되받아 적게 하지 않고 coordinator가 run envelope에 provenance를 주입한다. progressive/full-handbook run은 completion gate, conditional `reviewWith` outcome, final-Selected `requiresSelected` addition을 포함한 routing trace를 기록한다. delta가 없는 연속 두 pass와 final receipt가 정확히 같아야 완료할 수 있다. 각 run은 model/runtime/version, reasoning level, scorer/rubric version, declared loaded files, semantic verdict와 token evidence도 `content/public/evaluations/` snapshot으로 남긴다. runtime이 file-read telemetry를 제공하지 않으면 `declared loaded files`임을 명시한다. 이때 관측하지 못한 사실을 자동 PASS로 표현하지 않는다.
 
 ## Token 및 품질 합격선
 
 최초 HEAD pilot 기준선은 React + TypeScript + CSS entrypoint와 full compiled guide를 한 번 로드한 38,102 `o200k_base` token이었다. mandatory routing과 completion gate를 반영한 현재 fixed context의 one-load 기준선은 46,732 token이다. 선택 rule의 중복 로딩과 독립 audit/reviewer 재로딩은 이 수치에 포함하지 않는다.
 
-최초 index + selected full-rule 구현을 실제 8개 context에 대입한 pilot은 implementation median 13,380, max 19,723, one-load 절감 64.8837%, cumulative 절감 48.698%로 네 token gate를 모두 실패했다. 따라서 routing 조건을 약화하지 않고 index의 중복 title/impact/tag를 제거하고 generated contract + CRITICAL full-rule expansion을 추가했다. mandatory closure까지 포함한 현재 fixed context 재측정은 implementation median 9,377, max 11,832, one-load 절감 median 79.9345%, cumulative 절감 median 65.4441%로 네 gate를 통과했다. 이 측정은 `tiktoken==0.11.0`, `o200k_base`, contexts SHA-256 `1a052d41f0f96d05b31b95923570fd7f9a56daacfa8e4ba25dcde5aa3aaaeed3`에 묶이며, 최종 evidence에는 committed HEAD와 measured-file hash manifest도 함께 기록한다.
+최초 index + selected full-rule 구현을 실제 8개 context에 대입한 pilot은 implementation median 13,380, max 19,723, one-load 절감 64.8837%, cumulative 절감 48.698%로 네 token gate를 모두 실패했다. 따라서 routing 조건을 약화하지 않고 index의 중복 title/impact/tag를 제거하고 generated contract + CRITICAL full-rule expansion을 추가했다. mandatory closure까지 포함한 현재 fixed context 재측정은 implementation median 9,377, max 11,832, one-load 절감 median 79.9345%, cumulative 절감 median 65.4441%로 네 gate를 통과했다. 이 측정은 `tiktoken==0.11.0`, `o200k_base`, contexts SHA-256 `1a052d41f0f96d05b31b95923570fd7f9a56daacfa8e4ba25dcde5aa3aaaeed3`에 묶인다. 최종 evidence에는 committed HEAD와 measured-file hash manifest도 함께 기록한다.
 
 후보 구조의 목표는 다음과 같다.
 
@@ -402,9 +402,9 @@ package test는 schema, build determinism, manifest integrity만 자동 검증�
 5. `convention-audit` router와 pressure tests를 바꾼다.
 6. README, package README, 각 skill README와 template을 갱신한다.
 7. 전체 build/validate/test/typecheck를 실행한다.
-8. baseline/candidate pressure 및 token 측정을 수행한다.
+8. baseline/candidate pressure와 token 측정을 수행한다.
 
-구현은 schema/index/receipt 기반을 먼저 완성하고, TypeScript pilot으로 eval harness를 검증한 뒤 React/CSS와 companion closure, 마지막으로 independent convention audit를 연결한다. 각 phase는 같은 branch 안에서 다음 phase의 전제 조건으로 이어지며, pilot 결과만으로 전체 작업을 완료 처리하지 않는다.
+구현은 schema/index/receipt 기반을 먼저 완성하고, TypeScript pilot으로 eval harness를 검증한 뒤 React/CSS와 companion closure, 마지막으로 independent convention audit를 연결한다. 각 phase는 같은 branch 안에서 다음 phase의 전제 조건으로 이어진다. pilot 결과만으로 전체 작업을 완료 처리하지 않는다.
 
 기존 사용자가 `AGENTS.md`를 직접 링크한 경우 full handbook은 계속 동작한다. 다만 새 README는 일반 작업의 권장 경로를 `SKILL.md` → `RULES_INDEX.md` → selected `contracts/*.md` → CRITICAL/근거 기반 `rules/*.md`로 명확히 바꾼다.
 
@@ -416,7 +416,7 @@ package test는 schema, build determinism, manifest integrity만 자동 검증�
 
 ### index 자체가 또 다른 거대한 문서가 됨
 
-entry schema와 160자 제한을 enforce하고 예시/설명을 넣지 않는다. token 및 byte budget을 회귀 검증한다.
+entry schema와 160자 제한을 enforce하고 예시/설명을 넣지 않는다. token과 byte budget을 회귀 검증한다.
 
 ### 초기 scope만 보고 후속 변경 규칙을 놓침
 
@@ -428,7 +428,7 @@ index digest가 붙은 exact ordinal partition, section/group 단위 exclusion r
 
 ### audit가 다시 모든 원문을 읽음
 
-audit의 completeness는 index 전체 scan, digest가 붙은 exact partition, 독립 selection 비교로 확보하고, semantic guidance review는 selected/ambiguous contract와 required full rule에만 제한한다.
+audit의 completeness는 index 전체 scan, digest가 붙은 exact partition, 독립 selection 비교로 확보한다. semantic guidance review는 selected/ambiguous contract와 required full rule에만 제한한다.
 
 ### metadata migration이 다른 skill을 깨뜨림
 
@@ -447,4 +447,4 @@ audit의 completeness는 index 전체 scan, digest가 붙은 exact partition, �
 - 프로젝트 `AGENTS.md`에는 복제 규칙이 아니라 짧은 activation policy만 필요하다.
 - 전체 package test, validate, typecheck, build, diff check가 통과한다.
 - 구조 test와 별개로 model/runtime/prompt/scorer가 기록된 behavioral evaluation snapshot이 있다.
-- implementation 및 end-to-end token 합격선과 모든 impact의 pressure scenario recall/precision/verdict 합격선을 모두 만족한다.
+- implementation과 end-to-end token 합격선, 모든 impact의 pressure scenario recall/precision/verdict 합격선을 모두 만족한다.

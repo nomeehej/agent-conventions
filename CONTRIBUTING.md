@@ -4,23 +4,25 @@
 컨벤션을 쓰기만 한다면 [적용 방법](./content/public/usage.md).
 
 가장 흔한 사고는 생성물을 직접 고치는 것이다.
-규칙의 정본은 `rules/*.md`이고 `RULES_INDEX.md`, `contracts/*.md`는 build가 매번 다시 만든다.
-라우터, 메타데이터, 라우팅 오라클도 직접 수정하는 입력이며 역할은 1절에 정리했다.
+규칙 정본은 `rules/*.md`다.
+`RULES_INDEX.md`, `contracts/*.md`는 build가 매번 다시 만든다.
+라우터, 메타데이터, 라우팅 오라클도 직접 수정하는 입력이다.
+역할은 1절에 정리했다.
 
 ---
 
 ## 목차
 
-1. [스킬 구조](#1-스킬-구조) — 파일별 역할과 정본 여부
-2. [규칙 추가 절차](#2-규칙-추가-절차) — 여섯 단계
-3. [Rule frontmatter](#3-rule-frontmatter) — 키 레퍼런스
+1. [스킬 구조](#1-스킬-구조): 파일별 역할과 정본 여부
+2. [규칙 추가 절차](#2-규칙-추가-절차): 여섯 단계
+3. [Rule frontmatter](#3-rule-frontmatter): 키 레퍼런스
     - 3.1 [appliesWhen 작성 기준](#31-applieswhen-작성-기준)
     - 3.2 [requiresSelected와 reviewWith](#32-requiresselected와-reviewwith)
     - 3.3 [낱말 선택](#33-낱말-선택)
     - 3.4 [짧게 읽히는 규칙](#34-짧게-읽히는-규칙)
     - 3.5 [문장 기준](#35-문장-기준)
-4. [배치 기준](#4-배치-기준) — 어느 skill에 둘 것인가
-5. [명령](#5-명령) — 재생성과 검증
+4. [배치 기준](#4-배치-기준): 어느 skill에 둘 것인가
+5. [명령](#5-명령): 재생성과 검증
 6. [함께 갱신할 문서](#6-함께-갱신할-문서)
 
 ---
@@ -42,11 +44,12 @@ skill/react/
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱.
+`SKILL.md`, `routing-evals.json` 일곱 가지다.
 
-생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘.
+생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘이다.
 사람이 읽는 전체 보기는 `content/` 사이트다.
-직접 고치면 다음 build에서 사라지고 `check:generated`가 실패한다.
+직접 고치면 `check:generated`가 실패한다.
+고친 내용은 다음 build에서 사라진다.
 
 `react`, `typescript`, `css`, `testing`, `figma`, `storybook`, `blueprint` 일곱 가지를 지원한다.
 
@@ -55,11 +58,13 @@ skill/react/
 ## 2. 규칙 추가 절차
 
 1. `rules/_sections.md`에서 섹션을 정한다.
-   제목 괄호 안이 파일명 prefix.
+   제목 괄호 안이 파일명 prefix다.
 2. `rules/_template.md`를 `rules/<NN>-<MM>-<prefix>-<설명>.md`로 복사한다.
    `NN`은 섹션 번호, `MM`은 섹션 안 규칙 번호로 둘 다 0을 채운 두 자리다.
-   규칙 ID는 번호를 뺀 `<prefix>-<설명>`이라 중간 삽입으로 번호가 밀려도 참조는 깨지지 않는다.
-   react처럼 번호를 쓰는 skill은 섹션 안에서 1부터 연속해야 하고 `validate`가 검사한다.
+   규칙 ID 참조는 중간 삽입으로 번호가 밀려도 깨지지 않는다.
+   규칙 ID가 번호를 뺀 `<prefix>-<설명>`이기 때문이다.
+   react처럼 번호를 쓰는 skill은 섹션 안에서 1부터 연속해야 한다.
+   `validate`가 검사한다.
 3. frontmatter를 채운다.
    `appliesWhen`은 관찰 가능한 변경으로 쓴다.
 4. 본문을 쓴다.
@@ -69,20 +74,24 @@ skill/react/
 
 주의할 것.
 
-- `## 1. Ownership and Boundaries (ownership)` 섹션이면 파일명은 `ownership-*.md`.
+- `## 1. Ownership and Boundaries (ownership)` 섹션이면 파일명은 `ownership-*.md`다.
 - 첫 예시 라벨 뒤에는 `Incorrect` / `Correct` 라벨, `<<<` 줄, 빈 줄만 온다.
-  생성되는 `contracts/*.md`가 첫 예시 앞부분을 규범으로 뽑고 `MEDIUM`은 그 뒤 첫 짝(또는 첫 Correct)만 덧붙이기 때문이다.
-- `Correct`는 하나 이상 있어야 하고 `Incorrect`는 선택이다.
+  `contracts/*.md` 생성기가 첫 예시 앞부분을 규범으로 뽑고 `MEDIUM`은 그 뒤 첫 짝(또는 첫 Correct)만 덧붙이기 때문이다.
+- `Correct`는 하나 이상 있어야 한다.
+  `Incorrect`는 선택이다.
   도구 설정처럼 "이렇게 쓴다"만 있고 대비가 뜻이 없는 규칙은 `Correct`만 둔다.
 - 예제 코드는 `examples/<규칙 ID>/` 아래 실제 파일이다.
   라벨 다음 줄에 `<<< ../examples/<규칙 ID>/01-incorrect.tsx`로 불러온다.
-  파일 이름은 `NN-incorrect.tsx`, `NN-correct.css` 처럼 예제 순번과 종류이고, 한 라벨에 블록이 둘 이상이면 `NN-correct-1.tsx`, `NN-correct-2.css` 다.
+  파일 이름은 `NN-incorrect.tsx`, `NN-correct.css`처럼 예제 순번과 종류다.
+  한 라벨에 블록이 둘 이상이면 `NN-correct-1.tsx`, `NN-correct-2.css`다.
   `validate`, `build`, 사이트가 전부 같은 `<<<` 문법을 읽는다.
-  에이전트 산출물에는 코드 펜스로 들어가고 사이트는 for-humanity가 파일을 불러온다.
+  에이전트 산출물에는 코드 펜스로 들어간다.
+  사이트에서는 for-humanity가 파일을 불러온다.
 - 핵심 줄은 파일 안에서 Shiki 줄 표기로 가리킨다.
   표시할 줄 바로 앞에 `// [!code error]`(Incorrect), `// [!code ++]`(Correct) 주석 줄을 둔다.
   CSS는 `/* [!code error] */`, 텍스트는 `# [!code error]`.
-  사이트에서는 그 줄이 진하게 칠해지고 주석은 사라지며 에이전트 산출물에서는 지워진다.
+  사이트에서는 그 줄이 진하게 칠해진다.
+  주석은 사이트에서 사라지고 에이전트 산출물에서는 지워진다.
   짝을 처음 만들 때는 서로 다른 줄에 표기를 두고 뜻이 없는 줄은 뺀다.
 - 한 쌍은 한 변수만 바꾼다.
   `Incorrect`와 `Correct`는 그 규칙이 말하는 것 하나만 달라야 독자가 무엇이 규칙인지 짚는다.
@@ -92,19 +101,22 @@ skill/react/
   handler, story, 러너 설정 선언에는 실행 사례용 빈 구간을 붙이지 않는다.
   생성 API 예제는 Kubb 계약과 소유 mock, handler, 소비 fixture의 파일을 나눠 보여 준다.
 - 예시 차례는 **짝 → 홀로 선 Incorrect → 홀로 선 Correct** 다.
-  짝은 `**Incorrect 1 (…):**` 바로 뒤에 `**Correct 1 (…):**`이 오고
+  짝은 `**Incorrect 1 (…):**` 바로 뒤에 `**Correct 1 (…):**`이 온다.
   번호는 1부터 차례로 붙는다.
-  같은 번호의 Incorrect, Correct가 짝이고 같은 자리의 블록은 언어가 같다.
+  같은 번호의 Incorrect, Correct가 짝이다.
+  같은 자리의 블록은 언어가 같다.
   `validate`가 이 차례를 검사한다.
   Correct가 파일 여럿으로 나뉘면 블록이 Incorrect보다 많아도 된다.
   파일마다 예제 파일을 두고 `<<<` 줄을 잇는다.
 - 판단 순서나 방향을 그림으로 보일 때는 첫 `Incorrect` 앞 산문에 `mermaid` 펜스를 둔다.
-  사이트가 흐름도로 그리고 에이전트는 원문을 읽는다.
-  산문에 둘 수 있는 펜스는 이것뿐이다.
+  사이트가 흐름도로 그린다.
+  에이전트는 원문을 읽는다.
+  산문에 둘 수 있는 펜스는 `mermaid`뿐이다.
   도식은 두 종류만 쓴다.
   판단, 방향, 자리 선택은 `flowchart LR`, 호출과 데이터가 오가는 차례는 `sequenceDiagram`(참여자 4 이하, 메시지 6 이하).
   상태도, 클래스도는 쓰지 않는다.
-  규칙 도식의 복잡도 기준은 문자 격자 폭 125칸이며 `npm run check:diagrams`로 확인한다.
+  규칙 도식의 복잡도 기준은 문자 격자 폭 125칸이다.
+  `npm run check:diagrams`로 확인한다.
   판단 순서형은 `flowchart LR`로 그린다.
   판단은 `q1{"안쪽 요소가<br>하나인가?"}`, 결과는 `r1("이름으로 하나씩 전달")`이다.
   갈래는 `-- 예 -->`, `-- 아니요 -->`로 잇고 결과로 끝나는 갈래를 판단 바로 옆에 두어 이른 반환처럼 읽히게 한다.
@@ -120,7 +132,7 @@ skill/react/
 - 규범이 두 주제 이상이면 `###` 소제목으로 가른다.
   설명과 표만 이어지면 어디서 주제가 바뀌는지 읽는 사람이 놓친다.
 - `Correct`는 저장소 전체 규칙을 지킨다.
-  다른 스킬의 규칙도 포함한다.
+  다른 스킬 규칙도 포함한다.
   `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 상자 모양, 스택 밖 이름 등)은 `validate`가 막는다.
   상자 모양 검사는 대시 줄 짝, 안쪽 91칸, 제목으로 시작, 위 빈 줄과 바로 아래 코드를 본다.
   `Correct` 예제 파일은 `npm run lint:examples`가 규칙이 보여 주는 biome, stylelint 설정 그대로 검사한다.
@@ -135,7 +147,8 @@ skill/react/
   `Incorrect`는 잘못을 보여 주려고 세계관에 없는 이름을 만들어도 된다.
   선언하면 잘못이 선언에 가려진다.
   CSS 예제 세계에는 테마가 없다.
-  여러 파일이 쓰는 값만 `--app-*` 토큰이고 한 파일에서만 쓰는 색은 원시 값으로 적는다.
+  여러 파일이 쓰는 값만 `--app-*` 토큰이다.
+  한 파일에서만 쓰는 색은 원시 값으로 적는다.
   다크 모드가 있는 스타일시트는 css `values-switch-themes-by-changing-token-values` 예제뿐이다.
   테마 값을 다루는 상태 예제(`useThemeStore`)는 스타일을 바꾸지 않는다.
   함수 밖 `return` 조각처럼 혼자서는 파싱되지 않는 예제는 감싸지 않는다.
@@ -150,7 +163,8 @@ skill/react/
 - 모든 규칙은 최소 한 시나리오에서 걸려야 한다.
 - 문단은 문장 단위로 끊고 120칸을 넘기지 않는다.
   `validate`가 넘는 줄을 막는다.
-  줄바꿈은 diff를 위한 것이고 화면에서는 한 문단으로 이어진다.
+  줄바꿈은 diff를 위한 것이다.
+  화면에서는 한 문단으로 이어진다.
 - 빈 줄은 판단 하나가 끝날 때만 둔다.
   문단 하나가 판단 하나다.
   한 문장 문단은 바로 뒤의 표, 흐름도, 예제를 소개하는 안내문일 때만 둔다.
@@ -211,11 +225,12 @@ titleKo: JSX 안 로직은 이름 붙인 핸들러로 뺍니다
 제안은 기술적 의미와 아래 파일별 문체를 유지하는 범위에서 적용한다.
 규칙 본문과 `_sections.md`, `metadata.json`의 `abstract`는 합쇼체로 쓴다.
 `SKILL.md`, `AGENTS.md`, 이 문서는 한다체로 쓴다.
-루트 `README.md`와 여기서 생성하는 사이트 홈은 영어로 프로젝트의 목적과 구성을 설명한다.
+루트 `README.md`와 여기서 생성하는 사이트 홈은 영어로 프로젝트 목적과 구성을 설명한다.
 설치와 적용 절차는 [Usage](./content/public/usage.md)에 둔다.
 코드 주석을 둘 자리는 typescript `docs-put-boxes-on-groups-and-blocks`를 따른다.
 문장은 `docs-write-comments-about-purpose-and-constraints`를 따른다.
-상자는 선언마다 달지 않고 묶음과 블록 위에 두며 안은 제목, 문장 본문, 이름 줄 항목 차례로 쓴다.
+상자는 선언마다 달지 않고 묶음과 블록 위에 둔다.
+안은 제목, 문장 본문, 이름 줄 항목 차례로 쓴다.
 수정할 때는 파일의 역할에 맞는 문체를 유지한다.
 `appliesWhen`의 `~할 때`, `~경우`만 예외다.
 이는 문체가 아니라 라우팅 문장을 만드는 규칙이라
@@ -223,11 +238,13 @@ titleKo: JSX 안 로직은 이름 붙인 핸들러로 뺍니다
 
 `appliesWhen`은 에이전트의 인덱스와 계약에만 나간다.
 사람용 사이트에는 싣지 않는다.
-걸리는 조건은 `~할 때`로 끝맺고, 걸리지 않는 조건은 `제외:`로 시작해 `~경우`로 끝맺는다.
+걸리는 조건은 `~할 때`로 끝맺는다.
+걸리지 않는 조건은 `제외:`로 시작해 `~경우`로 끝맺는다.
 조건이 둘이면 항목도 둘로 나눈다.
 한 항목에 쉼표로 이어 붙이지 않는다.
 이 셋은 문체가 아니라 라우팅 문장 생성 규칙이다.
-라우팅용 한 줄 문장은 항목을 마침표로 이어 붙여 자동 생성되므로 항목 순서가 곧 문장 순서다.
+항목 순서가 곧 문장 순서다.
+라우팅용 한 줄 문장은 항목을 마침표로 이어 붙여 자동 생성되기 때문이다.
 
 섹션도 한국어 제목이 필수다.
 `rules/_sections.md`의 각 헤더 아래,
@@ -279,18 +296,21 @@ appliesWhen: TSX event prop의 인라인 callback에 분기, 비동기 호출 �
 - 대상이 없으면 그 optional key를 생략한다.
 - 같은 target을 두 키에 중복해서 넣지 않는다.
 - 본문에서 다른 규칙을 백틱으로 가리키면 화면에서 열 수 있는 칩이 된다.
-  `validate`가 해석되는지 검사하므로 없는 ID를 쓰면 빌드가 막힌다.
+  없는 ID를 쓰면 빌드가 막힌다.
+  `validate`가 해석되는지 검사하기 때문이다.
   `tooling` 규칙은 예외다.
-  stylelint, biome 규칙 이름이 우리 prefix와 겹쳐서 검사를 건너뛴다.
+  stylelint, biome 규칙 이름이 우리 prefix와 겹치기 때문에 검사를 건너뛴다.
   그래서 `tooling` 본문에서 우리 규칙을 가리킬 때는 `css/…`처럼 소유 skill을 붙여 도구 이름과 구분한다.
 - 아래 계층 skill은 위 계층 규칙 ID를 가리키지 않는다.
   `typescript`가 `react/...`를 가리키면 typescript만 쓰는 쪽에서 끊긴다.
-  frontmatter와 본문 산문 둘 다 해당하고 `validate`가 막는다.
+  frontmatter와 본문 산문 둘 다 해당한다.
+  `validate`가 막는다.
   계층은 `metadata.json.companions`가 정한다.
   나를 companion으로 켜는 skill이 위 계층이다.
   아래 계층에서 위 계층을 가리켜야 할 것 같으면 규칙 ID 대신 "프레임워크 규칙이 정한다"처럼 skill 이름 없이 쓴다.
 - `_`로 시작하는 파일은 생성물에서 빠진다.
-- 섹션은 파일명 prefix로 정해지고 순서는 제목 순으로 자동 생성된다.
+- 섹션은 파일명 prefix로 정해진다.
+  순서는 제목 순으로 자동 생성된다.
 
 ### 3.3 낱말 선택
 
@@ -304,16 +324,19 @@ appliesWhen: TSX event prop의 인라인 callback에 분기, 비동기 호출 �
 
 저장소가 지어낸 말은 쓰지 않는다.
 밖 어디에도 없어서 그 낱말로는 규칙을 못 찾는다.
-`rule-discipline.ts`의 `bannedTerms`가 이미 걸러 낸 말을 막고 새로 발견하면 거기 추가한다.
+`rule-discipline.ts`의 `bannedTerms`가 이미 걸러 낸 말을 막는다.
+새로 발견하면 거기에 추가한다.
 
 한 개념은 저장소 전체에서 한 이름으로 부른다.
 같은 것을 `지역 변수`와 `지역 사용자 정의 속성`으로 나눠 부르면 규칙끼리 참조할 때 같은 것인지 확신할 수 없다.
 
-라우터처럼 프로젝트마다 선택하는 라이브러리의 개념은 본문에서 개념 낱말로 부른다.
-라이브러리별 이름은 규칙 끝의 표나 `참고:` 줄에 두고 예제가 쓰는 라이브러리는 예제 라벨이나 예제를 소개하는 한 문장에 적는다.
+라우터처럼 프로젝트마다 선택하는 라이브러리 개념은 본문에서 개념 낱말로 부른다.
+라이브러리별 이름은 규칙 끝의 표나 `참고:` 줄에 둔다.
+예제가 쓰는 라이브러리는 예제 라벨이나 예제를 소개하는 한 문장에 적는다.
 
 백틱으로 감싼 식별자 뒤에는 발음에 맞는 조사를 붙인다.
-`-is-real`은 [리얼]이므로 `이`, `-select`는 [셀렉트]이므로 `가`를 쓴다.
+`-is-real` 뒤에는 `이`, `-select` 뒤에는 `가`를 쓴다.
+각각 [리얼], [셀렉트]로 읽기 때문이다.
 같은 식별자가 파일마다 다른 조사를 달면 `validate`가 막는다.
 어느 쪽이 맞는지는 사람이 정한다.
 
@@ -337,20 +360,22 @@ appliesWhen: TSX event prop의 인라인 callback에 분기, 비동기 호출 �
 API 이름과 코드 식별자도 그대로 둔다.
 
 예제 앞 설명이 20~30줄을 넘으면 중복 문장과 표로 바꿀 부분을 먼저 찾는다.
-이는 검토 기준이며 줄 수 제한은 아니다.
+이는 줄 수 제한이 아니라 검토 기준이다.
 조건이나 예외를 지우거나 문장을 한 줄에 몰아넣어 줄이지 않는다.
 압축한 뒤에도 독립된 판단이 남으면 [4절](#4-배치-기준)에 따라 규칙을 분리한다.
 
 사이트는 표, 코드 블록, `mermaid` 흐름도를 렌더링한다.
 규칙 본문의 표는 `contracts/*.md`에도 남는다.
-`MEDIUM`은 첫 `Incorrect`, `Correct` 짝까지 실리고 `CRITICAL`, `HIGH`의 contract는 원문 링크만 담는다.
+`MEDIUM`은 첫 `Incorrect`, `Correct` 짝까지 실린다.
+`CRITICAL`, `HIGH`의 contract는 원문 링크만 담는다.
 따라서 텍스트 흐름도는 `Correct` 예제에 두고 판단 조건은 본문의 표나 문장에도 남긴다.
 표의 셀 안에서 `|`를 쓸 때는 `\|`로 이스케이프한다.
 
 ### 3.5 문장 기준
 
 규칙 문장은 ascada 보드의 한국어 작성 기준을 따른다.
-원문은 보드 너겟 `글쓰기 › 보드 글 작성 기준`과 `글쓰기 › 한국어 문체 조사`에 있고 보드에 들어올 수 있는 사람만 읽는다.
+원문은 보드 너겟 `글쓰기 › 보드 글 작성 기준`과 `글쓰기 › 한국어 문체 조사`에 있다.
+보드에 들어올 수 있는 사람만 읽는다.
 이 저장소의 기준은 아래 표다.
 노드 제목, 체크리스트, 결정, 커밋 제목처럼 보드 글에만 해당하는 기준은 가져오지 않는다.
 설계 문서처럼 규칙이 정하는 문서의 문체는 그 규칙을 따른다.
@@ -391,8 +416,10 @@ API 이름과 코드 식별자도 그대로 둔다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둔다.
 Figma 파일의 구성과 읽기, 코드로 옮기는 규칙은 `figma`, Storybook 설정과 story 파일, design 링크 규칙은 `storybook`에 둔다.
 화면 설계 문서의 재료, 질문, 짜임, 글, 단계 규칙은 `blueprint`에 둔다.
-`testing`은 사이트의 Coding에 속하며 Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽는다.
-generic TypeScript 규칙은 `skill/typescript`가 정본이며 테스트 전용 예외도 그 규칙에서 정한다.
+`testing`은 사이트의 Coding에 속한다.
+Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽는다.
+generic TypeScript 규칙은 `skill/typescript`가 정본이다.
+테스트 전용 예외도 그 규칙에서 정한다.
 
 특정 프레임워크 전용이면 그 skill의 local rule로 둔다.
 
@@ -441,8 +468,10 @@ npm run content:preview  # content/dist의 공개 사이트 미리보기
 `content/private/`는 `dev`에서만 보이고 사이트 빌드에서 빠진다.
 저장소에는 남는다.
 규칙 페이지는 `content/public/convention/`에 생성하고 커밋하지 않는다.
-skill 하나가 개요 한 장, 섹션 하나가 한 장이고 규칙은 그 페이지의 `##` 헤딩이다.
-`build`가 `content/public/convention/`도 다시 쓰므로 `dev` 서버를 켜 두면 고친 규칙이 바로 보인다.
+skill 하나가 개요 한 장, 섹션 하나가 한 장이다.
+규칙은 그 페이지의 `##` 헤딩이다.
+`dev` 서버를 켜 두면 고친 규칙이 바로 보인다.
+`build`가 `content/public/convention/`도 다시 쓰기 때문이다.
 
 `skill/<name>` 안에서 작업하면 `npm --prefix ../..`로 바꾼다.
 자세한 script 설명은 [content/public/tooling.md](./content/public/tooling.md).
