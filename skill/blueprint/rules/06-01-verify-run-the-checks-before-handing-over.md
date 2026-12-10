@@ -16,6 +16,8 @@ tags: verify, links
 
 문서를 인계하기 전에 아래 검사를 전부 돌리고 결과를 보고에 싣습니다.
 
+### 구성
+
 | 검사 | 기준 |
 | --- | --- |
 | 링크 | 없는 문서, 없는 그림, 없는 제목 앵커 0 |
@@ -26,11 +28,16 @@ tags: verify, links
 | 열린 질의 수 | 화면 설계서 `Questions` 첫 줄의 열린 수 = 그 문서의 열린 질의 수 = `questions.md` 목록 표의 열린 번호 |
 | 표 칸 수 | 머리와 칸 수가 다른 행 0 |
 | 시나리오 | 화면마다 `check-scenarios.mjs <문서> <테스트 폴더>` 통과 |
-| 눈 확인 | 바꾼 절을 GitHub 화면이나 Markdown 미리보기에서 밝은 테마와 어두운 테마로 열어 봄. 브라우저를 쓸 수 없는 실행이면 `눈 확인 못 함`과 사람이 열 절 이름을 보고에 남김 |
+| 눈 확인 | 바꾼 절을 GitHub 화면이나 Markdown 미리보기에서 직접 밝은 테마와 어두운 테마로 열어 봄. 브라우저를 쓸 수 없는 실행이면 `눈 확인 못 함`과 사람이 열 절 이름을 보고에 남김 |
 
-검사 통과는 링크와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아닙니다. 사실 대조는 따로 합니다.
-앞의 일곱 검사는 `script/blueprint/check-docs.mjs` 한 번으로 돌립니다.
-시나리오는 `stage-derive-checks-from-state-tables`의 스크립트로, 눈 확인은 GitHub 화면이나 미리보기로 직접 합니다.
+### 유의 사항
+
+- 위 표의 앞 일곱 검사(링크부터 표 칸 수까지)는 `script/blueprint/check-docs.mjs` 한 번으로 돌립니다.
+- 검사 통과는 링크와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아닙니다. 사실 대조는 따로 합니다.
+
+### 관련 규칙
+
+- `stage-derive-checks-from-state-tables`: 시나리오 검사 스크립트
 
 참고: [Write the Docs: 코드로서의 문서](https://www.writethedocs.org/guide/docs-as-code/).
 

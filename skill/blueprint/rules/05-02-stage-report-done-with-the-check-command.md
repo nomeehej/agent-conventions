@@ -16,16 +16,17 @@ tags: stage, done, report
 
 단계를 끝내면 Plan 표의 `Check` 명령을 실제로 돌리고 그 출력으로 보고합니다.
 
-| 보고에 싣는 것 | 내용 |
+| 보고 항목 | 내용 |
 | --- | --- |
 | 단계 | 번호와 이름 |
 | 검사 | 돌린 명령과 출력 요약. 실행하지 않았으면 실행하지 않았다고 |
 | 문서 | Plan 표의 `Status`를 `Done YYYY-MM-DD`로, `revised` 갱신 |
-| 남은 것 | 구현 중 생긴 질의는 그 화면 설계서 `Questions` 절에, 다음 단계의 `Depends on` |
+| 남은 일 | 구현 중 생긴 질의는 그 화면 설계서 `Questions` 절에, 다음 단계의 `Depends on` |
 
-통과할 것이라는 추측으로 `Done`을 찍지 않습니다. 명령이 없는 단계는 캡처 대조 결과를 적습니다.
-보고와 문서 갱신은 같은 턴에 합니다. 문서가 코드보다 늦으면 다음 사람이 옛 표를 믿습니다.
-단계를 끝내지 않은 작업은 보고에 "끝낸 단계 없음"만 적습니다.
+- 통과할 것이라는 추측으로 `Done`을 찍지 않습니다.
+- 명령이 없는 단계는 캡처 대조 결과를 적습니다.
+- 보고와 문서 갱신은 같은 턴에 합니다. 문서가 코드보다 늦으면 다음 사람이 옛 표를 믿습니다.
+- 단계를 끝내지 않은 작업은 보고에 "끝낸 단계 없음"만 적습니다.
 
 참고: [Scrum Guide: 완료의 정의](https://scrumguides.org/scrum-guide.html#commitment-definition-of-done),
 [Google 문서 가이드: 코드와 함께 갱신](https://google.github.io/styleguide/docguide/best_practices.html).

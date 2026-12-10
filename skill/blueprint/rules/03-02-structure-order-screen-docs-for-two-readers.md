@@ -13,12 +13,12 @@ tags: structure, screen, overview, part
 
 **Impact: HIGH (사람은 요약부와 구역 절만 읽고 결론을 알게 하고 구현하는 쪽은 Structure와 Check까지 읽어 코드 없이 구현하게 합니다)**
 
-화면 설계서는 요약부와 네 장입니다.
-요약부는 장 제목 없이 두고 나머지는 `# Screen`, `# Structure`, `# Check`, `# Reference` 제목으로 엽니다.
-절 제목은 `##`, 절 안의 소제목은 `###`입니다. 다른 문서 종류는 장 없이 `##` 절만 둡니다.
-위는 무엇을 어떤 순서로 만드는지, 아래로 갈수록 구현과 확인에만 필요한 것입니다.
+화면 설계서는 요약부와 네 장으로 씁니다.
+위쪽은 무엇을 어떤 순서로 만드는지 보여 주고, 아래로 갈수록 구현과 확인에만 필요한 내용이 나옵니다.
 
-| 장 | 절 | 담는 것 |
+### 구성
+
+| 장 | 절 | 내용 |
 | --- | --- | --- |
 | 요약부 | 첫 줄 | 상태와 근거 자료 판. 이어서 화면 요약 두 줄 |
 | 요약부 | `Overview` | 구역 색인 표 `#`, `Region`, `Content`. 대기와 완료 기준 링크, 공통 명세 안내 한 줄 |
@@ -27,7 +27,7 @@ tags: structure, screen, overview, part
 | `Screen` | 구역마다 절 | 아래 구역 절 순서 |
 | `Screen` | `Loading, empty and errors` | 구역마다 대기, 빈 값, 실패, `Check` |
 | `Screen` | `Copy` | 화면 글 원문. `Region`, `Where`, `Text` |
-| `Structure` | `Reuse` | `Need`, `Use`, `Where`. 이미 있는 부품을 쓰는 자리 |
+| `Structure` | `Reuse` | `Need`, `Use`, `Where`. 이미 있는 부품과 쓰는 위치 |
 | `Structure` | `Data and API` | `Endpoint`, `Caller`, `Query ← Source`. 아래 `### Mock` |
 | `Structure` | `State` | `Key`, `Default`, `Changed by` |
 | `Structure` | `Rules` | `Rule`, `Detail`, `Code`. 여러 구역이 쓰는 계산 |
@@ -36,9 +36,19 @@ tags: structure, screen, overview, part
 | `Check` | `Scenarios` | 테스트 파일별 시나리오 표. `stage-derive-checks-from-state-tables` |
 | `Reference` | `Sources` | 읽은 근거 자료, 그림을 다시 뜨는 명령. `<details open>` |
 
-구역 절은 아래 순서를 지킵니다. 없는 자리는 건너뛰고 순서는 바꾸지 않습니다.
+### 제목 단계
 
-| 순서 | 자리 |
+- 요약부는 장 제목 없이 둡니다.
+- 나머지는 `# Screen`, `# Structure`, `# Check`, `# Reference` 제목으로 엽니다.
+- 절 제목은 `##`입니다.
+- 절 안의 소제목은 `###`입니다.
+- 다른 문서 종류는 장 없이 `##` 절만 둡니다.
+
+### 구역 절 순서
+
+없는 항목은 건너뛰고 순서는 바꾸지 않습니다.
+
+| 순서 | 항목 |
 | --- | --- |
 | 1 | 결론 한 줄 |
 | 2 | 영역 표시 그림. `writing-show-regions-as-marked-figma-figures` |
@@ -47,11 +57,17 @@ tags: structure, screen, overview, part
 | 5 | 코드 트리. `Tree`에 없는 구역 안쪽 구조만. `writing-draw-flows-with-mermaid-and-trees-as-text` |
 | 6 | 그 구역만의 규칙 표, Mermaid, 목록 |
 
-절 제목 바로 아래 한 줄이 그 절의 결론입니다. 그 줄만 읽고 넘어가도 되게 씁니다.
-요약부의 첫 절은 `Overview`입니다. `Screen` 장과 이름을 겹치지 않습니다.
-대기, 빈 값, 실패를 다루는 절도 `State`와 겹치지 않게 `Loading, empty and errors`입니다.
-절을 더할 때는 어느 장에 속하는지 먼저 정합니다. 장 밖에 절을 두지 않습니다.
-두 화면 이상이 쓰는 규칙과 글은 `structure-define-shared-behavior-once`대로 내용을 쓰고 링크를 겁니다.
+### 유의 사항
+
+- 절 제목 바로 아래 한 줄이 그 절의 결론입니다. 그 줄만 읽고 넘어가도 되게 씁니다.
+- 요약부의 첫 절은 `Overview`입니다. `Screen` 장과 이름을 겹치지 않습니다.
+- 대기, 빈 값, 실패를 다루는 절도 `State`와 겹치지 않게 `Loading, empty and errors`입니다.
+- 절을 더할 때는 어느 장에 속하는지 먼저 정합니다.
+- 장 밖에 절을 두지 않습니다.
+
+### 관련 규칙
+
+- `structure-define-shared-behavior-once`: 두 화면 이상이 쓰는 규칙과 글의 내용과 링크
 
 참고: [Nielsen Norman Group: 역피라미드 글쓰기](https://www.nngroup.com/articles/inverted-pyramid/),
 [Write the Docs 원칙: 훑어보기](https://www.writethedocs.org/guide/writing/docs-principles/#skimmable).

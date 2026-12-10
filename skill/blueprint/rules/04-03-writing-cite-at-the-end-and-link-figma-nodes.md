@@ -13,7 +13,8 @@ tags: writing, citation, figma
 
 **Impact: HIGH (사람이 못 알아보는 노드 번호와 파일 위치가 본문을 끊지 않게 하고 출처는 바로 열게 합니다)**
 
-출처는 줄 끝이나 표의 마지막 칸에 둡니다. 본문 가운데에 파일 경로나 노드 번호를 쓰지 않습니다.
+출처는 줄 끝이나 표의 마지막 칸에 둡니다.
+본문 가운데에 파일 경로나 노드 번호를 쓰지 않습니다.
 
 | 출처 | 쓰는 법 |
 | --- | --- |
@@ -23,9 +24,10 @@ tags: writing, citation, figma
 | 그림 | `img/<화면>/`의 상대 경로 |
 | 데모, spec | 판과 날짜, 커밋 `e2a8cf31` |
 
-`Figma` 칸의 노드가 둘 이상이면 `<br>`로 줄마다 하나씩 씁니다. 설명이 필요하면 노드 번호 뒤에 붙여 아이콘 줄을 맞춥니다.
-본문 문장 안에는 노드 번호를 글자로 드러내지 않습니다. 여러 노드를 한 줄에 늘어놓지 않고 부모 프레임 하나로 가리킵니다.
-인스턴스 안 노드 `I12:350;4:21`은 주소에서 `encodeURIComponent`로 바꿉니다.
+- `Figma` 칸의 노드가 둘 이상이면 `<br>`로 줄마다 하나씩 씁니다.
+- `Figma` 칸의 노드에 설명이 필요하면 노드 번호 뒤에 붙여 아이콘 줄을 맞춥니다.
+- 여러 노드를 한 줄에 늘어놓지 않고 부모 프레임 하나로 가리킵니다.
+- 인스턴스 안 노드 `I12:350;4:21`은 주소에서 `encodeURIComponent`로 바꿉니다.
 
 참고: [Write the Docs 원칙: 훑어보기](https://www.writethedocs.org/guide/writing/docs-principles/#skimmable),
 [Google 개발자 스타일 가이드: 링크 문구](https://developers.google.com/style/cross-references#descriptive-link-text).

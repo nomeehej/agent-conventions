@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:dbd1ab4bf5dc99196042e20e157a411787551390ed9c88557399d671f271efa1`
+- Routing digest: `sha256:15ef46fbd04fa7222f2c4895b059491864a8b7d7c2a66101ed1b32c7e0310617`
 
 ## Direct Companions
 
@@ -29,7 +29,7 @@
 - B04-02 | writing-label-in-english-and-explain-in-korean | 설계 문서의 표 머리, 상태, 질의 항목 이름을 정할 때. 새 상태 말이나 질의 항목 이름을 만들려 할 때.
 - B04-03 | writing-cite-at-the-end-and-link-figma-nodes | 설계 문서에 출처, Figma 노드, 파일 위치를 적을 때. 본문에 노드 id나 파일 경로가 글자로 드러날 때.
 - B04-04 | writing-draw-flows-with-mermaid-and-trees-as-text | 설계 문서에서 흐름, 구조, 순서를 그림으로 그릴 때. 설계 문서에 폴더나 라우트 트리를 그릴 때. 설계 문서에 ASCII 상자로 흐름이나 구조를 그리려 할 때. 제외: 화면 모양을 보여 주는 경우.
-- B04-05 | writing-show-regions-as-marked-figma-figures | 설계 문서에서 화면 모양이나 질의 자리를 그림으로 보여 줄 때. 화면 목업을 HTML이나 표로 손수 그리려 할 때. Figma 판이 바뀌어 문서의 그림을 다시 뜰 때.
+- B04-05 | writing-show-regions-as-marked-figma-figures | 설계 문서에서 화면 모양이나 질의 위치를 그림으로 보여 줄 때. 화면 목업을 HTML이나 표로 손수 그리려 할 때. Figma 판이 바뀌어 문서의 그림을 다시 뜰 때.
 - B05-01 | stage-split-work-into-gated-stages | 화면 설계서의 Plan 절을 쓸 때. 구현 순서를 정하거나 바꿀 때. 제외: 설계 문서의 단계 표가 없는 작업 계획인 경우.
 - B05-02 | stage-report-done-with-the-check-command | 설계 문서의 단계 구현을 끝내고 보고할 때. Plan 표의 상태를 Done으로 바꿀 때. | completionGate
 - B05-03 | stage-derive-checks-from-state-tables | 설계 문서의 상태 표나 흐름도에서 테스트 케이스나 story를 뽑을 때. 화면 설계서의 Scenarios 표를 쓰거나 고칠 때. Plan 표의 \`Check\` 칸을 케이스 ID로 채울 때.
