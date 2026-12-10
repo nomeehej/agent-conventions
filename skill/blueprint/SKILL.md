@@ -51,7 +51,7 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 
 걸리는 규칙의 `contracts/<id>.md`를 읽는다.
 등급이 읽는 범위를 정한다.
-contract 첫머리가 그 범위를 말한다.
+그 범위는 contract 첫머리에 있다.
 
 | 등급 | 읽는 범위 |
 | --- | --- |
@@ -61,6 +61,8 @@ contract 첫머리가 그 범위를 말한다.
 
 정확한 원문 경로는 contract의 full rule 링크가 가리킨다.
 `Correct` 예제의 Markdown 템플릿은 그대로 복사해 시작한다.
+완성된 설계 문서 한 벌이 필요하면 [sample/](./sample/README.md)를 선택해 훑는다.
+로드 경로에는 들지 않는다.
 
 - `requiresSelected` 대상은 함께 적용한다.
   다른 skill의 규칙이면 그 companion도 활성화한다.

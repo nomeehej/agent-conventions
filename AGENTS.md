@@ -80,10 +80,11 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `RULES_INDEX.md` | Generated compact index. |
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
+| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖이다. build가 사이트에 복사한다. |
 
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`이다.
+`routing-evals.json`, `sample/`(`blueprint`만)이다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물이다.
 사람용 전체 보기는 `content/` 사이트다.

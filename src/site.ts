@@ -1,5 +1,5 @@
 import {readFileSync} from "node:fs";
-import {mkdir, readdir} from "node:fs/promises";
+import {copyFile, mkdir, readdir} from "node:fs/promises";
 import path from "node:path";
 
 import {slug} from "github-slugger";
@@ -95,6 +95,20 @@ interface RuleLocation {
 export interface SiteFile {
 	path: string;
 	content: string;
+}
+
+// ----------------------------------------------------------------------------------------
+// 그대로 복사할 사이트 파일 하나
+//
+//   path
+//      생성 폴더 기준 상대 경로다.
+//
+//   sourcePath
+//      원본의 절대 경로이고 그림 같은 바이너리도 깨지지 않게 파일째 복사한다.
+// ----------------------------------------------------------------------------------------
+export interface SiteCopy {
+	path: string;
+	sourcePath: string;
 }
 
 // ----------------------------------------------------------------------------------------
@@ -504,6 +518,199 @@ const sourceNoteSentence = " 규칙 본문의 정본은 `rules/*.md`입니다.";
 const tableCell = (value: string): string => value.replace(/\|/g, "\\|");
 
 // ----------------------------------------------------------------------------------------
+// 견본 문서 한 장의 사이트 자리
+//
+// 새 견본 문서는 `samplePages`에 먼저 등록한다. 등록 없이 두면 생성이 멈춘다.
+//
+//   name, label
+//      frontmatter가 없는 문서에만 쓴다. 있으면 문서의 값을 따른다.
+//
+//   parent
+//      사이드바에서 위에 걸릴 문서이고 생성 폴더 기준 경로다.
+//
+//   order
+//      같은 부모 아래 순서다.
+// ----------------------------------------------------------------------------------------
+interface SamplePage {
+	name?: string;
+	label?: string;
+	parent: string;
+	order: number;
+}
+
+const sampleSkill = "blueprint";
+const sampleSiteDir = `${sampleSkill}/sample`;
+const sampleEntry = `${sampleSiteDir}/README.md`;
+const sampleDesign = `${sampleSiteDir}/docs/design/README.md`;
+const sampleMaterials = `${sampleSiteDir}/materials/README.md`;
+const sampleEntryName = "견본: 쿠폰 관리";
+
+// 섹션 번호보다 뒤에 놓으려고 크게 잡는다.
+const sampleOrder = 100;
+
+// 견본 폴더에 둘 수 있는 확장자. `.yaml`과 `.json`은 사이트에 게시되지 않으므로 같은 자리에
+// 스니펫 문서를 더 낸다.
+const sampleExtensions = [".md", ".yaml", ".json", ".svg", ".png"];
+const sampleSnippetExtensions = [".yaml", ".json"];
+
+const samplePages: Record<string, SamplePage> = {
+	"README.md": {
+		name: sampleEntryName,
+		label: "가상의 관리자 콘솔 기능을 blueprint 규칙대로 설계한 문서 한 벌. 읽는 순서와 범례",
+		parent: `${sampleSkill}.md`,
+		order: sampleOrder,
+	},
+	"materials/README.md": {parent: sampleEntry, order: 1},
+	"materials/delivery-note-1201.md": {name: "전달문 12-01", label: "기획이 보낸 첫 전달문", parent: sampleMaterials, order: 1},
+	"materials/delivery-note-1208.md": {name: "전달문 12-08", label: "Figma 12-08 수정에 붙은 전달문", parent: sampleMaterials, order: 2},
+	"materials/openapi-coupons.yaml": {
+		name: "openapi-coupons.yaml",
+		label: "쿠폰 endpoint 발췌. 상태 변경 endpoint 없음",
+		parent: sampleMaterials,
+		order: 3,
+	},
+	"materials/capture-coupons.json": {
+		name: "capture-coupons.json",
+		label: "BE dev server의 쿠폰 목록 응답 캡처",
+		parent: sampleMaterials,
+		order: 4,
+	},
+	"docs/design/README.md": {
+		name: "설계 문서",
+		label: "docs/design 색인. 개요, 공통 명세, 질의 목록, 화면 설계서, 변경 요청서",
+		parent: sampleEntry,
+		order: 2,
+	},
+	"docs/design/overview.md": {parent: sampleDesign, order: 1},
+	"docs/design/shared.md": {parent: sampleDesign, order: 2},
+	"docs/design/questions.md": {parent: sampleDesign, order: 3},
+	"docs/design/screen/coupon-list.md": {parent: sampleDesign, order: 4},
+	"docs/design/screen/coupon-form.md": {parent: sampleDesign, order: 5},
+	"docs/design/change/261208-figma.md": {parent: sampleDesign, order: 6},
+};
+
+// ----------------------------------------------------------------------------------------
+// 견본 문서 한 장 렌더링
+//
+// frontmatter가 있으면 `group`, `parent`, `order`만 닫는 줄 앞에 붙이고 없으면 `name`과
+// `label`까지 새로 쓴다. `parent`는 문서 기준 상대 경로다.
+//
+// 코드 블록 밖의 `.yaml`, `.json` 링크는 같은 자리의 `.md` 쪽으로 돌린다. 절대 주소는 건드리지
+// 않는다.
+// ----------------------------------------------------------------------------------------
+interface SamplePageRender {
+	source: string;
+	sitePath: string;
+	page: SamplePage;
+}
+
+const snippetLinkPattern = /\]\(((?!\w+:)[^)\s]+)\.(?:yaml|json)(#[^)\s]*)?\)/g;
+
+const renderSamplePage = ({source, sitePath, page}: SamplePageRender): string => {
+	let inFence = false;
+	const lines = source
+		.replace(/\r\n/g, "\n")
+		.split("\n")
+		.map((line) => {
+			if (line.startsWith("```")) {
+				inFence = !inFence;
+
+				return line;
+			}
+
+			return inFence ? line : line.replace(snippetLinkPattern, "]($1.md$2)");
+		});
+	const relativeParent = path.posix.relative(path.posix.dirname(sitePath), page.parent).replace(/\.md$/, "");
+	const keys = [
+		`group: ${getPlacement(sampleSkill).group}`,
+		`parent: ${relativeParent.startsWith("../") ? relativeParent : `./${relativeParent}`}`,
+		`order: ${page.order}`,
+	];
+
+	if (lines[0] !== "---") {
+		if (page.name === undefined || page.label === undefined) {
+			throw new Error(`Sample page "${sitePath}" has no frontmatter, so samplePages needs its name and label.`);
+		}
+
+		return ["---", `name: ${yamlScalar(page.name)}`, `label: ${yamlScalar(page.label)}`, ...keys, "---", "", ...lines].join("\n");
+	}
+
+	const closing = lines.indexOf("---", 1);
+
+	if (closing < 0) {
+		throw new Error(`Sample page "${sitePath}" has a frontmatter that never closes.`);
+	}
+
+	if (lines.slice(1, closing).some((line) => /^(?:group|parent|order):/.test(line))) {
+		throw new Error(`Sample page "${sitePath}" sets group, parent or order itself. Place it in samplePages instead.`);
+	}
+
+	lines.splice(closing, 0, ...keys);
+
+	return lines.join("\n");
+};
+
+// ----------------------------------------------------------------------------------------
+// `skill/blueprint/sample/`의 파일 목록
+//
+// 점으로 시작하는 파일은 건너뛰고 허용하지 않는 확장자는 생성을 멈춘다.
+// ----------------------------------------------------------------------------------------
+interface SampleEntry {
+	absolutePath: string;
+	relativePath: string;
+}
+
+const listSampleEntries = async (): Promise<SampleEntry[]> => {
+	const sampleDir = path.join(buildSkillPaths(sampleSkill).skillDir, "sample");
+	const entries = await readdir(sampleDir, {recursive: true, withFileTypes: true});
+
+	return entries
+		.filter((entry) => entry.isFile())
+		.map((entry) => {
+			const absolutePath = path.join(entry.parentPath, entry.name);
+
+			return {absolutePath, relativePath: path.relative(sampleDir, absolutePath).split(path.sep).join("/")};
+		})
+		.filter(({relativePath}) => !relativePath.split("/").some((part) => part.startsWith(".")))
+		.sort((left, right) => left.relativePath.localeCompare(right.relativePath, "en-US"))
+		.map((entry) => {
+			if (!sampleExtensions.includes(path.posix.extname(entry.relativePath))) {
+				throw new Error(`Sample file "${entry.relativePath}" has an extension outside ${sampleExtensions.join(", ")}.`);
+			}
+
+			return entry;
+		});
+};
+
+// ----------------------------------------------------------------------------------------
+// 견본 파일 하나가 내는 Markdown 페이지
+//
+// `.md`는 사이트 키를 더한 페이지 하나, `.yaml`과 `.json`은 스니펫 페이지 하나, 그림은 없다.
+// ----------------------------------------------------------------------------------------
+const renderSampleEntry = ({absolutePath, relativePath}: SampleEntry): SiteFile[] => {
+	const extension = path.posix.extname(relativePath);
+	const isSnippet = sampleSnippetExtensions.includes(extension);
+
+	if (extension !== ".md" && !isSnippet) return [];
+
+	const page = samplePages[relativePath];
+
+	if (page === undefined) {
+		throw new Error(`Sample file "${relativePath}" has no site placement. Add it to samplePages in site.ts.`);
+	}
+
+	const sitePath = `${sampleSiteDir}/${relativePath}`;
+
+	if (!isSnippet) {
+		return [{path: sitePath, content: renderSamplePage({source: readFileSync(absolutePath, "utf8"), sitePath, page})}];
+	}
+
+	const snippetPath = sitePath.replace(/\.[^.]+$/, ".md");
+
+	return [{path: snippetPath, content: renderSamplePage({source: `<<< ./${path.posix.basename(sitePath)}`, sitePath: snippetPath, page})}];
+};
+
+// ----------------------------------------------------------------------------------------
 // skill 개요 페이지
 //
 // 초록, companion, 섹션별 규칙 표를 담는다.
@@ -523,6 +730,13 @@ const renderOverviewPage = (document: LoadedSkillDocument, locations: Map<string
 		"",
 	];
 	const companions = document.metadata.companions ?? [];
+
+	if (document.skillName === sampleSkill) {
+		lines.push(
+			`완성된 결과는 [${sampleEntryName}](${sampleEntry})에 있습니다. 가상의 관리자 콘솔 기능을 이 규칙대로 쓴 설계 문서 한 벌입니다.`,
+			"",
+		);
+	}
 
 	if (companions.length > 0) {
 		lines.push("## 함께 보는 규칙", "", ...companions.map(renderCompanion), "");
@@ -566,9 +780,10 @@ const renderOverviewPage = (document: LoadedSkillDocument, locations: Map<string
 };
 
 // ----------------------------------------------------------------------------------------
-// `skill/` 전체의 for-humanity Markdown 파일 목록
+// `skill/` 전체의 for-humanity 텍스트 파일 목록
 //
-// 렌더링만 하고 쓰지는 않는다.
+// 규칙 개요와 섹션 페이지, 예제 복사본, 견본 Markdown 페이지다. 그림 같은 복사 대상은
+// generateSiteCopies가 낸다. 렌더링만 하고 쓰지는 않는다.
 // ----------------------------------------------------------------------------------------
 export const generateSiteFiles = async (): Promise<SiteFile[]> => {
 	const documents: LoadedSkillDocument[] = [];
@@ -609,8 +824,20 @@ export const generateSiteFiles = async (): Promise<SiteFile[]> => {
 		files.push({path: copyPath, content});
 	}
 
+	files.push(...(await listSampleEntries()).flatMap(renderSampleEntry));
+
 	return files;
 };
+
+// ----------------------------------------------------------------------------------------
+// 견본 폴더에서 그대로 복사할 파일 목록
+//
+// Markdown 페이지는 generateSiteFiles가 내므로 그림과 `.yaml`, `.json` 원본만 낸다.
+// ----------------------------------------------------------------------------------------
+export const generateSiteCopies = async (): Promise<SiteCopy[]> =>
+	(await listSampleEntries())
+		.filter(({relativePath}) => path.posix.extname(relativePath) !== ".md")
+		.map(({absolutePath, relativePath}) => ({path: `${sampleSiteDir}/${relativePath}`, sourcePath: absolutePath}));
 
 const listSiteFiles = async (): Promise<string[]> => {
 	try {
@@ -627,14 +854,16 @@ const listSiteFiles = async (): Promise<string[]> => {
 // ----------------------------------------------------------------------------------------
 // 생성 폴더 다시 쓰기
 //
-// 현재 원본 기준으로 다시 쓰고 사라진 섹션의 옛 페이지와 옛 예제 복사본은 지운다.
+// 현재 원본 기준으로 다시 쓰고 사라진 섹션의 옛 페이지와 옛 예제 복사본은 지운다. 견본의 그림은
+// 바이너리일 수 있어 파일째 복사한다.
 // ----------------------------------------------------------------------------------------
 export const buildSite = async (): Promise<void> => {
 	const files = await generateSiteFiles();
-	const targetPaths = new Set(files.map((file) => file.path));
+	const copies = await generateSiteCopies();
+	const targetPaths = new Set([...files, ...copies].map((file) => file.path));
 	const stalePaths = (await listSiteFiles()).filter((relativePath) => !targetPaths.has(relativePath));
 
-	for (const directory of new Set(files.map((file) => path.dirname(path.join(siteOutputDir, file.path))))) {
+	for (const directory of new Set([...files, ...copies].map((file) => path.dirname(path.join(siteOutputDir, file.path))))) {
 		await mkdir(directory, {recursive: true});
 	}
 
@@ -642,5 +871,10 @@ export const buildSite = async (): Promise<void> => {
 		...files.map((file) => ({targetPath: path.join(siteOutputDir, file.path), content: file.content})),
 		...stalePaths.map((relativePath) => ({targetPath: path.join(siteOutputDir, relativePath)})),
 	]);
-	console.log(`Wrote site (${files.length} files${stalePaths.length > 0 ? `, removed ${stalePaths.length}` : ""})`);
+
+	for (const copy of copies) {
+		await copyFile(copy.sourcePath, path.join(siteOutputDir, copy.path));
+	}
+
+	console.log(`Wrote site (${targetPaths.size} files${stalePaths.length > 0 ? `, removed ${stalePaths.length}` : ""})`);
 };

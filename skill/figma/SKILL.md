@@ -54,14 +54,14 @@ Figma를 읽기만 하거나 Figma에만 쓰고 코드를 바꾸지 않으면 �
 `use_figma`를 부르기 전에 Figma 공식 `figma-use`, `figma-generate-library` 스킬을 도구 설명대로 먼저 읽는다.
 그 공식 스킬과 이 skill이 부딪히면 이 skill이 우선한다.
 특히 PascalCase 부품 이름, `_` 내부 부품, variant 30개 상한, 여러 페이지 동시 쓰기는 따르지 않는다.
-근거와 대신 할 일은 `script-read-the-official-skills-and-keep-these-names` contract가 말한다.
+근거와 대신 할 일은 `script-read-the-official-skills-and-keep-these-names` contract에 있다.
 
 `get_design_context`를 부를 때 Figma 공식 `figma-design-to-code` 스킬을 도구 설명대로 먼저 읽는다.
 그 공식 스킬과 이 skill이 부딪히면 이 skill이 우선한다.
 특히 "`get_design_context` 응답으로만 구현", "성긴 응답이면 자식을 병렬로 모두 호출"은 따르지 않는다.
 "첫 호출에 스크린샷 포함", "에셋은 다른 도구로 받지 않음"도 따르지 않는다.
 `get_metadata` 도구 설명의 "`get_design_context`를 먼저"도 따르지 않는다.
-근거와 대신 할 일은 `read-call-design-context-only-on-small-unmatched-nodes` contract가 말한다.
+근거와 대신 할 일은 `read-call-design-context-only-on-small-unmatched-nodes` contract에 있다.
 
 ## 2. 인덱스 훑기
 
@@ -80,7 +80,7 @@ MCP를 부르기 전에 `read` 섹션 규칙부터 읽는다.
 
 걸리는 규칙의 `contracts/<id>.md`를 읽는다.
 등급이 읽는 범위를 정한다.
-contract 첫머리가 그 범위를 말한다.
+그 범위는 contract 첫머리에 있다.
 
 | 등급 | 읽는 범위 |
 | --- | --- |

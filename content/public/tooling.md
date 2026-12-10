@@ -18,6 +18,7 @@ order: 10
 | `RULES_INDEX.md` | Generated compact index. |
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
+| `sample/` | Editable finished example, `blueprint` only. Outside the load path; the site build copies it. |
 
 모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
 사람이 읽는 전체 보기는 이 사이트입니다.
@@ -53,6 +54,7 @@ Node.js 22.12.0 이상에서 for-humanity `0.33.0`을 사용합니다.
 명령은 프로젝트 루트에서 실행합니다.
 설정 파일은 루트 `for-humanity.config.ts`, 홈은 `content/README.md`, 공개 문서는 `content/public/`에 둡니다.
 홈의 정본은 루트 `README.md`입니다.
+`skill/blueprint/sample/`은 사이트 빌드가 `blueprint/sample/`로 복사합니다. 문서에는 `group`, `parent`, `order`를 더하고 그림은 파일째 복사하며 `.yaml`과 `.json`은 같은 자리에 스니펫 문서를 하나 더 냅니다.
 `npm run sync:readme`가 본문은 유지하고 링크와 이미지 경로만 변환해 사이트 홈을 생성합니다.
 `content/README.md`는 직접 편집하지 않습니다.
 `dev`와 `content:build`에서도 동기화하기 때문입니다.

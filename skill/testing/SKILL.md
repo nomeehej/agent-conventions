@@ -45,7 +45,7 @@ locator나 CSS 단언만 쓰는 spec에는 React, CSS를 자동으로 켜지 않
 
 걸리는 규칙의 `contracts/<id>.md`를 읽는다.
 등급이 읽는 범위를 정한다.
-contract 첫머리가 그 범위를 말한다.
+그 범위는 contract 첫머리에 있다.
 
 | 등급 | 읽는 범위 |
 | --- | --- |

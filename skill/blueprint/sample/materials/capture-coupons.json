@@ -1,0 +1,65 @@
+{
+  "items": [
+    {
+      "id": "cp_0001",
+      "code": "WELCOME-2026",
+      "name": "신규 가입 환영 쿠폰",
+      "discountType": "fixed",
+      "discountValue": 3000,
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "quantity": 1000,
+      "usedCount": 128,
+      "status": "active"
+    },
+    {
+      "id": "cp_0002",
+      "code": "YEAREND-15",
+      "name": "연말 감사 15% 할인",
+      "discountType": "percent",
+      "discountValue": 15,
+      "startDate": "2026-12-10",
+      "endDate": "2027-01-10",
+      "quantity": 300,
+      "usedCount": 52,
+      "status": "paused"
+    },
+    {
+      "id": "cp_0003",
+      "code": "NEWYEAR-10",
+      "name": "새해 첫 구매 10% 할인",
+      "discountType": "percent",
+      "discountValue": 10,
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-31",
+      "quantity": 500,
+      "usedCount": 0,
+      "status": "draft"
+    },
+    {
+      "id": "cp_0004",
+      "code": "FALL-5000",
+      "name": "가을 정기 세일",
+      "discountType": "fixed",
+      "discountValue": 5000,
+      "startDate": "2026-09-01",
+      "endDate": "2026-11-30",
+      "quantity": 1000,
+      "usedCount": 840,
+      "status": "expired"
+    },
+    {
+      "id": "cp_0005",
+      "code": "VIP-LEGACY",
+      "name": "기존 우수 고객 감사 쿠폰",
+      "discountType": "fixed",
+      "discountValue": 10000,
+      "startDate": "2026-01-01",
+      "endDate": "2026-12-31",
+      "quantity": null,
+      "usedCount": 2210,
+      "status": "active"
+    }
+  ],
+  "total": 128
+}

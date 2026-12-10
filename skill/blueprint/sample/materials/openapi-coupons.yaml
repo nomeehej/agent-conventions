@@ -1,0 +1,165 @@
+# 쿠폰 endpoint 발췌. 커밋 b7c41d9e, 2026-12-01
+openapi: 3.0.3
+info:
+  title: Admin API
+  version: "2026-12-01"
+paths:
+  /api/coupons:
+    get:
+      operationId: getCoupons
+      summary: 쿠폰 목록
+      parameters:
+        - name: status
+          in: query
+          schema:
+            $ref: "#/components/schemas/CouponStatus"
+        - name: keyword
+          in: query
+          description: 쿠폰 코드나 이름의 일부
+          schema:
+            type: string
+        - name: page
+          in: query
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        "200":
+          description: 쿠폰 한 페이지
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CouponPage"
+        "401":
+          description: 로그인 만료
+        "403":
+          description: 권한 없음
+    post:
+      operationId: createCoupon
+      summary: 쿠폰 등록
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CouponCreateRequest"
+      responses:
+        "201":
+          description: 등록한 쿠폰
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Coupon"
+        "400":
+          description: 입력 검증 실패. field에 칸 이름
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                code: COUPON_INVALID_FIELD
+                message: 사용 기간이 올바르지 않습니다.
+                field: endDate
+        "401":
+          description: 로그인 만료
+        "403":
+          description: 권한 없음
+        "409":
+          description: 쿠폰 코드 중복
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                code: COUPON_CODE_DUPLICATED
+                message: 이미 사용 중인 쿠폰 코드입니다.
+                field: code
+components:
+  schemas:
+    CouponStatus:
+      type: string
+      enum: [draft, active, paused, expired]
+    CouponPage:
+      type: object
+      required: [items, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Coupon"
+        total:
+          type: integer
+    Coupon:
+      type: object
+      required: [id, code, name, discountType, discountValue, startDate, endDate, quantity, usedCount, status]
+      properties:
+        id:
+          type: string
+        code:
+          type: string
+        name:
+          type: string
+        discountType:
+          type: string
+          enum: [fixed, percent]
+        discountValue:
+          type: integer
+          description: fixed는 100 단위로 100 이상 1000000 이하. percent는 1 이상 90 이하
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        quantity:
+          type: integer
+        usedCount:
+          type: integer
+        status:
+          $ref: "#/components/schemas/CouponStatus"
+    CouponCreateRequest:
+      type: object
+      required: [code, name, discountType, discountValue, startDate, endDate, quantity, status]
+      properties:
+        code:
+          type: string
+          pattern: "^[A-Z0-9-]{4,20}$"
+        name:
+          type: string
+          maxLength: 40
+        discountType:
+          type: string
+          enum: [fixed, percent]
+        discountValue:
+          type: integer
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 100000
+        status:
+          description: 등록은 active, 초안 저장은 draft
+          type: string
+          enum: [draft, active]
+    ErrorResponse:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        field:
+          type: string

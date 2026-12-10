@@ -4,7 +4,7 @@ import test from "node:test";
 
 import Slugger from "github-slugger";
 
-import {generateSiteFiles} from "../src/site.js";
+import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
 const expectedRuleCount = 253;
@@ -44,6 +44,13 @@ const collectAnchors = (file: SiteFile): Set<string> => {
 
 		const heading = inFence ? null : /^#{1,6} (.+)$/.exec(line);
 
+		// 견본 문서가 쓰는 `<a id>`, `<details id>` 앵커
+		if (!inFence) {
+			for (const [, id] of line.matchAll(/\s(?:id|name)="([^"]+)"/g)) {
+				anchors.add(id ?? "");
+			}
+		}
+
 		if (heading) {
 			anchors.add(slugger.slug((heading[1] ?? "").replace(/`/g, "")));
 		}
@@ -52,7 +59,8 @@ const collectAnchors = (file: SiteFile): Set<string> => {
 	return anchors;
 };
 
-const isSectionPage = (file: SiteFile): boolean => file.path.includes("/") && file.path.endsWith(".md");
+const isSampleFile = (file: SiteFile): boolean => file.path.startsWith("blueprint/sample/");
+const isSectionPage = (file: SiteFile): boolean => file.path.includes("/") && file.path.endsWith(".md") && !isSampleFile(file);
 const isExampleCopy = (file: SiteFile): boolean => file.path.startsWith("examples/");
 const isOverviewPage = (file: SiteFile): boolean => !file.path.includes("/") && file.path.endsWith(".md");
 
@@ -113,6 +121,7 @@ test("pages carry no agent routing metadata", async () => {
 
 test("every relative link resolves to a generated page and an existing heading anchor", async () => {
 	const files = await generateSiteFiles();
+	const copyPaths = new Set((await generateSiteCopies()).map((copy) => copy.path));
 	const anchorsByPath = new Map(files.filter((file) => file.path.endsWith(".md")).map((file) => [file.path, collectAnchors(file)]));
 	let linkCount = 0;
 
@@ -138,6 +147,13 @@ test("every relative link resolves to a generated page and an existing heading a
 				const anchors = anchorsByPath.get(resolvedPath);
 
 				linkCount += 1;
+
+				// 견본의 그림 링크는 앵커 없이 복사 파일 존재만 본다.
+				if (!anchors && isSampleFile(file)) {
+					assert.ok(copyPaths.has(resolvedPath), `${file.path}: link target ${target} is not a copied file`);
+					continue;
+				}
+
 				assert.ok(anchors, `${file.path}: link target ${target} is not a generated page`);
 
 				if (anchor !== undefined) {

@@ -39,12 +39,13 @@ skill/react/
     NN-MM-*.md        규칙 정본. 번호는 사람용 탐색 표지고 규칙 ID에는 안 들어간다
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
+  sample/             완성된 결과물 한 벌. blueprint만 둔다. 로드 경로 밖이고 build가 사이트에 복사한다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지다.
+`SKILL.md`, `routing-evals.json` 일곱 가지에 `sample/`이 더해진다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘이다.
 사람이 읽는 전체 보기는 `content/` 사이트다.
@@ -155,7 +156,7 @@ skill/react/
   `skill/examples.tsconfig.json`과 `skill/examples.biome.json`의 제외 목록에 같은 파일을 적는다.
   JSX 자식 자리에서는 줄 표기를 `{/* [!code ++] */}`로 쓴다.
   biome이 `//` 글자를 JSX 텍스트로 본다.
-- 라벨 괄호 안 문장은 코드가 보여 주는 것만 말한다.
+- 라벨 괄호 안 문장에는 코드에 보이는 내용만 적는다.
   규칙 문장을 되풀이하지 않는다.
 - 라벨 괄호 안 문장은 규범 산문과 같은 합쇼체로 쓴다.
   사이트에서 예시 제목으로 서는 자리라 명사 종결이 섞이면 목록이 끊겨 읽힌다.
@@ -507,6 +508,7 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장이다.
 | skill 추가, 제거 | [README.md](./README.md)의 skill 표, [AGENTS.md](./AGENTS.md)의 목록, 이 문서 1절의 skill 수, [content/public/usage.md](./content/public/usage.md)의 적용 예시와 함께 읽는 스킬, [content/public/tooling.md](./content/public/tooling.md)의 로딩 표, `src/site.ts`의 skill 배치, `for-humanity.config.ts`와 `package.json`의 설명 |
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
+| `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계 문서가 바뀌면 `test/sample.test.ts`가 검사 명령을 돌린다 |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).
