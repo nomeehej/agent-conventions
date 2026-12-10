@@ -8,6 +8,7 @@
 			"src/**/*.ts",
 			"test/**/*.ts",
 			"prototype/**/*.ts",
+			"prototype/**/*.mjs",
 			"for-humanity.config.ts",
 			"*.json",
 			"*.md",
