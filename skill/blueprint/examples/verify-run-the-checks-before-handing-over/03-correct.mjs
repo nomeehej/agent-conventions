@@ -4,7 +4,7 @@ import {basename, dirname, join} from "node:path";
 // ----------------------------------------------------------------------------------------
 // 설계 문서 검사
 //
-// 링크, 문서 지도, 번호 중복, 추천 하나, 서술 어미, 열린 카드 수, 표 칸 수를 검사한다.
+// 링크, 문서 지도, 카드 꼴, 추천 하나, 서술 어미, 열린 카드 수, 표 칸 수를 검사한다.
 // 링크는 문서와 그림 파일이 대소문자까지 같게 있는지, `#` 앵커가 그 문서의 제목이나
 // id에 있는지 본다. 코드 블록과 코드 글자 안의 링크와 제목은 보지 않는다.
 // 제목 앵커는 GitHub처럼 만든다. 같은 제목이 다시 나오면 `-1`, `-2`를 붙인다.
@@ -17,8 +17,9 @@ const listDocs = (dir) => {
 	return existsSync(`${root}/${dir}`) ? readdirSync(`${root}/${dir}`).map((name) => `${dir}/${name}`) : [];
 };
 const files = [...["README.md", "overview.md", "shared.md", "questions.md"].filter((file) => existsSync(`${root}/${file}`)), ...listDocs("screen"), ...listDocs("change")];
-const docs = new Map(files.map((file) => [file, readFileSync(`${root}/${file}`, "utf8")]));
-const openStatus = /(Needs answer|Waiting on BE|Waiting on plan|User decides)\]$/;
+const docs = new Map(files.map((file) => [file, readFileSync(`${root}/${file}`, "utf8").replace(/\r\n/g, "\n")]));
+const openStatus = /<code>(Needs answer|Waiting on BE|Waiting on plan|User decides)<\/code><\/summary>$/;
+const closedStatus = /<code>(As recommended|Per Figma|Per demo|Per spec|Per capture|Dev decision|User|Done|Kept|Rejected|N\/A|Moved) \d{4}-\d{2}-\d{2}<\/code><\/summary>$/;
 const problems = [];
 
 const withoutFences = (text) => text.replace(/^```[\s\S]*?^```/gm, "");
@@ -57,7 +58,33 @@ if (unlisted.length > 0) {
 	problems.push(`README.md 지도에 없는 문서 ${unlisted.join(", ")}`);
 }
 
-const cards = [...docs].flatMap(([file, text]) => [...text.matchAll(/^:::details\[([DQBR]\d+) (.+)$/gm)].map((match) => ({file, id: match[1], title: match[2], body: text.slice(match.index, text.indexOf("\n:::\n", match.index))})));
+// ----------------------------------------------------------------------------------------
+// 접기와 카드
+//
+// 접기는 `<details>` 줄, `<summary>` 줄, 빈 줄로 시작하고 `</details>`로 닫는다.
+// 빈 줄이 없으면 GitHub가 접기 안의 표와 목록을 원문으로 보여 준다.
+// `<summary>` 줄은 HTML이라 백틱, 링크, `**`가 먹지 않는다.
+// id가 있는 접기가 카드다.
+// ----------------------------------------------------------------------------------------
+const cards = [];
+for (const [file, text] of docs) {
+	const closes = text.match(/^<\/details>$/gm)?.length ?? 0;
+	const folds = [...text.matchAll(/^<details\b([^>]*)>\n(.*)\n(.*)$/gm)];
+	if (folds.length !== (text.match(/<details\b/g)?.length ?? 0) || folds.length !== closes) {
+		problems.push(`${file} 접기 줄 꼴이나 여닫기 수가 맞지 않음: 여는 ${folds.length}, 닫는 ${closes}`);
+	}
+	for (const fold of folds) {
+		const [opening, attributes, summary, blank] = fold;
+		const body = text.slice(fold.index + opening.length, text.indexOf("\n</details>", fold.index));
+		if (!/^<summary>.+<\/summary>$/.test(summary) || blank !== "" || body.includes("<details") || /`|\*\*|\]\(/.test(summary)) {
+			problems.push(`${file} 접기 꼴: <details${attributes}> ${summary}`);
+		}
+		const id = /\sid="([^"]+)"/.exec(attributes)?.[1];
+		if (id !== undefined) {
+			cards.push({file, anchor: id, id: id.toUpperCase(), title: summary, body});
+		}
+	}
+}
 const ids = cards.map((card) => card.id);
 const duplicated = ids.filter((id, index) => ids.indexOf(id) !== index);
 if (duplicated.length > 0) {
@@ -65,6 +92,9 @@ if (duplicated.length > 0) {
 }
 
 for (const card of cards) {
+	if (!/^[dqbr]\d+$/.test(card.anchor) || !card.title.startsWith(`<summary><b>${card.id}</b> `) || !(openStatus.test(card.title) || closedStatus.test(card.title))) {
+		problems.push(`${card.file} ${card.id} 카드 제목 꼴: ${card.title}`);
+	}
 	const picks = card.body.split("img/star.svg").length - 1;
 	if (/^\| Option \|/m.test(card.body) && picks !== 1) {
 		problems.push(`${card.id} 추천 ${picks}`);

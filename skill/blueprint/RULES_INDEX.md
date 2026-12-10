@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:ee2501c5de6ba9aa03851cbd87f9eb4ee87cb5b796b3641fdd420e7bbdd831d8`
+- Routing digest: `sha256:8e3e759250c6ce21cdef78693f6245391096db5f1348d1f7fddc056844af1bc4`
 
 ## Direct Companions
 
@@ -21,7 +21,7 @@
 - B02-05 | question-close-cards-in-place-with-the-result | 답이 와서 질문을 닫을 때. 질문 없이 정한 갈림길을 화면 문서에 남길 때. 새 재료가 사용자가 앞서 답한 것과 어긋날 때.
 - B03-01 | structure-keep-five-document-kinds | 설계 문서를 새로 만들 때. 설계 문서를 나누거나 합치려 할 때.
 - B03-02 | structure-order-screen-docs-for-two-readers | 화면 문서를 쓰거나 절을 옮길 때. 화면 문서에 새 절을 더할 때.
-- B03-03 | structure-keep-code-owned-values-out | 화면 문서에 구현용 정보를 넣을 때. 화면 문서에 \`:::details\` 접기를 더하려 할 때. 구현이 끝난 화면 문서를 정리할 때.
+- B03-03 | structure-keep-code-owned-values-out | 화면 문서에 구현용 정보를 넣을 때. 화면 문서에 \`\<details\>\` 접기를 더하려 할 때. 구현이 끝난 화면 문서를 정리할 때.
 - B03-04 | structure-keep-the-body-current-and-log-changes-apart | 전달문, Figma 수정, spec 갱신을 받아 설계 문서를 고칠 때. 화면 문서에 날짜가 붙은 절이나 소제목을 더하려 할 때.
 - B03-05 | structure-write-overview-as-the-project-map | overview 문서를 쓸 때. 화면 문서에 프로젝트 전체의 라우트, 계층, 규약을 적으려 할 때.
 - B03-06 | structure-define-shared-behavior-once | 두 화면 이상이 쓰는 규칙, 글, 부품을 설계 문서에 적을 때. 화면 문서의 Rules, Reuse, Copy 표에 다른 화면과 같은 줄을 적으려 할 때. \`shared.md\`를 쓰거나 고칠 때.

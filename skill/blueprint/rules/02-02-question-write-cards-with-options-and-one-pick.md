@@ -17,7 +17,7 @@ tags: question, card, options
 
 | 자리 | 내용 |
 | --- | --- |
-| 제목 줄 | `:::details[번호 질문 한 줄 Status]`. 번호는 칩, 상태는 줄 오른쪽 끝 알약 |
+| 제목 줄 | `<summary><b>번호</b> 질문 한 줄 <code>Status</code></summary>` |
 | 대상 표 | `To`, `Blocks`, `Where` 한 줄. 누구에게, 막는 Plan 단계나 `없음`, 화면의 자리 링크 |
 | 그림 | 자리가 글로 안 잡히면 표시 붙인 그림 하나. B 카드는 `question-give-be-cards-a-figure` |
 | 선택지 표 | `Option`, `Answer`, `FE change`. `A`, `B`, `C` 한 줄씩. 추천 하나에만 금색 별 그림 `img/star.svg` |
@@ -31,6 +31,7 @@ tags: question, card, options
 | `Ask` | 상대에게 묻는 것 한 줄. 상대가 읽으므로 완전한 문장 |
 | `Fallback` | 답 전에 쓰는 값. 있으면 그 질문은 단계를 막지 않습니다 |
 
+제목 줄은 HTML이라 백틱, 링크, `**`가 먹지 않습니다. 강조는 `<b>`, 코드 글자는 `<code>`만 씁니다.
 항목 이름은 이 목록에서만 고릅니다. 새 항목 이름을 만들지 않습니다.
 열린 카드의 상태는 답하는 사람으로 정합니다.
 

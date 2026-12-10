@@ -19,11 +19,11 @@ tags: writing, figure, figma, capture
 
 | 자리 | 쓰는 법 |
 | --- | --- |
-| 그림 | for-humanity `fx-shot`. PNG 원본 위에 백분율 표시 상자와 번호, 오른쪽 위 표시 스위치 |
+| 그림 | Markdown 그림 한 장. 표시 상자와 번호는 PNG에 그려 넣음 |
 | 표시 | Figma node 경계에서 계산. 상자를 손으로 그리지 않음 |
-| 만드는 법 | `figma-capture.mjs --md <문서> <저장 경로> <프레임> <1번 node> …`. `+` 붙은 node는 표시 없이 자르는 범위에만 |
+| 만드는 법 | `figma-capture.mjs <저장 경로> <프레임> <1번 node> …`. `+` 붙은 node는 표시 없이 자르는 범위에만 |
 | 파일 | `img/<화면>/figma-<구역>.png`. 질문 자리는 `img/<화면>/question-<번호>.png` |
-| 다시 뜨기 | 명령 전부를 `Sources` 절 `:::details[Recapture figures]{open}`에 |
+| 다시 뜨기 | 명령 전부를 `Sources` 절에. 제목 줄이 `Recapture figures`인 `<details open>` 하나 |
 | 값 | 자리 예시. 모양 정답 = Figma |
 
 토큰은 git 밖 파일에서 읽고 출력에 찍지 않습니다.
@@ -38,6 +38,6 @@ Figma에 없는 상태(대기, 빈 값, 실패)는 그 상태를 그린 Figma �
 
 <<< ../examples/writing-show-regions-as-marked-figma-figures/02-correct.markdown
 
-**Correct (Figma 프레임을 받아 node 경계로 표시를 계산하고 문서의 그림을 바꿉니다. 프로젝트의 `script/blueprint/`에 복사합니다):**
+**Correct (Figma 프레임을 받아 node 경계로 표시를 계산해 그림에 그려 넣습니다. 프로젝트의 `script/blueprint/`에 복사합니다):**
 
 <<< ../examples/writing-show-regions-as-marked-figma-figures/03-correct.mjs

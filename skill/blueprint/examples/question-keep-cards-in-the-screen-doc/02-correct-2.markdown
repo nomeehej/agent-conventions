@@ -13,10 +13,11 @@
 
 화면에 묶이지 않는 질문.
 
-:::details[D4 날짜 표기 = YYYY-MM-DD 하나 Dev decision 2026-10-02]
-<a id="d4"></a>
+<details id="d4">
+<summary><b>D4</b> 날짜 표기 = YYYY-MM-DD 하나 <code>Dev decision 2026-10-02</code></summary>
 
 | Asked | Answer |
 | --- | --- |
 | 화면마다 다른 날짜 표기 | `YYYY-MM-DD` 하나. 시각이 필요하면 `HH:mm` 덧붙임 |
-:::
+
+</details>

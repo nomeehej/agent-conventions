@@ -18,7 +18,6 @@
 		}
 	],
 	"references": [
-		"https://github.com/nomeehej/for-humanity/blob/main/content/public/writing.md",
 		"https://mermaid.js.org/syntax/flowchart.html"
 	]
 }

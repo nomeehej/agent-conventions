@@ -1,4 +1,6 @@
-:::details[구현 상세]
+<details>
+<summary>구현 상세</summary>
+
 ### CSS
 
 | Selector | Value |
@@ -9,4 +11,5 @@
 
 - 상태 `201001` 4건, `201002` 7건, 환불 1건
 - 첫 행 `A-1001`, 홍길동, 12,000
-:::
+
+</details>

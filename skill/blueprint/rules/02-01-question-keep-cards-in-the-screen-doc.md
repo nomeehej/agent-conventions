@@ -2,7 +2,7 @@
 title: Keep Cards in the Screen Doc
 titleKo: 카드는 화면 문서에 두고 번호는 프로젝트에 하나로 씁니다
 impact: CRITICAL
-impactDescription: 질문 칩을 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 자리에서 질문과 답을 보게 합니다
+impactDescription: 질문 번호를 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 자리에서 질문과 답을 보게 합니다
 appliesWhen:
   - 설계 중에 결정이나 질문이 생겨 번호를 붙일 때
   - 화면 문서 본문에서 결정이나 질문을 가리킬 때
@@ -12,7 +12,7 @@ tags: question, numbering, questions-page, card
 
 ## Keep Cards in the Screen Doc
 
-**Impact: CRITICAL (질문 칩을 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 자리에서 질문과 답을 보게 합니다)**
+**Impact: CRITICAL (질문 번호를 누를 때마다 다른 문서로 튀지 않고 그 화면을 읽던 자리에서 질문과 답을 보게 합니다)**
 
 질문 카드는 그 화면 문서의 `## Questions` 절에 둡니다. 번호는 프로젝트 안에서 하나이고 답하는 사람으로 가릅니다.
 
@@ -33,8 +33,8 @@ flowchart LR
 
 | 자리 | 쓰는 법 |
 | --- | --- |
-| 카드 | `:::details[Q3 질문 한 줄 Status]` 아코디언. 본문 첫 줄 `<a id="q3"></a>` |
-| 같은 문서의 링크 | 번호 글자에 `#q3` 주소. 칩을 누르면 카드가 펼쳐짐 |
+| 카드 | `<details id="q3">` 접기. 다음 줄 `<summary>`가 제목 줄. 그 뒤 빈 줄이 없으면 카드 안 표가 원문으로 보임 |
+| 같은 문서의 링크 | 번호 글자에 `#q3` 주소. 누르면 카드 제목 줄로 이동 |
 | 다른 문서의 링크 | 번호 글자에 `screen/orders.md#q3` 주소. 카드가 사는 화면 문서를 가리킴 |
 | 두 화면에 걸친 질문 | 카드는 한 화면에만. 다른 화면의 `Questions` 절은 번호, 상태, 자리 표로 가리킴 |
 | 화면에 묶이지 않는 질문 | `questions.md`의 `Project` 절에 카드 |

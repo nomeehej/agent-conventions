@@ -33,7 +33,7 @@ flowchart LR
 | 검증 | 테스트, 캡처 대조, 사용자 확인 |
 
 표의 칸은 `Stage`, `Work`, `Depends on`, `Check`, `Status`입니다.
-`Blocked by`처럼 상태 어휘가 든 머리는 배지로 바뀌므로 쓰지 않습니다.
+`Blocked by`처럼 상태 어휘가 든 머리는 상태 칸과 헷갈리므로 쓰지 않습니다.
 
 | 칸 | 쓰는 법 |
 | --- | --- |

@@ -34,7 +34,7 @@ tags: structure, screen, overview, part
 | `Structure` | `Chart mappers` | 차트가 있는 화면만. `Input`, `Output`, `Golden` |
 | `Structure` | `Tree` | 화면 폴더 나무. 파일은 여기에만 적음 |
 | `Check` | `Scenarios` | 테스트 파일별 시나리오 표. `stage-derive-checks-from-state-tables` |
-| `Reference` | `Sources` | 읽은 재료, 그림을 다시 뜨는 명령. `:::details[…]{open}` |
+| `Reference` | `Sources` | 읽은 재료, 그림을 다시 뜨는 명령. `<details open>` |
 
 구역 절은 아래 순서를 지킵니다. 없는 자리는 건너뛰고 순서는 바꾸지 않습니다.
 

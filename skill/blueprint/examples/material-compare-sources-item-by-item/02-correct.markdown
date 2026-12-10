@@ -1,6 +1,8 @@
 ## Sources
 
-:::details[재료 대조]{open}
+<details open>
+<summary>재료 대조</summary>
+
 | Item | Demo 3 | Figma 10-02 | Now | Decision |
 | --- | --- | --- | --- | --- |
 | 열 순서 | 주문일, 주문번호, 고객명 | 주문번호, 고객명, 주문일 | 주문일, 주문번호, 고객명 | Figma (배치) |
@@ -13,4 +15,5 @@
 | Change | Demo 2 → 3 | Now | Decision |
 | --- | --- | --- | --- |
 | 배송 상태 칩 색 | 회색 → 파랑 | 회색 | Figma에 없음 → [Q2](#q2) |
-:::
+
+</details>

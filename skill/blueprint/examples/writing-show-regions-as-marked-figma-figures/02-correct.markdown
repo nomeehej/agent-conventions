@@ -2,10 +2,7 @@
 
 서버 정렬과 페이지. 행 어디를 눌러도 주문 상세.
 
-<figure class="fx-shot" data-shot="figma-table">
-<div class="fx-shot__frame"><img src="../img/orders/figma-table.png" alt="주문 표 Figma 10-02" width="1440" height="620"><div class="fx-shot__marks" aria-hidden="true"><i style="left:2.5%;top:6%;width:95%;height:9%"><b>1</b></i><i style="left:2.5%;top:17%;width:95%;height:8%"><b>2</b></i></div></div>
-<label class="fx-shot__toggle" title="구역 표시"><input type="checkbox" checked aria-label="구역 표시"></label>
-</figure>
+![주문 표 Figma 10-02](../img/orders/figma-table.png)
 
 | # | Part | Rule | Figma |
 | --- | --- | --- | --- |
