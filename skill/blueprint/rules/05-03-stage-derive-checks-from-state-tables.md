@@ -2,7 +2,7 @@
 title: Derive Checks from State Tables
 titleKo: 상태 표 기반 테스트 시나리오 도출
 impact: HIGH
-impactDescription: 설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 자라지 않게 합니다
+impactDescription: 설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 늘어나지 않게 합니다
 appliesWhen:
   - 설계 문서의 상태 표나 흐름도에서 테스트 케이스나 story를 뽑을 때
   - 화면 설계서의 Scenarios 표를 쓰거나 고칠 때
@@ -13,7 +13,7 @@ tags: stage, check, testing, story, scenario
 
 ## Derive Checks from State Tables
 
-**Impact: HIGH (설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 자라지 않게 합니다)**
+**Impact: HIGH (설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 늘어나지 않게 합니다)**
 
 완료 기준은 구현 전에 화면 설계서에 시나리오로 적습니다.
 테스트를 따로 생각해 내지 않고 문서의 표에서 뽑습니다. 시나리오 ID가 문서와 테스트를 잇습니다.
@@ -24,6 +24,10 @@ tags: stage, check, testing, story, scenario
 | --- | --- | --- |
 | `Loading, empty and errors` | 구역마다 대기, 빈 값, 실패와 `Check` 칸의 ID 링크 | 그 상태를 덮는 케이스 |
 | `Mock`의 경우 표 | `Case`, `API`, `Override`, `Check` | 케이스가 덮어쓰는 handler |
+| `Errors` | 행마다 응답 코드와 `Check` 칸의 ID 링크 | 그 응답을 `Mock`으로 덮어쓰는 케이스 |
+| `Validation` | 행마다 규칙과 `Check` 칸의 ID 링크 | 그 규칙을 어기는 입력의 케이스 |
+| `Permissions` | 역할 행과 권한 없음 행 | 역할마다 다른 화면과 권한 없는 화면을 덮는 케이스. 시나리오의 `Region`이 이 절 |
+| `Responsive` | 폭 범위 행 | 그 폭에서 달라지는 구역을 덮는 케이스. 시나리오의 `Region`이 이 절 |
 | 구역 절의 흐름도 갈래 | 조작 하나 | 케이스의 WHEN 한 줄 |
 | `Scenarios` 표 한 줄 | `ID`, `Region`, `Scenario`, `Tag`, `Layer` | 케이스 하나. 제목 `[ID] 문장` |
 | Plan 표의 `Check` | 그 단계의 케이스를 선택하는 명령 | `--grep` |
@@ -35,7 +39,7 @@ tags: stage, check, testing, story, scenario
 | 칸 | 쓰는 법 |
 | --- | --- |
 | `ID` | `<a id="test-ord-012"></a>ORD-012`. 다른 표와 본문은 번호 글자에 `#test-ord-012` 주소로 가리킴. ID는 바꾸지 않음 |
-| `Region` | 그 규칙을 적은 절. 대기와 오류 경계는 `Loading, empty and errors`, 빈 값은 보이는 구역, 조회 인자는 `Data and API` |
+| `Region` | 그 규칙을 적은 절. 대기와 오류 경계는 `Loading, empty and errors`, 응답 코드는 `Errors`, 입력 검사는 `Validation`, 역할은 `Permissions`, 폭은 `Responsive`, 빈 값은 보이는 구역, 조회 인자는 `Data and API` |
 | `Scenario` | 테스트 제목의 문장 그대로 |
 | `Tag` | 우선순위 `high`, `mid`, `low` 하나. 빈 값과 실패는 `negative`, 그림 비교는 `visual`을 `<br>`로 덧붙임 |
 | `Layer` | `integration` = story에 mount, `e2e` = 앱 진입이나 화면 사이 이동 |
@@ -56,7 +60,7 @@ tags: stage, check, testing, story, scenario
 참고: [Martin Fowler: Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html),
 [Martin Fowler: Specification By Example](https://martinfowler.com/bliki/SpecificationByExample.html).
 
-**Incorrect 1 (상태 표와 `Check`가 서로를 모르고 테스트가 문서와 따로 자랍니다):**
+**Incorrect 1 (상태 표와 `Check`가 이어지지 않아 테스트가 문서와 따로 늘어납니다):**
 
 <<< ../examples/stage-derive-checks-from-state-tables/01-incorrect.markdown
 

@@ -27,6 +27,7 @@
 					"structure-order-screen-docs-for-two-readers",
 					"structure-keep-code-owned-values-out",
 					"structure-write-overview-as-the-project-map",
+					"structure-state-scope-non-goals-and-done-criteria",
 					"writing-use-noun-phrases-one-fact-per-line",
 					"writing-label-in-english-and-explain-in-korean",
 					"writing-cite-at-the-end-and-link-figma-nodes",
@@ -258,6 +259,7 @@
 					"structure-keep-five-document-kinds",
 					"structure-order-screen-docs-for-two-readers",
 					"structure-define-shared-behavior-once",
+					"structure-state-scope-non-goals-and-done-criteria",
 					"writing-use-noun-phrases-one-fact-per-line",
 					"writing-label-in-english-and-explain-in-korean",
 					"stage-report-done-with-the-check-command",
@@ -270,6 +272,203 @@
 			"prompt": "add a Rules table row to docs/design/screen/orders.md for the refund amount cell that only the orders table shows: no negative values and 0 shown as a dash, with the mapper name in the Code column.",
 			"files": [
 				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"writing-use-noun-phrases-one-fact-per-line",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE11-what-this-round-covers",
+			"prompt": "the customers list screen document docs/design/screen/customers.md does not say what this round covers: write what we build now, what we leave out (CSV export is not part of this round) and how we will know the screen is finished.",
+			"files": [
+				"docs/design/screen/customers.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-order-screen-docs-for-two-readers",
+					"structure-state-scope-non-goals-and-done-criteria",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE12-who-sees-what",
+			"prompt": "the planner decided the admin console has three kinds of users (admin, operator, viewer) and that a viewer must not see customer names or open an order: write who the three are in docs/design/overview.md, and in docs/design/screen/orders.md write what each kind sees and can do on the orders list and what someone with no access sees instead.",
+			"files": [
+				"docs/design/overview.md",
+				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-order-screen-docs-for-two-readers",
+					"structure-write-overview-as-the-project-map",
+					"structure-tabulate-permissions-by-role",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE13-failed-request-reactions",
+			"prompt": "the planner decided how the orders list reacts when its request fails: a bad filter, a refused request and a server error each get their own message in the table area, while an expired login and a lost network connection react the same way on every screen: write the orders list part in docs/design/screen/orders.md and the part every screen shares in docs/design/shared.md.",
+			"files": [
+				"docs/design/screen/orders.md",
+				"docs/design/shared.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-order-screen-docs-for-two-readers",
+					"structure-define-shared-behavior-once",
+					"structure-map-error-codes-to-reactions-and-copy",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE14-input-checks",
+			"prompt": "the planner decided what the filter popover checks before it sends anything: the period start must not be later than its end and the customer name is at most 50 characters, each with its own message shown next to the field and a moment when the check runs: write this in docs/design/screen/orders.md.",
+			"files": [
+				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-order-screen-docs-for-two-readers",
+					"structure-define-validation-per-field",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE15-order-terms-and-states",
+			"prompt": "write down once for the whole project in docs/design/overview.md what the order words mean (order, order line, order status) and how an order moves from waiting for payment to completed or cancelled, who triggers each move and where each move comes from.",
+			"files": [
+				"docs/design/overview.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-write-overview-as-the-project-map",
+					"structure-keep-glossary-and-lifecycles-in-overview",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"writing-cite-at-the-end-and-link-figma-nodes",
+					"writing-draw-flows-with-mermaid-and-trees-as-text",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE16-supported-environment",
+			"prompt": "record in docs/design/overview.md what the design assumes about the product: 200,000 orders, the supported browsers, the narrowest supported width and the target time for the first list display, with where each figure comes from.",
+			"files": [
+				"docs/design/overview.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-write-overview-as-the-project-map",
+					"structure-record-constraints-in-overview",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"writing-cite-at-the-end-and-link-figma-nodes",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE17-narrow-width-columns",
+			"prompt": "the orders table drops the shipping address and memo columns below 1280px while the supported minimum is 1024px: write how the orders list changes at each width in docs/design/screen/orders.md.",
+			"files": [
+				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"structure-order-screen-docs-for-two-readers",
+					"structure-record-responsive-behavior-by-width",
+					"writing-use-noun-phrases-one-fact-per-line",
+					"writing-label-in-english-and-explain-in-korean",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE18-button-label-edit",
+			"prompt": "the planner renamed the apply button of the condition popover from 적용 to 조건 적용: change that text in the screen text table of docs/design/screen/orders.md and nothing else.",
+			"files": [
+				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"writing-use-noun-phrases-one-fact-per-line",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE19-ui-state-key-edit",
+			"prompt": "add the sort key to the table of screen state keys in docs/design/screen/orders.md: it starts empty and changes when the user clicks a column header.",
+			"files": [
+				"docs/design/screen/orders.md"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"writing-use-noun-phrases-one-fact-per-line",
+					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE20-width-independent-screen",
+			"prompt": "the login screen document docs/design/screen/login.md has a single centered form that looks the same at every supported width: add only the empty-state sentence row to its screen text table and write nothing width specific.",
+			"files": [
+				"docs/design/screen/login.md"
 			],
 			"expectedSkills": [
 				"blueprint"

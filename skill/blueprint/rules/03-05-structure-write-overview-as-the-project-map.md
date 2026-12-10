@@ -22,6 +22,10 @@ tags: structure, overview, map
 | --- | --- |
 | `Overview` | 화면 색인 표. 화면, 라우트, 문서 링크, 상태, 스택 |
 | `Routes` | 라우트 트리와 공통 틀. 세션, 토큰, 스크롤 같은 앱 전체 약속 |
+| `Roles` | 역할이 둘 이상일 때. 프로젝트 역할 표 `Role`, `Who`, `Code`. 화면별 권한은 화면 설계서. `structure-tabulate-permissions-by-role` |
+| `Glossary` | 도메인 말이 있을 때. 도메인 용어 표 `Term`, `Meaning`, `Code`. `structure-keep-glossary-and-lifecycles-in-overview` |
+| `Lifecycle` | 상태를 가진 엔티티가 있을 때. `stateDiagram-v2`와 전이 표 `From`, `To`, `Trigger`, `Who`, `Source`. `structure-keep-glossary-and-lifecycles-in-overview` |
+| `Constraints` | 화면을 바꾸는 제약이 있을 때. 데이터 규모, 지원 브라우저와 폭, 성능 목표, 역할과 무관한 보안 조건. `structure-record-constraints-in-overview` |
 | `Layers` | 폴더 계층과 소유자 규칙 가운데 프로젝트 예외 |
 | `Data and API` | spec 판, 생성 명령, endpoint 수, 앱이 부르는 endpoint와 안 부르는 endpoint |
 | `Tests` | 테스트 폴더 트리와 층. 화면 설계서의 `Scenarios`가 가리키는 절 |
@@ -39,6 +43,8 @@ tags: structure, overview, map
 
 ### 유의 사항
 
+- `Roles`, `Glossary`, `Lifecycle`, `Constraints`는 해당하는 내용이 있을 때만 씁니다.
+- 해당하는 내용이 없으면 빈 절을 두지 않습니다.
 - skill이 정한 규약은 베끼지 않고 skill 이름으로 가리킵니다.
 - 프로젝트가 다르게 정한 예외만 적습니다.
 
@@ -49,7 +55,7 @@ tags: structure, overview, map
 참고: [Google 문서 가이드: 중복은 악이다](https://google.github.io/styleguide/docguide/best_practices.html),
 [Write the Docs 원칙: 고유성](https://www.writethedocs.org/guide/writing/docs-principles/#unique).
 
-**Incorrect 1 (skill 규약 본문을 개요 문서에 베끼면 규약이 두 곳에서 다르게 늙습니다):**
+**Incorrect 1 (skill 규약 본문을 개요 문서에 베끼면 규약이 두 곳에서 따로 바뀝니다):**
 
 <<< ../examples/structure-write-overview-as-the-project-map/01-incorrect.markdown
 

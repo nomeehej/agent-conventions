@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:15ef46fbd04fa7222f2c4895b059491864a8b7d7c2a66101ed1b32c7e0310617`
+- Routing digest: `sha256:c2c13e57592e5cc07b18bea28a5100aa2524114ba2668ccdd9cb473323cffe6c`
 
 ## Direct Companions
 
@@ -24,7 +24,14 @@
 - B03-03 | structure-keep-code-owned-values-out | 화면 설계서에 구현용 정보를 넣을 때. 화면 설계서에 \`\<details\>\` 접기를 더하려 할 때. 구현이 끝난 화면 설계서를 정리할 때.
 - B03-04 | structure-keep-the-body-current-and-log-changes-apart | 전달문, Figma 수정, spec 갱신을 받아 설계 문서를 고칠 때. 화면 설계서에 날짜가 붙은 절이나 소제목을 더하려 할 때.
 - B03-05 | structure-write-overview-as-the-project-map | 개요 문서를 쓸 때. 화면 설계서에 프로젝트 전체의 라우트, 계층, 규약을 적으려 할 때.
-- B03-06 | structure-define-shared-behavior-once | 두 화면 이상이 쓰는 규칙, 글, 부품을 설계 문서에 적을 때. 화면 설계서의 Rules, Reuse, Copy 표에 다른 화면과 같은 줄을 적으려 할 때. \`shared.md\`를 쓰거나 고칠 때.
+- B03-06 | structure-define-shared-behavior-once | 두 화면 이상이 쓰는 규칙, 글, 부품을 설계 문서에 적을 때. 화면 설계서의 Rules, Reuse, Copy, Errors 표에 다른 화면과 같은 줄을 적으려 할 때. \`shared.md\`를 쓰거나 고칠 때.
+- B03-07 | structure-state-scope-non-goals-and-done-criteria | 화면 설계서를 새로 쓸 때. 화면 설계서의 이번 범위, 만들지 않을 일, 완료 기준을 적거나 고칠 때. | reviewWith: stage-derive-checks-from-state-tables
+- B03-08 | structure-tabulate-permissions-by-role | 설계 문서에 역할이나 권한에 따라 달라지는 화면 동작을 적을 때. 권한이 없는 사용자에게 보일 화면을 정할 때. | reviewWith: structure-map-error-codes-to-reactions-and-copy
+- B03-09 | structure-map-error-codes-to-reactions-and-copy | 화면 설계서에 API 오류 코드, 상태 코드, 응답 오류 문구를 적을 때. 요청이 실패했을 때 화면이 보일 반응을 정할 때. 제외: 구역 위치에 보이는 실패 모양만 적는 경우. | reviewWith: structure-define-shared-behavior-once, structure-define-validation-per-field, structure-tabulate-permissions-by-role
+- B03-10 | structure-define-validation-per-field | 설계 문서에 입력 칸의 형식, 길이, 필수 여부 같은 검증 규칙을 적을 때. 폼이나 조건 입력의 오류 문구와 검사 시점을 정할 때. | reviewWith: structure-map-error-codes-to-reactions-and-copy
+- B03-11 | structure-keep-glossary-and-lifecycles-in-overview | 개요 문서에 도메인 용어나 엔티티의 상태 전이를 적을 때. 화면 설계서에 도메인 용어의 뜻이나 상태가 바뀌는 조건을 적으려 할 때.
+- B03-12 | structure-record-constraints-in-overview | 개요 문서에 데이터 규모, 지원 브라우저와 폭, 성능 목표, 보안 조건을 적을 때. 제외: 한 화면에만 해당하는 규모나 성능을 적는 경우.
+- B03-13 | structure-record-responsive-behavior-by-width | 폭에 따라 구역의 열, 배치, 동작이 달라지는 요구를 화면 설계서에 적을 때. 제외: 지원하는 모든 폭에서 구역이 같은 경우.
 - B04-01 | writing-use-noun-phrases-one-fact-per-line | 설계 문서의 본문, 표, 캡션을 쓸 때. 설계 문서의 긴 문장을 고칠 때.
 - B04-02 | writing-label-in-english-and-explain-in-korean | 설계 문서의 표 머리, 상태, 질의 항목 이름을 정할 때. 새 상태 말이나 질의 항목 이름을 만들려 할 때.
 - B04-03 | writing-cite-at-the-end-and-link-figma-nodes | 설계 문서에 출처, Figma 노드, 파일 위치를 적을 때. 본문에 노드 id나 파일 경로가 글자로 드러날 때.

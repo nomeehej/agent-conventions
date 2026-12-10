@@ -40,9 +40,15 @@ tags: writing, style, facts
 ### 유의 사항
 
 - 표 칸과 캡션에도 같은 기준을 씁니다.
-- 화면에 나오는 글을 옮긴 `Copy` 표와 테스트 제목을 옮긴 `Scenarios` 표는 원문 그대로 둡니다.
+- 화면에 나오는 글과 테스트 제목을 옮긴 곳은 원문 그대로 둡니다.
+  - `Copy` 표
+  - `Errors` 표의 `Copy` 칸
+  - `Validation` 표의 `Message` 칸
+  - `Permissions`의 `Without permission` 표
+  - `Scenarios` 표
 - 사실이 여럿이면 칸 안에서도 목록으로 씁니다.
-- 글이 길어지면 접어서 숨기지 않고 먼저 줄입니다. 긴 것을 접으면 길이의 핑계가 됩니다.
+- 글이 길어지면 접어서 숨기지 않고 먼저 줄입니다.
+- 접으면 길이를 줄일 이유가 사라지기 때문입니다.
 
 참고: [Write the Docs 원칙: 훑어보기](https://www.writethedocs.org/guide/writing/docs-principles/#skimmable),
 [Nielsen Norman Group: 웹에서 읽는 방식](https://www.nngroup.com/articles/how-users-read-on-the-web/).
