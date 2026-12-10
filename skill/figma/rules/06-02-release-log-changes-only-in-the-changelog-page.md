@@ -26,7 +26,7 @@ master를 고치면 `¶ Changelog`의 `다음` 칸에 한 줄을 더하고 부�
 
 코드 칸은 두지 않습니다. 코드를 고칠지는 개발이 정합니다.
 줄과 칸은 ✱ utility의 Changelog 문서용 부품 인스턴스로 그립니다.
-종류를 고르는 기준은 `release-version-the-whole-library-with-one-number`가 정합니다.
+종류를 선택하는 기준은 `release-version-the-whole-library-with-one-number`가 정합니다.
 
 참고: [Figma 도움말: 업데이트 받기](https://help.figma.com/hc/en-us/articles/360039234193),
 [Figma 도움말: 버전 기록](https://help.figma.com/hc/en-us/articles/360038006754).

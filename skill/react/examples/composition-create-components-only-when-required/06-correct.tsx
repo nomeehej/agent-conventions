@@ -16,7 +16,7 @@ export const ProductTreeSection = () => {
 		{query: {select: (response) => ({categoryNodes: response.data.categoryNodes.map(toTreeData)})}},
 	);
 
-	// 새로 고침해도 같은 화면이 되도록 고른 분류를 URL에 기록한다.
+	// 새로 고침해도 같은 화면이 되도록 선택한 분류를 URL에 기록한다.
 	const handleTreeSelectedItemsChange: TreeProps["onSelectedItemsChange"] = (itemId) => {
 		if (itemId === null) return;
 

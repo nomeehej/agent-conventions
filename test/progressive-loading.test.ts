@@ -1505,7 +1505,7 @@ test("diamond companion graphs validate and resolve each skill once", async () =
 			},
 		});
 
-		// validate는 매니페스트까지 보므로 네 skill을 모두 켜고 owner 규칙 하나를 고르는
+		// validate는 매니페스트까지 보므로 네 skill을 모두 켜고 owner 규칙 하나를 선택하는
 		// 시나리오를 하나 둔다.
 		await writeFile(
 			path.join(skillRootDir, "owner", "routing-evals.json"),
@@ -1613,6 +1613,56 @@ test("rule discipline requires numbered example pairs to match one Incorrect wit
 	assert.doesNotMatch(disciplineMessage(pairBody("Correct 1 (query)")), /짝 번호 1/);
 	assert.match(disciplineMessage(pairBody("Correct (query)")), /짝 번호 1는 Incorrect 와 Correct 가 하나씩 있어야 한다/);
 	assert.match(disciplineMessage(pairBody("Correct 1 (query)", "tsx")), /짝 번호 1의 1번째 블록 언어가 다르다\(ts:tsx\)/);
+});
+
+test("rule discipline blocks the countable sentence faults of CONTRIBUTING 3.5 outside code", () => {
+	const proseMessage = (prose: string, label = "사본을 둡니다", impactDescription = "State impact."): string => {
+		const document = createRoutingDocument();
+		(document.rules[0] as {impactDescription: string}).impactDescription = impactDescription;
+		(document.rules[0] as {body: string}).body = [
+			"## Observe State",
+			"",
+			`**Impact: MEDIUM (${impactDescription})**`,
+			"",
+			prose,
+			"",
+			`**Incorrect 1 (${label}):**`,
+			"",
+			"```ts",
+			"const bad = true;",
+			"```",
+			"",
+			"**Correct 1 (쿼리를 읽습니다):**",
+			"",
+			"```ts",
+			"const good = true;",
+			"```",
+		].join("\n");
+
+		try {
+			assertRuleDiscipline(document);
+			return "";
+		} catch (error) {
+			return error instanceof Error ? error.message : String(error);
+		}
+	};
+
+	assert.match(proseMessage("상태·결과를 함께 씁니다."), /가운뎃점은 쓰지 않는다/);
+	assert.match(proseMessage("값이 화면에 보여집니다."), /이중 피동은 쓰지 않는다/);
+	assert.match(proseMessage("상태 및 결과를 씁니다."), /"및" 대신/);
+	assert.match(proseMessage("`a` 및 `b`를 씁니다."), /"및" 대신/);
+	assert.match(proseMessage("값 — 이유를 씁니다."), /줄표는 쓰지 않는다/);
+	assert.match(proseMessage("본문은 맞습니다.", "상태·결과를 둡니다"), /가운뎃점은 쓰지 않는다/);
+	assert.match(proseMessage("본문은 맞습니다.", "사본을 둡니다", "상태가 보여집니다."), /이중 피동은 쓰지 않는다/);
+	assert.match(proseMessage("기준은 이 표로 함."), /개조식 끝맺음/);
+	assert.match(proseMessage("값을 고르는 기준입니다."), /"선택하다"를 쓴다/);
+	assert.match(proseMessage("값 하나를 고릅니다."), /"선택하다"를 쓴다/);
+	assert.match(proseMessage("기준을 문서에 적음."), /개조식 끝맺음/);
+	assert.doesNotMatch(proseMessage("`a·b`와 `고르기` 이름은 코드 글자라 그대로 둡니다."), /쓰지 않는다|대신|끝맺음/);
+	assert.doesNotMatch(
+		proseMessage("간격을 고르게 맞추는 표는 다음.\n\n| 칸 | 값 |\n| --- | --- |\n| — | 없음 |"),
+		/쓰지 않는다|대신|끝맺음/,
+	);
 });
 
 test("validate CLI validates the target skill once", () => {

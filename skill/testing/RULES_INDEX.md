@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:53652b241e40719363d457710cd8de5ac1292388aa82d29a9f9afd93d6e986ef`
+- Routing digest: `sha256:e70af10f2b5ae2fd3a3fc69c7143acf6cb7a85ec3a04102620d55bc2b4411c60`
 
 ## Direct Companions
 
@@ -16,7 +16,7 @@
 - T01-03 | scope-place-tests-by-owner-and-separate-runner-globs | 테스트 파일, fixture, story의 위치나 이름을 정하거나 러너의 수집 패턴, project, 스크립트를 바꿀 때.
 - T01-04 | scope-separate-test-level-from-suite-purpose | smoke, sanity, regression의 선정 기준, 태그, 실행 명령을 정하거나 바꿀 때.
 - T02-01 | case-describe-one-observable-behavior | 테스트 제목, 본문 구간, describe, step을 추가하거나 시나리오를 나눌 때. GIVEN, WHEN, THEN 주석을 새로 쓰거나 그 형식을 바꿀 때.
-- T02-02 | case-cover-relevant-states-and-boundaries | 새 기능의 테스트 사례를 고르거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때.
+- T02-02 | case-cover-relevant-states-and-boundaries | 새 기능의 테스트 사례를 선택하거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때.
 - T02-03 | case-derive-expectations-from-independent-contracts | 기대값을 추가, 변경하거나 테스트 안에서 기대 결과를 계산할 때.
 - T03-01 | data-build-small-valid-typed-fixtures | 테스트 데이터, 응답 생성기, 데이터 타입과 덮어쓰기 값을 추가하거나 바꿀 때.
 - T03-02 | data-control-time-randomness-and-environment | 테스트나 story가 현재 시각이나 난수를 읽는 코드를 추가하거나 바꿀 때. 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때. 제외: 날짜 리터럴만 함수 인자로 넘기는 경우. 제외: 시각 비교의 렌더 환경만 맞추는 경우.

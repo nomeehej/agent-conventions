@@ -17,7 +17,7 @@
 `.storybook/vite.config.ts`에 두면 Vitest가 읽지 않습니다.
 그 project는 `extends: true`로 루트 vite 설정을 물려받습니다.
 루트 `test` 설정도 물려받으므로 unit 전용 `setupFiles`, `environment`는 unit project 안에 둡니다.
-스크립트는 `--project`로 골라 둡니다.
+스크립트는 `--project`로 지정해 둡니다.
 `--project` 없는 `vitest run`은 브라우저 project까지 함께 실행합니다.
 
 폴더 번호, 케이스 ID, 별칭, 실제 폴더 이름은 프로젝트 문서가 정합니다.

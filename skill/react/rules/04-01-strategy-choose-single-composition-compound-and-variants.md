@@ -1,6 +1,6 @@
 ---
 title: Choose Single Components, Compound Components, and Variants Deliberately
-titleKo: 단일, 합성, 변형 중 필요한 구조를 고릅니다
+titleKo: 단일, 합성, 변형 중 필요한 구조를 선택합니다
 impact: MEDIUM
 impactDescription: 필요한 확장 범위에 맞춰 단순한 컴포넌트 구조를 선택합니다
 appliesWhen:
@@ -17,7 +17,7 @@ tags: strategy, composition, variants, components
 
 **Impact: MEDIUM (필요한 확장 범위에 맞춰 단순한 컴포넌트 구조를 선택합니다)**
 
-공용 컴포넌트는 프롭스보다 구조를 먼저 고르고 현재 필요한 단계까지만 적용합니다.
+공용 컴포넌트는 프롭스보다 구조를 먼저 선택하고 현재 필요한 단계까지만 적용합니다.
 
 ```mermaid
 flowchart LR

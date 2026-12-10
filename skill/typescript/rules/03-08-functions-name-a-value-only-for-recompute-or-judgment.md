@@ -27,7 +27,7 @@ tags: functions, origin
 | 테스트의 실행 결과를 빈 줄 뒤 단언 구간에서 씀 | 준비, 실행, 단언을 빈 줄로 나누는 구조를 유지합니다. 실행 줄이 결과를 받고 단언 구간이 읽습니다 |
 | 여러 항을 합친 판정 | `isEditable`처럼 이름이 판정의 결론을 설명해야 합니다 |
 | 부정이 겹친 판정 | `!row.deletedAt && !row.archivedAt`은 `isVisible`처럼 뜻을 드러내는 이름으로 받습니다 |
-| 경계에서 못 채운 기본값을 둘 이상의 사용처가 읽음 | `effectivePageSize`처럼 고른 결과임을 드러내는 이름으로 한 번 받습니다 |
+| 경계에서 못 채운 기본값을 둘 이상의 사용처가 읽음 | `effectivePageSize`처럼 정한 결과임을 드러내는 이름으로 한 번 받습니다 |
 
 단일 비교인 `row.dueDate < today`는 반복해서 써도 그대로 둡니다.
 객체 필드의 별칭은 `values-read-objects-through-chains`가 정합니다.

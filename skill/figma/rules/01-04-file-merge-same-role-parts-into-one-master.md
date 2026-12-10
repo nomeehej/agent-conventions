@@ -2,7 +2,7 @@
 title: Merge Same-Role Code Parts into One Master
 titleKo: 같은 역할의 코드 부품 둘은 master 하나로 합칩니다
 impact: HIGH
-impactDescription: 디자이너가 역할마다 부품 하나만 고르고 코드에서 합칠 부품이 목차와 노트로 드러납니다
+impactDescription: 디자이너가 역할마다 부품 하나만 선택하고 코드에서 합칠 부품이 목차와 노트로 드러납니다
 appliesWhen:
   - 같은 역할의 코드 부품 둘 이상을 Figma에 그릴 때
   - 목차의 `코드에만 있음` 카드를 만들거나 고치거나 지울 때
@@ -12,7 +12,7 @@ tags: file, master, merge, index
 
 ## Merge Same-Role Code Parts into One Master
 
-**Impact: HIGH (디자이너가 역할마다 부품 하나만 고르고 코드에서 합칠 부품이 목차와 노트로 드러납니다)**
+**Impact: HIGH (디자이너가 역할마다 부품 하나만 선택하고 코드에서 합칠 부품이 목차와 노트로 드러납니다)**
 
 코드에 같은 역할의 부품이 둘이면 Figma에는 master 하나로 그리고 둘의 차이는 그 master의 속성으로 옮깁니다.
 코드도 하나로 합쳐야 하면 그 master 옆 노란 노트로 알립니다.

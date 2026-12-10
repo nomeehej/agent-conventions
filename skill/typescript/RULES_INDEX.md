@@ -1,7 +1,7 @@
 # TypeScript 컨벤션 Rule Index
 
 - Skill: `typescript`
-- Routing digest: `sha256:d157f14d46dba2950ad9149ec02cd1ff5e20206c68a5da597567ff366d56381e`
+- Routing digest: `sha256:0ce19845779f4e28d3f885e76fff1b2116bdd25b93304733067103661f363794`
 
 ## Local Rules
 
@@ -33,7 +33,7 @@
 - T04-02 | values-use-set-and-map-for-repeated-lookups | 같은 목록의 \`includes\`나 \`find\`를 루프, 배열 콜백 안에서 호출하도록 추가, 변경할 때. 제외: 조회하는 목록이 소스에 적힌 상수이고 한눈에 읽히는 길이인 경우.
 - T04-03 | values-read-objects-through-chains | 구조분해로 객체에서 값을 꺼내는 줄을 추가, 변경할 때. 객체 필드를 별칭 \`const\`에 담아 그 이름으로 쓰려 할 때. 제외: 배열이나 튜플을 자리로 푸는 경우. 제외: 외부 러너가 콜백 매개변수의 구조분해로 fixture 의존성을 해석하는 경우. | reviewWith: functions-name-a-value-only-for-recompute-or-judgment
 - T04-04 | values-declare-meaningful-numbers | 비교, 계산, 호출 인자에 숫자 리터럴을 새로 적을 때. 제외: 관용값, 배열 인덱스, 테스트 표본값과 기대값을 쓰는 경우. | reviewWith: absence-expose-optional-values-instead-of-silent-fallbacks, naming-place-project-constants-in-the-root-constant-folder
-- T04-05 | values-avoid-lookup-tables-for-simple-choices | 상태나 \`variant\`에 따라 쓸 값 하나를 고르는 객체, Map을 추가, 변경할 때. 조회표의 키로 프롭이나 상태를 읽어 값을 넘기는 코드를 추가, 변경할 때.
+- T04-05 | values-avoid-lookup-tables-for-simple-choices | 상태나 \`variant\`에 따라 쓸 값 하나를 선택하는 객체, Map을 추가, 변경할 때. 조회표의 키로 프롭이나 상태를 읽어 값을 넘기는 코드를 추가, 변경할 때.
 - T04-06 | values-use-es-toolkit-for-value-helpers | 배열, 객체, 문자열, 숫자를 다루는 보조 코드를 추가, 변경할 때. \`reduce\`, \`Object.entries\`, \`Array.from\`, 정규식으로 값을 다시 짜는 코드를 쓸 때. 제외: 표에 없는 작업을 표준 메서드 하나로 끝내는 경우. | reviewWith: values-handle-dates-with-dayjs, values-prefer-immutable-array-sorting
 - T04-07 | values-handle-dates-with-dayjs | 날짜를 파싱하거나 형식을 맞추거나 더하고 뺄 때. \`new Date\`, \`getTime\(\)\`, \`setDate\(\)\`, \`toLocaleDateString\(\)\`을 쓸 때. 제외: 서버가 준 시각 문자열을 파싱 없이 그대로 보여 주는 경우. | reviewWith: naming-place-project-constants-in-the-root-constant-folder, values-use-es-toolkit-for-value-helpers
 - T04-08 | values-decide-once-and-carry-the-result | 한 소유자 안에서 같은 입력에 같은 판정, 정규화, 포맷을 두 자리 이상에서 할 때. 포맷하거나 정리한 값을 사용처에서 다시 파싱하거나 정리할 때. 한 소유자 안의 두 함수가 같은 판정 함수를 부르게 되어 공유 보조를 만들려 할 때. | reviewWith: absence-resolve-defaults-at-the-boundary, functions-extract-helpers-only-when-the-boundary-is-real

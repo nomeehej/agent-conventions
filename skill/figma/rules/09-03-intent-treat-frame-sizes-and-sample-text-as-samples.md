@@ -27,7 +27,7 @@ Figma 프레임은 한 기기 폭에서 샘플 데이터로 그린 한 장입니
 | 샘플 문구, 숫자 | 실제 값은 이보다 길 수 있습니다. 긴 값의 말줄임과 줄바꿈을 정합니다 |
 
 표 칸과 한 줄 라벨의 긴 값 처리가 Figma에 없으면 한 줄 말줄임과 전체 값 툴팁을 기본으로 합니다.
-고른 처리는 보고의 채운 상태 항목에 적습니다.
+선택한 처리는 보고의 채운 상태 항목에 적습니다.
 화면 폭에 따라 배치가 바뀌면 `css/layout-reach-for-intrinsic-sizing-before-breakpoints`를 따릅니다.
 
 참고: [Figma 문서: 코드를 위한 파일 구조](https://developers.figma.com/docs/figma-mcp-server/structure-figma-file/).

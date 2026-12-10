@@ -7,7 +7,7 @@
 예상 규모만 근거로 삼지 않습니다.
 `Suspense` 쿼리의 키를 바꾸는 갱신만 예외이며 측정 없이 `startTransition`으로 감쌉니다.
 
-### 지연 도구 고르기
+### 지연 도구 선택
 
 ```mermaid
 flowchart LR

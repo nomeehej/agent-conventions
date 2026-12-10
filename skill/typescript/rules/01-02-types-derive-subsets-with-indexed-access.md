@@ -2,7 +2,7 @@
 title: Derive Subsets With Indexed Access Instead of `Pick`
 titleKo: 부분집합은 `Pick` 대신 인덱스 접근 `interface`로 파생합니다
 impact: HIGH
-impactDescription: 고른 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다
+impactDescription: 뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다
 appliesWhen:
   - 기존 타입의 일부 필드만 담는 형태를 선언, 변경할 때
   - `Pick`, `Omit`, `Partial`, `Required`, `Extract`, `NonNullable`을 쓸 때
@@ -13,12 +13,12 @@ tags: types
 
 ## Derive Subsets With Indexed Access Instead of `Pick`
 
-**Impact: HIGH (고른 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다)**
+**Impact: HIGH (뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다)**
 
-### 필드를 고르는 방식
+### 필드를 뽑는 방식
 
 기존 계약의 일부 필드는 `interface`에 `원본["필드"]`로 적고 `Pick`은 쓰지 않습니다.
-`Pick`은 고른 필드가 타입 인자 안의 문자열로만 남아 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
+`Pick`은 뽑은 필드가 타입 인자 안의 문자열로만 남아 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
 필드 선언으로 검색해도 걸리지 않습니다.
 계약 전체를 재사용할지는 `types-reuse-existing-contracts-before-new-types`가 정합니다.
 
@@ -31,7 +31,7 @@ tags: types
 
 `Omit`은 제외한 이름이 원본에서 사라져도 오류가 나지 않습니다.
 원본에서 필드 이름을 바꾸거나 지울 때는 그 이름을 뺀 `Omit`을 검색해 함께 고칩니다.
-`ReturnType`, `Parameters`, `Awaited`는 필드를 고르는 연산이 아니므로 대상이 아닙니다.
+`ReturnType`, `Parameters`, `Awaited`는 필드를 뽑는 연산이 아니므로 대상이 아닙니다.
 
 ### 값을 좁혀 받을 때
 
@@ -55,7 +55,7 @@ tags: types
 [TS 핸드북: 인덱스 접근 타입](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html),
 [TS 핸드북: 유틸리티 타입 Omit](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys).
 
-**Incorrect 1 (`Pick`으로 골라 필드와 선택 여부가 선언에 보이지 않습니다):**
+**Incorrect 1 (`Pick`으로 뽑아 필드와 선택 여부가 선언에 보이지 않습니다):**
 
 <<< ../examples/types-derive-subsets-with-indexed-access/01-incorrect.ts
 

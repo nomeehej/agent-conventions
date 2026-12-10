@@ -45,7 +45,7 @@ flowchart LR
 `any`와 `!`는 `tooling-configure-biome-to-enforce-these-rules`로 막고 `as`와 `@ts-expect-error`는 리뷰합니다.
 
 참고: [TS 핸드북: unknown 타입](https://www.typescriptlang.org/docs/handbook/2/functions.html#unknown),
-[Google TS: 타입·non-null 단언](https://google.github.io/styleguide/tsguide.html#type-and-non-nullability-assertions).
+[Google TS: 타입과 non-null 단언](https://google.github.io/styleguide/tsguide.html#type-and-non-nullability-assertions).
 
 **Incorrect 1 (앱 밖에서 온 값을 단언으로 통과시킵니다):**
 

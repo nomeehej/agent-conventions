@@ -37,7 +37,7 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 ### 호출 순서
 
 1. URL에서 `fileKey`와 노드 id를 뽑습니다.
-   노드 고르기는 `read-choose-the-node-each-tool-reads`가 정합니다.
+   노드 선택은 `read-choose-the-node-each-tool-reads`가 정합니다.
 2. 서버가 `create_session`을 요구하면 `fileKey`와 작업 설명으로 한 번 부릅니다.
    받은 `sessionId`는 이후 파일 도구마다 넘깁니다.
 3. `get_metadata`를 부릅니다.

@@ -22,7 +22,7 @@ tags: data, mutation, errors
 이동이나 무효화처럼 반드시 실행돼야 하는 처리는 `useMutation` 옵션의 콜백에 둡니다.
 핸들러에서는 호출과 중복 호출 차단만 합니다.
 
-### 호출 방식 고르기
+### 호출 방식 선택
 
 ```mermaid
 flowchart LR

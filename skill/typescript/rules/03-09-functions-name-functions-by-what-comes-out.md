@@ -41,7 +41,7 @@ tags: functions, naming
 | 헷갈리는 짝 | 가르는 기준 |
 | --- | --- |
 | `to`와 `build` | 입력 하나나 항목 하나가 결과 하나에 대응하면 `to`, 여러 필드를 모아 입력에 없던 구조를 만들면 `build` |
-| `to`와 `format` | 닫힌 집합에서 문구를 고르면 `to`, 값을 넣어 문자열을 만들면 `format` |
+| `to`와 `format` | 닫힌 집합에서 문구를 선택하면 `to`, 값을 넣어 문자열을 만들면 `format` |
 | `build`와 `create` | 평범한 데이터를 돌려주면 `build`, 호출하거나 상태를 가진 것을 돌려주면 `create` |
 | `get`과 `calculate` | 있는 값을 꺼내기만 하면 `get`, 계산해서 만들면 `calculate` |
 | `sort`, `filter`와 원본 변경 | 둘 다 새 목록을 돌려줍니다. 원본을 바꾸는 함수는 `values-prefer-immutable-array-sorting`에 따라 만들지 않습니다 |
@@ -68,7 +68,7 @@ tags: functions, naming
 | `make` | 뜻이 같은 `create`나 `build` |
 | `map` | 항목마다 옮긴 결과인 `to` |
 | `update` | 저장이면 `save`, 값을 계산하면 결과의 동사 |
-| `resolve` | 출처를 고르면 `choose`, 아니면 결과의 동사 |
+| `resolve` | 출처를 선택하면 `choose`, 아니면 결과의 동사 |
 | `process`, `manage`, `do`, `perform`, `execute` | 결과나 효과를 말하는 동사 |
 
 | 모호한 이름 | 결과, 효과를 드러낸 이름 |

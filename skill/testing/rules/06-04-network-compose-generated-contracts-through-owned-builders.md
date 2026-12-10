@@ -24,7 +24,7 @@ tags: testing, network, kubb, faker, msw
 1. OpenAPI와 생성 설정에서 DTO, status별 factory, handler signature를 확인합니다.
 2. 소유 도메인 builder에서 DTO faker를 호출하고 관찰되는 값과 관계를 고정합니다.
    정상 본문이 handler와 spec 두 곳 이상에서 필요할 때만 builder로 떼어 내고 한 곳이면 handler 안에서 고정합니다.
-3. 소유 endpoint handler에서 요청을 읽고 상태에 맞는 status 응답 factory를 고릅니다.
+3. 소유 endpoint handler에서 요청을 읽고 상태에 맞는 status 응답 factory를 선택합니다.
 4. 공유 handler 목록에서 소유 handler를 생성 fallback 앞에 둡니다.
 
 생성 폴더는 재생성으로 갱신하고 손으로 보정하지 않습니다.

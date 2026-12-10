@@ -25,13 +25,13 @@ Web 코드 문법에는 코드에 있는 토큰 이름을 `var(--app-…)`로 �
 | `border/` | `STROKE_COLOR` |
 | `bg/`, `fill/` | `FRAME_FILL`, `SHAPE_FILL` |
 | `icon/` | `SHAPE_FILL` |
-| `action/` | 그 변수가 쓰이는 곳만. `FRAME_FILL`, `SHAPE_FILL`, `TEXT_FILL`, `STROKE_COLOR` 가운데 고릅니다 |
+| `action/` | 그 변수가 쓰이는 곳만. `FRAME_FILL`, `SHAPE_FILL`, `TEXT_FILL`, `STROKE_COLOR` 가운데 선택합니다 |
 | `effect/` | `EFFECT_COLOR` |
-| `chart/` | 그 변수가 쓰이는 곳만. `SHAPE_FILL`, `STROKE_COLOR`, `TEXT_FILL` 가운데 고릅니다 |
+| `chart/` | 그 변수가 쓰이는 곳만. `SHAPE_FILL`, `STROKE_COLOR`, `TEXT_FILL` 가운데 선택합니다 |
 | primitive | 비웁니다. publish에서도 숨깁니다 |
 
 scope를 `ALL_SCOPES`로 두지 않습니다.
-Figma 문서는 줄임말보다 온전한 낱말을 권하지만 `bg/`는 짧은 경로를 고른 우리 선택입니다.
+Figma 문서는 줄임말보다 온전한 낱말을 권하지만 `bg/`는 짧은 경로를 쓰기로 한 우리 선택입니다.
 
 참고: [Figma 도움말: 변수 만들기와 관리](https://help.figma.com/hc/en-us/articles/15145852043927),
 [Figma 도움말: 토큰, 변수, 스타일](https://help.figma.com/hc/en-us/articles/18490793776023).

@@ -1,6 +1,6 @@
 ---
 title: Choose State Tools by Source of Truth
-titleKo: 상태 도구는 값의 소유자와 수명으로 고릅니다
+titleKo: 상태 도구는 값의 소유자와 수명으로 선택합니다
 impact: HIGH
 impactDescription: 로컬, 공유, 서버, URL 상태의 소유자를 구분합니다
 appliesWhen:
@@ -16,9 +16,9 @@ tags: state, react-query, zustand
 
 **Impact: HIGH (로컬, 공유, 서버, URL 상태의 소유자를 구분합니다)**
 
-상태 도구는 값의 수명과 소유자로 고릅니다.
+상태 도구는 값의 수명과 소유자로 선택합니다.
 
-### 도구 고르기
+### 도구 선택
 
 ```mermaid
 flowchart LR

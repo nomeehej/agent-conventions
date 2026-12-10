@@ -1,6 +1,6 @@
 # Describe Masters with Purpose and Code Path
 
-**Impact: MEDIUM (화면 디자이너는 부품을 고를 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다)**
+**Impact: MEDIUM (화면 디자이너는 부품을 선택할 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다)**
 
 master 설명은 용도 한 줄과 코드 경로 한 줄로 씁니다.
 속성 뜻, 크기, 변경 이력은 설명에 쓰지 않습니다.
@@ -29,7 +29,7 @@ master가 없는 코드 부품은 `코드에만 있음` 카드 안에 부품마�
 
 ```markdown
 date-picker 설명
-  날짜를 고르는 컴포넌트입니다. MUI DatePicker를 감싸며 value는 YYYY-MM-DD 문자열이고
+  날짜를 선택하는 컴포넌트입니다. MUI DatePicker를 감싸며 value는 YYYY-MM-DD 문자열이고
   minDate, maxDate를 받습니다. 11-05 Error 추가, 11-06 Size 정리.
 
 # ui 목차 카드
@@ -40,7 +40,7 @@ date-picker 설명
 
 ```markdown
 date-picker 설명
-  날짜 하나를 고르는 입력
+  날짜 하나를 선택하는 입력
   src/component/ui/date-picker/date-picker.tsx
 
 date-picker / Size=Medium, Value=Filled, State=Hover 설명

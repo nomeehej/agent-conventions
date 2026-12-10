@@ -18,7 +18,7 @@ JSX 분기는 각 요소 바로 앞에 표시 조건이 드러나도록 적습�
 
 ```mermaid
 flowchart LR
-	q1{"조건에 따라 JSX 자식으로<br>고르는 것이 요소인가?"} -- 예 --> q2{"컴포넌트 전체를<br>표시하지 않는가?"} -- 아니요 --> r3("분기마다 && 를 따로")
+	q1{"조건에 따라 JSX 자식으로<br>선택하는 것이 요소인가?"} -- 예 --> q2{"컴포넌트 전체를<br>표시하지 않는가?"} -- 아니요 --> r3("분기마다 && 를 따로")
 	q1 -- 아니요 --> r1("값 하나, 프롭 요소 하나는 삼항")
 	q2 -- 예 --> r2("이른 반환으로 null")
 ```
@@ -27,7 +27,7 @@ flowchart LR
 | --- | --- |
 | 조건에 따라 JSX 자식 자리에 요소를 표시함 | 분기마다 `&&`를 따로 씁니다. 참, 거짓 요소를 삼항 하나로 묶지 않습니다 |
 | 컴포넌트 전체를 표시하지 않음 | `&&` 대신 이른 반환으로 `null`을 반환합니다 |
-| 문자열, 숫자 같은 값 하나나 프롭으로 넘기는 요소 하나를 고름. `endIcon={isOpen ? <ChevronUp /> : <ChevronDown />}`이 그 예 | 이때만 삼항을 씁니다 |
+| 문자열, 숫자 같은 값 하나나 프롭으로 넘기는 요소 하나를 선택함. `endIcon={isOpen ? <ChevronUp /> : <ChevronDown />}`이 그 예 | 이때만 삼항을 씁니다 |
 
 서로 다른 분기는 같은 판별값을 기준으로 조건이 겹치지 않게 적습니다.
 숨긴 하위 트리의 상태를 보존해야 하면 `composition-use-activity-only-to-preserve-mounted-subtrees`를 따릅니다.
@@ -61,6 +61,6 @@ flowchart LR
 
 <<< ../examples/composition-render-one-branch-with-and/06-correct.tsx
 
-**Correct (프롭 값 하나는 삼항으로 고릅니다):**
+**Correct (프롭 값 하나는 삼항으로 선택합니다):**
 
 <<< ../examples/composition-render-one-branch-with-and/07-correct.tsx

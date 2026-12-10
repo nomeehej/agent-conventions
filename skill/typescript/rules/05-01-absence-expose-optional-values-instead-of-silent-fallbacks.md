@@ -59,7 +59,7 @@ tags: absence
 
 | 모양 | 처리 |
 | --- | --- |
-| `a ?? b ?? c`처럼 대체가 이어짐 | 후보에서 하나를 고르는 판단입니다. `choose`로 시작하는 함수의 `return` 분기로 적습니다 |
+| `a ?? b ?? c`처럼 대체가 이어짐 | 후보에서 하나를 선택하는 판단입니다. `choose`로 시작하는 함수의 `return` 분기로 적습니다 |
 | 삼항의 가지 안에 `??`, `\|\|` | 경계에서 먼저 채우고 삼항에는 채워진 값만 둡니다 |
 | 같은 값에 같은 대체를 여러 자리에서 반복 | `absence-resolve-defaults-at-the-boundary`에 따라 경계에서 한 번 채웁니다 |
 
@@ -95,11 +95,11 @@ tags: absence
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/04-correct.ts
 
-**Incorrect 3 (대체를 이어 붙여 후보 셋에서 고릅니다):**
+**Incorrect 3 (대체를 이어 붙여 후보 셋에서 선택합니다):**
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/05-incorrect.ts
 
-**Correct 3 (고르는 판단은 `return` 분기로 적습니다):**
+**Correct 3 (선택하는 판단은 `return` 분기로 적습니다):**
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/06-correct.ts
 

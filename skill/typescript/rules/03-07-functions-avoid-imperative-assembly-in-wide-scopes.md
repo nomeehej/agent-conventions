@@ -16,7 +16,7 @@ tags: functions
 
 모듈 최상위나 함수 본문 최상위에 선언한 변수를 `let` 재할당, `push`, 조건부 누적으로 채워 값을 조립하지 않습니다.
 누적 변수를 `if`나 `for` 블록 안에서 선언해 그 안에서만 쓰면 대상이 아닙니다.
-삼항 안에 삼항을 넣어 값을 고르지도 않습니다.
+삼항 안에 삼항을 넣어 값을 선택하지도 않습니다.
 
 ```mermaid
 flowchart LR
@@ -40,7 +40,7 @@ flowchart LR
 
 <<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/02-correct.ts
 
-**Incorrect 2 (삼항 안에 삼항을 넣어 값 하나를 고릅니다):**
+**Incorrect 2 (삼항 안에 삼항을 넣어 값 하나를 선택합니다):**
 
 <<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/03-incorrect.ts
 

@@ -2,7 +2,7 @@
 title: Describe Masters with Purpose and Code Path
 titleKo: master 설명은 용도 한 줄과 코드 경로로 씁니다
 impact: MEDIUM
-impactDescription: 화면 디자이너는 부품을 고를 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다
+impactDescription: 화면 디자이너는 부품을 선택할 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다
 appliesWhen:
   - master나 variant의 설명을 쓰거나 고칠 때
   - 목차 카드의 상태 말을 정하거나 바꿀 때
@@ -11,7 +11,7 @@ tags: note, description, index
 
 ## Describe Masters with Purpose and Code Path
 
-**Impact: MEDIUM (화면 디자이너는 부품을 고를 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다)**
+**Impact: MEDIUM (화면 디자이너는 부품을 선택할 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다)**
 
 master 설명은 용도 한 줄과 코드 경로 한 줄로 씁니다.
 속성 뜻, 크기, 변경 이력은 설명에 쓰지 않습니다.

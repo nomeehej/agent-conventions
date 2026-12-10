@@ -44,7 +44,7 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 
 ## 규칙 읽기
 
-[문서 사이트](https://agent-conventions.nomeehej.dev/)에서 스킬을 고르면 개요와 전체 규칙 표가 나온다.
+[문서 사이트](https://agent-conventions.nomeehej.dev/)에서 스킬을 선택하면 개요와 전체 규칙 표가 나온다.
 섹션 페이지에서는 한 줄 요지, 판정 기준, 잘못된 예와 올바른 예, 관련 규칙을 함께 볼 수 있다.
 규칙 번호는 원문 파일 번호와 같아 사이트와 소스를 맞춰 찾을 수 있다.
 

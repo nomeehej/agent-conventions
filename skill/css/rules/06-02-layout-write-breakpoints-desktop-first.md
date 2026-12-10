@@ -4,7 +4,7 @@ titleKo: 브레이크포인트는 데스크톱 퍼스트로 세 값만 씁니다
 impact: MEDIUM
 impactDescription: 넓은 화면부터 좁은 화면 순서로 덮어쓰고 프로젝트 전체에서 세 기준 폭을 공유합니다
 appliesWhen:
-  - `@media` 조건을 쓰거나 브레이크포인트 숫자를 고를 때
+  - `@media` 조건을 쓰거나 브레이크포인트 숫자를 선택할 때
   - `@media` 조건에 `min-width`나 `max-width` 표기를 쓸 때
   - 제외: `prefers-color-scheme` 같은 폭이 아닌 조건을 쓰는 경우
 reviewWith: layout-group-breakpoints-at-the-file-bottom, tooling-configure-stylelint-to-enforce-these-rules

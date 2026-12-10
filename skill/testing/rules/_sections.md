@@ -6,7 +6,7 @@
 **TitleKo:** 범위와 배치
 **Lead:** 실행 경계 선택, 층별 책임과 연결 검증, 소유자별 배치와 러너 수집, smoke와 sanity 구분
 **Impact:** HIGH
-**Description:** 검증할 계약에 맞는 가장 작은 실행 범위를 고르고 층별 책임과 소유 위치를 정합니다.
+**Description:** 검증할 계약에 맞는 가장 작은 실행 범위를 선택하고 층별 책임과 소유 위치를 정합니다.
 프로젝트의 테스트 추가 정책과 러너 수집 경계를 유지합니다.
 
 ## 2. Scenarios and Expectations (case)

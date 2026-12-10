@@ -1,6 +1,6 @@
 ---
 title: Choose the Property Type by What Changes
-titleKo: 속성 종류는 인스턴스에서 바뀌는 것에 맞춰 고릅니다
+titleKo: 속성 종류는 인스턴스에서 바뀌는 것에 맞춰 선택합니다
 impact: HIGH
 impactDescription: 글자, 켜기, 아이콘, 끼우는 자리가 알맞은 속성으로 나와 variant가 조합마다 불어나지 않습니다
 appliesWhen:
@@ -13,7 +13,7 @@ tags: property, component-property, slot
 
 **Impact: HIGH (글자, 켜기, 아이콘, 끼우는 자리가 알맞은 속성으로 나와 variant가 조합마다 불어나지 않습니다)**
 
-속성 종류는 인스턴스에서 바뀌는 것에 맞춰 고릅니다.
+속성 종류는 인스턴스에서 바뀌는 것에 맞춰 선택합니다.
 모양이 바뀌는 축만 `VARIANT`로 두고 나머지는 다른 속성으로 내놓습니다.
 아이콘마다 variant를 만들지 않습니다.
 

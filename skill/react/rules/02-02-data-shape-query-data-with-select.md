@@ -31,7 +31,7 @@ tags: data, state, react-query
 실측 병목이 있을 때만 `perf-avoid-defensive-memoization`의 예외 기준을 따릅니다.
 
 참고: [TanStack Query 문서: `select`로 구독 데이터
-고르기](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations#select),
+선택](https://tanstack.com/query/latest/docs/framework/react/guides/render-optimizations#select),
 [TkDodo: React Query와 데이터 변환](https://tkdodo.eu/blog/react-query-data-transformations#3-using-the-select-option).
 
 **Incorrect 1 (렌더에서 응답 원본 구조를 가공합니다):**

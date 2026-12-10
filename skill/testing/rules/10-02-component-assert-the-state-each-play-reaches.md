@@ -33,7 +33,7 @@ tags: testing, component, story
 참고: [Storybook 문서: Interaction tests](https://storybook.js.org/docs/writing-tests/interaction-testing),
 [Storybook 문서: Play function](https://storybook.js.org/docs/writing-stories/play-function).
 
-**Incorrect 1 (날짜를 고르고도 callback이 호출됐는지 단언하지 않습니다):**
+**Incorrect 1 (날짜를 선택하고도 callback이 호출됐는지 단언하지 않습니다):**
 
 <<< ../examples/component-assert-the-state-each-play-reaches/01-incorrect.stories.tsx
 

@@ -215,7 +215,7 @@ const blockOpening = /(?:[{([]|=>)$/;
 const emptyCommentLine = /^\s*\/\/\s*$/;
 
 // ----------------------------------------------------------------------------------------
-// JSX 요소 둘을 고르는 삼항
+// JSX 요소 둘 중 하나를 선택하는 삼항
 //
 // `composition-render-one-branch-with-and`가 `&&` 두 줄을 요구한다.
 // ----------------------------------------------------------------------------------------
@@ -241,6 +241,24 @@ const foreignStackTerms = ["ag-grid", "echarts", "EChartsType", "antd", "zod", "
 // 조사는 붙여 쓴다(맞춤법 제41항).
 // ----------------------------------------------------------------------------------------
 const spacedJosaAfterLatin = /(?<![`\w/-])[A-Za-z][A-Za-z0-9_-]+ (?:로|가|를|은|는|이|와|과|의|에|도|만)(?=[\s,.)])/;
+
+// ----------------------------------------------------------------------------------------
+// 문장 기준에서 셀 수 있는 것
+//
+// CONTRIBUTING 3.5의 표에서 기계가 셀 수 있는 항목만 막는다.
+// 제목, 영향 설명, appliesWhen, 예제 앞 산문 줄, 예제 라벨에서 코드 글자와 빈 표 칸의
+// `—`를 뺀 뒤에 본다.
+//
+// "화면에서 보여지는 값" → "이중 피동은 쓰지 않는다"
+// ----------------------------------------------------------------------------------------
+const sentenceFaults: ReadonlyArray<readonly [RegExp, string]> = [
+	[/[·ㆍ‧∙]/, "가운뎃점은 쓰지 않는다"],
+	[/[—―]/, "줄표는 쓰지 않는다"],
+	[/(?<![가-힣])및(?![가-힣])/, '"및" 대신 "와", "과"로 잇는다'],
+	[/(?:보여|되어|불려|쓰여|읽혀|놓여|잊혀|바뀌어|열려|닫혀|나뉘어|묶여|섞여|잘려|잠겨)(?:지|집|져|진|질)/, "이중 피동은 쓰지 않는다"],
+	[/(?<=[가-힣 ])(?:함|됨|(?<![다처마])음)\.$/, "문장을 개조식 끝맺음으로 맺지 않는다"],
+	[/(?<![가-힣])(?:고르(?!게)|고른|고를|고릅|골라|골랐|고름)/, '"고르다" 대신 "선택하다"를 쓴다'],
+];
 
 // ----------------------------------------------------------------------------------------
 // 터미널에서 두 칸을 차지하는 코드포인트 구간
@@ -509,7 +527,7 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 			}
 
 			if (jsxBranchTernary.test(block.code)) {
-				violations.push("Correct 예제는 JSX 요소 둘을 삼항으로 고르지 않고 `&&` 두 줄로 적는다");
+				violations.push("Correct 예제는 JSX 요소 둘을 삼항으로 선택하지 않고 `&&` 두 줄로 적는다");
 			}
 
 			const lines = block.code.split("\n");
@@ -589,6 +607,24 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 	for (const node of parsed.prose) {
 		if (node.type === "line" && spacedJosaAfterLatin.test(node.text)) {
 			violations.push(`조사는 붙여 쓴다: "${node.text.slice(0, violationExcerptLength)}…"`);
+		}
+	}
+
+	const sentences = [
+		rule.titleKo,
+		rule.impactDescription,
+		...(rule.appliesWhenBullets ?? [rule.appliesWhen]),
+		...parsed.prose.flatMap((node) => (node.type === "line" ? [node.text] : [])),
+		...parsed.examples.map((example) => example.label),
+	].filter((text) => text !== undefined);
+
+	for (const sentence of sentences) {
+		const plain = sentence.replace(/`[^`]*`/g, "").replace(/\|\s*—\s*(?=\|)/g, "|");
+
+		for (const [fault, message] of sentenceFaults) {
+			if (fault.test(plain)) {
+				violations.push(`${message}: "${sentence.slice(0, violationExcerptLength)}…"`);
+			}
 		}
 	}
 

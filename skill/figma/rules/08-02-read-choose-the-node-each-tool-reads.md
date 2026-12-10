@@ -4,7 +4,7 @@ titleKo: 스크린샷은 화면 프레임에, 메타데이터는 메모 래퍼�
 impact: HIGH
 impactDescription: 같은 비용으로 화면 글자와 메모를 놓치지 않고 읽습니다
 appliesWhen:
-  - MCP 도구에 넘길 노드 id를 URL이나 메타데이터에서 고를 때
+  - MCP 도구에 넘길 노드 id를 URL이나 메타데이터에서 선택할 때
   - URL에 `node-id`가 없거나 `/branch/` 경로가 들어 있을 때
 tags: mcp, node, url
 ---
@@ -35,7 +35,7 @@ flowchart LR
 | 라이브러리 master set | `Size=Medium, State=Default` 같은 이름의 자식 variant가 여럿인 노드 | `get_screenshot`은 set 하나, `get_metadata`는 variant 하나, 속성 축과 variant id는 읽기 전용 `use_figma` |
 
 래퍼 id만 받았으면 메타데이터에서 화면 프레임 id를 찾아 스크린샷을 그 id로 부릅니다.
-화면 프레임이 둘 이상이면 요청이 가리키는 상태의 프레임을 고릅니다.
+화면 프레임이 둘 이상이면 요청이 가리키는 상태의 프레임을 선택합니다.
 나머지는 상태 목록에 적습니다.
 래퍼의 첫 응답으로 노드 수×35가 예산을 넘는다고 알게 되면 이후에는 래퍼 대신 화면 프레임과 메모 프레임에 따로 부릅니다.
 master set은 노드 수가 variant 수에 비례해 늘어 set 전체에 `get_metadata`를 부르면 예산을 넘기 쉽습니다.

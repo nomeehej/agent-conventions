@@ -24,7 +24,7 @@ tags: stage, check, testing, story, scenario
 | `Mock`의 경우 표 | `Case`, `API`, `Override`, `Check` | 케이스가 덮어쓰는 handler |
 | 구역 절의 흐름도 갈래 | 조작 하나 | 케이스의 WHEN 한 줄 |
 | `Scenarios` 표 한 줄 | `ID`, `Region`, `Scenario`, `Tag`, `Layer` | 케이스 하나. 제목 `[ID] 문장` |
-| Plan 표의 `Check` | 그 단계의 케이스를 고르는 명령 | `--grep` |
+| Plan 표의 `Check` | 그 단계의 케이스를 선택하는 명령 | `--grep` |
 
 `Scenarios`는 `# Check` 부분 아래 테스트 파일마다 표 하나입니다. 표 안은 구역 순서로 둡니다.
 

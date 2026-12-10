@@ -1,7 +1,7 @@
 # Blueprint 설계 문서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:8e3e759250c6ce21cdef78693f6245391096db5f1348d1f7fddc056844af1bc4`
+- Routing digest: `sha256:b0103afa09ffcd4d5decd5dd3824bbc5449dec66f648069833450112fc1566f2`
 
 ## Direct Companions
 
@@ -15,7 +15,7 @@
 - B01-03 | material-read-figma-as-ux-not-pixels | Figma 파일이나 노드를 설계 문서의 재료로 읽을 때. Figma의 폭, 간격, 줄 높이를 문서에 적으려 할 때. 제외: 설계 문서 없이 Figma를 보고 코드를 구현하는 경우.
 - B01-04 | material-confirm-response-shapes-with-captures | 화면 문서에 API 응답 필드나 값 규칙을 적을 때. spec에 없는 필드나 빈 배열 처리를 문서에 넣으려 할 때.
 - B02-01 | question-keep-cards-in-the-screen-doc | 설계 중에 결정이나 질문이 생겨 번호를 붙일 때. 화면 문서 본문에서 결정이나 질문을 가리킬 때. \`questions.md\` 목록을 쓰거나 고칠 때.
-- B02-02 | question-write-cards-with-options-and-one-pick | 화면 문서나 \`questions.md\`에 카드를 추가하거나 고칠 때. 사용자가 질문을 읽고 답을 못 고르겠다고 할 때.
+- B02-02 | question-write-cards-with-options-and-one-pick | 화면 문서나 \`questions.md\`에 카드를 추가하거나 고칠 때. 사용자가 질문을 읽고 답을 정하지 못하겠다고 할 때.
 - B02-03 | question-filter-what-needs-another-person | 화면 문서나 \`questions.md\`에 Q, B, D 카드를 새로 더할 때. Plan 표의 \`Depends on\` 칸을 채우거나 고칠 때.
 - B02-04 | question-give-be-cards-a-figure | B 카드를 쓸 때. 사용자가 B 카드의 뜻을 모르겠다고 할 때.
 - B02-05 | question-close-cards-in-place-with-the-result | 답이 와서 질문을 닫을 때. 질문 없이 정한 갈림길을 화면 문서에 남길 때. 새 재료가 사용자가 앞서 답한 것과 어긋날 때.

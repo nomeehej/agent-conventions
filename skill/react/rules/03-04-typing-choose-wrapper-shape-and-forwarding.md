@@ -1,6 +1,6 @@
 ---
 title: Choose the Wrapper Shape and Forward Props Accordingly
-titleKo: 래퍼 형태를 고르고 조건이 맞을 때만 `{...props}`로 넘깁니다
+titleKo: 래퍼 형태를 선택하고 조건이 맞을 때만 `{...props}`로 넘깁니다
 impact: HIGH
 impactDescription: 각 프롭이 전달되는 요소를 코드에서 확인할 수 있습니다
 appliesWhen:
@@ -15,7 +15,7 @@ tags: typing, wrapper, contracts
 
 **Impact: HIGH (각 프롭이 전달되는 요소를 코드에서 확인할 수 있습니다)**
 
-### 전달 방식 고르기
+### 전달 방식 선택
 
 기본은 프롭을 이름으로 하나씩 전달하는 방식입니다.
 `{...props}`는 아래 세 조건을 **모두** 만족할 때만 씁니다.

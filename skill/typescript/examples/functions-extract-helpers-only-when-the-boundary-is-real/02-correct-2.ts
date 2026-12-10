@@ -9,7 +9,7 @@ export const buildOrderSummary = (params: BuildOrderSummaryParams): OrderSummary
 	// ----------------------------------------------------------------------------------------
 	// 비교 행
 	//
-	// 고른 기간 기준으로 갱신되는 수치다.
+	// 선택한 기간 기준으로 갱신되는 수치다.
 	// ----------------------------------------------------------------------------------------
 	const metrics = [
 		{id: "orderAmount", label: "주문 금액", value: formatAmount(params.orderSummary.orderAmount)},

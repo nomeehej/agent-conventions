@@ -1,5 +1,5 @@
 date-picker 설명
-  날짜 하나를 고르는 입력
+  날짜 하나를 선택하는 입력
   src/component/ui/date-picker/date-picker.tsx
 
 date-picker / Size=Medium, Value=Filled, State=Hover 설명

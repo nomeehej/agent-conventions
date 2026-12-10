@@ -4,7 +4,7 @@ titleKo: 프로젝트 표준이 없으면 CSS Modules 대신 일반 CSS를 씁�
 impact: MEDIUM
 impactDescription: 클래스 이름이 전역에서 고유해야 블록 이름으로 소유자를 되짚을 수 있습니다
 appliesWhen:
-  - 표준이 정해지지 않은 상태에서 스타일시트 방식(일반 CSS, CSS Modules)을 고르거나 `.module.css`나 `styles.*`로 옮길 때
+  - 표준이 정해지지 않은 상태에서 스타일시트 방식(일반 CSS, CSS Modules)을 정하거나 `.module.css`나 `styles.*`로 옮길 때
   - 제외: 기존 일반 CSS 클래스 이름만 바꾸는 경우
 tags: naming, css-modules, ownership
 ---

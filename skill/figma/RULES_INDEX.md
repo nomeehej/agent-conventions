@@ -1,7 +1,7 @@
 # Figma 컨벤션 Rule Index
 
 - Skill: `figma`
-- Routing digest: `sha256:8f4e0b913dd129876e29915b17275765a86c20d459baf9b93e768fec1cc854ad`
+- Routing digest: `sha256:c1a520591fee759dae65a52e58b573d622d7e4ff5584c518a60dcb63ed57e312`
 
 ## Direct Companions
 
@@ -41,9 +41,9 @@
 - F07-03 | script-check-plugin-api-pitfalls-before-writing | variant를 복제하거나 속성 값, 속성 순서를 바꿀 때. 변수를 칠하기에 묶거나 인스턴스, 슬롯 안 노드를 읽을 때. 같은 호출에서 만든 노드의 크기를 읽거나 글자 레이어 이름을 붙일 때. auto layout 크기 축, master 크기, 링 효과를 정할 때.
 - F07-04 | script-derive-properties-from-code-and-measured-stories | 코드 부품을 Figma master로 그릴 때. 코드와 master의 차이를 맞추려고 코드를 다시 읽을 때.
 - F08-01 | read-start-with-screenshot-and-metadata | 요청에 Figma URL이나 노드 id가 있어 MCP로 디자인을 읽을 때. 같은 Figma 화면을 다시 읽거나 읽을 노드를 늘릴 때.
-- F08-02 | read-choose-the-node-each-tool-reads | MCP 도구에 넘길 노드 id를 URL이나 메타데이터에서 고를 때. URL에 \`node-id\`가 없거나 \`/branch/\` 경로가 들어 있을 때.
-- F08-03 | read-call-design-context-only-on-small-unmatched-nodes | 스크린샷과 메타데이터에서 본 요소의 저장소 대응물을 찾을 때. \`get\_design\_context\`를 부르거나 그 대상 노드를 고를 때. \`get\_design\_context\` 응답이 코드 대신 메타데이터로 오거나 성기다고 알릴 때.
-- F08-04 | read-take-copy-from-the-render-not-layer-names | Figma 화면의 문구, 컬럼 이름을 JSX에 옮기거나 컴포넌트 종류를 고를 때. 스크린샷과 레이어 이름이 서로 다른 글자를 보여 줄 때. 설계 문서에 Figma 화면의 문구나 열 이름을 적을 때.
+- F08-02 | read-choose-the-node-each-tool-reads | MCP 도구에 넘길 노드 id를 URL이나 메타데이터에서 선택할 때. URL에 \`node-id\`가 없거나 \`/branch/\` 경로가 들어 있을 때.
+- F08-03 | read-call-design-context-only-on-small-unmatched-nodes | 스크린샷과 메타데이터에서 본 요소의 저장소 대응물을 찾을 때. \`get\_design\_context\`를 부르거나 그 대상 노드를 선택할 때. \`get\_design\_context\` 응답이 코드 대신 메타데이터로 오거나 성기다고 알릴 때.
+- F08-04 | read-take-copy-from-the-render-not-layer-names | Figma 화면의 문구, 컬럼 이름을 JSX에 옮기거나 컴포넌트 종류를 선택할 때. 스크린샷과 레이어 이름이 서로 다른 글자를 보여 줄 때. 설계 문서에 Figma 화면의 문구나 열 이름을 적을 때.
 - F08-05 | read-collect-hidden-layers-and-annotations | Figma 메타데이터에 \`hidden="true"\` 노드가 있을 때. 화면 프레임 밖에 메모, 변경 이력, 상태 설명 프레임이 있을 때.
 - F09-01 | intent-ask-when-ux-notes-and-gui-disagree | Figma 메모, 변경 이력, 와이어프레임이 GUI 화면과 다른 조건, 순서, 문구를 말할 때. 같은 화면이 UX 파일과 GUI 파일에 다르게 그려져 있을 때.
 - F09-02 | intent-fill-undrawn-states-with-project-parts | 서버 데이터 목록, 입력, 비동기 동작이 있는 Figma 화면을 구현하거나 설계 문서로 옮길 때. 제외: 서버 데이터, 입력, 비동기 동작이 없는 정적 화면인 경우.
