@@ -1,6 +1,6 @@
 ## Plan
 
-구현 순서와 단계마다 확인 방법. Depends on = 그 단계가 기다리는 열린 질문.
+구현 순서와 단계마다 검사 방법. Depends on = 그 단계가 기다리는 열린 질의.
 
 | Stage | Work | Depends on | Check | Status |
 | --- | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 ---
 title: Diff Facts When Restyling or Moving
-titleKo: 문체를 바꾸거나 절을 옮기면 사실을 대조합니다
+titleKo: 문체 변경과 절 이동 시 사실 대조
 impact: HIGH
 impactDescription: 글을 고치는 동안 파일 위치, 번호, 숫자, 인용이 조용히 빠지거나 바뀌는 일을 잡습니다
 appliesWhen:

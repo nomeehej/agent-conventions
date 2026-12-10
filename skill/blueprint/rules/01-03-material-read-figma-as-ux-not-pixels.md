@@ -1,10 +1,10 @@
 ---
 title: Read Figma as UX Not Pixels
-titleKo: Figma는 픽셀이 아니라 UX로 읽습니다
+titleKo: Figma 시안의 UX 중심 해석
 impact: CRITICAL
 impactDescription: UX 안의 임의 치수를 문서에 옮겨 적어 구현이 프로젝트 기본값과 어긋나는 일을 막습니다
 appliesWhen:
-  - Figma 파일이나 노드를 설계 문서의 재료로 읽을 때
+  - Figma 파일이나 노드를 설계 문서의 근거 자료로 읽을 때
   - Figma의 폭, 간격, 줄 높이를 문서에 적으려 할 때
   - 제외: 설계 문서 없이 Figma를 보고 코드를 구현하는 경우
 requiresSelected: figma/read-start-with-screenshot-and-metadata, figma/read-choose-the-node-each-tool-reads
@@ -33,7 +33,7 @@ tags: material, figma, ux, capture
 토큰은 git 밖에 둡니다.
 
 픽셀 차이는 어긋남으로 보고하지 않습니다. 폭 급, 정렬, 문구, 순서, 색, 표기가 다를 때만 어긋남입니다.
-100px 급은 처음 그릴 때의 기준입니다. 기획이 수정 카드에 적은 치수는 급과 상관없이 카드의 값 그대로 반영합니다.
+100px 급은 처음 그릴 때의 기준입니다. 기획이 수정 요청 메모에 적은 치수는 급과 상관없이 메모의 값 그대로 반영합니다.
 구현에서는 폭 급을 최소 폭의 후보로 읽습니다.
 구현 단계의 실측 대조(`figma/verify-measure-rendered-values-before-claiming-parity`)는 설계 문서에 적은 항목에만 겁니다.
 

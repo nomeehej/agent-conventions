@@ -1,10 +1,10 @@
 ---
 title: Confirm Response Shapes with Captures
-titleKo: 응답 모양은 캡처로 확인합니다
+titleKo: 캡처 기반 응답 모양 확인
 impact: CRITICAL
 impactDescription: spec과 mock만 보고 적은 응답 모양이 실제 응답과 달라 화면이 틀리는 일을 막습니다
 appliesWhen:
-  - 화면 문서에 API 응답 필드나 값 규칙을 적을 때
+  - 화면 설계서에 API 응답 필드나 값 규칙을 적을 때
   - spec에 없는 필드나 빈 배열 처리를 문서에 넣으려 할 때
 tags: material, api, capture, spec
 ---
@@ -23,7 +23,7 @@ flowchart LR
 	q2 -- 예 --> r3("캡처대로 적음")
 ```
 
-| 재료 | 알 수 있는 것 | 알 수 없는 것 |
+| 근거 자료 | 알 수 있는 것 | 알 수 없는 것 |
 | --- | --- | --- |
 | spec | 필드 이름, 타입, 필수 여부 | 날짜 형식의 실제 모양, 코드 값의 실제 집합, 통계 기준 |
 | mock | 화면이 그려지는지 | 실제 값의 분포, 서버가 거르는 규칙 |

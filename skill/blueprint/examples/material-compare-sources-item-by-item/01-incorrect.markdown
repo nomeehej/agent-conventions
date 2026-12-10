@@ -1,7 +1,7 @@
 ## Sources
 
 <details>
-<summary>재료 대조</summary>
+<summary>근거 자료 대조</summary>
 
 데모 3 기준으로 전부 확정. Figma는 모양만 참고.
 

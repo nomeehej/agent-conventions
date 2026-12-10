@@ -1,4 +1,4 @@
-화면 질문은 화면 문서의 Questions 절에 카드로 있음.
+화면 질의는 화면 설계서의 Questions 절에 있음.
 
 | Screen | Open | Resolved | Note |
 | --- | --- | --- | --- |
@@ -7,11 +7,11 @@
 | [Project](#project) | — | 1 | D4 |
 
 - 번호는 풀려도 유지
-- 접두 = B (BE), Q (기획), D (개발이 정한 것, 질문 없이 정했어도 카드로), R (다시 정할 것)
+- 접두 = B (BE), Q (기획), D (개발이 정한 것, 질문 없이 정했어도 결정으로), R (다시 정할 것)
 
 ## Project
 
-화면에 묶이지 않는 질문.
+화면에 묶이지 않는 질의.
 
 <details id="d4">
 <summary><b>D4</b> 날짜 표기 = YYYY-MM-DD 하나 <code>Dev decision 2026-10-02</code></summary>

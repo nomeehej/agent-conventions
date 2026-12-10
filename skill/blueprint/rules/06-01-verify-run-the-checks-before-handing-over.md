@@ -1,10 +1,10 @@
 ---
 title: Run the Checks Before Handing Over
-titleKo: 넘기기 전에 검사를 돌립니다
+titleKo: 인계 전 문서 검사
 impact: HIGH
-impactDescription: 깨진 링크, 겹친 번호, 추천 없는 카드, 서술 어미가 남은 문서를 사람에게 넘기지 않게 합니다
+impactDescription: 깨진 링크, 겹친 번호, 추천 없는 질의, 서술 어미가 남은 문서를 사람에게 인계하지 않게 합니다
 appliesWhen:
-  - 설계 문서 작업을 마무리하거나 넘길 때
+  - 설계 문서 작업을 마무리하거나 인계할 때
   - 설계 문서를 고친 뒤 완료로 보고할 때
 requiredOnCompletion: true
 tags: verify, links
@@ -12,18 +12,18 @@ tags: verify, links
 
 ## Run the Checks Before Handing Over
 
-**Impact: HIGH (깨진 링크, 겹친 번호, 추천 없는 카드, 서술 어미가 남은 문서를 사람에게 넘기지 않게 합니다)**
+**Impact: HIGH (깨진 링크, 겹친 번호, 추천 없는 질의, 서술 어미가 남은 문서를 사람에게 인계하지 않게 합니다)**
 
-문서를 넘기기 전에 아래 검사를 전부 돌리고 결과를 보고에 싣습니다.
+문서를 인계하기 전에 아래 검사를 전부 돌리고 결과를 보고에 싣습니다.
 
 | 검사 | 기준 |
 | --- | --- |
 | 링크 | 없는 문서, 없는 그림, 없는 제목 앵커 0 |
-| 문서 지도 | 설계 폴더의 문서마다 `README.md`가 링크함 |
-| 카드 꼴 | 접기마다 제목 줄과 빈 줄, 닫는 줄이 있음. 카드 번호가 겹치지 않고 제목 줄이 굵은 번호로 시작해 고정 상태로 끝남 |
-| 추천 하나 | `Option` 표가 있는 카드마다 `img/star.svg` 정확히 하나 |
+| 문서 색인 | 설계 폴더의 문서마다 `README.md`가 링크함 |
+| 질의 꼴 | 접기마다 제목 줄과 빈 줄, 닫는 줄이 있음. 질의 번호가 겹치지 않고 제목 줄이 굵은 번호로 시작해 고정 상태로 끝남 |
+| 추천 하나 | `Option` 표가 있는 질의마다 `img/star.svg` 정확히 하나 |
 | 서술 어미 | 표 밖에서 `다`로 끝나는 줄 0. 흐름도 라벨 포함. `Copy`, `Scenarios` 표의 원문은 표 안이라 제외 |
-| 열린 카드 수 | 화면 문서 `Questions` 첫 줄의 열린 수 = 그 문서의 열린 카드 수 = `questions.md` 목록 표의 열린 번호 |
+| 열린 질의 수 | 화면 설계서 `Questions` 첫 줄의 열린 수 = 그 문서의 열린 질의 수 = `questions.md` 목록 표의 열린 번호 |
 | 표 칸 수 | 머리와 칸 수가 다른 행 0 |
 | 시나리오 | 화면마다 `check-scenarios.mjs <문서> <테스트 폴더>` 통과 |
 | 눈 확인 | 바꾼 절을 GitHub 화면이나 Markdown 미리보기에서 밝은 테마와 어두운 테마로 열어 봄. 브라우저를 쓸 수 없는 실행이면 `눈 확인 못 함`과 사람이 열 절 이름을 보고에 남김 |
@@ -34,11 +34,11 @@ tags: verify, links
 
 참고: [Write the Docs: 코드로서의 문서](https://www.writethedocs.org/guide/docs-as-code/).
 
-**Incorrect 1 (검사 없이 정리했다고 넘깁니다):**
+**Incorrect 1 (검사 없이 정리했다고 인계합니다):**
 
 <<< ../examples/verify-run-the-checks-before-handing-over/01-incorrect.markdown
 
-**Correct 1 (검사 명령과 출력으로 넘깁니다):**
+**Correct 1 (검사 명령과 출력으로 인계합니다):**
 
 <<< ../examples/verify-run-the-checks-before-handing-over/02-correct.markdown
 

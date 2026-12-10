@@ -1,7 +1,7 @@
 ## Sources
 
 <details open>
-<summary>재료 대조</summary>
+<summary>근거 자료 대조</summary>
 
 | Item | Demo 3 | Figma 10-02 | Now | Decision |
 | --- | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | 고/저점 보기 토글 | 없음 | 있음 | 없음 | Figma에만 그려진 조작. 만듦 |
 | 환불 주문 | 포함 | 샘플 없음 | 제외 | 애매 → [Q1](#q1) |
 
-### Not in the delivery note
+### Outside the delivery note
 
 | Change | Demo 2 → 3 | Now | Decision |
 | --- | --- | --- | --- |

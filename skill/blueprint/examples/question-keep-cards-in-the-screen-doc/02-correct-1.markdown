@@ -1,6 +1,6 @@
 ## Questions
 
-열린 것 1개, 풀린 것 1개. 줄을 누르면 카드가 열림.
+열린 것 1개, 풀린 것 1개. 줄을 누르면 질의가 열림.
 
 <details id="q1">
 <summary><b>Q1</b> 환불 주문을 목록에 포함하나요? <code>Waiting on plan</code></summary>

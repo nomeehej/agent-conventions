@@ -1,6 +1,6 @@
 ---
 name: Overview
-label: 관리자 콘솔 지도. 화면, 라우트, API 정답, 재료, 규약
+label: 관리자 콘솔 색인. 화면, 라우트, API 기준, 근거 자료, 규약
 created: 2026-10-02
 ---
 
@@ -13,7 +13,7 @@ created: 2026-10-02
 | 주문 목록 | `orders` | [Orders list](screen/orders.md) | Design |
 | 고객 상세 | `customers/:customerId` | [Customer detail](screen/customer-detail.md) | Design |
 
-- 질문 = [Questions](questions.md)
+- 질의 = [Questions](questions.md)
 
 ## Routes
 

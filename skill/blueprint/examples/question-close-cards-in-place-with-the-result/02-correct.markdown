@@ -1,6 +1,6 @@
 ## Questions
 
-열린 것 1개, 풀린 것 2개. 줄을 누르면 카드가 열림.
+열린 것 1개, 풀린 것 2개. 줄을 누르면 질의가 열림.
 
 <details id="r1">
 <summary><b>R1</b> 환불 칩 색을 다시 정하나요? <code>User decides</code></summary>

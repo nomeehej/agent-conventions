@@ -1,11 +1,11 @@
 ---
 title: Derive Checks from State Tables
-titleKo: 검사는 상태 표에서 뽑습니다
+titleKo: 상태 표 기반 테스트 시나리오 도출
 impact: HIGH
 impactDescription: 설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 자라지 않게 합니다
 appliesWhen:
   - 설계 문서의 상태 표나 흐름도에서 테스트 케이스나 story를 뽑을 때
-  - 화면 문서의 Scenarios 표를 쓰거나 고칠 때
+  - 화면 설계서의 Scenarios 표를 쓰거나 고칠 때
   - Plan 표의 `Check` 칸을 케이스 ID로 채울 때
 requiresSelected: testing/case-describe-one-observable-behavior, testing/story-verify-states-through-consuming-tests
 tags: stage, check, testing, story, scenario
@@ -15,7 +15,7 @@ tags: stage, check, testing, story, scenario
 
 **Impact: HIGH (설계 문서의 상태 표와 시나리오 표가 곧 테스트 케이스가 되어 테스트가 문서와 따로 자라지 않게 합니다)**
 
-완료 기준은 구현 전에 화면 문서에 시나리오로 적습니다.
+완료 기준은 구현 전에 화면 설계서에 시나리오로 적습니다.
 테스트를 따로 생각해 내지 않고 문서의 표에서 뽑습니다. 시나리오 ID가 문서와 테스트를 잇습니다.
 
 | 문서의 자리 | 담는 것 | 테스트의 자리 |
@@ -26,7 +26,7 @@ tags: stage, check, testing, story, scenario
 | `Scenarios` 표 한 줄 | `ID`, `Region`, `Scenario`, `Tag`, `Layer` | 케이스 하나. 제목 `[ID] 문장` |
 | Plan 표의 `Check` | 그 단계의 케이스를 선택하는 명령 | `--grep` |
 
-`Scenarios`는 `# Check` 부분 아래 테스트 파일마다 표 하나입니다. 표 안은 구역 순서로 둡니다.
+`Scenarios`는 `# Check` 장 아래 테스트 파일마다 표 하나입니다. 표 안은 구역 순서로 둡니다.
 
 | 칸 | 쓰는 법 |
 | --- | --- |

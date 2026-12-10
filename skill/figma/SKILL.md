@@ -18,7 +18,7 @@ metadata:
 - Figma에서 읽은 값, 문구, 아이콘, 구조를 코드에 추가, 삭제, 이동, 이름 변경하는 것
 - Figma 라이브러리 파일의 페이지, master, 속성, 변수, 노트, 릴리스를 만들거나 고치는 것.
   코드 부품을 master로 그리는 것도 들고, 읽기 전용 스크립트로 라이브러리 검사만 돌리는 것도 든다
-- `convention-blueprint`가 설계 문서의 재료로 Figma를 읽는 경우.
+- `convention-blueprint`가 설계 문서의 근거 자료로 Figma를 읽는 경우.
   `read` 규칙대로 읽고 코드를 바꾸지 않았으면 `verify` 규칙은 측정 대상 없음과 읽은 노드, `get_design_context`, 질문 항목만 보고한다
 
 **범위에 들지 않는 것**

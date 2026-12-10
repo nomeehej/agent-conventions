@@ -133,10 +133,10 @@ story는 Vitest addon으로 컴포넌트 테스트가 됩니다.
 그 단언과 접근성 기준은 Testing의 component 절이 정합니다.
 
 Blueprint는 Tool에 배치합니다.
-화면을 구현하기 전에 쓰는 설계 문서의 재료, 질문, 짜임, 글, 단계, 확인을 다룹니다.
+화면을 구현하기 전에 쓰는 설계 문서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증을 다룹니다.
 문서는 GitHub Flavored Markdown으로 씁니다.
 템플릿은 `.markdown` 예제로 싣습니다.
-Figma를 재료로 읽을 때만 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때만 `testing`을 활성화합니다.
+Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때만 `testing`을 활성화합니다.
 
 Vitest, Playwright, MSW는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.

@@ -43,7 +43,7 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 3. `get_metadata`를 부릅니다.
 4. `get_screenshot`을 `maxDimension: 1600`으로 부릅니다.
 
-설계 문서의 재료로 읽을 때는 여기서 끝납니다.
+설계 문서의 근거 자료로 읽을 때는 여기서 끝납니다.
 코드로 옮길 때는 `get_variable_defs`를 `source-map-figma-values-to-project-tokens`에 따라 한 번 부릅니다.
 `get_code_connect_map`은 `transcription-reuse-project-components-before-new-markup`에 따라 화면 프레임에 한 번 부릅니다.
 대응물이 없는 요소만 `read-call-design-context-only-on-small-unmatched-nodes`에 따라 코드로 읽습니다.

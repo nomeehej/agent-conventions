@@ -22,7 +22,7 @@ Design. Figma 10-02, spec 10-01, 데모 3.
 
 ## Plan
 
-구현 순서와 단계마다 확인 방법. Depends on = 그 단계가 기다리는 열린 질문.
+구현 순서와 단계마다 검사 방법. Depends on = 그 단계가 기다리는 열린 질의.
 
 | Stage | Work | Depends on | Check | Status |
 | --- | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Design. Figma 10-02, spec 10-01, 데모 3.
 
 ## Questions
 
-열린 것 1개, 풀린 것 1개. 줄을 누르면 카드가 열림.
+열린 것 1개, 풀린 것 1개. 줄을 누르면 질의가 열림.
 
 <details id="q1">
 <summary><b>Q1</b> 환불 주문을 목록에 포함하나요? <code>Waiting on plan</code></summary>

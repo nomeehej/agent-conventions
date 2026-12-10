@@ -1,6 +1,6 @@
 ---
 title: Cite at the End and Link Figma Nodes
-titleKo: 출처는 끝에, Figma 노드는 링크로 둡니다
+titleKo: 줄 끝 출처 표기와 Figma 노드 링크
 impact: HIGH
 impactDescription: 사람이 못 알아보는 노드 번호와 파일 위치가 본문을 끊지 않게 하고 출처는 바로 열게 합니다
 appliesWhen:

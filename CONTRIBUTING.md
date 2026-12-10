@@ -415,7 +415,7 @@ API 이름과 코드 식별자도 그대로 둔다.
 언어, 타입, 모듈 공통 규칙은 `typescript`, 스타일 공통 규칙은 `css`에 둔다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둔다.
 Figma 파일의 구성과 읽기, 코드로 옮기는 규칙은 `figma`, Storybook 설정과 story 파일, design 링크 규칙은 `storybook`에 둔다.
-화면 설계 문서의 재료, 질문, 짜임, 글, 단계 규칙은 `blueprint`에 둔다.
+설계 문서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증 규칙은 `blueprint`에 둔다.
 `testing`은 사이트의 Coding에 속한다.
 Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽는다.
 generic TypeScript 규칙은 `skill/typescript`가 정본이다.

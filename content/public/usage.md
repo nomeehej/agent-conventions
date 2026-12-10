@@ -66,7 +66,7 @@ npm run dev
 - 순수 CSS 작업에서는 TypeScript를 자동으로 켜지 않는다.
 - Testing은 TypeScript를 함께 읽고 React 렌더나 실제 스타일을 바꿀 때만 해당 companion을 켠다.
 - 테스트에서 CSS를 단언하거나 locator를 쓴 것만으로는 React, CSS를 활성화하지 않는다.
-- Blueprint는 Figma를 재료로 읽을 때 Figma를, 설계 문서에서 테스트 케이스를 뽑을 때 Testing을 함께 활성화한다.
+- Blueprint는 Figma를 근거 자료로 읽을 때 Figma를, 설계 문서에서 테스트 케이스를 뽑을 때 Testing을 함께 활성화한다.
 
 테스트 규칙은 [Testing](convention/testing.md)에서 읽는다.
 테스트 추가 여부와 IA 번호, 케이스 ID, 제목 언어, 결과서 형식은 프로젝트 계약을 따른다.

@@ -4,7 +4,7 @@ import {basename, dirname, join} from "node:path";
 // ----------------------------------------------------------------------------------------
 // 설계 문서 검사
 //
-// 링크, 문서 지도, 카드 꼴, 추천 하나, 서술 어미, 열린 카드 수, 표 칸 수를 검사한다.
+// 링크, 문서 색인, 질의 꼴, 추천 하나, 서술 어미, 열린 질의 수, 표 칸 수를 검사한다.
 // 링크는 문서와 그림 파일이 대소문자까지 같게 있는지, `#` 앵커가 그 문서의 제목이나
 // id에 있는지 본다. 코드 블록과 코드 글자 안의 링크와 제목은 보지 않는다.
 // 제목 앵커는 GitHub처럼 만든다. 같은 제목이 다시 나오면 `-1`, `-2`를 붙인다.
@@ -55,16 +55,16 @@ for (const [file, text] of docs) {
 
 const unlisted = files.filter((file) => file !== "README.md" && !(docs.get("README.md") ?? "").includes(`](${file}`));
 if (unlisted.length > 0) {
-	problems.push(`README.md 지도에 없는 문서 ${unlisted.join(", ")}`);
+	problems.push(`README.md 색인에 없는 문서 ${unlisted.join(", ")}`);
 }
 
 // ----------------------------------------------------------------------------------------
-// 접기와 카드
+// 접기와 질의
 //
 // 접기는 `<details>` 줄, `<summary>` 줄, 빈 줄로 시작하고 `</details>`로 닫는다.
 // 빈 줄이 없으면 GitHub가 접기 안의 표와 목록을 원문으로 보여 준다.
 // `<summary>` 줄은 HTML이라 백틱, 링크, `**`가 먹지 않는다.
-// id가 있는 접기가 카드다.
+// id가 있는 접기가 질의다.
 // ----------------------------------------------------------------------------------------
 const cards = [];
 for (const [file, text] of docs) {
@@ -93,7 +93,7 @@ if (duplicated.length > 0) {
 
 for (const card of cards) {
 	if (!/^[dqbr]\d+$/.test(card.anchor) || !card.title.startsWith(`<summary><b>${card.id}</b> `) || !(openStatus.test(card.title) || closedStatus.test(card.title))) {
-		problems.push(`${card.file} ${card.id} 카드 제목 꼴: ${card.title}`);
+		problems.push(`${card.file} ${card.id} 질의 제목 꼴: ${card.title}`);
 	}
 	const picks = card.body.split("img/star.svg").length - 1;
 	if (/^\| Option \|/m.test(card.body) && picks !== 1) {
@@ -119,13 +119,13 @@ for (const [file, text] of docs) {
 	const open = cards.filter((card) => card.file === file && openStatus.test(card.title)).map((card) => card.id);
 	const stated = text.match(/^열린 것 (\d+)개|^열린 것 없음/m);
 	if (stated && Number(stated[1] ?? 0) !== open.length) {
-		problems.push(`${file} 열린 것 ${stated[1] ?? 0} ≠ 카드 ${open.length}`);
+		problems.push(`${file} 열린 것 ${stated[1] ?? 0} ≠ 질의 ${open.length}`);
 	}
 
 	const row = (docs.get("questions.md") ?? "").split("\n").find((line) => line.startsWith(`| [`) && line.includes(`(${file}#questions)`));
 	const listed = row ? [...row.split("|")[2].matchAll(/\[([DQBR]\d+)\]\(([^)#]+)#/g)].filter((match) => match[2] === file).map((match) => match[1]) : open;
 	if (listed.join() !== open.join()) {
-		problems.push(`${file} questions.md 열린 번호 ${listed.join(", ") || "없음"} ≠ 카드 ${open.join(", ") || "없음"}`);
+		problems.push(`${file} questions.md 열린 번호 ${listed.join(", ") || "없음"} ≠ 질의 ${open.join(", ") || "없음"}`);
 	}
 }
 
