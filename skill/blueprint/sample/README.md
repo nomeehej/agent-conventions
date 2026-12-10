@@ -14,6 +14,7 @@ blueprint 규칙은 이 구조를 아직 설명하지 않습니다.
 | 입구 | [docs/design/README.md](docs/design/README.md), [overview.md](docs/design/overview.md) | [docs/design-next/README.md](docs/design-next/README.md) |
 | 질의 | [docs/design/questions.md](docs/design/questions.md) | [docs/design-next/questions.md](docs/design-next/questions.md) |
 | 화면 설계서 | [docs/design/screen/coupon-list.md](docs/design/screen/coupon-list.md) | [docs/design-next/screen/coupon-list.md](docs/design-next/screen/coupon-list.md) |
+| 구조화 자료에서 만든 보기 | 위 화면 설계서와 같은 내용 | [HTML 시안](https://agent-conventions.nomeehej.dev/prototype/blueprint-view/), 정본은 저장소의 `prototype/blueprint-view/data/coupon-list.json` |
 
 바뀐 점은 다섯 가지입니다.
 

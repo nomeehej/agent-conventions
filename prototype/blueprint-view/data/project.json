@@ -1,0 +1,65 @@
+{
+	"name": "관리자 콘솔 쿠폰 관리",
+	"screens": [
+		{"id": "coupon-list", "route": "coupons"},
+		{"id": "coupon-form", "route": "coupons/new"}
+	],
+	"materials": [
+		{"id": "figma-list", "name": "Figma", "title": "10-01 쿠폰 목록", "date": "2026-12-08", "file": "10-01 쿠폰 목록.svg", "note": "대체 그림"},
+		{"id": "figma-form", "name": "Figma", "title": "10-02 쿠폰 등록", "date": "2026-12-08", "file": "10-02 쿠폰 등록.svg", "note": "대체 그림"},
+		{"id": "note-1201", "name": "전달문", "date": "2026-12-01", "file": "delivery-note-1201.md"},
+		{"id": "note-1208", "name": "전달문", "date": "2026-12-08", "file": "delivery-note-1208.md"},
+		{"id": "spec", "name": "spec", "title": "openapi-coupons.yaml", "date": "2026-12-01", "file": "openapi-coupons.yaml", "commit": "b7c41d9e"},
+		{"id": "capture", "name": "캡처", "title": "응답 캡처", "date": "2026-12-03", "file": "capture-coupons.json"}
+	],
+	"changes": [{"id": "261208-figma", "name": "261208 Figma", "file": "docs/design/change/261208-figma.md"}],
+	"roles": [
+		{"id": "admin", "name": "관리자", "does": "쿠폰 등록, 일시 중지, 재개"},
+		{"id": "operator", "name": "운영자", "does": "쿠폰 조회, 일시 중지, 재개"},
+		{"id": "viewer", "name": "열람자", "does": "쿠폰 조회만"}
+	],
+	"terms": [
+		{"id": "coupon", "name": "쿠폰", "means": "주문 때 고객에게 할인을 주는 코드 한 건", "code": "Coupon"},
+		{
+			"id": "status",
+			"name": "쿠폰 상태",
+			"means": "쿠폰이 어디까지 진행됐는지",
+			"code": "CouponStatus",
+			"flow": [
+				{"from": "draft", "to": "active", "on": "시작", "who": "`admin`"},
+				{"from": "active", "to": "paused", "on": "중지", "who": "`admin`, `operator`"},
+				{"from": "paused", "to": "active", "on": "재개", "who": "`admin`, `operator`"},
+				{"from": "draft", "to": "expired", "on": "종료", "who": "시스템"},
+				{"from": "active", "to": "expired", "on": "종료", "who": "시스템"},
+				{"from": "paused", "to": "expired", "on": "종료", "who": "시스템"}
+			]
+		}
+	],
+	"limits": [{"id": "widths", "name": "지원 폭", "rule": "1024px 이상만 지원", "scope": "모든 화면", "from": "note-1201", "at": "환경"}],
+	"shared": [
+		{"id": "goToCouponForm", "group": "이동", "name": "등록으로 이동", "rule": "목록의 쿠폰 등록 버튼 → `coupons/new`. `admin`만", "code": "goToCouponForm"},
+		{
+			"id": "afterCouponSaved",
+			"group": "이동",
+			"name": "저장 뒤 이동",
+			"rule": "목록으로. 상태 = 저장한 상태, 검색어 없음, 1페이지. 성공 글은 목록에서 표시",
+			"code": "afterCouponSaved"
+		},
+		{"id": "handleUnauthorized", "group": "오류", "name": "로그인 만료", "rule": "로그인 화면으로 이동. 이동 전 주소를 돌아올 곳으로 보관. 글 = 기존 콘솔의 공통 문구", "code": "handleUnauthorized"},
+		{"id": "copy_network_error_text", "group": "오류", "name": "네트워크 끊김", "rule": "요청한 구역 자리에서 다시 시도. 입력한 값은 그대로. 글 = 기존 콘솔의 공통 문구", "code": "copy_network_error_text"},
+		{"id": "formatDate", "group": "표기", "name": "날짜", "rule": "`YYYY-MM-DD` 하나. 기간은 `시작일 ~ 종료일`", "code": "formatDate"},
+		{"id": "formatNumber", "group": "표기", "name": "숫자와 단위", "rule": "천 단위 쉼표. 단위는 숫자 뒤에 붙임. 예 = 12,000원, 100개", "code": "formatNumber"}
+	],
+	"questions": [
+		{
+			"id": "D2",
+			"title": "목록 조건 = 주소에 보관, 화면 상태 아님",
+			"state": "resolved",
+			"to": "개발",
+			"how": "dev",
+			"date": "2026-12-02",
+			"asked": "목록 조건(상태, 검색어, 페이지)을 어디에 두나요?",
+			"answer": "주소 `status`, `keyword`, `page`. 새로고침과 뒤로 가기에서 복원"
+		}
+	]
+}
