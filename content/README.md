@@ -10,13 +10,13 @@
 
 **Coding conventions for AI-assisted development.**
 
-Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS and Figma.
+Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Testing, Figma, Storybook and Blueprint.
 
 [![MIT](https://img.shields.io/badge/license-MIT-1111aa?style=flat-square)](https://github.com/nomeehej/agent-conventions/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/nomeehej/agent-conventions/docs.yml?branch=main&label=docs&style=flat-square)](https://github.com/nomeehej/agent-conventions/actions/workflows/docs.yml)
 ![Node.js 22.12.0+](https://img.shields.io/badge/node-22.12.0%2B-444444?style=flat-square)
 
-[Documentation](https://nomeehej.github.io/agent-conventions/) | [Usage](public/usage.md) | [Rule authoring](https://github.com/nomeehej/agent-conventions/blob/main/CONTRIBUTING.md) | [Research](public/research/progressive-loading.md)
+[Documentation](https://agent-conventions.nomeehej.dev/) | [Usage](public/usage.md) | [Rule authoring](https://github.com/nomeehej/agent-conventions/blob/main/CONTRIBUTING.md) | [Research](public/research/progressive-loading.md)
 
 </div>
 
@@ -35,7 +35,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [CSS](public/convention/css.md) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
 | [Testing](public/convention/testing.md) | Test levels and suite selection, Given/When/Then, generated API mocks, gallery stories, Vitest, Playwright, baselines, component tests on stories, and verification |
 | [Figma](public/convention/figma.md) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
-| [Storybook](https://nomeehej.github.io/agent-conventions/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
+| [Storybook](public/convention/storybook.md) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
 | [Blueprint](public/convention/blueprint.md) | Screen design documents before and during implementation: materials and truth, numbered questions, document structure, writing, stages and verification |
 
 The skills declare their dependencies explicitly.
@@ -46,7 +46,7 @@ Testing activates TypeScript and adds React or CSS when a test harness or the im
 Blueprint activates Figma only when a Figma file is read as design material, and Testing only when test cases are derived from the design document.
 This keeps common rules in one place while each area owns its specific decisions.
 
-Testing conventions live under Coding. Unit and component tests run on Vitest, component tests through Storybook stories, and integration and E2E tests run on Playwright, all sharing the same rules for scenarios, expectations and isolation.
+Testing conventions live under Coding. Unit tests run on Vitest, component tests run on Vitest through Storybook stories, and integration and E2E tests run on Playwright, all sharing the same rules for scenarios, expectations and isolation.
 Project-specific case IDs, folder numbering and report formats stay with the project.
 
 ## From a task to the relevant rules

@@ -14,7 +14,7 @@ Rules, examples and the reasoning behind everyday decisions in React, TypeScript
 [![Documentation](https://img.shields.io/github/actions/workflow/status/nomeehej/agent-conventions/docs.yml?branch=main&label=docs&style=flat-square)](https://github.com/nomeehej/agent-conventions/actions/workflows/docs.yml)
 ![Node.js 22.12.0+](https://img.shields.io/badge/node-22.12.0%2B-444444?style=flat-square)
 
-[Documentation](https://nomeehej.github.io/agent-conventions/) | [Usage](content/public/usage.md) | [Rule authoring](CONTRIBUTING.md) | [Research](content/public/research/progressive-loading.md)
+[Documentation](https://agent-conventions.nomeehej.dev/) | [Usage](content/public/usage.md) | [Rule authoring](CONTRIBUTING.md) | [Research](content/public/research/progressive-loading.md)
 
 </div>
 
@@ -28,13 +28,13 @@ The conventions grow from actual project work, with changes to the rules and the
 
 | Skill | What it covers |
 | --- | --- |
-| [React](https://nomeehej.github.io/agent-conventions/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
-| [TypeScript](https://nomeehej.github.io/agent-conventions/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
-| [CSS](https://nomeehej.github.io/agent-conventions/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
-| [Testing](https://nomeehej.github.io/agent-conventions/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, gallery stories, Vitest, Playwright, baselines, component tests on stories, and verification |
-| [Figma](https://nomeehej.github.io/agent-conventions/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
-| [Storybook](https://nomeehej.github.io/agent-conventions/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
-| [Blueprint](https://nomeehej.github.io/agent-conventions/convention/blueprint/) | Screen design documents before and during implementation: materials and truth, numbered questions, document structure, writing, stages and verification |
+| [React](https://agent-conventions.nomeehej.dev/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
+| [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
+| [CSS](https://agent-conventions.nomeehej.dev/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
+| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, gallery stories, Vitest, Playwright, baselines, component tests on stories, and verification |
+| [Figma](https://agent-conventions.nomeehej.dev/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
+| [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
+| [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Screen design documents before and during implementation: materials and truth, numbered questions, document structure, writing, stages and verification |
 
 The skills declare their dependencies explicitly.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.

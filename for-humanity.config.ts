@@ -1,8 +1,7 @@
 import type {SiteConfig} from "for-humanity";
 
 export default {
-	url: "https://nomeehej.github.io",
-	basePath: "/agent-conventions/",
+	url: "https://agent-conventions.nomeehej.dev",
 	content: {root: "content", public: "public", private: "private"},
 	title: "agent conventions",
 	description:

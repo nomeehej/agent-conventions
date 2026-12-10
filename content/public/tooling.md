@@ -173,12 +173,14 @@ Vitest, Playwright, MSW는 테스트 예제의 실제 API 타입 검사를 위�
 
 404 화면은 `content/asset/status.svg`의 회색 픽셀 얼굴과 슬픈 입을 사용합니다.
 `for-humanity.config.ts`의 `statusImage: "asset/status.svg"`로 지정하며 `content:build`가 GitHub Pages용 `content/dist/404.html`을 생성합니다.
-없는 문서에서도 `/agent-conventions/` 기준으로 그림과 스타일을 불러오고 홈 복귀 링크를 제공합니다.
+없는 문서에서도 사이트 루트 기준으로 그림과 스타일을 불러오고 홈 복귀 링크를 제공합니다.
 오류 화면은 검색 색인에서 제외합니다.
 
-공개 주소는 [nomeehej.github.io/agent-conventions](https://nomeehej.github.io/agent-conventions/).
-`for-humanity.config.ts`의 `url`은 도메인, `basePath`는 `/agent-conventions/`으로 지정합니다.
-개발과 미리보기 주소는 `http://localhost:4322/agent-conventions/`입니다.
+공개 주소는 [agent-conventions.nomeehej.dev](https://agent-conventions.nomeehej.dev/).
+커스텀 도메인은 저장소의 Pages 설정에 등록하고, Actions 배포라 `CNAME` 파일은 쓰지 않습니다.
+DNS는 `agent-conventions` 호스트의 CNAME 레코드로 `nomeehej.github.io`를 가리킵니다.
+`for-humanity.config.ts`의 `url`은 이 도메인이고 `basePath`는 기본값 `/`라 적지 않습니다.
+개발과 미리보기 주소는 `http://localhost:4322/`입니다.
 
 GitHub 저장소의 Pages 소스는 `GitHub Actions`로 설정합니다.
 `main`에 push하거나 `Documentation` 워크플로를 직접 실행하면 `.github/workflows/docs.yml`이 의존성을 설치하고 `npm run content:build`로 생성한 `content/dist` 전체를 배포합니다.
