@@ -22,6 +22,7 @@ const headPattern = new RegExp(`^### (?:@(${slug})(?=\\s|$))?\\s*(.*)$`);
 const holePattern = /^\s*- \((가정|미정) ([^)]+)\)/;
 const datePattern = /^\d{4}-\d{2}-\d{2}(?!\d)/;
 const rulePattern = /^:?-+:?$/;
+const rowPattern = /^( {0,3})\|/;
 const scenarioIn = /\b([A-Z]{2,})-\d{3}\b/g;
 const scenarioWhole = /^[A-Z]{2,}-\d{3}$/;
 const wideChar = /[\p{Script=Hangul}\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
@@ -234,6 +235,7 @@ const faultsOf = (found, packet) =>
 // 요약은 묶음마다 열린 질문, 가정과 미정인 줄, 단계 상태다. 파일에 적지 않는 값만 찍는다.
 // `--align`은 `|`로 시작하는 줄의 묶음만 다시 쓴다. 칸 수가 줄마다 다른 표는 그대로 둔다.
 // 구분 줄의 `:`은 그대로 둔다. 코드 블록 안의 줄은 건드리지 않는다.
+// 세 칸까지 들여 쓴 표도 맞춘다. 들여쓰기는 표의 첫 줄을 따른다.
 // ----------------------------------------------------------------------------------------
 const briefOf = (world, packet) => {
 	const asks = asksOf(packet);
@@ -258,12 +260,13 @@ const briefOf = (world, packet) => {
 const ruleCell = (cell, size) =>
 	`${cell.startsWith(":") ? ":" : ""}${"-".repeat(size - (cell.match(/:/g) ?? []).length)}${cell.endsWith(":") ? ":" : ""}`;
 
-const alignTable = (run) => {
+const alignTable = (run, indent) => {
 	const rows = run.map(cellsOf);
 	if (rows.some((row) => row.length !== rows[0].length)) return run;
 	const isRule = (row, r) => r === 1 && row.every((cell) => rulePattern.test(cell));
 	const sizes = rows[0].map((_, c) => Math.max(minDash, ...rows.filter((row, r) => !isRule(row, r)).map((row) => width(row[c]))));
-	return rows.map((row, r) => `| ${row.map((cell, c) => (isRule(row, r) ? ruleCell(cell, sizes[c]) : pad(cell, sizes[c]))).join(" | ")} |`);
+	const cell = (row, r, c) => (isRule(row, r) ? ruleCell(row[c], sizes[c]) : pad(row[c], sizes[c]));
+	return rows.map((row, r) => `${indent}| ${row.map((_, c) => cell(row, r, c)).join(" | ")} |`);
 };
 
 const align = (text) => {
@@ -271,12 +274,12 @@ const align = (text) => {
 	const runs = [];
 	let isFenced = false;
 	for (const line of text.split(eol)) {
-		if (line.startsWith("```")) isFenced = !isFenced;
-		const isRow = !isFenced && line.startsWith("|");
-		if (isRow && runs.at(-1)?.isTable) runs.at(-1).lines.push(line);
-		else runs.push({isTable: isRow, lines: [line]});
+		if (line.trimStart().startsWith("```")) isFenced = !isFenced;
+		const indent = isFenced ? undefined : line.match(rowPattern)?.[1];
+		if (indent !== undefined && runs.at(-1)?.indent !== undefined) runs.at(-1).lines.push(line);
+		else runs.push({indent, lines: [line]});
 	}
-	return runs.flatMap((run) => (run.isTable ? alignTable(run.lines) : run.lines)).join(eol);
+	return runs.flatMap((run) => (run.indent === undefined ? run.lines : alignTable(run.lines, run.indent))).join(eol);
 };
 
 const args = process.argv.slice(2);
