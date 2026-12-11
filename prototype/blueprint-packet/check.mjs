@@ -235,7 +235,7 @@ const faultsOf = (found, packet) =>
 // 요약은 묶음마다 열린 질문, 가정과 미정인 줄, 단계 상태다. 파일에 적지 않는 값만 찍는다.
 // `--align`은 `|`로 시작하는 줄의 묶음만 다시 쓴다. 칸 수가 줄마다 다른 표는 그대로 둔다.
 // 구분 줄의 `:`은 그대로 둔다. 코드 블록 안의 줄은 건드리지 않는다.
-// 세 칸까지 들여 쓴 표도 맞춘다. 들여쓰기는 표의 첫 줄을 따른다.
+// 세 칸까지 들여 쓴 표도 맞춘다. 들여쓰기가 달라지면 다른 표로 본다.
 // ----------------------------------------------------------------------------------------
 const briefOf = (world, packet) => {
 	const asks = asksOf(packet);
@@ -276,7 +276,7 @@ const align = (text) => {
 	for (const line of text.split(eol)) {
 		if (line.trimStart().startsWith("```")) isFenced = !isFenced;
 		const indent = isFenced ? undefined : line.match(rowPattern)?.[1];
-		if (indent !== undefined && runs.at(-1)?.indent !== undefined) runs.at(-1).lines.push(line);
+		if (indent !== undefined && runs.at(-1)?.indent === indent) runs.at(-1).lines.push(line);
 		else runs.push({indent, lines: [line]});
 	}
 	return runs.flatMap((run) => (run.indent === undefined ? run.lines : alignTable(run.lines, run.indent))).join(eol);
