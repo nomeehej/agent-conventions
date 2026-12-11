@@ -55,12 +55,16 @@ const refsIn = (text) =>
 //
 // 들여 쓴 이어지는 줄은 앞 항목에 붙여 한 줄로 본다. 줄 번호는 항목의 첫 줄이다.
 // `## 제목`으로 종류가 바뀌고 `### @id 제목`에서 블록이 시작된다.
+// 코드 블록 안의 줄은 `fenced`로 표시한다. `|`로 시작해도 표의 줄로 보지 않는다.
 // ----------------------------------------------------------------------------------------
 const rowsOf = (text) => {
 	const rows = [];
+	let isFenced = false;
 	for (const [index, raw] of text.split(/\r?\n/).entries()) {
-		if (/^\s+(?!- )\S/.test(raw) && rows.length > 0) rows[rows.length - 1].text += ` ${raw.trim()}`;
-		else rows.push({n: index + 1, text: raw});
+		const isFence = raw.startsWith("```");
+		if (isFence) isFenced = !isFenced;
+		if (!(isFenced || isFence) && /^\s+(?!- )\S/.test(raw) && rows.length > 0) rows[rows.length - 1].text += ` ${raw.trim()}`;
+		else rows.push({n: index + 1, text: raw, fenced: isFenced || isFence});
 	}
 	return rows;
 };
@@ -148,14 +152,14 @@ const stateOf = (world, packet, step) => {
 // ----------------------------------------------------------------------------------------
 const scenarioDefs = (packet) =>
 	stepsOf(packet)
-		.flatMap((block) => block.rows.filter((row) => row.text.startsWith("|")).map((row) => ({row, id: cellsOf(row.text)[0]})))
+		.flatMap((block) => block.rows.filter((row) => !row.fenced && row.text.startsWith("|")).map((row) => ({row, id: cellsOf(row.text)[0]})))
 		.filter((item) => scenarioWhole.test(item.id));
 
 const tableFaults = (packet) => {
 	const faults = [];
 	let size = 0;
 	for (const row of packet.rows) {
-		const count = row.text.startsWith("|") ? cellsOf(row.text).length : 0;
+		const count = !row.fenced && row.text.startsWith("|") ? cellsOf(row.text).length : 0;
 		if (count > 0 && size > 0 && count !== size) faults.push([row.n, `칸 수가 표 머리와 다름 (머리 ${size}칸)`]);
 		if (count === 0 || size === 0) size = count;
 	}
@@ -229,7 +233,7 @@ const faultsOf = (found, packet) =>
 //
 // 요약은 묶음마다 열린 질문, 가정과 미정인 줄, 단계 상태다. 파일에 적지 않는 값만 찍는다.
 // `--align`은 `|`로 시작하는 줄의 묶음만 다시 쓴다. 칸 수가 줄마다 다른 표는 그대로 둔다.
-// 구분 줄의 `:`은 그대로 둔다.
+// 구분 줄의 `:`은 그대로 둔다. 코드 블록 안의 줄은 건드리지 않는다.
 // ----------------------------------------------------------------------------------------
 const briefOf = (world, packet) => {
 	const asks = asksOf(packet);
@@ -265,11 +269,14 @@ const alignTable = (run) => {
 const align = (text) => {
 	const eol = text.includes("\r\n") ? "\r\n" : "\n";
 	const runs = [];
+	let isFenced = false;
 	for (const line of text.split(eol)) {
-		if (line.startsWith("|") && runs.at(-1)?.[0].startsWith("|")) runs.at(-1).push(line);
-		else runs.push([line]);
+		if (line.startsWith("```")) isFenced = !isFenced;
+		const isRow = !isFenced && line.startsWith("|");
+		if (isRow && runs.at(-1)?.isTable) runs.at(-1).lines.push(line);
+		else runs.push({isTable: isRow, lines: [line]});
 	}
-	return runs.flatMap((run) => (run[0].startsWith("|") ? alignTable(run) : run)).join(eol);
+	return runs.flatMap((run) => (run.isTable ? alignTable(run.lines) : run.lines)).join(eol);
 };
 
 const args = process.argv.slice(2);

@@ -65,8 +65,9 @@ test("the check script reports a stale assumption, a broken reference and a tick
 //
 // 칸 사이 공백을 한 칸으로 줄인 표는 `--align` 뒤에 견본과 같아진다.
 // 칸 수가 머리와 다른 줄이 있는 표는 고치지 않는다. 고치면 넘치는 칸이 지워지기 때문이다.
+// 코드 블록 안에서 `|`로 시작하는 트리 줄도 고치지 않는다.
 // ----------------------------------------------------------------------------------------
-test("the align command restores squashed tables and leaves an uneven table untouched", () => {
+test("the align command restores squashed tables and leaves fenced lines and an uneven table untouched", () => {
 	const original = readFileSync(path.join(packetDir, "coupon-list.md"), "utf8");
 	const squash = (line: string): string => (line.startsWith("|") ? line.replace(/ +/g, " ").replace(/-{3,}/g, "---") : line);
 	const squashed = original.split("\n").map(squash).join("\n");
@@ -76,6 +77,17 @@ test("the align command restores squashed tables and leaves an uneven table unto
 		(dir, file) => {
 			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
 			assert.equal(readFileSync(file, "utf8"), original);
+		},
+	);
+
+	const fenced = `${original}\n\`\`\`text\n|-- a.tsx  진입\n\`-- b.tsx  표\n\`\`\`\n`;
+
+	withCopy(
+		() => fenced,
+		(dir, file) => {
+			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
+			assert.equal(readFileSync(file, "utf8"), fenced);
+			assert.equal(runCheck(dir).status, 0);
 		},
 	);
 
