@@ -1,7 +1,0 @@
-- 지금 단계 = [Overview](overview.md#overview)의 화면 색인 표
-- [Overview](overview.md). 프로젝트 색인
-- [Shared](shared.md). 공통 명세
-- [Questions](questions.md). 질의 목록
-- [Coupon list](screen/coupon-list.md). 쿠폰 목록
-- [Coupon form](screen/coupon-form.md). 쿠폰 등록
-- [261208 Figma](change/261208-figma.md). 변경 요청서

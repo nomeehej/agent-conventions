@@ -9,24 +9,10 @@ import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = path.join(repoDir, "skill", "blueprint", "sample");
-const checkExampleDir = path.join(repoDir, "skill", "blueprint", "examples", "verify-run-the-checks-before-handing-over");
+const designDir = path.join(sampleDir, "docs", "design");
+const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
 const checkTimeoutMs = 30_000;
-
-// ----------------------------------------------------------------------------------------
-// 설계 문서 검사 스크립트의 위치
-//
-// 규칙 ID 폴더의 `*-correct.mjs` 가운데 `docs/design`을 읽는 파일이다. 예제 번호가 바뀌어도
-// 찾는다.
-// ----------------------------------------------------------------------------------------
-const findCheckScript = (): string => {
-	const candidates = readdirSync(checkExampleDir)
-		.filter((name) => name.endsWith("-correct.mjs"))
-		.filter((name) => readFileSync(path.join(checkExampleDir, name), "utf8").includes('const root = "docs/design"'));
-
-	assert.equal(candidates.length, 1, `expected one design-docs check script in ${checkExampleDir}`);
-
-	return path.join(checkExampleDir, candidates[0] ?? "");
-};
+const designFiles = ["coupon-form.txt", "coupon-list.txt", "project.txt"];
 
 // ----------------------------------------------------------------------------------------
 // 코드 블록 밖의 줄
@@ -49,16 +35,40 @@ const linesOutsideFences = (content: string): string[] => {
 
 const isSamplePage = (file: {path: string}): boolean => file.path.startsWith("blueprint/sample/");
 
-// ----------------------------------------------------------------------------------------
-// 견본 설계 문서에 blueprint 검사 명령을 돌린다
-//
-// 검사 스크립트가 `docs/design`을 현재 폴더 기준으로 읽으므로 견본 폴더에서 실행한다.
-// ----------------------------------------------------------------------------------------
-test("the blueprint sample design docs pass the blueprint check script", {timeout: checkTimeoutMs * 2}, () => {
-	const result = spawnSync(process.execPath, [findCheckScript()], {cwd: sampleDir, encoding: "utf8", timeout: checkTimeoutMs});
+const listDesignFiles = (): string[] =>
+	readdirSync(designDir, {recursive: true, withFileTypes: true})
+		.filter((entry) => entry.isFile() && !entry.name.startsWith("."))
+		.map((entry) => path.relative(designDir, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
+
+test("the sample design folder holds the three plain-text documents and their figures only", () => {
+	const docs = readdirSync(path.join(sampleDir, "docs")).filter((name) => !name.startsWith("."));
+
+	assert.deepEqual(docs, ["design"]);
+	assert.deepEqual(
+		listDesignFiles()
+			.filter((name) => !name.startsWith("img/"))
+			.sort(),
+		designFiles,
+	);
+});
+
+test("the sample design documents pass the blueprint check script", () => {
+	const result = spawnSync(process.execPath, [checkScript, designDir], {encoding: "utf8", timeout: checkTimeoutMs});
 
 	assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-	assert.match(result.stdout, /검사 통과/);
+	assert.match(result.stdout, /^문제 0$/m);
+});
+
+test("every figure the documents name exists, and every figure is named", () => {
+	const named = new Set(
+		designFiles.flatMap((name) =>
+			[...readFileSync(path.join(designDir, name), "utf8").matchAll(/`(img\/[^`]+)`/g)].map((match) => match[1] ?? ""),
+		),
+	);
+	const figures = listDesignFiles().filter((name) => name.startsWith("img/"));
+
+	assert.ok(named.size > 0, "expected figure references in the documents");
+	assert.deepEqual([...named].sort(), figures.sort());
 });
 
 test("the site publishes the sample under Blueprint with its README as the entry page", async () => {
@@ -70,8 +80,9 @@ test("the site publishes the sample under Blueprint with its README as the entry
 	assert.match(byPath.get("blueprint.md") ?? "", /\]\(blueprint\/sample\/README\.md\)/);
 
 	for (const sitePath of [
-		"blueprint/sample/docs/design/README.md",
-		"blueprint/sample/docs/design/screen/coupon-list.md",
+		"blueprint/sample/docs/design/project.md",
+		"blueprint/sample/docs/design/coupon-list.md",
+		"blueprint/sample/docs/design/coupon-form.md",
 		"blueprint/sample/materials/README.md",
 		"blueprint/sample/materials/openapi-coupons.md",
 		"blueprint/sample/materials/capture-coupons.md",
@@ -80,6 +91,8 @@ test("the site publishes the sample under Blueprint with its README as the entry
 	}
 
 	assert.match(byPath.get("blueprint/sample/materials/openapi-coupons.md") ?? "", /^<<< \.\/openapi-coupons\.yaml$/m);
+	assert.match(byPath.get("blueprint/sample/docs/design/coupon-list.md") ?? "", /^<<< \.\/coupon-list\.txt$/m);
+	assert.match(entry, /\]\(docs\/design\/project\.md\)/);
 });
 
 test("the site copies sample figures and spec files byte for byte", async () => {
@@ -94,6 +107,7 @@ test("the site copies sample figures and spec files byte for byte", async () => 
 		"blueprint/sample/materials/10-01 쿠폰 목록.svg",
 		"blueprint/sample/materials/openapi-coupons.yaml",
 		"blueprint/sample/materials/capture-coupons.json",
+		...designFiles.map((name) => `blueprint/sample/docs/design/${name}`),
 	]) {
 		assert.ok(byPath.has(sitePath), `${sitePath} is not copied`);
 	}
@@ -105,13 +119,13 @@ test("the site copies sample figures and spec files byte for byte", async () => 
 	);
 });
 
-test("no sample page links to an unpublished spec or capture file, and the materials README links the spec page", async () => {
+test("no sample page links to an unpublished spec, capture or design file, and the materials README links the spec page", async () => {
 	const pages = (await generateSiteFiles()).filter(isSamplePage);
 
 	for (const page of pages) {
 		for (const line of linesOutsideFences(page.content)) {
 			assert.equal(
-				/\]\((?!\w+:)[^)\s]+\.(?:yaml|json)(?:#[^)\s]*)?\)/.test(line),
+				/\]\((?!\w+:)[^)\s]+\.(?:yaml|json|txt)(?:#[^)\s]*)?\)/.test(line),
 				false,
 				`${page.path}: link to an unpublished file: ${line}`,
 			);
@@ -129,7 +143,7 @@ test("every sample page's parent resolves to a generated page", async () => {
 	const paths = new Set(files.map((file) => file.path));
 	const pages = files.filter(isSamplePage);
 
-	assert.ok(pages.length > 10, "expected the sample pages");
+	assert.ok(pages.length > 5, "expected the sample pages");
 
 	for (const page of pages) {
 		const parent = /^parent: (.+)$/m.exec(page.content.split("\n---\n")[0] ?? "")?.[1] ?? "";

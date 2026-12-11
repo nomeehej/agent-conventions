@@ -541,23 +541,21 @@ interface SamplePage {
 const sampleSkill = "blueprint";
 const sampleSiteDir = `${sampleSkill}/sample`;
 const sampleEntry = `${sampleSiteDir}/README.md`;
-const sampleDesign = `${sampleSiteDir}/docs/design/README.md`;
-const sampleDesignNext = `${sampleSiteDir}/docs/design-next/README.md`;
 const sampleMaterials = `${sampleSiteDir}/materials/README.md`;
 const sampleEntryName = "견본: 쿠폰 관리";
 
 // 섹션 번호보다 뒤에 놓으려고 크게 잡는다.
 const sampleOrder = 100;
 
-// 견본 폴더에 둘 수 있는 확장자. `.yaml`과 `.json`은 사이트에 게시되지 않으므로 같은 자리에
-// 스니펫 문서를 더 낸다.
-const sampleExtensions = [".md", ".yaml", ".json", ".svg", ".png"];
-const sampleSnippetExtensions = [".yaml", ".json"];
+// 견본 폴더에 둘 수 있는 확장자. `.yaml`, `.json`, `.txt`는 사이트에 게시되지 않으므로
+// 같은 자리에 원문을 그대로 싣는 스니펫 문서를 더 낸다.
+const sampleExtensions = [".md", ".yaml", ".json", ".txt", ".svg", ".png"];
+const sampleSnippetExtensions = [".yaml", ".json", ".txt"];
 
 const samplePages: Record<string, SamplePage> = {
 	"README.md": {
 		name: sampleEntryName,
-		label: "가상의 관리자 콘솔 기능을 blueprint 규칙대로 설계한 문서 한 벌. 읽는 순서와 범례",
+		label: "가상의 관리자 콘솔 기능을 blueprint 규칙대로 설계한 설계서 한 벌. 읽는 순서와 검사 명령",
 		parent: `${sampleSkill}.md`,
 		order: sampleOrder,
 	},
@@ -576,26 +574,24 @@ const samplePages: Record<string, SamplePage> = {
 		parent: sampleMaterials,
 		order: 4,
 	},
-	"docs/design/README.md": {
-		name: "설계 문서",
-		label: "docs/design 색인. 개요, 공통 명세, 질의 목록, 화면 설계서, 변경 요청서",
+	"docs/design/project.txt": {
+		name: "프로젝트 설계서",
+		label: "project.txt. 화면 목록, 역할, 용어, 상태 전이, 공통 동작, 기준 자료표",
 		parent: sampleEntry,
 		order: 2,
 	},
-	"docs/design/overview.md": {parent: sampleDesign, order: 1},
-	"docs/design/shared.md": {parent: sampleDesign, order: 2},
-	"docs/design/questions.md": {parent: sampleDesign, order: 3},
-	"docs/design/screen/coupon-list.md": {parent: sampleDesign, order: 4},
-	"docs/design/screen/coupon-form.md": {parent: sampleDesign, order: 5},
-	"docs/design/change/261208-figma.md": {parent: sampleDesign, order: 6},
-	"docs/design-next/README.md": {
-		name: "구조 시안",
-		label: "문서 구조를 바꿔 본 비교용 시안. 쿠폰 목록만 바꿈. 질의 카드는 한 곳, 입구는 README, 화면부터 시작",
+	"docs/design/coupon-list.txt": {
+		name: "쿠폰 목록 화면 설계서",
+		label: "coupon-list.txt. 조건 줄과 쿠폰 표, 미결 질의 둘",
 		parent: sampleEntry,
 		order: 3,
 	},
-	"docs/design-next/questions.md": {parent: sampleDesignNext, order: 1},
-	"docs/design-next/screen/coupon-list.md": {parent: sampleDesignNext, order: 2},
+	"docs/design/coupon-form.txt": {
+		name: "쿠폰 등록 화면 설계서",
+		label: "coupon-form.txt. 입력 폼과 저장 동작, 미결 질의 하나",
+		parent: sampleEntry,
+		order: 4,
+	},
 };
 
 // ----------------------------------------------------------------------------------------
@@ -604,8 +600,8 @@ const samplePages: Record<string, SamplePage> = {
 // frontmatter가 있으면 `group`, `parent`, `order`만 닫는 줄 앞에 붙이고 없으면 `name`과
 // `label`까지 새로 쓴다. `parent`는 문서 기준 상대 경로다.
 //
-// 코드 블록 밖의 `.yaml`, `.json` 링크는 같은 자리의 `.md` 쪽으로 돌린다. 절대 주소는 건드리지
-// 않는다.
+// 코드 블록 밖의 `.yaml`, `.json`, `.txt` 링크는 같은 자리의 `.md` 쪽으로 돌린다.
+// 절대 주소는 건드리지 않는다.
 // ----------------------------------------------------------------------------------------
 interface SamplePageRender {
 	source: string;
@@ -613,7 +609,7 @@ interface SamplePageRender {
 	page: SamplePage;
 }
 
-const snippetLinkPattern = /\]\(((?!\w+:)[^)\s]+)\.(?:yaml|json)(#[^)\s]*)?\)/g;
+const snippetLinkPattern = /\]\(((?!\w+:)[^)\s]+)\.(?:yaml|json|txt)(#[^)\s]*)?\)/g;
 
 const renderSamplePage = ({source, sitePath, page}: SamplePageRender): string => {
 	let inFence = false;
@@ -694,7 +690,8 @@ const listSampleEntries = async (): Promise<SampleEntry[]> => {
 // ----------------------------------------------------------------------------------------
 // 견본 파일 하나가 내는 Markdown 페이지
 //
-// `.md`는 사이트 키를 더한 페이지 하나, `.yaml`과 `.json`은 스니펫 페이지 하나, 그림은 없다.
+// `.md`는 사이트 키를 더한 페이지 하나, `.yaml`, `.json`, `.txt`는 스니펫 페이지 하나,
+// 그림은 없다.
 // ----------------------------------------------------------------------------------------
 const renderSampleEntry = ({absolutePath, relativePath}: SampleEntry): SiteFile[] => {
 	const extension = path.posix.extname(relativePath);
@@ -742,7 +739,7 @@ const renderOverviewPage = (document: LoadedSkillDocument, locations: Map<string
 
 	if (document.skillName === sampleSkill) {
 		lines.push(
-			`완성된 결과는 [${sampleEntryName}](${sampleEntry})에 있습니다. 가상의 관리자 콘솔 기능을 이 규칙대로 쓴 설계 문서 한 벌입니다.`,
+			`완성된 결과는 [${sampleEntryName}](${sampleEntry})에 있습니다. 가상의 관리자 콘솔 기능을 이 규칙대로 쓴 설계서 한 벌입니다.`,
 			"",
 		);
 	}
@@ -841,7 +838,7 @@ export const generateSiteFiles = async (): Promise<SiteFile[]> => {
 // ----------------------------------------------------------------------------------------
 // 견본 폴더에서 그대로 복사할 파일 목록
 //
-// Markdown 페이지는 generateSiteFiles가 내므로 그림과 `.yaml`, `.json` 원본만 낸다.
+// Markdown 페이지는 generateSiteFiles가 내므로 그림과 스니펫의 원본 파일만 낸다.
 // ----------------------------------------------------------------------------------------
 export const generateSiteCopies = async (): Promise<SiteCopy[]> =>
 	(await listSampleEntries())

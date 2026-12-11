@@ -65,7 +65,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 `testing`은 변경 범위에 따라 `react`, `css`를 켠다.
 `storybook`은 story가 렌더하는 JSX나 문맥 CSS를 고치면 `react`, `css`를, `play` 단언, 접근성 설정, story 테스트 project, `tags`의 `!test`를 고치면 `testing`을 켜는 그 위 계층이다.
 `figma`는 구현 범위에 따라 `react`, `css`를, story나 design 링크를 고치면 `storybook`을 켠다.
-`blueprint`는 Figma를 근거 자료로 읽을 때 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때 `testing`을 켜는 가장 위 계층이다.
+`blueprint`는 Figma를 근거 자료로 읽을 때 `figma`를, 설계서에서 테스트 케이스를 뽑을 때 `testing`을 켜는 가장 위 계층이다.
 아래에서 위를 가리키지 않는다.
 
 ---
@@ -80,11 +80,12 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `RULES_INDEX.md` | Generated compact index. |
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
-| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖이다. build가 사이트에 복사한다. |
+| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖이다. 설계서 txt 파일 셋과 근거 자료를 담는다. build가 사이트에 복사한다. |
+| `check.mjs` | Editable design-document checker. `blueprint`만 두며 로드 경로 밖이다. 의존 패키지 없이 설계서 폴더를 검사한다. |
 
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`, `sample/`(`blueprint`만)이다.
+`routing-evals.json`, `sample/`, `check.mjs`(둘 다 `blueprint`만)이다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물이다.
 사람용 전체 보기는 `content/` 사이트다.

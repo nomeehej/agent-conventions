@@ -19,6 +19,7 @@ order: 10
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example, `blueprint` only. Outside the load path; the site build copies it. |
+| `check.mjs` | Editable design-document checker, `blueprint` only. Outside the load path; runs on Node with no dependencies. |
 
 모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
 사람이 읽는 전체 보기는 이 사이트입니다.
@@ -54,7 +55,7 @@ Node.js 22.12.0 이상에서 for-humanity `0.33.0`을 사용합니다.
 명령은 프로젝트 루트에서 실행합니다.
 설정 파일은 루트 `for-humanity.config.ts`, 홈은 `content/README.md`, 공개 문서는 `content/public/`에 둡니다.
 홈의 정본은 루트 `README.md`입니다.
-`skill/blueprint/sample/`은 사이트 빌드가 `blueprint/sample/`로 복사합니다. 문서에는 `group`, `parent`, `order`를 더하고 그림은 파일째 복사하며 `.yaml`과 `.json`은 같은 자리에 스니펫 문서를 하나 더 냅니다.
+`skill/blueprint/sample/`은 사이트 빌드가 `blueprint/sample/`로 복사합니다. 문서에는 `group`, `parent`, `order`를 더하고 그림은 파일째 복사하며 `.yaml`, `.json`, `.txt`는 같은 자리에 원문을 코드 블록으로 싣는 스니펫 문서를 하나 더 냅니다.
 `npm run sync:readme`가 본문은 유지하고 링크와 이미지 경로만 변환해 사이트 홈을 생성합니다.
 `content/README.md`는 직접 편집하지 않습니다.
 `dev`와 `content:build`에서도 동기화하기 때문입니다.
@@ -136,8 +137,10 @@ story는 Vitest addon으로 컴포넌트 테스트가 됩니다.
 
 Blueprint는 Tool에 배치합니다.
 화면을 구현하기 전에 쓰는 설계 문서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증을 다룹니다.
-문서는 GitHub Flavored Markdown으로 씁니다.
-템플릿은 `.markdown` 예제로 싣습니다.
+설계서는 렌더링하지 않고 고정폭 글꼴로 글 그대로 읽는 txt 파일입니다.
+프로젝트에 `project.txt` 하나, 화면마다 `<화면>.txt` 하나를 씁니다.
+템플릿은 `.txt` 예제로 싣습니다.
+`skill/blueprint/check.mjs`가 설계서 폴더의 참조, 질의 카드, 표와 제목 상자의 폭을 검사합니다.
 Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때만 `testing`을 활성화합니다.
 
 Vitest, Playwright, MSW는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.

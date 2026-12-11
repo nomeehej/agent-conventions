@@ -40,12 +40,13 @@ skill/react/
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
   sample/             완성된 결과물 한 벌. blueprint만 둔다. 로드 경로 밖이고 build가 사이트에 복사한다
+  check.mjs           설계서 폴더 검사 스크립트. blueprint만 둔다. 로드 경로 밖이다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지에 `sample/`이 더해진다.
+`SKILL.md`, `routing-evals.json` 일곱 가지다. `blueprint`에는 `sample/`과 `check.mjs`가 더해진다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘이다.
 사람이 읽는 전체 보기는 `content/` 사이트다.
@@ -400,8 +401,8 @@ API 이름과 코드 식별자도 그대로 둔다.
 보드에 들어올 수 있는 사람만 읽는다.
 이 저장소의 기준은 아래 표다.
 노드 제목, 체크리스트, 결정, 커밋 제목처럼 보드 글에만 해당하는 기준은 가져오지 않는다.
-설계 문서처럼 규칙이 정하는 문서의 문체는 그 규칙을 따른다.
-설계 문서의 명사형 줄은 `blueprint/writing-use-noun-phrases-one-fact-per-line`이 정한다.
+설계서처럼 규칙이 정하는 문서의 문체는 그 규칙을 따른다.
+설계서의 설명 문단, 목록, 표 칸은 `blueprint/writing-write-only-what-tables-cannot-show`가 정한다.
 
 | 항목 | 기준 |
 | --- | --- |
@@ -438,7 +439,7 @@ API 이름과 코드 식별자도 그대로 둔다.
 언어, 타입, 모듈 공통 규칙은 `typescript`, 스타일 공통 규칙은 `css`에 둔다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둔다.
 Figma 파일의 구성과 읽기, 코드로 옮기는 규칙은 `figma`, Storybook 설정과 story 파일, design 링크 규칙은 `storybook`에 둔다.
-설계 문서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증 규칙은 `blueprint`에 둔다.
+설계서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증 규칙은 `blueprint`에 둔다.
 `testing`은 사이트의 Coding에 속한다.
 Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽는다.
 generic TypeScript 규칙은 `skill/typescript`가 정본이다.
@@ -508,7 +509,7 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장이다.
 | skill 추가, 제거 | [README.md](./README.md)의 skill 표, [AGENTS.md](./AGENTS.md)의 목록, 이 문서 1절의 skill 수, [content/public/usage.md](./content/public/usage.md)의 적용 예시와 함께 읽는 스킬, [content/public/tooling.md](./content/public/tooling.md)의 로딩 표, `src/site.ts`의 skill 배치, `for-humanity.config.ts`와 `package.json`의 설명 |
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
-| `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계 문서가 바뀌면 `test/sample.test.ts`가 검사 명령을 돌린다 |
+| `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계서가 바뀌면 `test/sample.test.ts`가 `check.mjs`를 돌린다 |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).
