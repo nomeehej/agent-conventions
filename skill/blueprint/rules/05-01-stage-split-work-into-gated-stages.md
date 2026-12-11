@@ -4,9 +4,9 @@ titleKo: 구현 단계 분할과 차단 표시
 impact: HIGH
 impactDescription: 어느 단계를 지금 시작할 수 있고 무엇이 막는지 한 표로 보이게 합니다
 appliesWhen:
-  - 화면 설계서의 Plan 절을 쓸 때
+  - 화면 설계서의 `PLAN`을 쓸 때
   - 구현 순서를 정하거나 바꿀 때
-  - 제외: 설계 문서의 단계 표가 없는 작업 계획인 경우
+  - 제외: 설계서의 단계 표가 없는 작업 계획인 경우
 tags: stage, gate, plan
 ---
 
@@ -14,56 +14,66 @@ tags: stage, gate, plan
 
 **Impact: HIGH (어느 단계를 지금 시작할 수 있고 무엇이 막는지 한 표로 보이게 합니다)**
 
-구현은 화면 설계서 요약부의 `Plan` 절에 단계 표로 나눕니다.
-단계마다 끝났음을 보이는 검사 명령 하나를 둡니다.
+구현은 화면 설계서 `III. PLAN`의 `[ 구현 단계 ]` 표로 나눕니다.
+단계마다 끝났음을 보이는 검사 명령 하나를 `[ 단계별 검사 명령 ]` 표에 둡니다.
+표는 구현 전에는 계획이고 구현 중에는 진행표입니다.
 
 ### 구성
 
-단계 표는 구현 전에는 계획이고 구현 중에는 진행표입니다.
-
-| 단계 | 내용 |
+| 단계 | 작업 |
 | --- | --- |
-| 0 준비 | 부품 승격, 새 ui 부품, 동작 확인용 임시 코드 |
-| 1부터 | 화면 구역 하나씩. 지금 spec 위 mock으로 |
-| 연동 | BE가 주는 대로 spec 재생성, 깨진 곳 수정, 숨긴 열 보이기 |
-| 검증 | 테스트, 캡처 대조, 사용자 확인 |
+| 준비 | 단계 번호 `0`. 부품 승격, 새 ui 부품, 동작 확인용 임시 코드. 필요할 때만 |
+| 구역 | 화면 구역 하나씩. 지금 spec 위 mock으로 |
+| 연동 | BE가 주는 대로 spec 재생성, 깨진 곳 수정, BE를 기다리며 숨긴 열 표시 |
+| 검증 | e2e, 캡처 대조, 사용자 확인 |
+
+| 표 | 칸 |
+| --- | --- |
+| `[ 구현 단계 ]` | `단계`, `작업`, `선행 단계`, `상태` |
+| `[ 단계별 검사 명령 ]` | `단계`, `검사 명령`. 명령이 없는 단계는 `캡처 대조` |
 
 ### 판단 기준
 
-```mermaid
-flowchart LR
-	q1{"코드가 답에 따라 달라지고<br>Fallback이 없는 질의가 있는가?"} -- 예 --> r1("Blocked,<br>그 질의 링크")
-	q1 -- 아니요 --> q2{"선행 단계가<br>끝났는가?"} -- 아니요 --> r2("Blocked,<br>앞 단계 번호")
-	q2 -- 예 --> q3{"BE가 줘야<br>시작하는가?"} -- 예 --> r3("Waiting on BE,<br>연동 단계로")
-	q3 -- 아니요 --> r4("Ready, 끝나면 Check<br>명령으로 Done")
-```
+위에서부터 처음 맞는 행으로 상태를 정합니다.
 
-### 표 칸
-
-표 칸은 `Stage`, `Work`, `Depends on`, `Check`, `Status`입니다.
-
-| 칸 | 쓰는 법 |
-| --- | --- |
-| `Depends on` | 막는 질의 번호 링크. 선행 단계가 안 끝났으면 그 단계 번호 |
-| `Check` | 끝났음을 보이는 명령 하나. 명령이 없으면 `캡처 대조` |
-| `Status` | `Ready`, `Blocked`, `Waiting on BE`, `Done YYYY-MM-DD`. 선행 단계가 안 끝났으면 `Blocked` |
+| 순서 | 조건 | 상태 |
+| --- | --- | --- |
+| 1 | 코드가 답에 따라 달라지고 Fallback이 없는 미결 질의가 있음 | `Blocked`. 질의 카드의 `차단 단계`에 이 단계 번호 |
+| 2 | `선행 단계` 가운데 `Done`이 아닌 단계가 있음 | `Blocked` |
+| 3 | BE가 줄 endpoint나 필드가 있어야 시작함 | `Waiting on BE` |
+| 4 | 그 밖의 경우 | `Ready`. 검사 명령이 통과하면 `Done` |
 
 ### 유의 사항
 
-- 기다리는 질의가 있는 단계는 `Depends on`에 그 질의 링크를 둡니다.
-- 막는 질의는 그 단계의 코드가 답에 따라 달라지고 `Fallback`이 없는 질의입니다.
-- 여러 단계를 막는 질의는 가장 이른 단계의 `Depends on`에 둡니다.
-- BE 대기는 막힘으로 세지 않고 `Waiting on BE`로 연동 단계에 둡니다.
-- 단계 표 아래에 막는 단계와 `Questions` 절 링크를 한 줄로 둡니다.
-- FE 코드가 0줄인 확인 거리와 BE가 줄 필드는 필요할 때만 표 아래 `### Follow-up`, `### Expected from BE`로 둡니다.
-- 표 머리에는 `Blocked by`처럼 상태 어휘가 든 말을 쓰지 않고 `Depends on`을 씁니다. 상태 칸과 헷갈리기 때문입니다.
+- Fallback이 있는 질의는 단계를 막지 않습니다. Fallback으로 구현하고 답이 오면 고칩니다.
+- 여러 단계를 막는 질의는 가장 이른 단계를 카드의 `차단 단계`에 적습니다.
+- `선행 단계` 칸에는 단계 번호만 적습니다. 값이 없으면 `-`입니다.
+- 준비 단계에는 시나리오가 없으므로 시나리오 ID 범위도 없습니다. 시나리오가 있는 첫 단계인 1단계가 `00x`를 씁니다.
+- BE 대기는 막힘으로 세지 않고 연동 단계의 `Waiting on BE`로 둡니다.
+- 막는 질의나 기다리는 endpoint처럼 표만으로 보이지 않는 결론은 표 앞 `[ 설명 ]`에 적습니다.
+- `[ 설명 ]`에서 질의는 `[질의 id]`로 가리킵니다.
+- FE 코드가 없는 확인 사항은 `III.1 Follow-up`의 `[ 구현 후 확인 사항 ]` 표에 둡니다. 필요할 때만 둡니다.
+- spec에 없어 FE가 제안한 endpoint와 필드는 `III.2 Expected from BE`에 둡니다. 필요할 때만 둡니다.
+
+### 관련 규칙
+
+- `stage-derive-checks-from-state-tables`: 검사 명령이 선택하는 시나리오 ID
+- `question-write-cards-with-options-and-one-pick`: 질의 카드의 `차단 단계`와 Fallback
 
 참고: [Scrum Guide: 완료의 정의](https://scrumguides.org/scrum-guide.html#commitment-definition-of-done).
 
 **Incorrect 1 (차단 표시가 없는 할 일 목록이라 무엇부터 시작할 수 있는지 알 수 없습니다):**
 
-<<< ../examples/stage-split-work-into-gated-stages/01-incorrect.markdown
+<<< ../examples/stage-split-work-into-gated-stages/01-incorrect.txt
 
-**Correct 1 (단계마다 막는 질의와 검사 명령을 둔 표입니다):**
+**Correct 1 (단계마다 선행 단계와 상태, 검사 명령을 두고 막힘이 없는 까닭만 설명에 적습니다):**
 
-<<< ../examples/stage-split-work-into-gated-stages/02-correct.markdown
+<<< ../examples/stage-split-work-into-gated-stages/02-correct.txt
+
+**Incorrect 2 (Fallback이 없는 질의가 2단계를 막는데 `Ready`로 두고 선행 단계가 끝나지 않은 4단계도 `Ready`로 둡니다):**
+
+<<< ../examples/stage-split-work-into-gated-stages/03-incorrect.txt
+
+**Correct 2 (막힌 단계를 `Blocked`로 두고 카드의 `차단 단계`와 설명에 막는 질의를 적습니다):**
+
+<<< ../examples/stage-split-work-into-gated-stages/04-correct.txt

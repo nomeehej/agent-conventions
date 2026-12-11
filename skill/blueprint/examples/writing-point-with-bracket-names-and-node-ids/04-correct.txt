@@ -1,0 +1,4 @@
+[ 관련 정의 ]
+
+- 역할의 정의: `project.txt` [Roles]
+- 상태 키를 주소에 두는 결정: `project.txt` [list-state-in-url]

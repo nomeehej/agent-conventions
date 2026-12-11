@@ -1,80 +1,69 @@
 ---
 title: Keep Cards in the Screen Doc
-titleKo: 질의의 화면 설계서 배치와 프로젝트 단일 번호
+titleKo: 질의 카드의 화면 설계서 배치와 프로젝트 단일 id
 impact: CRITICAL
-impactDescription: 질의 번호를 누를 때마다 다른 문서로 이동하지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다
+impactDescription: 질의를 가리킬 때마다 다른 파일로 이동하지 않고 그 화면을 읽던 설계서 안에서 질의와 답을 보게 합니다
 appliesWhen:
-  - 설계 중에 결정이나 질의가 생겨 번호를 붙일 때
-  - 화면 설계서 본문에서 결정이나 질의를 가리킬 때
-  - `questions.md` 목록을 쓰거나 고칠 때
-tags: question, numbering, questions-page, card
+  - 설계 중에 결정이나 질의가 생겨 카드를 만들 때
+  - 설계서 본문에서 결정이나 질의를 가리킬 때
+  - 질의를 모은 목록 파일을 만들려 할 때
+tags: question, card, id, placement
 ---
 
 ## Keep Cards in the Screen Doc
 
-**Impact: CRITICAL (질의 번호를 누를 때마다 다른 문서로 이동하지 않고 그 화면을 읽던 문서 안에서 질의와 답을 보게 합니다)**
+**Impact: CRITICAL (질의를 가리킬 때마다 다른 파일로 이동하지 않고 그 화면을 읽던 설계서 안에서 질의와 답을 보게 합니다)**
 
-질의는 그 화면 설계서의 `## Questions` 절에 둡니다.
-번호는 프로젝트 안에서 하나입니다.
+질의는 그 화면 설계서의 `IV. QUESTIONS`에 카드로 둡니다.
+카드의 이름은 프로젝트 안에서 하나뿐인 kebab-case 영어 id입니다.
+질의를 모은 목록 파일은 두지 않습니다. 카드가 원본이기 때문입니다.
 
-### 번호 체계
+### 배치
 
-번호는 답하는 사람으로 가릅니다.
+| 질의 | 위치 |
+| --- | --- |
+| 한 화면에 걸친 질의 | 그 화면 설계서의 `IV. QUESTIONS` |
+| 두 화면 이상이나 프로젝트 전체에 걸친 질의 | `project.txt`의 `II. QUESTIONS` |
+| 질의 없이 정한 결정 | 질의와 같은 위치. 닫힌 카드 |
 
-```mermaid
-flowchart LR
-	q1{"앞선 사용자 답과<br>새 근거 자료가 어긋나는가?"} -- 예 --> r("R, 사용자가 답함")
-	q1 -- 아니요 --> q2{"FE만으로<br>정할 수 있는가?"} -- 예 --> d("D, Dev decision으로 종결")
-	q2 -- 아니요 --> q3{"BE가<br>답하는가?"} -- 예 --> b("B, BE가 답함")
-	q3 -- 아니요 --> q("Q, 기획이 답함")
-```
+- 카드 하나는 중분류 하나입니다. 이름은 `IV.1 usage-no-limit`처럼 번호와 id입니다.
+- 미결 카드를 앞에, 닫힌 카드를 뒤에 둡니다. 순서가 바뀌면 중분류 번호와 `[ 목차 ]`를 고칩니다.
+- `[ 목차 ]`의 카드 행은 기재 내용을 `미결 질의.`, `답변 완료 질의.`, `개발 결정.` 가운데 하나로 시작합니다.
+- `개발 결정.`은 상태가 `Dev decision`인 카드에 씁니다.
+- 미결 질의 수와 닫힌 질의 수는 적지 않습니다. 개수는 `check.mjs`가 요약합니다.
 
-| 번호 | 뜻 | 답하는 사람 |
-| --- | --- | --- |
-| D | 개발 결정. 근거 자료가 정하지 않았고 다른 선택지가 실제로 있던 갈림길은 질문 없이 정해도 D | 개발자. Dev decision으로 종결 |
-| Q | 기획과 디자인 질의 | 기획 |
-| B | BE 질의 | BE |
-| R | 앞선 답과 새 근거 자료가 어긋날 때 다시 묻는 재질의 | 사용자 |
-
-- 번호는 지워도 다시 쓰지 않습니다.
-- 화면 설계서마다 1부터 번호를 새로 매기지 않습니다.
-
-### 형식과 링크
+### id
 
 | 항목 | 쓰는 법 |
 | --- | --- |
-| 질의 | `<details id="q3">` 접기. 다음 줄 `<summary>`가 제목 줄. 그 뒤 빈 줄이 없으면 질의 안 표가 원문으로 보임 |
-| 같은 문서의 링크 | 번호 글자에 `#q3` 주소. 누르면 질의 제목 줄로 이동 |
-| 다른 문서의 링크 | 번호 글자에 `screen/orders.md#q3` 주소. 질의가 있는 화면 설계서를 가리킴 |
-| 두 화면에 걸친 질의 | 질의는 한 화면에만. 다른 화면의 `Questions` 절은 번호, 상태, 위치 표로 가리킴 |
-| 화면에 묶이지 않는 질의 | `questions.md`의 `Project` 절에 질의 |
-| `questions.md` 첫머리 | 화면별 목록 표. `Screen`, `Open`, `Resolved`, `Note` 칸. 열린 번호는 링크 |
+| 꼴 | 질의 대상을 가리키는 영어 낱말 두세 개. 예: `usage-no-limit`, `status-default` |
+| 범위 | 프로젝트 안에서 하나. 화면 설계서마다 새로 매기지 않음 |
+| 재사용 | 닫힌 카드의 id도 새 질의에 다시 쓰지 않음 |
+| 금지 | `Q1`, `B4`, `D2`, `R6` 같은 옛 번호 |
 
-### 열린 질의 수
+### 가리키는 법
 
-| 조건 | `Questions` 절 첫 줄의 시작 |
+| 위치 | 쓰는 법 |
 | --- | --- |
-| 열린 질의가 있음 | `열린 것 N개, 풀린 것 M개.` |
-| 열린 질의가 없음 | `열린 것 없음, 풀린 것 M개.` |
-
-- `check-docs.mjs`가 이 꼴의 `열린 것` 수를 읽어 그 문서의 열린 질의 수와 대조합니다.
-- `questions.md` 목록 표의 열린 번호도 같게 둡니다.
+| 같은 파일의 카드 | `[usage-no-limit]` |
+| 다른 파일의 카드 | `` `project.txt` [list-state-in-url] `` |
+| 답을 기다리는 본문 값 | 값 뒤에 `Fallback [usage-no-limit]` |
 
 ### 관련 규칙
 
-- `question-write-cards-with-options-and-one-pick`: 질의 안의 칸
-- `question-close-cards-in-place-with-the-result`: 종결하는 법
+- `question-write-cards-with-options-and-one-pick`: 카드 안의 이름 줄과 표
+- `question-close-cards-in-place-with-the-result`: 카드를 닫는 법
 
 참고: [Michael Nygard: 아키텍처 결정 문서화](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions).
 
-**Incorrect 1 (화면 설계서마다 번호를 새로 매겨 같은 Q1이 두 문서에서 다른 질의가 됩니다):**
+**Incorrect 1 (화면 설계서마다 번호를 새로 매겨 같은 `Q1`이 두 파일에서 다른 질의가 됩니다):**
 
-<<< ../examples/question-keep-cards-in-the-screen-doc/01-incorrect-1.markdown [screen/orders.md]
+<<< ../examples/question-keep-cards-in-the-screen-doc/01-incorrect-1.txt [coupon-list.txt]
 
-<<< ../examples/question-keep-cards-in-the-screen-doc/01-incorrect-2.markdown [screen/customer-detail.md]
+<<< ../examples/question-keep-cards-in-the-screen-doc/01-incorrect-2.txt [coupon-form.txt]
 
-**Correct 1 (질의는 화면 설계서의 Questions 절에 두고 질의 목록은 목록 표로 가리킵니다):**
+**Correct 1 (카드는 프로젝트 단일 id로 이름 짓고 프로젝트 전체 결정은 `project.txt`에 두어 다른 파일의 절을 가리킵니다):**
 
-<<< ../examples/question-keep-cards-in-the-screen-doc/02-correct-1.markdown [screen/orders.md]
+<<< ../examples/question-keep-cards-in-the-screen-doc/02-correct-1.txt [coupon-list.txt]
 
-<<< ../examples/question-keep-cards-in-the-screen-doc/02-correct-2.markdown [questions.md]
+<<< ../examples/question-keep-cards-in-the-screen-doc/02-correct-2.txt [project.txt]

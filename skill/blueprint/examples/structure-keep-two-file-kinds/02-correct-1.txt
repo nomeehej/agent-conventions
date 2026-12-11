@@ -1,0 +1,7 @@
+    docs/design/
+    |-- project.txt
+    |-- coupon-list.txt
+    |-- coupon-form.txt
+    `-- img/
+        |-- coupon-list/
+        `-- coupon-form/

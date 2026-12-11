@@ -1,0 +1,3 @@
+[ 그림 ]
+
+`img/coupon-list/figma-filter.png` (Figma 12-08의 조건 줄)

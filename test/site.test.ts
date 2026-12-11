@@ -7,7 +7,7 @@ import Slugger from "github-slugger";
 import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
-const expectedRuleCount = 253;
+const expectedRuleCount = 256;
 const expectedSectionCount = 63;
 const expectedSkillCount = 7;
 

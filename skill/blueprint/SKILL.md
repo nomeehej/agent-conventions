@@ -1,9 +1,9 @@
 ---
 name: convention-blueprint
-description: Use when writing or revising a screen design document, project overview, questions page or change note in GitHub Flavored Markdown, when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
+description: Use when writing or revising a plain-text design document for a project or a screen (`project.txt`, `<screen>.txt`), when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
 metadata:
   author: agent-conventions
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Blueprint Convention Router
@@ -14,24 +14,25 @@ metadata:
 
 **범위에 드는 것**
 
-- `overview.md`, `shared.md`, `questions.md`, 화면 설계서, 변경 요청서를 새로 쓰거나 고치는 것
+- 프로젝트 설계서 `project.txt`와 화면 설계서 `<화면>.txt`를 새로 쓰거나 고치는 것
 - 전달문, 기획 데모, Figma, API spec을 읽어 결정과 질의로 옮기는 분석
-- 설계 문서의 단계를 구현하고 완료로 보고하는 것
+- 설계서의 단계를 구현하고 완료로 보고하는 것
+- 사용자가 요청해 설계서의 단계와 질의를 ascada 보드로 옮기는 것
 
 **범위에 들지 않는 것**
 
-- 설계 문서 없이 코드만 바꾸는 작업
-- 설계 문서를 읽기만 하는 문맥
-- 설계 문서가 아닌 일반 문서와 저장소 루트 README. 설계 폴더의 `README.md`는 범위에 든다
+- 설계서 없이 코드만 바꾸는 작업
+- 설계서를 읽기만 하는 문맥
+- 설계서가 아닌 일반 문서와 저장소 루트 README
 
 적용되지 않는 규칙의 선택 사항을 새로 들여와 스스로 범위를 넓히지 않는다.
 
 Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`를 함께 활성화한다.
 `convention-testing`은 아래 경우에만 함께 활성화한다.
 
-- 설계 문서의 상태 표나 Scenarios 표에서 테스트 케이스나 story를 뽑을 때
+- 설계서의 상태 표나 Scenarios 표에서 테스트 케이스나 story를 뽑을 때
 - Scenarios 표를 쓰거나 고칠 때
-- Plan 표의 `Check`를 케이스 ID로 채울 때
+- 단계별 검사 명령을 케이스 ID로 채울 때
 
 코드 변경은 이 skill의 범위가 아니므로 코드 skill을 켜지 않는다.
 구현 단계에서 코드가 바뀌면 그 코드가 해당 skill을 켠다.
@@ -44,8 +45,9 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 각 규칙의 `appliesWhen`을 변경 범위와 대조하고 첫 match에서 멈추지 않는다.
 애매하면 적용되는 쪽으로 본다.
 
-문서를 쓰기 전에 `material` 섹션 규칙부터 읽는다.
+설계서를 쓰기 전에 `material` 섹션 규칙부터 읽는다.
 무엇이 기준인지 거기서 정해진다.
+설계서를 쓰거나 고칠 때는 `writing` 섹션의 배치 규칙과 격자 표 규칙이 늘 걸린다.
 
 ## 3. 규칙 읽고 구현
 
@@ -55,14 +57,15 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 
 | 등급 | 읽는 범위 |
 | --- | --- |
-| `CRITICAL` | `rules/NN-MM-<id>.md` 원문을 설명과 예제까지 전부 읽는다. 마무리 전에 결과 문서를 원문의 `Correct` 예제와 다시 대조한다 |
+| `CRITICAL` | `rules/NN-MM-<id>.md` 원문을 설명과 예제까지 전부 읽는다. 마무리 전에 결과 설계서를 원문의 `Correct` 예제와 다시 대조한다 |
 | `HIGH` | 원문을 설명과 예제까지 전부 읽는다 |
 | `MEDIUM` | contract에 실린 규범과 첫 `Incorrect`, `Correct` 짝을 읽는다. 판단이 모호하면 원문을 읽는다 |
 
 정확한 원문 경로는 contract의 full rule 링크가 가리킨다.
-`Correct` 예제의 Markdown 템플릿은 그대로 복사해 시작한다.
-완성된 설계 문서 한 벌이 필요하면 [sample/](./sample/README.md)를 선택해 훑는다.
+`Correct` 예제의 txt 조각은 그대로 복사해 시작한다.
+완성된 설계서 한 벌이 필요하면 [sample/](./sample/README.md)를 선택해 훑는다.
 로드 경로에는 들지 않는다.
+설계서는 렌더링하지 않는 txt다. Markdown 문법으로 쓰지 않는다.
 
 - `requiresSelected` 대상은 함께 적용한다.
   다른 skill의 규칙이면 그 companion도 활성화한다.
@@ -81,13 +84,14 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 
 작업 중 범위가 늘거나 바뀌면 1번부터 다시 판정하고 활성 인덱스를 다시 훑는다.
 conditional companion도 다시 판정한다.
-질의에 답이 와서 문서가 바뀌어도 다시 판정한다.
+질의에 답이 와서 설계서가 바뀌어도 다시 판정한다.
 
 ## 5. 마무리
 
-바뀐 문서를 적용한 규칙에 비춰 다시 훑는다.
+바뀐 설계서를 적용한 규칙에 비춰 다시 훑는다.
 위반이 있으면 파일과 줄, 수정안으로 보고한다.
 `completionGate` 규칙의 검사 결과와 보고 항목을 마무리 보고에 싣는다.
-검사가 통과했다는 것은 링크와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
+검사 스크립트 [check.mjs](./check.mjs)를 쓸 수 있으면 설계 폴더에 돌려 그 결과를 싣는다.
+검사가 통과했다는 것은 참조와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
 
 전체 검토를 명시적으로 요청받거나 index, contract가 손상됐을 때만 `rules/*.md`를 번호 순서로 읽는다.

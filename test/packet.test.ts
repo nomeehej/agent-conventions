@@ -1,115 +1,294 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import test from "node:test";
 import {fileURLToPath} from "node:url";
 
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const packetDir = path.join(repoDir, "prototype", "blueprint-packet");
-const checkScript = path.join(packetDir, "check.mjs");
+const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
+const sampleDir = path.join(repoDir, "skill", "blueprint", "sample", "docs", "design");
 const checkTimeoutMs = 30_000;
+const inner = 118;
 
-const runCheck = (dir: string) => spawnSync(process.execPath, [checkScript, dir], {encoding: "utf8", timeout: checkTimeoutMs});
-
-test("the design packet sample passes its check script", () => {
-	const result = runCheck(packetDir);
-
-	assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
-	assert.match(result.stdout, /문제 0/);
-	assert.match(result.stdout, /build-filter\s+ready/);
-	assert.match(result.stdout, /link-status\s+waiting {2}BE spec 대기, @api-status/);
-	assert.match(result.stdout, /verify-e2e\s+blocked {2}먼저 @build-table, @link-status/);
-});
+const runCheck = (...args: string[]) => spawnSync(process.execPath, [checkScript, ...args], {encoding: "utf8", timeout: checkTimeoutMs});
 
 // ----------------------------------------------------------------------------------------
-// 견본의 복사본
+// 제목 상자
 //
-// 견본을 임시 폴더에 복사해 `edit`으로 `coupon-list.md`를 고친 뒤 `run`에 폴더를 건넨다.
-// 임시 폴더는 끝나면 지운다.
+// 제목은 ASCII만 써서 `length`가 칸 수다. 왼쪽 여백은 남는 칸의 절반을 내림한 값이다.
+// 문서 제목은 아홉 줄, 대분류는 일곱 줄, 중분류는 다섯 줄이다.
 // ----------------------------------------------------------------------------------------
-const withCopy = (edit: (text: string) => string, run: (dir: string, file: string) => void): void => {
-	const dir = mkdtempSync(path.join(tmpdir(), "packet-"));
+const titleBox = (title: string, level: "doc" | "major" | "middle"): string => {
+	const left = Math.floor((inner - title.length) / 2);
+	const [edge, side] = level === "middle" ? [`+${"-".repeat(inner)}+`, "|"] : ["=".repeat(inner + 2), "="];
+	const blank = `${side}${" ".repeat(inner)}${side}`;
+	const middle = `${side}${" ".repeat(left)}${title.padEnd(inner - left)}${side}`;
+	const rows = {doc: [edge, edge, blank, blank, middle, blank, blank, edge, edge], major: [edge, blank, blank, middle, blank, blank, edge]};
+	return (level === "middle" ? [edge, blank, middle, blank, edge] : rows[level]).join("\n");
+};
+
+const project = [titleBox("Coupon project", "doc"), "", titleBox("I. DOMAIN", "major"), "", titleBox("I.1 Roles", "middle"), ""].join("\n");
+
+const screen = `${titleBox("Coupon screen", "doc")}
+
+
+[ 목차 ]
+
++-------+-----------+
+| 번호  | 절        |
++=======+===========+
+| I     | Plan      |
+| II    | Questions |
+| II.1  | open-one  |
+| II.2  | done-one  |
+| III   | Check     |
+| III.1 | Scenarios |
++-------+-----------+
+
+
+${titleBox("I. PLAN", "major")}
+
+
+[ 설명 ]
+
+기본값은 A입니다. Fallback [open-one]. 역할은 \`project.txt\` [Roles]를 따르고 검사는 CPL-001입니다.
+닫힌 질의는 [done-one]이고 \`items[0]\`은 참조가 아닙니다.
++3일 연장과 +1일 유예는 함께 적용합니다.
+| 세로줄로 시작하는 문장도 표가 아닙니다.
+
+
+[ 구현 단계 ]
+
+2단계는 1단계 뒤에 시작합니다.
+
++------+-----------+-------+
+| 단계 | 선행 단계 | 상태  |
++======+===========+=======+
+| 1    | -         | Done  |
+| 2    | 1         | Ready |
++------+-----------+-------+
+
+
+[ 파일 구성 ]
+
+    src/page/coupons/
+    |--  coupons-page.tsx   [진입]
+    \`-- coupons-table.tsx  표
+
+
+${titleBox("II. QUESTIONS", "major")}
+
+
+${titleBox("II.1 open-one", "middle")}
+
+[ 질의 정보 ]
+
++----------+--------------+
+| 항목     | 내용         |
++==========+==============+
+| 상태     | Needs answer |
+| Fallback | A            |
++----------+--------------+
+
+
+${titleBox("II.2 done-one", "middle")}
+
+[ 질의 정보 ]
+
++------+---------------------------+
+| 항목 | 내용                      |
++======+===========================+
+| 상태 | As recommended 2026-12-04 |
++------+---------------------------+
+
+
+${titleBox("III. CHECK", "major")}
+
+
+${titleBox("III.1 Scenarios", "middle")}
+
+[ 시나리오 ]
+
++---------+-----------------+
+| ID      | 시나리오        |
++=========+=================+
+| CPL-001 | 목록이 표시된다 |
++---------+-----------------+
+`;
+
+// ----------------------------------------------------------------------------------------
+// 임시 폴더
+//
+// `files`의 이름과 글로 설계서를 쓴 뒤 `run`에 폴더를 건넨다. 끝나면 폴더를 지운다.
+// ----------------------------------------------------------------------------------------
+const withFolder = (files: Record<string, string>, run: (dir: string) => void): void => {
+	const dir = mkdtempSync(path.join(tmpdir(), "blueprint-"));
 
 	try {
-		cpSync(packetDir, dir, {recursive: true});
-
-		const file = path.join(dir, "coupon-list.md");
-
-		writeFileSync(file, edit(readFileSync(file, "utf8")));
-		run(dir, file);
+		for (const [name, text] of Object.entries(files)) writeFileSync(path.join(dir, name), text);
+		run(dir);
 	} finally {
 		rmSync(dir, {recursive: true, force: true});
 	}
 };
 
-test("the check script reports a stale assumption, a broken reference and a ticket number is not a scenario", () => {
-	const edit = (text: string): string =>
-		text
-			.replace("### @status-default (나)", "## 정한 것\n\n### @status-default 2026-12-11 (나 답)")
-			.replace("- 역할 정의 = @project/roles", "- 역할 정의 = @project/rolez. 보드 DESIGN-013");
-
-	withCopy(edit, (dir) => {
+test("a clean design document passes with its summary", () => {
+	withFolder({"project.txt": project, "screen.txt": screen}, (dir) => {
 		const result = runCheck(dir);
 
+		assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
+		assert.match(result.stdout, /문제 0/);
+		assert.match(result.stdout, /미결 질의 1\n {4}open-one {2}Needs answer/);
+		assert.match(result.stdout, /Fallback 표시 1\n {4}\d+ {2}\[open-one\]/);
+		assert.match(result.stdout, / {4}2 {2}Ready {2}선행 1/);
+	});
+});
+
+test("the check finds every problem class in one broken document", () => {
+	const broken = screen
+		.replace(titleBox("III.1 Scenarios", "middle"), titleBox("III.1 plan", "middle"))
+		.replace(titleBox("II.1 open-one", "middle"), "+----+\n| II.1 open-one |\n+----+")
+		.replace("| 1    | -         | Done  |", "| 1    | -         | Ready |")
+		.replace("| 2    | 1         | Ready |", "| 2    | 1  | Ready |")
+		.replace("| CPL-001 | 목록이 표시된다 |", "| CPL-001 | 목록이 표시된다 |\n| CPL-001 | 목록이 표시된다 |")
+		.replace(
+			"기본값은 A입니다. Fallback [open-one].",
+			"기본값은 A입니다.\nFallback [done-one], Fallback [nobody]. [Filtr bar] `missing.txt` [Roles] `project.txt` [Rolez]\nCPL-009 A → B ≤ C ≤ é 😀\n",
+		)
+		.concat("가".repeat(61), "\n끝 \n")
+		.concat("\n[ 기타 ]\n\n+---+---+\n| a | b |\n+===+===+\n| c | d | e |\n+---+---+\n")
+		.concat("\n[ 머리 없음 ]\n\n+---+---+\n| a | b |\n| c | d |\n+---+---+\n")
+		.concat("\n- 목록\n\n+---+---+\n| a | b |\n+===+===+\n| c | d |\n+---+---+\n");
+
+	withFolder({"project.txt": project, "screen.txt": broken}, (dir) => {
+		const result = runCheck(dir);
+		const expected = [
+			/줄이 120칸을 넘음 \(122칸\)/,
+			/줄 끝에 공백/,
+			/칸이 어긋나는 글자 '→' \(U\+2192\)/,
+			/칸이 어긋나는 글자 'é' \(U\+00E9\)/,
+			/칸이 어긋나는 글자 '😀' \(U\+1F600\)/,
+			/제목 상자가 120칸 가운데 맞춤이 아님/,
+			/격자 표의 칸 폭이 어긋남/,
+			/격자 표의 칸 수가 줄마다 다름 \(첫 줄 2칸\)/,
+			/격자 표의 머리 아래에 \+===\+ 줄이 없음/,
+			/격자 표 위에 이름 줄 \[ 이름 \]이 없음/,
+			/절 이름 'plan': \d+줄에 이미 있음/,
+			/목차 행 'III\.1 Scenarios': 제목 상자는 'III\.1 plan'/,
+			/\[Filtr bar\]: 가리키는 절이 없음/,
+			/`missing\.txt` \[Roles\]: 폴더에 missing\.txt 파일이 없음/,
+			/`project\.txt` \[Rolez\]: project\.txt에 그 이름의 절이 없음/,
+			/Fallback \[done-one\]: 닫힌 질의 \(As recommended 2026-12-04\)/,
+			/Fallback \[nobody\]: 그 id의 질의 카드가 없음/,
+			/미결 질의 \[open-one\]: Fallback 행이 있는데 본문에 Fallback \[open-one\] 표시가 없음/,
+			/시나리오 CPL-001: screen\.txt:\d+에 이미 있음/,
+			/시나리오 CPL-009: Scenarios 표에 없음/,
+			/단계 2 \(Ready\): 선행 단계 1의 상태가 Done이 아님 \(Ready\)/,
+		];
+
 		assert.equal(result.status, 1, `${result.stdout}${result.stderr}`);
-		assert.match(result.stdout, /문제 2/);
-		assert.match(result.stdout, /@status-default는 물을 것에 없음/);
-		assert.match(result.stdout, /@project\/rolez가 가리키는 블록이 없음/);
+		for (const pattern of expected) assert.match(result.stdout, pattern);
+		assert.match(result.stdout, /^ {2}screen\.txt:\d+ {2}/m);
+		assert.equal(result.stdout.match(/'≤'/g)?.length, 1);
+	});
+});
+
+test("the contents table reports a box without a row and a row without a box apart", () => {
+	const withoutRow = screen.replace("| III.1 | Scenarios |\n", "");
+	const withoutBox = screen.replace("| III.1 | Scenarios |\n", "| III.1 | Scenarios |\n| IV    | Extra     |\n");
+
+	withFolder({"project.txt": project, "screen.txt": withoutRow}, (dir) => {
+		assert.match(runCheck(dir).stdout, /제목 상자 'III\.1 Scenarios': 목차에 없음/);
+	});
+	withFolder({"project.txt": project, "screen.txt": withoutBox}, (dir) => {
+		assert.match(runCheck(dir).stdout, /목차 행 'IV Extra': 해당 제목 상자가 없음/);
+	});
+});
+
+test("a question id used in two files is reported", () => {
+	withFolder({"copy.txt": screen, "project.txt": project, "screen.txt": screen}, (dir) => {
+		const result = runCheck(dir);
+
+		assert.equal(result.status, 1);
+		assert.match(result.stdout, /screen\.txt:\d+ {2}질의 id 'open-one': copy\.txt:\d+에 이미 있음/);
+	});
+});
+
+test("a stage row with a missing cell is reported and skipped without a crash", () => {
+	const short = screen.replace("| 2    | 1         | Ready |", "| 2    |");
+
+	withFolder({"project.txt": project, "screen.txt": short}, (dir) => {
+		const result = runCheck(dir);
+
+		assert.equal(result.status, 1);
+		assert.equal(result.stderr, "");
+		assert.match(result.stdout, /격자 표의 칸 수가 줄마다 다름 \(첫 줄 3칸\)/);
+		assert.match(result.stdout, /구현 단계 0\n\n문제/);
+	});
+});
+
+test("a BOM is dropped and CRLF line ends are one problem", () => {
+	withFolder({"project.txt": project, "screen.txt": `\uFEFF${screen.replaceAll("\n", "\r\n")}`}, (dir) => {
+		const result = runCheck(dir);
+
+		assert.equal(result.status, 1);
+		assert.match(result.stdout, /^문제 1\n {2}screen\.txt:1 {2}줄바꿈이 CRLF/m);
 	});
 });
 
 // ----------------------------------------------------------------------------------------
-// 표 맞춤
+// 맞춤
 //
-// 칸 사이 공백을 한 칸으로 줄인 표는 `--align` 뒤에 견본과 같아진다.
-// 칸 수가 머리와 다른 줄이 있는 표는 고치지 않는다. 고치면 넘치는 칸이 지워지기 때문이다.
-// 코드 블록 안에서 `|`로 시작하는 트리 줄도 고치지 않는다.
-// 세 칸 들여 쓴 표는 들여쓰기를 지키며 맞춘다.
+// 격자 줄과 상자 줄의 빈칸과 테두리를 줄인 문서는 `--align` 뒤에 원래 문서와 같아진다.
+// 네 칸 들여 쓴 트리의 겹친 빈칸은 그대로다. 칸 수가 다른 표는 고치지 않고 알린다.
 // ----------------------------------------------------------------------------------------
-test("the align command restores squashed tables and leaves fenced lines and an uneven table untouched", () => {
-	const original = readFileSync(path.join(packetDir, "coupon-list.md"), "utf8");
-	const squash = (line: string): string => (line.startsWith("|") ? line.replace(/ +/g, " ").replace(/-{3,}/g, "---") : line);
-	const squashed = original.split("\n").map(squash).join("\n");
+test("the align command repairs squashed tables and short boxes and leaves the rest alone", () => {
+	const squash = (line: string): string =>
+		/^[=+|]/.test(line) ? line.replace(/ +/g, " ").replace(/-{3,}/g, "---").replace(/={3,}/g, "===") : line;
+	const squashed = screen.split("\n").map(squash).join("\n");
+	const uneven = "\n[ 기타 ]\n\n+---+---+\n| a | b |\n| c  | d | e |\n+---+---+\n";
 
-	withCopy(
-		() => squashed,
-		(dir, file) => {
-			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
-			assert.equal(readFileSync(file, "utf8"), original);
-		},
-	);
+	assert.notEqual(squashed, screen);
+	withFolder({"screen.txt": squashed}, (dir) => {
+		const result = runCheck(dir, "--align");
 
-	const fenced = `${original}\n\`\`\`text\n|-- a.tsx  진입\n\`-- b.tsx  표\n\`\`\`\n`;
+		assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
+		assert.equal(readFileSync(path.join(dir, "screen.txt"), "utf8"), screen);
+		assert.equal(runCheck(dir, "--align").status, 0);
+		assert.equal(readFileSync(path.join(dir, "screen.txt"), "utf8"), screen);
+	});
+	withFolder({"screen.txt": `${squashed}${uneven}`}, (dir) => {
+		const result = runCheck("--align", dir);
 
-	withCopy(
-		() => fenced,
-		(dir, file) => {
-			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
-			assert.equal(readFileSync(file, "utf8"), fenced);
-			assert.equal(runCheck(dir).status, 0);
-		},
-	);
+		assert.equal(result.status, 1);
+		assert.match(result.stdout, /screen\.txt:\d+ {2}칸 수가 줄마다 다른 표라 맞추지 않음/);
+		assert.equal(readFileSync(path.join(dir, "screen.txt"), "utf8"), `${screen}${uneven}`);
+	});
+});
 
-	const indented = `${original}\n   | 항목 | 내용 |\n   | --- | --- |\n   | 경로 | a |\n`;
+test("the check fails on a missing folder, a file, a folder without txt files and an unknown flag", () => {
+	assert.equal(runCheck(path.join(tmpdir(), "no-such-blueprint-folder")).status, 1);
+	withFolder({"notes.md": "# notes\n"}, (dir) => assert.equal(runCheck(dir).status, 1));
+	assert.equal(runCheck().status, 1);
+	withFolder({"screen.txt": screen}, (dir) => {
+		const file = runCheck(path.join(dir, "screen.txt"));
+		const flag = runCheck(dir, "--fix");
 
-	withCopy(
-		() => indented,
-		(dir, file) => {
-			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
-			assert.ok(readFileSync(file, "utf8").endsWith("\n   | 항목 | 내용 |\n   | ---- | ---- |\n   | 경로 | a    |\n"));
-		},
-	);
+		assert.equal(file.status, 1);
+		assert.match(file.stderr, /^[^\n]*폴더가 아님[^\n]*\n$/);
+		assert.equal(flag.status, 1);
+		assert.match(flag.stderr, /알 수 없는 옵션 --fix/);
+	});
+});
 
-	const uneven = squashed.replace("| CPL-030 | @filter | mid |", "| CPL-030 | @filter | mid | extra |");
+test("the sample design documents pass with a summary per file", () => {
+	const result = runCheck(sampleDir);
 
-	withCopy(
-		() => uneven,
-		(dir, file) => {
-			spawnSync(process.execPath, [checkScript, dir, "--align"], {encoding: "utf8", timeout: checkTimeoutMs});
-			assert.match(readFileSync(file, "utf8"), /\| CPL-030 \| @filter \| mid \| extra \|/);
-			assert.equal(runCheck(dir).status, 1);
-		},
-	);
+	assert.equal(result.status, 0, `${result.stdout}${result.stderr}`);
+	assert.match(result.stdout, /^문제 0$/m);
+	assert.match(result.stdout, /^project\.txt {2}관리자 콘솔 쿠폰 관리 프로젝트 설계서$/m);
+	assert.match(result.stdout, /^coupon-list\.txt {2}쿠폰 목록 화면 설계서$/m);
+	assert.match(result.stdout, /^coupon-form\.txt {2}쿠폰 등록 화면 설계서$/m);
 });

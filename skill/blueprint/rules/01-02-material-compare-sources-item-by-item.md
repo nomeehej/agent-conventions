@@ -4,25 +4,26 @@ titleKo: 근거 자료의 항목별 대조
 impact: CRITICAL
 impactDescription: 한쪽을 통째로 채택하다 다른 쪽에만 있는 변화와 어긋남을 놓치지 않게 합니다
 appliesWhen:
-  - 전달문, 기획 데모, Figma가 둘 이상 있는 화면 설계서나 변경 요청서를 쓸 때
+  - 전달문, 기획 데모, Figma가 둘 이상 있는 화면 설계서를 쓸 때
   - 새 판의 데모나 Figma를 옛 판과 견줄 때
-tags: material, compare, demo, figma
+tags: material, compare, demo, figma, revisions
 ---
 
 ## Compare Sources Item by Item
 
 **Impact: CRITICAL (한쪽을 통째로 채택하다 다른 쪽에만 있는 변화와 어긋남을 놓치지 않게 합니다)**
 
-근거 자료가 둘 이상이면 항목마다 한 줄씩 표(대조표)로 대조합니다.
+근거 자료가 둘 이상이면 항목마다 화면 설계서 [Sources]의 `[ 근거 자료 대조 ]` 표로 대조합니다.
 "데모 기준으로 전부"처럼 한쪽을 통째로 채택하지 않습니다.
 
 ### 구성
 
 | 항목 | 내용 |
 | --- | --- |
-| 표 열 | 항목, 데모, Figma, 지금 코드, 처리 |
-| 처리 열 | 기준 자료표의 종류로 정함 |
-| 표 위치 | 변경 요청서는 `Items` 절 아래, 새 화면 설계서는 `Reference` 장의 `Sources` 절에 펼쳐 둠 |
+| 표 머리 | 항목, 자료, 값, 채택 |
+| 한 항목의 행 | 자료마다 한 줄. 첫 칸을 비운 줄로 이어 씀 |
+| 채택 칸 | 채택한 자료와 그 종류. 예: `Figma (배치)`, `프로젝트 기본값 (안쪽 치수)`, `질의 = [id]` |
+| 새 판에서 바뀐 항목 | [Revisions]의 `[ 개정 이력 ]` 표에 한 행. 본문은 현행 값으로 고침 |
 
 ### 판단 기준
 
@@ -35,31 +36,33 @@ flowchart LR
 	q4 -- 아니요 --> r4("Figma로 확정<br>모양, 배치, 표기, 문구, 색")
 ```
 
-| 대조 결과 | 처리 |
+| 대조 결과 | 채택 |
 | --- | --- |
 | 둘이 같음 | 확정 |
-| 기능, 데이터가 양쪽에 있고 다름 | 데모로 확정 |
-| 모양, 배치, 표기, 문구, 색이 다름 | Figma로 확정 |
+| 기능, 데이터가 양쪽에 있고 다름 | 데모 |
+| 모양, 배치, 표기, 문구, 색이 다름 | Figma |
 | 안쪽 치수, 글꼴 크기, 모서리 반경, 그림자가 다름 | 프로젝트 기본값 |
-| 수정 요청 메모에 적은 치수 | 메모의 값 그대로 반영 |
-| Figma에만 그려진 조작(정렬, 토글, 펼침처럼 화면 안에서 끝나는 동작) | Figma를 따름. 데모는 조작을 지우는 근거가 아님 |
-| 애매하거나 한쪽에만 있음 | 질의로 남김 |
+| 수정 요청 메모에 적은 치수 | 메모의 값 그대로 |
+| Figma에만 그려진 조작(정렬, 토글, 펼침처럼 화면 안에서 끝나는 동작) | Figma. 데모는 조작을 지우는 근거가 아님 |
+| 애매하거나 한쪽에만 있음 | 질의 |
 
 ### 유의 사항
 
 - 수정 요청 메모는 기획이 Figma에 붙이는 메모입니다. 질의와 다릅니다.
 - 한쪽에만 있는 항목은 Figma에만 그려진 조작이 아니면 종류와 상관없이 질의로 남깁니다.
 - 새 endpoint나 필드가 필요하면 질의로 남깁니다. 조작이 아니라 기능이기 때문입니다.
-- 전달문에 없고 데모에서만 바뀐 것은 "전달 밖 변화" 표로 따로 모읍니다.
-- "전달 밖 변화" 표의 줄은 전부 질의 후보입니다.
+- 전달문에 없고 데모에서만 바뀐 항목도 [Revisions]에 한 행으로 적고 근거 칸에 `전달문 외`를 붙입니다.
+  그 행은 전부 질의 후보입니다.
 - 데모는 브라우저로 열어 목록 화면의 머리, 툴팁, 조건, 행을 직접 잽니다.
 - Figma는 구역 프레임 캡처로 봅니다.
-- 결과가 `Per Figma`, `Per demo`, `Per spec`, `Per capture`인 질의는 새 판이 오면 대조표에서 다시 맞춰 봅니다.
+- 상태가 `Per Figma`, `Per demo`, `Per spec`, `Per capture`인 닫힌 질의는 새 판이 오면 대조 표에서 다시 맞춰 봅니다.
 
-**Incorrect 1 (한쪽 근거 자료를 통째로 채택해 Figma에만 있는 조작과 데모에만 있는 변화를 놓칩니다):**
+**Incorrect 1 (전달문을 통째로 채택해 Figma에만 있는 조작과 데모에만 있는 변화를 놓칩니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/01-incorrect.markdown
+<<< ../examples/material-compare-sources-item-by-item/01-incorrect.txt [coupon-list.txt]
 
-**Correct 1 (항목별 대조표와 전달 밖 변화 표로 처리를 한 줄씩 정합니다):**
+**Correct 1 (항목마다 자료별 값과 채택을 적고 전달문 밖의 변화는 개정 이력에 질의로 등록합니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/02-correct.markdown
+<<< ../examples/material-compare-sources-item-by-item/02-correct-1.txt [coupon-list.txt]
+
+<<< ../examples/material-compare-sources-item-by-item/02-correct-2.txt [coupon-list.txt]

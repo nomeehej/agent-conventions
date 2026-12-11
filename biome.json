@@ -7,8 +7,7 @@
 			"script/**/*.ts",
 			"src/**/*.ts",
 			"test/**/*.ts",
-			"prototype/**/*.ts",
-			"prototype/**/*.mjs",
+			"skill/blueprint/check.mjs",
 			"for-humanity.config.ts",
 			"*.json",
 			"*.md",
@@ -79,8 +78,5 @@
 	},
 	"javascript": {"formatter": {"quoteStyle": "double", "arrowParentheses": "always"}},
 	"json": {"parser": {"allowComments": true, "allowTrailingCommas": true}},
-	"overrides": [
-		{"includes": ["test/**/*.ts"], "linter": {"rules": {"style": {"noMagicNumbers": "off"}}}},
-		{"includes": ["prototype/**/*.ts"], "linter": {"rules": {"complexity": {"useMaxParams": "off"}}}}
-	]
+	"overrides": [{"includes": ["test/**/*.ts"], "linter": {"rules": {"style": {"noMagicNumbers": "off"}}}}]
 }

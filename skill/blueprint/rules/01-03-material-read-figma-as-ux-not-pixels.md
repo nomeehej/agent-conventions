@@ -2,18 +2,18 @@
 title: Read Figma as UX Not Pixels
 titleKo: Figma 시안의 UX 중심 해석
 impact: CRITICAL
-impactDescription: UX 안의 임의 치수를 문서에 옮겨 적어 구현이 프로젝트 기본값과 어긋나는 일을 막습니다
+impactDescription: UX 안의 임의 치수를 설계서에 옮겨 적어 구현이 프로젝트 기본값과 어긋나는 일을 막습니다
 appliesWhen:
-  - Figma 파일이나 노드를 설계 문서의 근거 자료로 읽을 때
-  - Figma의 폭, 간격, 줄 높이를 문서에 적으려 할 때
-  - 제외: 설계 문서 없이 Figma를 보고 코드를 구현하는 경우
+  - Figma 파일이나 노드를 설계서의 근거 자료로 읽을 때
+  - Figma의 폭, 간격, 줄 높이를 설계서에 적으려 할 때
+  - 제외: 설계서 없이 Figma를 보고 코드를 구현하는 경우
 requiresSelected: figma/read-start-with-screenshot-and-metadata, figma/read-choose-the-node-each-tool-reads
 tags: material, figma, ux, capture
 ---
 
 ## Read Figma as UX Not Pixels
 
-**Impact: CRITICAL (UX 안의 임의 치수를 문서에 옮겨 적어 구현이 프로젝트 기본값과 어긋나는 일을 막습니다)**
+**Impact: CRITICAL (UX 안의 임의 치수를 설계서에 옮겨 적어 구현이 프로젝트 기본값과 어긋나는 일을 막습니다)**
 
 기획이 그린 Figma는 UX 안입니다.
 안쪽 치수는 읽지 않고 프로젝트 기본값에 맡깁니다.
@@ -38,12 +38,12 @@ tags: material, figma, ux, capture
 
 ### 유의 사항
 
-- 문서에 남기는 내용은 읽은 구역 프레임 목록, 구역 캡처, 메모와 댓글의 요지입니다.
+- 설계서에 남기는 내용은 표 `Figma` 칸의 노드 id, `[ 그림 ]`의 구역 캡처, 메모와 댓글의 요지입니다.
 - 수천 노드짜리 래퍼는 메타데이터를 파일로 받아 스크립트로만 파싱합니다.
   그 래퍼는 화면 프레임 아래 구역 프레임만 캡처합니다.
 - 댓글은 REST `GET /v1/files/{key}/comments`로 받습니다. MCP에 없기 때문입니다.
 - 토큰은 git 밖에 둡니다.
-- 구현 단계의 실측 대조는 설계 문서에 적은 항목에만 겁니다.
+- 구현 단계의 실측 대조는 설계서에 적은 항목에만 겁니다.
 
 ### 관련 규칙
 
@@ -51,10 +51,10 @@ tags: material, figma, ux, capture
 - `figma/read-choose-the-node-each-tool-reads`: 대상 노드
 - `figma/verify-measure-rendered-values-before-claiming-parity`: 구현 단계의 실측 대조
 
-**Incorrect 1 (Figma 프레임의 치수를 그대로 문서의 계약으로 적습니다):**
+**Incorrect 1 (Figma 프레임의 치수를 그대로 설계서의 계약으로 적습니다):**
 
-<<< ../examples/material-read-figma-as-ux-not-pixels/01-incorrect.markdown
+<<< ../examples/material-read-figma-as-ux-not-pixels/01-incorrect.txt [coupon-list.txt]
 
-**Correct 1 (폭 급과 정렬, 문구만 적고 치수는 프로젝트 부품 기본값으로 둡니다):**
+**Correct 1 (폭 급과 정렬, 문구만 적고 안쪽 치수는 프로젝트 부품 기본값으로 둡니다):**
 
-<<< ../examples/material-read-figma-as-ux-not-pixels/02-correct.markdown
+<<< ../examples/material-read-figma-as-ux-not-pixels/02-correct.txt [coupon-list.txt]

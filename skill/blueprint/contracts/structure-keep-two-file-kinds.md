@@ -1,0 +1,5 @@
+# Keep Two File Kinds
+
+**Impact: HIGH**
+
+> HIGH rule: must read the [full rule](../rules/03-01-structure-keep-two-file-kinds.md) in full, prose and every example, before implementation or review.

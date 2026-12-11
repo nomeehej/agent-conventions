@@ -1,70 +1,75 @@
 ---
 title: Write Cards with Options and One Pick
-titleKo: 질의의 선택지와 추천안 작성
+titleKo: 질의 카드의 선택지와 추천안 작성
 impact: CRITICAL
-impactDescription: 답하는 사람이 질의만 읽고 선택할 수 있게 하고 질의가 설명문이 되지 않게 합니다
+impactDescription: 답하는 사람이 카드만 읽고 선택할 수 있게 하고 카드가 설명문이 되지 않게 합니다
 appliesWhen:
-  - 화면 설계서나 `questions.md`에 질의를 추가하거나 고칠 때
+  - 설계서에 질의 카드를 추가하거나 고칠 때
   - 사용자가 질의를 읽고 답을 정하지 못하겠다고 할 때
-tags: question, card, options
+tags: question, card, options, fallback
 ---
 
 ## Write Cards with Options and One Pick
 
-**Impact: CRITICAL (답하는 사람이 질의만 읽고 선택할 수 있게 하고 질의가 설명문이 되지 않게 합니다)**
+**Impact: CRITICAL (답하는 사람이 카드만 읽고 선택할 수 있게 하고 카드가 설명문이 되지 않게 합니다)**
 
-열린 질의는 제목 줄, 대상 표, 선택지 표, 항목 목록 순서로 씁니다.
-경위와 작업 이야기는 적지 않습니다.
+미결 카드는 `[ 질의 내용 ]`, `[ 질의 정보 ]`, `[ 선택지 ]` 순서로 쓰고 추천 하나를 Fallback으로 먼저 적용합니다.
+경위와 작업 이야기는 적지 않습니다. 답하는 사람은 선택지 표만 읽고 답하기 때문입니다.
 
 ### 구성
 
-| 항목 | 내용 |
+| 이름 줄 | 내용 |
 | --- | --- |
-| 제목 줄 | `<summary><b>번호</b> 질문 한 줄 <code>Status</code></summary>` |
-| 대상 표 | `To`, `Blocks`, `Where` 한 줄. 누구에게, 막는 Plan 단계나 `없음`, 화면의 위치 링크 |
-| 그림 | 위치가 글로 안 잡히면 영역 표시 그림 하나. B 질의는 `question-give-be-cards-a-figure` |
-| 선택지 표 | `Option`, `Answer`, `FE change`. `A`, `B`, `C` 한 줄씩. 추천 하나에만 금색 별 그림 `img/star.svg` |
-| 항목 목록 | `- Now =`, `- Why =`, `- Evidence =`, `- Ask =`, `- Fallback =` 가운데 필요한 항목만 |
+| `[ 질의 내용 ]` | `> 질문 문장` 한 줄. 합니까체. 화면에서 보이는 이름으로 묻는 문장 |
+| `[ 질의 정보 ]` | 항목, 내용 두 칸의 표. 항목은 아래 표의 순서 |
+| `[ 선택지 ]` | 선택지, 답변, FE 변경 사항 세 칸의 표. `A`, `B`, `C` 한 행씩. 추천 하나에만 `(추천)` |
 
-### 항목 목록
-
-| 이름 | 내용 |
-| --- | --- |
-| `Now` | 지금 동작이나 지금 그린 꼴 |
-| `Why` | 추천 이유 한 줄 |
-| `Evidence` | 근거 자료 링크. Figma 노드, 캡처, spec 커밋 |
-| `Ask` | 상대에게 묻는 내용 한 줄. 상대가 읽으므로 완전한 문장 |
-| `Fallback` | 답 전에 쓰는 값. 있으면 그 질의는 단계를 막지 않습니다 |
-
-항목 이름은 이 다섯에서만 정합니다. 새 항목 이름을 만들지 않습니다.
+| 항목 | 내용 | 둘 때 |
+| --- | --- | --- |
+| 답변자 | 기획, BE, 사용자 | 늘 |
+| 상태 | 아래 상태 표의 낱말 | 늘 |
+| 답변 | 정한 값 | 닫힌 카드 |
+| 결정 사유 | 정한 이유와 버린 대안. 한 줄 | 상태가 `Dev decision`인 카드 |
+| Fallback | 답이 오기 전까지 적용하는 선택지. 예: `A` | 미결 카드에 먼저 구현할 선택지가 있을 때 |
+| 차단 단계 | 답을 기다리는 `[ 구현 단계 ]`의 단계나 `없음` | 미결 카드 |
+| 영향 범위 | 답에 따라 바뀌는 절과 구성 요소. 한 줄에 하나 | 늘 |
+| 현재 값 | 지금 본문의 값이나 응답의 값 | 있을 때 |
+| 추천 사유 | 추천한 이유 한 줄 | 선택지가 있을 때 |
+| 근거 | 근거 자료의 파일, 판, 노드 id, 그림. 한 줄에 하나 | 있을 때 |
 
 ### 상태
 
-열린 질의 상태는 답하는 사람으로 정합니다.
+미결 카드의 상태는 답변자로 정합니다.
 
-| 상태 | 뜻 |
+| 상태 | 답변자 |
 | --- | --- |
-| `Waiting on plan` | 기획이 답할 Q 질의 |
-| `Waiting on BE` | BE가 답할 B 질의 |
-| `User decides` | 사용자가 답할 R 재질의 |
-| `Needs answer` | 답할 사람을 아직 못 정한 질의 |
+| `Waiting on plan` | 기획 |
+| `Waiting on BE` | BE |
+| `User decides` | 사용자. 앞선 답변과 새 근거 자료가 어긋날 때의 재질의 |
+| `Needs answer` | 아직 정하지 못한 답변자 |
+
+### Fallback
+
+- Fallback이 있는 카드는 단계를 막지 않습니다. 차단 단계는 `없음`입니다.
+- 본문에서 Fallback을 적용한 값마다 값 뒤에 `Fallback [id]`를 붙입니다.
+- 어느 선택지로도 먼저 구현할 수 없을 때만 Fallback 행을 두지 않고 차단 단계에 그 단계를 적습니다.
 
 ### 유의 사항
 
-- 제목 줄에는 백틱, 링크, `**`가 적용되지 않습니다. 제목 줄이 HTML이기 때문입니다.
-- 강조는 `<b>`, 코드 글자는 `<code>`만 씁니다.
-- 선택지가 있는 질의의 추천은 정확히 하나입니다.
-- 추천이 없으면 선택지 표를 두지 않고 `Ask` 한 줄로 묻습니다.
-- 질의 안에는 접기를 넣지 않습니다.
-- 근거가 길면 먼저 줄입니다. 남는 근거는 변경 요청서에 두고 `Evidence`에 링크만 둡니다.
+- 답변자, 상태, Fallback을 문장으로 되풀이하지 않습니다. `[ 질의 정보 ]` 표에 이미 있기 때문입니다.
+- 선택지가 있는 카드의 추천은 정확히 하나입니다.
+- 받을 값을 묻는 질의처럼 선택지가 없으면 `[ 선택지 ]` 표를 두지 않습니다.
+- 항목 이름은 위 표에서만 정합니다. 새 항목 이름을 만들지 않습니다.
+- 닫힌 카드의 항목은 답변자, 상태, 답변, 결정 사유, 영향 범위입니다. 결정 사유는 `Dev decision` 카드에만 둡니다.
+- 근거가 길면 먼저 줄입니다. 남는 근거는 [Sources]에 두고 근거 행에는 그 절의 이름만 둡니다.
 
 참고: [MADR: 결정 기록 템플릿](https://adr.github.io/madr/),
 [Design Docs at Google: 대안](https://www.industrialempathy.com/posts/design-docs-at-google/#alternatives-considered).
 
-**Incorrect 1 (경위와 속뜻을 문장으로 풀어 답하는 사람이 무엇을 선택해야 하는지 알 수 없습니다):**
+**Incorrect 1 (경위를 문단으로 풀어 답하는 사람이 무엇을 선택해야 하는지 알 수 없고 Fallback도 없습니다):**
 
-<<< ../examples/question-write-cards-with-options-and-one-pick/01-incorrect.markdown
+<<< ../examples/question-write-cards-with-options-and-one-pick/01-incorrect.txt [coupon-list.txt]
 
-**Correct 1 (대상 표, 선택지와 추천 하나, 이유 한 줄로 짧게 끝냅니다):**
+**Correct 1 (질의 정보 표, 추천 하나가 있는 선택지, Fallback으로 짧게 끝냅니다):**
 
-<<< ../examples/question-write-cards-with-options-and-one-pick/02-correct.markdown
+<<< ../examples/question-write-cards-with-options-and-one-pick/02-correct.txt [coupon-list.txt]

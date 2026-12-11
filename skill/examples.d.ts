@@ -918,6 +918,15 @@ declare module "@/service/__kubb/msw/handlers" {
 declare module "@/service/mock/mock-orders" {
 	export const mockOrders: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct").mockOrders;
 }
+declare module "@/service/__kubb/mock/coupons/get-coupons" {
+	export const createGetCouponsStatus200: (data?: Partial<import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200>) => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
+}
+declare module "@/service/__kubb/msw/coupons/get-coupons-handler" {
+	export const getCouponsHandler: (data?: import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200 | import("msw").HttpResponseResolver) => import("msw").RequestHandler;
+}
+declare module "@/service/mock/mock-coupons" {
+	export const mockCoupons: () => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
+}
 declare module "@/service/msw/orders/get-orders" {
 	export const getOrdersMockHandler: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/03-correct").getOrdersMockHandler;
 }
