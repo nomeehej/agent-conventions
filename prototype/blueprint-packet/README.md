@@ -23,7 +23,7 @@ HTML도 사이트도 만들지 않습니다.
 | [coupon-form.md](./coupon-form.md) | 쿠폰 등록 화면 |
 | [check.mjs](./check.mjs) | 검사와 요약. 없어도 묶음은 그대로 읽고 씁니다. 패키지 의존 없음 |
 | [next/coupon-list.md](./next/coupon-list.md) | raw 가독성 시안. 쿠폰 목록을 아래 [raw 가독성 시안](#raw-가독성-시안)의 배치로 다시 쓴 것 |
-| [next/banner-gallery.txt](./next/banner-gallery.txt) | 제목 머리띠 후보 다섯. 모양을 고르려고 만든 견본. 색에 기대지 않도록 txt로 둠 |
+| [next/banner-gallery.txt](./next/banner-gallery.txt) | 제목 머리띠 후보 일곱. 모양을 고르려고 만든 견본. 색에 기대지 않도록 txt로 둠 |
 
 ## 형식
 
