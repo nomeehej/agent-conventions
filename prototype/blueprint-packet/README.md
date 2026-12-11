@@ -23,7 +23,6 @@ HTML도 사이트도 만들지 않습니다.
 | [coupon-form.md](./coupon-form.md) | 쿠폰 등록 화면 |
 | [check.mjs](./check.mjs) | 검사와 요약. 없어도 묶음은 그대로 읽고 씁니다. 패키지 의존 없음 |
 | [next/coupon-list.txt](./next/coupon-list.txt) | raw 가독성 시안. 쿠폰 목록을 아래 [raw 가독성 시안](#raw-가독성-시안)의 배치로 다시 쓴 것 |
-| [next/banner-gallery.txt](./next/banner-gallery.txt) | 이름 줄 견본 둘. 이름 줄을 줄 처음에 둘지 가운데에 둘지 고르려고 만든 견본 |
 
 ## 형식
 
