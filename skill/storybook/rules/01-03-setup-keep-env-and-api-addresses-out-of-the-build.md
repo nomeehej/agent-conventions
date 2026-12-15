@@ -23,7 +23,7 @@ Vite는 `envDir`를 정하지 않으면 프로젝트 루트의 `.env` 파일을 
 | 자리 | 처리 |
 | --- | --- |
 | `@/` 별칭, SVG 같은 렌더 플러그인 | Storybook 전용 vite 설정에 둡니다 |
-| `envDir`, `loadEnv`, API 주소, 프록시 | `envDir`는 `false`로 두고 `loadEnv`, API 주소, 프록시는 싣지 않습니다. `ui`, `widget`은 서버를 부르지 않습니다 |
+| `envDir`, `loadEnv`, API 주소, 프록시 | `envDir`는 `false`로 두고 `loadEnv`, API 주소, 프록시는 싣지 않습니다. `ui`, `widget`은 서버를 부르지 않습니다. 프로젝트 계약이 직접 조회를 정한 부품의 요청에는 story mock API가 답합니다 |
 | 모듈 대체 | `.storybook/preview.tsx`의 `sb.mock`에서만 `{spy: true}`로 등록합니다. 그러면 값을 정하지 않은 story는 원래 구현을 씁니다. 경로는 preview 기준 상대 경로에 확장자까지 씁니다. `@/` 별칭은 받지 않습니다 |
 | CLI가 Storybook 전용 vite 설정에 넣은 Vitest `storybook` project | 루트 vite 설정의 `test.projects`로 옮깁니다. Vitest는 Storybook 전용 vite 설정을 읽지 않습니다. project 자리는 `testing/scope-place-tests-by-owner-and-separate-runner-globs`가 정합니다 |
 

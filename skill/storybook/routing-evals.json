@@ -318,6 +318,35 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "SBE11-direct-fetch-widget-failed-story",
+			"prompt": "the project contract lets widgets fetch their own data. Add a Failed story to the existing src/component/widget/order-summary/order-summary.stories.tsx: in the story's beforeEach, override the orders response with a network error through the project mockApi, and assert in the play that the alert shows the failure text of the widget spec. The existing Empty story already overrides the same response, so every import is in place. The Figma value is State=Failed and the link tool already wrote its design link. The meta, args, other stories and comments stay the same.",
+			"files": [
+				"src/component/widget/order-summary/order-summary.stories.tsx"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript",
+				"testing"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"file-name-stories-after-figma-property-values",
+					"story-reach-states-through-args-then-before-each-then-play",
+					"story-cover-every-figma-value-once",
+					"design-link-each-story-to-its-figma-node",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": [],
+				"testing": [
+					"case-derive-expectations-from-independent-contracts",
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"vitest-assert-values-errors-and-async-completion",
+					"component-run-every-story-as-a-test",
+					"component-assert-the-state-each-play-reaches"
+				]
+			}
 		}
 	]
 }

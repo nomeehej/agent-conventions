@@ -1003,7 +1003,15 @@ declare module "@/component/ui/select/select" {
 //
 // 서버 데이터는 화면이 조회해 프롭으로 전달 → story는 args로 수신
 // DatePicker, getToday 는 위 컴포넌트 테스트 절의 선언을 함께 씀
+// OrderSummary: 프로젝트 계약이 정한 예외, 주문을 직접 조회해 프롭이 없음
+// mockApi: story 하나의 응답만 덮음, 정상 응답은 공유 handler 가 답함
 // ----------------------------------------------------------------------------------------
+declare module "@story/mock-api" {
+	export const mockApi: {use: (...handlers: import("msw").RequestHandler[]) => void};
+}
+declare module "@/component/widget/order-summary/order-summary" {
+	export const OrderSummary: () => ReactElement;
+}
 interface TextFieldProps {
 	label: string;
 	value: string;

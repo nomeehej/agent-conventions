@@ -1,7 +1,7 @@
 # Storybook 컨벤션 Rule Index
 
 - Skill: `storybook`
-- Routing digest: `sha256:3822b099fb5fe6bcbbc15dcf09bc51affaf00e7b6a5990af41e2171b108e45b4`
+- Routing digest: `sha256:46203e3c8727b65eaa205c2a1bdfb7d6b74c3ec569b83f5be6c6639b8571cdc0`
 
 ## Direct Companions
 
