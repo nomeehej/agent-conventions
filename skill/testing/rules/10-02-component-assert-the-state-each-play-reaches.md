@@ -30,7 +30,7 @@ tags: testing, component, story
 opacity가 0이기 때문입니다.
 `waitFor` 안에서 단언합니다.
 `play`에는 GIVEN, WHEN, THEN 주석을 달지 않습니다.
-구간 주석은 Playwright integration, E2E만 씁니다. `case-describe-one-observable-behavior`가 정합니다.
+구간 주석은 integration, E2E 사례만 씁니다. `case-describe-one-observable-behavior`가 정합니다.
 
 참고: [Storybook 문서: Interaction tests](https://storybook.js.org/docs/writing-tests/interaction-testing),
 [Storybook 문서: Play function](https://storybook.js.org/docs/writing-stories/play-function).

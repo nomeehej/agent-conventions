@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:00b8c5bbf1fff41c6ec1cdb969f7c64590ea4f13b2a521a810ee82636b71a28d`
+- Routing digest: `sha256:4e8773f6ad2bc2b808758aa5323610702f255bd0d9c3593684f016b760b416ba`
 
 ## Direct Companions
 
@@ -20,6 +20,7 @@
 - T02-01 | case-describe-one-observable-behavior | 테스트 제목, 본문 구간, describe, step을 추가하거나 시나리오를 나눌 때. GIVEN, WHEN, THEN 주석을 새로 쓰거나 그 형식을 바꿀 때.
 - T02-02 | case-cover-relevant-states-and-boundaries | 새 기능의 테스트 사례를 선택하거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때.
 - T02-03 | case-derive-expectations-from-independent-contracts | 기대값을 추가, 변경하거나 테스트 안에서 기대 결과를 계산할 때.
+- T02-04 | case-count-cases-by-rule-and-skip-useless-ones | 테스트 사례를 더하거나 줄일 때. 사례를 얼마나 쓸지 정할 때. 되풀이하는 사례를 정리할 때. 제외: 기존 사례의 제목, 단언, 입력값만 고치는 경우.
 - T03-01 | data-build-small-valid-typed-fixtures | 테스트 데이터, 응답 생성기, 데이터 타입과 덮어쓰기 값을 추가하거나 바꿀 때.
 - T03-02 | data-control-time-randomness-and-environment | 테스트나 story가 현재 시각이나 난수를 읽는 코드를 추가하거나 바꿀 때. 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때. 제외: 날짜 리터럴만 함수 인자로 넘기는 경우. 제외: 시각 비교의 렌더 환경만 맞추는 경우.
 - T03-03 | data-isolate-and-restore-test-state | 공유 context, 저장소, 캐시, mock, 타이머, 구독의 생성이나 초기화, 종료를 바꿀 때.

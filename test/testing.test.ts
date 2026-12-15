@@ -35,7 +35,7 @@ test("Testing renders under Coding with section links and real example assets", 
 	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.test.ts")));
 });
 
-test("Playwright examples expose GIVEN, WHEN and THEN while Vitest examples stay unmarked", async () => {
+test("integration and E2E examples expose GIVEN, WHEN and THEN while unit and golden examples stay unmarked", async () => {
 	// GIVEN 독자가 복사하는 실행 예제 전체
 	const examplesUrl = new URL("../skill/testing/examples/", import.meta.url);
 	const paths = (await readdir(examplesUrl, {recursive: true})).filter((path) => path.endsWith(".test.ts"));
@@ -43,15 +43,17 @@ test("Playwright examples expose GIVEN, WHEN and THEN while Vitest examples stay
 	const order = ["GIVEN", "WHEN", "THEN"];
 
 	for (const path of paths) {
-		// WHEN 러너와 시나리오 구간의 수집
+		// WHEN 첫 줄 경로가 나타내는 층과 시나리오 구간의 수집
 		const source = await readFile(new URL(path, examplesUrl), "utf8");
+		const filePath = source.match(/^\/\/ (\S+\.(?:spec|test)\.ts)\n/)?.[1];
+		assert.ok(filePath, `${path} must start with the path of the test file`);
 		const caseCount = [...source.matchAll(/^\s*test(?:\(|\.each\()/gm)].length;
 		const phases = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
 
-		// THEN Vitest 사례는 구간 표시 없음, Playwright 사례는 THEN으로 끝나는 구간과 설명
+		// THEN unit과 골든 사례는 구간 표시 없음, integration과 E2E 사례는 THEN으로 끝나는 구간과 설명
 		assert.ok(caseCount > 0, `${path} has no executable case`);
-		if (/from "vitest"/.test(source)) {
-			assert.deepEqual(phases, [], `${path} is a Vitest case and keeps no GIVEN, WHEN, THEN blocks`);
+		if (!/\.(?:integration|e2e)\.(?:spec|test)\.ts$/.test(filePath)) {
+			assert.deepEqual(phases, [], `${path} is a unit or golden case and keeps no GIVEN, WHEN, THEN blocks`);
 			continue;
 		}
 		const cases = phases

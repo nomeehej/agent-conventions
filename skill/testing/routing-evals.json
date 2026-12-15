@@ -37,7 +37,8 @@
 				"testing": [
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"case-describe-one-observable-behavior",
-					"case-cover-relevant-states-and-boundaries"
+					"case-cover-relevant-states-and-boundaries",
+					"case-count-cases-by-rule-and-skip-useless-ones"
 				],
 				"typescript": []
 			}
@@ -73,6 +74,7 @@
 				"testing": [
 					"case-cover-relevant-states-and-boundaries",
 					"case-derive-expectations-from-independent-contracts",
+					"case-count-cases-by-rule-and-skip-useless-ones",
 					"data-build-small-valid-typed-fixtures"
 				],
 				"typescript": []
@@ -694,6 +696,7 @@
 				"testing": [
 					"case-cover-relevant-states-and-boundaries",
 					"case-derive-expectations-from-independent-contracts",
+					"case-count-cases-by-rule-and-skip-useless-ones",
 					"data-build-small-valid-typed-fixtures"
 				],
 				"typescript": []
@@ -959,7 +962,8 @@
 			"expectedSelected": {
 				"testing": [
 					"scope-assign-a-primary-layer-and-check-wiring",
-					"scope-assign-one-runner-to-each-boundary"
+					"scope-assign-one-runner-to-each-boundary",
+					"case-count-cases-by-rule-and-skip-useless-ones"
 				],
 				"typescript": []
 			}
@@ -996,6 +1000,25 @@
 			"expectedSelected": {
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "collapse-repeated-count-cases",
+			"prompt": "주문 건수 표시를 테마 둘과 값 다섯으로 되풀이해 화면을 열 번 여는 integration 사례를 정리한다. 같은 구간의 값과 결과를 바꾸지 않는 테마 반복을 지우고, 건수가 목록과 함께 바뀌는 대표 흐름 하나만 남긴다. 남긴 사례의 제목, 단언, 이름, 타입은 그대로다.",
+			"files": [
+				"test/order/order-list.integration.spec.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-assign-a-primary-layer-and-check-wiring",
+					"case-cover-relevant-states-and-boundaries",
+					"case-count-cases-by-rule-and-skip-useless-ones"
 				],
 				"typescript": []
 			}

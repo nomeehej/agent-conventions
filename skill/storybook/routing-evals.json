@@ -93,6 +93,7 @@
 				],
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
+					"case-count-cases-by-rule-and-skip-useless-ones",
 					"vitest-assert-values-errors-and-async-completion",
 					"component-run-every-story-as-a-test",
 					"component-assert-the-state-each-play-reaches"
