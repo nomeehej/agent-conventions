@@ -18,32 +18,59 @@ tags: testing, scope
 
 ```mermaid
 flowchart LR
-	q1{"앱 진입점, 라우트 등록,<br>세션 전달, 파일 처리가<br>계약인가?"} -- 아니요 --> q2{"응답, 프롭스, URL 상태에<br>따른 구역과 provider<br>연결을 보는가?"} -- 아니요 --> q4{"부품 하나의 프롭스,<br>입력, 상호작용,<br>접근성을 보는가?"} -- 아니요 --> r1("unit")
-	q4 -- 예 --> r5("component")
-	q2 -- 예 --> r2("integration")
-	q1 -- 예 --> q3{"서버 인증이나 저장까지<br>주장하는가?"} -- 아니요 --> r3("앱 E2E")
-	q3 -- 예 --> r4("실제 시스템 E2E")
+	q1{"실제 함수에<br>인자를 넘기면<br>확인되는가?"} -- 예 --> r1("unit")
+	q1 -- 아니요 --> q2{"부품 하나를<br>렌더하면<br>확인되는가?"} -- 예 --> r2("component")
+	q2 -- 아니요 --> q3{"화면이나 모듈<br>하나를 실제 연결과<br>함께 올리면<br>그 안에서 끝나는가?"} -- 예 --> r3("integration")
+	q3 -- 아니요 --> q4{"서버 인증이나<br>저장까지<br>주장하는가?"} -- 아니요 --> r4("앱 E2E")
+	q4 -- 예 --> r5("실제 시스템<br>E2E")
 ```
 
 | 실행 경계 | 작성 기준 |
 | --- | --- |
 | unit | 계산, 변환, 정렬, 입력 판정을 실제 함수에 인자로 전달합니다 |
-| component | 부품 하나를 story로 렌더해 프롭스에 따른 모양, 입력, 상호작용, 접근성을 봅니다. Storybook Vitest addon이 실행합니다 |
-| integration | 응답, 프롭스, URL 상태에 따른 구역과 실제 provider의 연결을 봅니다 |
-| 앱 E2E | 앱 진입, 라우팅, 세션 전달, 파일 처리의 실제 여정을 통과합니다 |
-| 실제 시스템 E2E | 서버 인증, 저장까지 주장할 때 해당 서버와 저장 경계를 포함합니다 |
+| component | 부품 하나를 story로 렌더해 프롭스에 따른 모양, 입력, 상호작용, 접근성을 봅니다. Storybook Vitest addon이 실행합니다. 프로젝트 계약이 부품의 직접 조회를 정했다면 그 부품이 읽는 응답에 따른 상태도 봅니다 |
+| integration | 화면이나 모듈 하나를 실제 provider, 실제 연결과 함께 올리고 그 안에서 끝나는 계약을 봅니다. 화면은 응답, 프롭스, URL 상태에 따른 구역의 연결을 봅니다. UI가 없는 코드는 앱 조립, 미들웨어, 쿼리, 프로세스 안의 저장소를 봅니다 |
+| 앱 E2E | 앱 진입, 라우팅, 세션 전달, 파일 처리의 실제 여정을 통과합니다. UI가 없는 코드는 실제로 띄운 프로세스를 통과합니다 |
+| 실제 시스템 E2E | 서버 인증, 저장까지 주장할 때 해당 서버와 저장 경계를 포함합니다. 선택 층입니다(`network-state-real-and-mocked-system-boundaries`) |
+
+작은 층부터 묻고 처음 '예'가 나온 층에 둡니다.
+큰 층부터 물으면 큰 층에 사례가 모입니다.
+앱을 열면 다 보인다는 이유로 큰 층을 선택하기 때문입니다.
 
 레이아웃, 측정, 스크롤, canvas처럼 브라우저 동작이 계약이면 실제 브라우저를 사용합니다.
-Playwright gallery에서 story를 `mount`해도 integration 경계로 봅니다.
-앱 전체는 실행되지 않기 때문입니다.
-화면 하나의 진입, 세션 연결도 앱 경계를 검증하면 E2E입니다.
+실제 브라우저가 필요하다는 이유로 층을 올리지 않습니다.
+story가 실제 브라우저에서 실행되면 부품의 브라우저 동작도 component에서 봅니다.
+
+### 화면 integration과 앱 E2E
+
+화면 integration은 mock 모드의 앱에서 화면 하나를 엽니다.
+service worker는 막습니다.
+응답은 테스트의 mock API가 공유 handler 목록으로 정합니다.
+목록을 함께 쓰는 방법은 `network-share-handlers-across-browser-and-node`를 따릅니다.
+story나 부품을 따로 mount하는 테스트 전용 페이지(gallery)는 두지 않습니다.
+
+integration과 앱 E2E는 올리는 방법이 아니라 검증 대상으로 나눕니다.
+화면이 열려 있는 것이 준비이고 계약이 그 화면 안에서 끝나면 integration입니다.
+화면에 도착하는 일, 화면 사이의 이동, 세션 전달, 파일 처리가 검증 대상이면 앱 E2E입니다.
 화면 수로 층을 나누지 않습니다.
+
+### 층별 분담
 
 함수의 입력 조합은 unit에, 부품 하나의 상태와 조작은 component에 둡니다.
 구역의 로딩, 빈 값, 실패와 조작은 integration에 둡니다.
+프로젝트 계약이 부품의 직접 조회를 정했다면 그 부품 하나로 닫히는 로딩, 빈 값, 실패는 component에 둡니다.
+이때 integration은 여러 구역에 걸친 것만 봅니다.
+
 앱 E2E에는 대표 여정과 연결이 끊겼을 때 실패할 사례를 남깁니다.
 mock 서버를 쓰는 앱 E2E가 증명하는 범위는 `network-state-real-and-mocked-system-boundaries`가 정합니다.
 단순 래퍼나 서드파티 자체의 동작을 반복하는 테스트는 추가하지 않습니다.
+
+### UI가 없는 코드
+
+UI가 없는 코드도 같은 질문으로 나눕니다.
+순수 함수는 unit입니다.
+앱 조립, 프로세스 안의 저장소, 임시 폴더를 올리면 integration입니다.
+CLI나 서버를 실제 프로세스로 띄우면 E2E입니다.
 
 참고: [Ham Vocke: 실용적인 테스트 피라미드](https://martinfowler.com/articles/practical-test-pyramid.html),
 [Kent C. Dodds: 테스트 층별 비용과 신뢰](https://kentcdodds.com/blog/write-tests),

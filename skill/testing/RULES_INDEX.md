@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:757b0f3ea2ec49e2657c4c7ee9b9145b7e5c9c18d805de61cb1bb6af388286b4`
+- Routing digest: `sha256:00b8c5bbf1fff41c6ec1cdb969f7c64590ea4f13b2a521a810ee82636b71a28d`
 
 ## Direct Companions
 
@@ -15,6 +15,8 @@
 - T01-02 | scope-assign-a-primary-layer-and-check-wiring | 같은 기능의 unit, component, integration, E2E 테스트 책임을 나누거나 중복을 정리할 때.
 - T01-03 | scope-place-tests-by-owner-and-separate-runner-globs | 테스트 파일, fixture, story의 위치나 이름을 정하거나 러너의 수집 패턴, project, 스크립트를 바꿀 때.
 - T01-04 | scope-separate-test-level-from-suite-purpose | smoke, sanity, regression의 선정 기준, 태그, 실행 명령을 정하거나 바꿀 때.
+- T01-05 | scope-assign-one-runner-to-each-boundary | 정해진 층의 테스트를 어느 러너로 쓸지 정하거나 같은 대상을 두 러너가 테스트할 때. 부품을 Playwright로 열 때.
+- T01-06 | scope-record-boundaries-in-the-project-contract | 프로젝트 문서에 테스트 층, 러너, 명령, mock 경계, 예외를 적거나 바꿀 때. 테스트 층을 새로 두거나 없앨 때.
 - T02-01 | case-describe-one-observable-behavior | 테스트 제목, 본문 구간, describe, step을 추가하거나 시나리오를 나눌 때. GIVEN, WHEN, THEN 주석을 새로 쓰거나 그 형식을 바꿀 때.
 - T02-02 | case-cover-relevant-states-and-boundaries | 새 기능의 테스트 사례를 선택하거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때.
 - T02-03 | case-derive-expectations-from-independent-contracts | 기대값을 추가, 변경하거나 테스트 안에서 기대 결과를 계산할 때.

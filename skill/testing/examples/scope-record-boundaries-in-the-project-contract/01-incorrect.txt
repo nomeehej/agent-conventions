@@ -1,0 +1,4 @@
+## 테스트
+
+- unit, integration, E2E를 작성합니다.
+- `npm test`로 실행합니다.

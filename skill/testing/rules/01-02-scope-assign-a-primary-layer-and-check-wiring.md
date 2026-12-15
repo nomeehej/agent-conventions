@@ -23,11 +23,18 @@ tags: testing, scope
 | 계약 | 주된 층 |
 | --- | --- |
 | 부품 하나의 프롭스에 따른 모양, 입력, 키보드와 마우스 조작, 접근성 | component |
-| 화면 구역의 응답, URL, 이동 | integration |
+| 화면 구역의 응답, URL, 화면이 만드는 주소 | integration |
+| 화면에 도착하는 일, 화면 사이의 이동, 히스토리 | 앱 E2E |
 
 같은 상태를 두 층에서 보지 않습니다.
 부품의 선택, 열림, 오류 표시는 component에서 단언합니다.
 integration은 구역이 그 부품에 값을 연결했는지만 확인합니다.
+
+이동은 둘로 나눕니다.
+화면의 링크나 버튼이 어떤 주소를 만드는지는 integration에서 봅니다.
+integration에서 도착한 화면은 보지 않습니다.
+앱 E2E에서는 주소가 어느 화면으로 가는지, 다른 화면에 도착해 무엇이 보이는지 봅니다.
+뒤로 가기와 새로 고침 뒤에 무엇이 남는지도 앱 E2E에서 봅니다.
 
 참고: [Ham Vocke: 테스트 피라미드의 테스트 중복 피하기](https://martinfowler.com/articles/practical-test-pyramid.html),
 [Kent C. Dodds: 테스트 층별 비용과 신뢰](https://kentcdodds.com/blog/write-tests).

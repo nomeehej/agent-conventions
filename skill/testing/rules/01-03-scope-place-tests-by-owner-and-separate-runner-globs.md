@@ -17,10 +17,12 @@ tags: testing, scope
 
 | 파일 | 배치 기준 |
 | --- | --- |
-| 함수 테스트 | 대상 소유자 가까이(`src/**/*.test.ts`)에 둡니다 |
+| 함수 테스트 | 대상 소유자 가까이(`src/**/*.test.ts`)에 둡니다. `*.test.ts`는 unit만 담습니다 |
+| UI가 없는 코드의 integration | 대상 옆 `<대상>.integration.test.ts`로 둡니다. 경계를 나타내는 별칭(`*.route.test.ts` 등)은 프로젝트 문서가 정합니다 |
+| UI가 없는 코드의 E2E | 대상 옆 `<대상>.e2e.test.ts`로 둡니다 |
 | 골든 기준값 테스트 | 함수 테스트와 수집 project를 나누려고 `test/_golden/`에 모읍니다 |
 | 부품 story | 부품 옆(`<부품>.stories.tsx`)에 둡니다. Vitest `storybook` project가 수집합니다 |
-| 화면, 앱 여정, gallery story | 프로젝트에 구조가 없으면 `test/<화면>/<화면>.integration.spec.ts`, `<화면>.e2e.spec.ts`, `<화면>.story.tsx`로 둡니다 |
+| 화면, 앱 여정 | 프로젝트에 구조가 없으면 `test/<화면>/<화면>.integration.spec.ts`, `<화면>.e2e.spec.ts`로 둡니다. `test/`의 폴더는 화면이나 여정의 이름을 따르고 부품 이름 폴더를 두지 않습니다 |
 | fixture, page object | 여러 테스트가 쓰므로 `test/_fixture/`에 모읍니다 |
 
 `storybook` project는 루트 vite 설정의 `test.projects`에 unit, golden과 나란히 둡니다.
@@ -32,6 +34,12 @@ tags: testing, scope
 
 폴더 번호, 케이스 ID, 별칭, 실제 폴더 이름은 프로젝트 문서가 정합니다.
 단순 이동을 이유로 무관한 테스트와 프로덕션 파일을 재배치하지 않습니다.
+
+파일 이름은 무엇을 올리는 테스트인지 나타냅니다.
+앱 조립, 저장소, 프로세스를 올리는 테스트를 `*.test.ts`에 두지 않습니다.
+러너의 project도 이름에 맞춰 나눕니다.
+`src/**/*.test.ts`는 `*.integration.test.ts`와 `*.e2e.test.ts`도 함께 수집합니다.
+그래서 unit project에서는 둘을 빼고 각자의 project에서 수집합니다.
 
 참고: [Vitest 문서: 테스트 파일 배치](https://vitest.dev/guide/learn/testing-in-practice#file-layout),
 [Vitest 문서: project별 설정과 수집 패턴](https://vitest.dev/guide/projects),

@@ -4,7 +4,6 @@ src/component/ui/date-picker/date-picker.stories.tsx
 test/_golden/order-rows.test.ts
 test/reports/reports.integration.spec.ts
 test/reports/reports.e2e.spec.ts
-test/reports/reports.story.tsx
 test/_fixture/reports-page.ts
 
 Vitest projects(루트 vite.config.ts의 test.projects): unit src/**/*.test.ts, golden test/_golden/**/*.test.ts, storybook src/component/**/*.stories.tsx

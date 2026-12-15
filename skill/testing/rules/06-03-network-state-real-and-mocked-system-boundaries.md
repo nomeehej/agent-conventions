@@ -24,6 +24,13 @@ tags: testing, network
 실제 연동이 필요한 요청이면 별도 실행 환경과 데이터를 준비합니다.
 mock의 타입 일치와 실제 서버의 런타임 응답 일치는 별도로 확인합니다.
 
+실제 시스템 E2E는 선택 층입니다.
+두지 않는 프로젝트는 프로젝트 계약에 없다고 적습니다.
+실제 서버의 인증, 저장, 응답 일치를 테스트가 보증하지 않는다고 함께 적습니다.
+적는 항목은 `scope-record-boundaries-in-the-project-contract`가 정합니다.
+둔다면 로그인해서 진입한다, 저장하고 다시 읽는다, 권한이 없으면 막힌다 같은 여정 몇 개만 둡니다.
+상태 조합과 입력 조합은 아래 층에 둡니다.
+
 참고: [Playwright 문서: API 요청 mock](https://playwright.dev/docs/mock#mock-api-requests),
 [MSW 문서: mock과 실제 서버의 어긋남 막기](https://mswjs.io/guides/recipes/preventing-mock-drift).
 

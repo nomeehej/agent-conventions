@@ -945,6 +945,60 @@
 				"testing": [],
 				"typescript": []
 			}
+		},
+		{
+			"id": "move-part-check-from-playwright-to-story",
+			"prompt": "접힌 구역 부품의 열림을 앱 E2E와 부품 story가 함께 테스트한다. 두 러너 가운데 어느 쪽이 맡을지 정하고, 맡지 않는 test/fold/fold.e2e.spec.ts를 지운다. story의 play와 단언, 다른 테스트, 이름과 타입은 그대로다.",
+			"files": [
+				"test/fold/fold.e2e.spec.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-assign-a-primary-layer-and-check-wiring",
+					"scope-assign-one-runner-to-each-boundary"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "record-test-layers-in-project-docs",
+			"prompt": "프로젝트 문서의 테스트 절에 층마다 파일 이름, 러너 project, 실행 명령, mock이 답하는 경계를 표로 적는다. 실제 시스템 E2E는 없다고 적고 테스트가 보증하지 않는 서버 인증과 저장을 함께 적는다. 파일 위치, 러너 설정, 테스트 코드는 바꾸지 않는다.",
+			"files": [
+				"AGENTS.md"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-record-boundaries-in-the-project-contract",
+					"network-state-real-and-mocked-system-boundaries"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "rename-server-route-test-by-boundary",
+			"prompt": "앱 조립을 올려 요청을 보내는 src/api/orders.test.ts를 src/api/orders.integration.test.ts로 옮긴다. Vitest unit project에서 *.integration.test.ts를 빼고 integration project가 수집하게 한다. 테스트 본문과 단언, 타입은 그대로다.",
+			"files": [
+				"src/api/orders.integration.test.ts",
+				"vite.config.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-place-tests-by-owner-and-separate-runner-globs"
+				],
+				"typescript": []
+			}
 		}
 	]
 }
