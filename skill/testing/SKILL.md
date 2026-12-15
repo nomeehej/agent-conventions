@@ -29,7 +29,7 @@ metadata:
 폴더 번호, 케이스 ID, 제목 언어, 결과서 형식은 프로젝트 계약을 유지한다.
 
 `convention-typescript`는 항상 함께 활성화한다.
-story, harness의 React 렌더, 상태, provider를 바꿀 때만 `convention-react`를 켠다.
+story의 React 렌더, 상태, provider를 바꿀 때만 `convention-react`를 켠다.
 스타일시트, 클래스 계약, 토큰을 실제로 바꿀 때만 `convention-css`를 켠다.
 locator나 CSS 단언만 쓰는 spec에는 React, CSS를 자동으로 켜지 않는다.
 

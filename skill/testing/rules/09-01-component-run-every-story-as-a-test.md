@@ -6,7 +6,6 @@ impactDescription: 부품의 상태가 하나씩 테스트를 거치고 빠진 s
 appliesWhen:
   - 부품 옆 `*.stories.tsx`에 story를 추가하거나 `tags`로 테스트에서 뺄 때
   - Vitest `storybook` project의 수집 범위나 story 테스트 결과를 정할 때
-  - 제외: gallery story(`*.story.tsx`)만 바꾸는 경우
 tags: testing, component, story
 ---
 

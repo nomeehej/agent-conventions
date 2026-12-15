@@ -25,7 +25,7 @@ export { expect };
 // 새 context 사용을 기본값으로 유지한다.
 //
 //   mockApi.use
-//      mount 전에 호출한다. gallery 진입 뒤 등록한 handler는 첫 조회에 반영되지 않는다.
+//      `page.goto` 전에 호출한다. 화면을 연 뒤 등록한 handler는 첫 조회에 반영되지 않는다.
 // ----------------------------------------------------------------------------------------
 export const test = base.extend<Fixtures>({
 	mockApi: [async ({ page }, use) => {

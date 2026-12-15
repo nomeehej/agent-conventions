@@ -67,6 +67,6 @@ factory 이름과 합치기 방식은 설치 버전과 산출물에서 확인합
 <<< ../examples/network-compose-generated-contracts-through-owned-builders/03-correct.ts
 <<< ../examples/network-compose-generated-contracts-through-owned-builders/04-correct.ts
 
-**Correct (오류 상태만 생성된 status factory로 덮고 story의 실제 화면을 확인합니다):**
+**Correct (오류 상태만 생성된 status factory로 덮고 실제 화면을 확인합니다):**
 
 <<< ../examples/network-compose-generated-contracts-through-owned-builders/05-correct.test.ts

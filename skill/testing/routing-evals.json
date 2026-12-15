@@ -425,9 +425,9 @@
 		},
 		{
 			"id": "story-render-activates-react",
-			"prompt": "기존 .story.tsx의 JSX 조건만 수정한다. 이미 존재하는 props.isLoading과 두 컴포넌트를 써서 JSX 삼항을 두 && 분기로 바꾼다. 입력, props 타입, 이름, import, provider와 CSS는 그대로다.",
+			"prompt": "기존 부품 옆 story 하나의 render JSX 조건만 수정한다. 이미 있는 args.isLoading과 두 컴포넌트를 써서 JSX 삼항을 두 && 분기로 바꾼다. args, 타입, 이름, import, play, tags와 CSS는 그대로다.",
 			"files": [
-				"test/orders/orders.story.tsx"
+				"src/component/widget/order-summary/order-summary.stories.tsx"
 			],
 			"expectedSkills": [
 				"testing",
@@ -435,9 +435,7 @@
 				"react"
 			],
 			"expectedSelected": {
-				"testing": [
-					"story-compose-owned-state-with-real-providers"
-				],
+				"testing": [],
 				"typescript": [],
 				"react": [
 					"composition-render-one-branch-with-and"
@@ -445,10 +443,10 @@
 			}
 		},
 		{
-			"id": "harness-token-activates-css",
-			"prompt": "테스트 harness의 기존 CSS 한 곳에서 padding의 var(--app-gap-2)를 var(--app-gap-3)로 바꾼다. 선택자, 클래스 계약, 토큰 정의, JSX, 레이아웃 책임은 유지한다.",
+			"id": "test-target-token-activates-css",
+			"prompt": "주문 화면의 기존 시각 비교가 설계보다 좁은 간격 때문에 실패한다. 화면 CSS 한 곳에서 padding의 var(--app-gap-2)를 var(--app-gap-3)로 바꿔 통과시킨다. spec, 기준 이미지, 선택자, 클래스 계약, 토큰 정의, JSX, 레이아웃 책임은 유지한다.",
 			"files": [
-				"test/_gallery/gallery.css"
+				"src/page/(main)/orders/orders-page.css"
 			],
 			"expectedSkills": [
 				"testing",
@@ -610,8 +608,8 @@
 			}
 		},
 		{
-			"id": "mount-existing-story-and-assert-state",
-			"prompt": "기존 integration spec에서 이미 등록된 빈 응답과 실제 provider story를 mount한 view의 toBeVisible 단언만 getByRole status의 빈 목록 문구 단언으로 고친다. 직접 확인한 문구를 사용한다. gallery 설정, JSX, 상태, 제목, GIVEN, WHEN, THEN 주석, 입력, 이름, 타입과 import는 그대로다.",
+			"id": "assert-empty-state-of-opened-screen",
+			"prompt": "기존 integration spec에서 이미 등록된 빈 응답으로 연 주문 화면의 toBeVisible 단언만 getByRole status의 빈 목록 문구 단언으로 고친다. 직접 확인한 문구를 사용한다. 여는 주소, 제목, GIVEN, WHEN, THEN 주석, 입력, 이름, 타입과 import는 그대로다.",
 			"files": [
 				"test/orders/orders.integration.spec.ts"
 			],
@@ -623,27 +621,7 @@
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
 					"playwright-use-semantic-and-scoped-locators",
-					"playwright-wait-for-state-and-register-events-before-actions",
-					"story-verify-states-through-consuming-tests"
-				],
-				"typescript": []
-			}
-		},
-		{
-			"id": "compose-story-with-real-provider",
-			"prompt": "기존 story Default의 테스트 전용 가짜 provider 컴포넌트를 이미 import한 실제 AppProviders로 교체한다. 화면, route, props, export 이름, 주석, 타입, import, 조건부 JSX와 CSS는 그대로다. spec과 mock은 바꾸지 않는다.",
-			"files": [
-				"test/orders/orders.story.tsx"
-			],
-			"expectedSkills": [
-				"react",
-				"testing",
-				"typescript"
-			],
-			"expectedSelected": {
-				"react": [],
-				"testing": [
-					"story-compose-owned-state-with-real-providers"
+					"playwright-wait-for-state-and-register-events-before-actions"
 				],
 				"typescript": []
 			}
@@ -754,8 +732,8 @@
 			}
 		},
 		{
-			"id": "story-spec-switches-mounted-story",
-			"prompt": "기존 integration spec에서 mount할 story ID만 'orders/Default'에서 이미 있는 'orders/WithSearch'로 바꾼다. 기대 문구는 이미 맞춰져 있다. story 파일, gallery 설정, locator, 이름, 타입, import는 그대로다.",
+			"id": "integration-spec-switches-opened-address",
+			"prompt": "기존 integration spec에서 page.goto로 여는 주소만 '/orders'에서 '/orders?sort=amount'로 바꾼다. 기대 문구는 이미 맞춰져 있다. 응답 덮어쓰기, locator, 이름, 타입, import는 그대로다.",
 			"files": [
 				"test/orders/orders.integration.spec.ts"
 			],
@@ -765,7 +743,7 @@
 			],
 			"expectedSelected": {
 				"testing": [
-					"story-verify-states-through-consuming-tests"
+					"playwright-prepare-state-and-exercise-the-target-journey"
 				],
 				"typescript": []
 			}
@@ -1019,6 +997,25 @@
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"case-cover-relevant-states-and-boundaries",
 					"case-count-cases-by-rule-and-skip-useless-ones"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "integration-project-opens-the-app",
+			"prompt": "playwright.config.ts에서 integration project의 baseURL을 테스트 전용 페이지 주소에서 e2e project와 같은 앱 주소로 바꾼다. serviceWorkers는 'block'으로 유지한다. testMatch, project 이름, 스크립트, spec과 fixture는 그대로다.",
+			"files": [
+				"playwright.config.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"data-isolate-and-restore-test-state",
+					"network-detect-unhandled-api-requests",
+					"network-share-handlers-across-browser-and-node"
 				],
 				"typescript": []
 			}

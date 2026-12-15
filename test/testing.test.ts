@@ -77,20 +77,19 @@ test("integration and E2E examples expose GIVEN, WHEN and THEN while unit and go
 	}
 });
 
-test("Testing exposes suite selection, stories and generated API composition as reader-facing rules", async () => {
+test("Testing exposes suite selection, component tests and generated API composition as reader-facing rules", async () => {
 	// GIVEN Testing 규칙과 사이트를 읽는 소비자
 	const document = await readSkillDocument(buildSkillPaths("testing"));
 
 	// WHEN 문서와 예제의 생성
 	const files = await generateSiteFiles();
 
-	// THEN 선별 기준, story 소비, 생성 계약 조립의 탐색 경로
+	// THEN 선별 기준, 컴포넌트 테스트, 생성 계약 조립의 탐색 경로
 	for (const id of [
 		"scope-separate-test-level-from-suite-purpose",
 		"network-compose-generated-contracts-through-owned-builders",
 		"network-share-handlers-across-browser-and-node",
-		"story-compose-owned-state-with-real-providers",
-		"story-verify-states-through-consuming-tests",
+		"component-run-every-story-as-a-test",
 	]) {
 		assert.ok(
 			document.rules.some((rule) => rule.fileName.endsWith(`-${id}.md`)),
@@ -101,8 +100,8 @@ test("Testing exposes suite selection, stories and generated API composition as 
 	const scope = files.find((file) => file.path === "testing/01-scope.md");
 	assert.ok(overview);
 	assert.ok(scope);
-	assert.match(overview.content, /testing\/09-story\.md/);
+	assert.match(overview.content, /testing\/09-component\.md/);
 	assert.match(scope.content, /smoke/);
 	assert.match(scope.content, /sanity/);
-	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.story.tsx")));
+	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.stories.tsx")));
 });

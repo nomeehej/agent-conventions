@@ -1,5 +1,5 @@
 // test/reports/reports.integration.spec.ts
-import { expect, test } from "@playwright/test";
+import { expect, test } from "@test/_fixture/test";
 
 const ranges = [
 	{ start: "2026-03-01", end: "2026-01-01" },
@@ -8,14 +8,12 @@ const ranges = [
 ];
 
 for (const range of ranges) {
-	test(`뒤집힌 기간 ${range.start}를 보정한다`, async ({ mount }) => {
+	test(`뒤집힌 기간 ${range.start}를 보정한다`, async ({ page }) => {
 		// WHEN 날짜 보정 함수를 입력 조합마다 화면에서 실행
-		const view = await mount("reports/WithSearch", {
-			search: `?startDate=${range.start}&endDate=${range.end}`,
-		});
+		await page.goto(`/reports?startDate=${range.start}&endDate=${range.end}`);
 
 		// THEN 같은 함수의 입력 표를 화면에서 재검사
-		await expect(view.getByLabel("시작일")).toHaveValue(range.end);
-		await expect(view.getByLabel("종료일")).toHaveValue(range.start);
+		await expect(page.getByLabel("시작일")).toHaveValue(range.end);
+		await expect(page.getByLabel("종료일")).toHaveValue(range.start);
 	});
 }

@@ -1,4 +1,4 @@
-// test/orders/orders.e2e.spec.ts
+// test/orders/orders.integration.spec.ts
 import { expect, test } from "@playwright/test";
 
 // MSW worker가 처리한 요청은 page.route가 가로채지 못하므로 service worker를 차단한다.

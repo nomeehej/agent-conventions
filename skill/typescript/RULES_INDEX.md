@@ -1,7 +1,7 @@
 # TypeScript 컨벤션 Rule Index
 
 - Skill: `typescript`
-- Routing digest: `sha256:fba4ef97e4d8673af1a5433bed5d6052ab205c1baad241d967b37c9f54e30246`
+- Routing digest: `sha256:d3f27a84b321be9bd92adebe6c0d4bfd6ce0a811e06a3e0a1b2bee52cde0d7d0`
 
 ## Local Rules
 

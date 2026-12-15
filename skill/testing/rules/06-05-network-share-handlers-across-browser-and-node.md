@@ -5,6 +5,7 @@ impact: HIGH
 impactDescription: 실행 환경에 따라 정상 데이터와 handler 우선순위가 달라지는 문제를 막습니다
 appliesWhen:
   - MSW worker나 page.route의 getResponse 연결, 덮어쓰기 fixture의 handler 공유와 우선순위를 만들거나 바꿀 때
+  - Playwright project의 `baseURL`이나 service worker 차단을 바꿀 때
 requiresSelected: network-detect-unhandled-api-requests, data-isolate-and-restore-test-state
 tags: testing, network, msw, playwright
 ---
@@ -20,11 +21,17 @@ tags: testing, network, msw, playwright
 | --- | --- |
 | 개발, mock 앱 E2E | mock 모드에서 `setupWorker`에 공유 handler 목록을 연결합니다 |
 | Node 함수 테스트(Vitest) | `setupServer`에 같은 공유 handler 목록을 연결합니다 |
-| 브라우저 story integration | service worker를 차단하고 `page.route` 콜백에서 `getResponse`로 공유 handler 목록을 해석합니다 |
+| 브라우저 integration | service worker를 차단하고 `page.route` 콜백에서 `getResponse`로 공유 handler 목록을 해석합니다 |
 
 worker가 켜진 앱 E2E에서는 공유 handler의 응답을 그대로 씁니다.
 `page.route`가 worker가 처리한 요청을 가로채지 못하기 때문입니다.
 응답을 덮는 사례는 service worker를 차단한 integration에 둡니다.
+
+integration project는 service worker를 막은 채 앱을 엽니다.
+mock 모드의 앱이 시작할 때 MSW worker를 켜는 프로젝트는 아래 둘 중 하나로 맞춥니다.
+
+- worker 등록이 막혀도 앱이 뜨게 합니다.
+- 테스트용 빌드에서 worker를 켜지 않습니다.
 
 `page.route` 콜백은 메서드, URL, 헤더, 요청 본문과 응답 상태, 헤더, 본문을 보존합니다.
 cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 handler의 `baseUrl`도 맞춥니다.
@@ -59,3 +66,7 @@ cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 hand
 **Correct (fixture가 테스트별 우선순위와 가로채기 수명을 소유합니다):**
 
 <<< ../examples/network-share-handlers-across-browser-and-node/04-correct.ts
+
+**Correct (project 둘이 같은 앱을 열고 integration만 service worker를 차단합니다):**
+
+<<< ../examples/network-share-handlers-across-browser-and-node/05-correct.config.ts

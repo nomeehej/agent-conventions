@@ -48,6 +48,7 @@ service worker는 막습니다.
 응답은 테스트의 mock API가 공유 handler 목록으로 정합니다.
 목록을 함께 쓰는 방법은 `network-share-handlers-across-browser-and-node`를 따릅니다.
 story나 부품을 따로 mount하는 테스트 전용 페이지(gallery)는 두지 않습니다.
+구역의 상태는 응답과 주소로 만들고 화면에 보이는 결과로 확인합니다.
 
 integration과 앱 E2E는 올리는 방법이 아니라 검증 대상으로 나눕니다.
 화면이 열려 있는 것이 준비이고 계약이 그 화면 안에서 끝나면 integration입니다.

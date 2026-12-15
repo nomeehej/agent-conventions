@@ -83,16 +83,14 @@ npm run dev
    Kubb faker를 써도 관찰되는 값은 직접 덮고 seed를 기본 작성 절차로 요구하지 않는다.
 4. [네트워크 경계](convention/testing/06-network.md)의 생성 DTO와 faker → 소유 builder → endpoint handler 순서로 조립한다.
    공유 registry를 브라우저 worker와 Node bridge에 연결하고 spec에는 사례의 차이만 둔다.
-5. [Story와 harness](convention/testing/09-story.md)에서 실제 화면, provider와 라우트를 조립한다.
-   소비 spec이 story를 mount하고 상태와 행동을 단언해야 자동화 integration 검증이 된다.
-6. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/10-component.md)에서 story로 만든다.
+5. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/09-component.md)에서 story로 만든다.
    Vitest addon이 그 story를 실행하게 한다.
    `play` 단언은 story가 도달한 상태를 확인한다.
    접근성 위반은 실패로 둔다.
-7. 구역의 상태 조합은 integration에, 실제 앱 진입과 화면 연결은 E2E에 둔다.
+6. 구역의 상태 조합은 integration에, 실제 앱 진입과 화면 연결은 E2E에 둔다.
    수집 목록과 실제 실행을 구분하고 [검증과 결과 보고](convention/testing/08-verification.md)에 실행 범위를 남긴다.
 
-생성 파일의 이름, gallery 구현, 결과서 파서는 프로젝트 계약을 사용한다.
+생성 파일의 이름과 결과서 파서는 프로젝트 계약을 사용한다.
 네트워크 예제의 소유 builder, registry와 fixture는 같은 주문 계약으로 연결된다.
 실제 앱 경계는 소비 프로젝트가 제공한다.
 

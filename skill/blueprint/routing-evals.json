@@ -256,8 +256,7 @@
 					"case-describe-one-observable-behavior",
 					"case-cover-relevant-states-and-boundaries",
 					"case-count-cases-by-rule-and-skip-useless-ones",
-					"network-override-transport-and-keep-owned-logic-real",
-					"story-verify-states-through-consuming-tests"
+					"network-override-transport-and-keep-owned-logic-real"
 				],
 				"typescript": []
 			}

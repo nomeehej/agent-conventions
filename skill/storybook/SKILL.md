@@ -21,7 +21,6 @@ metadata:
 
 **범위에 들지 않는 것**
 
-- gallery story(`test/**/*.story.tsx`)와 그것을 mount하는 spec. `convention-testing`이 맡는다
 - 화면 전체 story. 화면은 integration과 앱 mock 모드가 맡는다
 - story를 고치지 않는 부품 코드 변경(프롭, 속성 값을 더하면 제외)
 

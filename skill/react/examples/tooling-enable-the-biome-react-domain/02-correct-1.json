@@ -1,7 +1,7 @@
 {
 	"plugins": [
 		{"path": "./biome/no-outside-non-entry-import.grit", "includes": ["**/src/**"]},
-		{"path": "./biome/one-component-per-file.grit", "includes": ["**/src/**/*.tsx", "!**/*.stories.tsx", "!**/*.story.tsx"]}
+		{"path": "./biome/one-component-per-file.grit", "includes": ["**/src/**/*.tsx", "!**/*.stories.tsx"]}
 	],
 	"linter": {
 		"rules": {

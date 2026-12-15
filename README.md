@@ -31,7 +31,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [React](https://agent-conventions.nomeehej.dev/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
 | [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
 | [CSS](https://agent-conventions.nomeehej.dev/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
-| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, gallery stories, Vitest, Playwright, baselines, component tests on stories, and verification |
+| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests on stories, and verification |
 | [Figma](https://agent-conventions.nomeehej.dev/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
 | [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
 | [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Plain-text design documents, `project.txt` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
@@ -40,7 +40,7 @@ The skills declare their dependencies explicitly.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.
 Figma activates React and CSS according to the implementation work involved, and Storybook when stories or design links change.
 Storybook activates TypeScript and adds React, CSS or Testing when story JSX, story styles, or play assertions and story test settings change.
-Testing activates TypeScript and adds React or CSS when a test harness or the implementation changes those areas.
+Testing activates TypeScript and adds React or CSS when a story or the implementation changes those areas.
 Blueprint activates Figma only when a Figma file is read as design material, and Testing only when test cases are derived from the design document.
 This keeps common rules in one place while each area owns its specific decisions.
 

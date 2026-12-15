@@ -167,52 +167,40 @@
 			}
 		},
 		{
-			"id": "SBE06-gallery-story-stays-with-testing",
-			"prompt": "replace the test-only fake provider in the existing gallery story test/orders/orders.story.tsx with the already imported AppProviders. The screen, route, props, export names, comments, types, imports and CSS stay the same, and no spec or mock changes.",
+			"id": "SBE06-screen-spec-stays-with-testing",
+			"prompt": "in the existing integration spec test/orders/orders.integration.spec.ts, change only the address that page.goto opens from /orders to /orders?sort=amount. The response override, expected text, locators, title, scenario comments, names, types and imports stay the same, and no component or story changes.",
 			"files": [
-				"test/orders/orders.story.tsx"
+				"test/orders/orders.integration.spec.ts"
 			],
 			"expectedSkills": [
 				"testing",
-				"typescript",
-				"react"
+				"typescript"
 			],
 			"expectedSelected": {
 				"testing": [
-					"story-compose-owned-state-with-real-providers"
+					"playwright-prepare-state-and-exercise-the-target-journey"
 				],
-				"typescript": [],
-				"react": []
+				"typescript": []
 			},
 			"scopeDrift": {
-				"evidence": "the user then asks for a CSF story file src/component/widget/order-dialog/order-dialog.stories.tsx for the order-dialog widget with one story that renders the meta args defaults, orderId and onSave in meta args and its design link; skills add storybook.",
+				"evidence": "the user then asks to point the design link of the existing Default story in src/component/widget/order-dialog/order-dialog.stories.tsx at node 12:34 of the library file. Args, play, title, story names, types and imports stay the same; skills add storybook.",
 				"files": [
-					"test/orders/orders.story.tsx",
+					"test/orders/orders.integration.spec.ts",
 					"src/component/widget/order-dialog/order-dialog.stories.tsx"
 				],
 				"expectedSkills": [
 					"testing",
 					"typescript",
-					"react",
 					"storybook"
 				],
 				"expectedSelected": {
 					"testing": [
-						"story-compose-owned-state-with-real-providers"
+						"playwright-prepare-state-and-exercise-the-target-journey"
 					],
-					"typescript": [
-						"naming-use-consistent-file-and-symbol-naming",
-						"naming-import-by-absolute-path"
-					],
-					"react": [],
+					"typescript": [],
 					"storybook": [
-						"file-keep-one-story-file-next-to-each-component",
-						"file-title-stories-with-the-figma-page-name",
-						"file-name-stories-after-figma-property-values",
-						"story-type-meta-with-satisfies-and-put-defaults-in-args",
-						"story-reach-states-through-args-then-before-each-then-play",
-						"story-cover-every-figma-value-once",
 						"design-link-each-story-to-its-figma-node",
+						"design-regenerate-links-from-the-library-build",
 						"verify-build-storybook-and-run-story-tests"
 					]
 				}

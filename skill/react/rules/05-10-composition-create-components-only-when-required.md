@@ -20,7 +20,7 @@ tags: composition, ownership, screen
 **Impact: HIGH (파일 목록이 곧 컴포넌트 목록이 되고 만들지 말지를 코드의 표시로 판정합니다)**
 
 파일 하나에는 컴포넌트를 하나만 둡니다.
-story 파일(`*.stories.tsx`, `*.story.tsx`)만 예외입니다.
+story 파일(`*.stories.tsx`)만 예외입니다.
 컴포넌트는 아래 표의 표시가 코드에 있을 때만 만들고 나머지는 부모의 JSX로 둡니다.
 `page`, `widget`, `ui`에 같은 표를 씁니다.
 
@@ -33,7 +33,7 @@ story 파일(`*.stories.tsx`, `*.story.tsx`)만 예외입니다.
 | React | 훅이 조건, 반복 안에서만 돌아야 함 | 조건부로 렌더하는 JSX만 쓰는 훅, 여러 번 렌더하는 같은 JSX가 각자 쓰는 훅 |
 | React | 프로바이더 아래에서 컨텍스트를 읽어야 함 | 부모가 렌더한 프로바이더의 `useXContext` 호출 |
 | 다른 파일 | 폴더 밖에서 가져감 | 라우터나 다른 폴더가 가져가는 진입 파일, 진입 파일이 묶는 합성 부품 |
-| 다른 파일 | story, 테스트가 마운트함 | `.stories.tsx`, `.story.tsx`, 테스트 파일의 import |
+| 다른 파일 | story, 테스트가 마운트함 | `.stories.tsx`, 테스트 파일의 import |
 | 관례 | 대체 화면, 새 창의 내용 | `fallback` 프롭에 넣는 JSX, 새 창에 렌더하는 내용 |
 
 조건부로 렌더하는 JSX만 쓰는 훅이 있으면 그 JSX를 컴포넌트로 둡니다.

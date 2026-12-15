@@ -7,7 +7,7 @@ appliesWhen:
   - 설계서의 상태 표나 흐름에서 테스트 케이스나 story를 뽑을 때
   - 화면 설계서의 `Scenarios` 표를 쓰거나 고칠 때
   - 단계별 검사 명령을 시나리오 ID로 정할 때
-requiresSelected: testing/case-describe-one-observable-behavior, testing/story-verify-states-through-consuming-tests
+requiresSelected: testing/case-describe-one-observable-behavior, testing/network-override-transport-and-keep-owned-logic-real
 tags: stage, check, testing, story, scenario
 ---
 
@@ -38,7 +38,7 @@ tags: stage, check, testing, story, scenario
 `Scenarios`는 `VII. CHECK` 아래 테스트 파일마다 표 하나입니다.
 표의 이름 줄에 테스트 파일 경로를 적습니다.
 예: ``[ `test/1-coupon-list/1.1-coupon-list.integration.spec.ts` 시나리오 ]``
-화면 하나를 mount하고 API를 mock으로 덮는 시나리오는 `integration` 파일에 둡니다.
+화면 하나를 열고 API를 mock으로 덮는 시나리오는 `integration` 파일에 둡니다.
 앱으로 진입하거나 화면 사이를 오가는 시나리오는 `e2e` 파일에 둡니다.
 층은 파일 이름에 드러나므로 표에 층 칸을 두지 않습니다.
 표 안은 ID 순서로 둡니다.
@@ -62,7 +62,7 @@ tags: stage, check, testing, story, scenario
 ### 관련 규칙
 
 - `testing/case-describe-one-observable-behavior`: 케이스 제목과 GIVEN, WHEN, THEN의 꼴
-- `testing/story-verify-states-through-consuming-tests`: story를 mount해 단언하는 법
+- `testing/network-override-transport-and-keep-owned-logic-real`: API 응답을 덮고 실제 화면에서 단언하는 법
 - `stage-split-work-into-gated-stages`: 단계와 검사 명령
 
 참고: [Martin Fowler: Given When Then](https://martinfowler.com/bliki/GivenWhenThen.html),
