@@ -87,7 +87,10 @@ npm run dev
    Vitest addon이 그 story를 실행하게 한다.
    `play` 단언은 story가 도달한 상태를 확인한다.
    접근성 위반은 실패로 둔다.
-6. 구역의 상태 조합은 integration에, 실제 앱 진입과 화면 연결은 E2E에 둔다.
+6. 서버의 엔드포인트는 [서버와 API 테스트](convention/testing/10-server.md)에서 프로세스 안에 앱과 실제 DB를 올린다.
+   사례는 처리 분기마다 하나씩 둔다.
+   응답, 남은 상태, 밖으로 나간 호출을 확인한다.
+7. 구역의 상태 조합은 integration에, 실제 앱 진입과 화면 연결은 E2E에 둔다.
    수집 목록과 실제 실행을 구분하고 [검증과 결과 보고](convention/testing/08-verification.md)에 실행 범위를 남긴다.
 
 생성 파일의 이름과 결과서 파서는 프로젝트 계약을 사용한다.

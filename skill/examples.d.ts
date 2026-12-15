@@ -948,6 +948,49 @@ declare module "@/app-providers" {
 }
 
 // ----------------------------------------------------------------------------------------
+// 서버 테스트 예제가 올리는 앱과 DB
+//
+// createApp: 의존을 인자로 받아 앱을 조립함, request 는 포트 없이 프로세스 안에서 요청을 처리함
+// createTestDatabase: migration 을 마친 상태에서 테스트마다 새 DB 를 열고 테스트가 끝나면 닫음
+// signIn: 실제 로그인 요청의 상태 코드를 단언하고 cookie 헤더 값을 돌려줌
+// mailServer: 앱이 보낸 메일을 받는 가짜 서버, 테스트마다 비움
+// ----------------------------------------------------------------------------------------
+declare module "@test/_fixture/create-test-database" {
+	export interface TestDatabase {
+		databaseName: string;
+	}
+	export const createTestDatabase: () => Promise<TestDatabase>;
+}
+declare module "@/app" {
+	export interface App {
+		request: (path: string, init?: RequestInit) => Promise<Response>;
+	}
+	export const createApp: (database: import("@test/_fixture/create-test-database").TestDatabase) => App;
+}
+declare module "@test/_fixture/sign-in" {
+	export const signIn: (app: import("@/app").App, userName: string) => Promise<string>;
+}
+declare module "@test/_fixture/mail-server" {
+	export const mailServer: {sent: {to: string; template: string}[]};
+}
+declare module "@/database/order/save-order" {
+	export const saveOrder: (database: import("@test/_fixture/create-test-database").TestDatabase, order: {id: string; owner?: string; status: "placed" | "paid" | "canceled"}) => Promise<void>;
+}
+declare module "@/route/order/order-schema" {
+	export interface Order {
+		id: string;
+		productId: string;
+		quantity: number;
+		status: "placed" | "paid" | "canceled";
+	}
+	export const orderSchema: {parse: (body: unknown) => Order};
+	export const orderListSchema: {parse: (body: unknown) => {orders: Pick<Order, "id" | "status">[]}};
+}
+declare module "@/util/order/is-valid-quantity" {
+	export const isValidQuantity: (quantity: number) => boolean;
+}
+
+// ----------------------------------------------------------------------------------------
 // 컴포넌트 테스트 예제가 렌더하는 부품
 //
 // DatePicker: 달력은 팝업이라 play 가 canvas 바깥 screen 에서 찾음, 오늘 버튼은 getToday 를 읽음

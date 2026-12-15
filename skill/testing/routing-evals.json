@@ -1019,6 +1019,102 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "replace-port-server-with-in-process-call",
+			"prompt": "기존 주문 목록 엔드포인트 테스트가 beforeEach에서 포트 4010을 열고 fetch로 요청한다. 같은 자리에서 createApp으로 앱을 조립하고 app.request로 요청하게 바꾼다. DB 준비, 제목, GIVEN, WHEN, THEN 주석, 단언과 다른 사례는 그대로다.",
+			"files": [
+				"src/route/order/order.integration.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"data-isolate-and-restore-test-state",
+					"server-call-the-app-in-process"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "replace-query-mock-with-owned-database",
+			"prompt": "기존 결제한 주문 조회 테스트가 vi.mock으로 findOrders를 대체한다. mock을 지우고 createTestDatabase로 만든 실제 DB에 saveOrder로 주문 둘을 넣는다. 넣은 주문을 설명하는 GIVEN 주석을 새로 쓴다. 앱을 조립하고 요청을 보내는 방법, 제목, 단언, 다른 사례는 그대로다.",
+			"files": [
+				"src/route/order/order.integration.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-describe-one-observable-behavior",
+					"data-build-small-valid-typed-fixtures",
+					"data-isolate-and-restore-test-state",
+					"vitest-mock-dependencies-without-replacing-the-subject",
+					"server-run-the-owned-database-for-real"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "collapse-endpoint-validation-cases",
+			"prompt": "주문 생성 엔드포인트 테스트의 test.each가 수량 다섯 개를 모두 400으로 확인한다. 같은 조합은 is-valid-quantity.test.ts가 이미 본다. 엔드포인트에는 수량 0의 사례 하나만 남긴다. 제목 형식, 구간 주석, 준비와 단언은 그대로다.",
+			"files": [
+				"src/route/order/order.integration.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-assign-a-primary-layer-and-check-wiring",
+					"case-cover-relevant-states-and-boundaries",
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"server-follow-handler-branches"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "check-state-and-mail-after-cancel",
+			"prompt": "기존 주문 취소 엔드포인트 테스트가 204만 확인한다. 같은 사례에 API로 다시 읽은 주문의 상태와 가짜 메일 서버가 받은 메일의 단언을 더한다. 기대값은 주문 요구사항에서 확인했다. 제목, 준비, 요청과 구간 주석은 그대로다.",
+			"files": [
+				"src/route/order/order.integration.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-derive-expectations-from-independent-contracts",
+					"vitest-assert-values-errors-and-async-completion",
+					"server-check-response-state-and-outgoing-calls",
+					"server-guard-response-contracts-with-schemas"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "fail-when-generated-api-spec-differs",
+			"prompt": "서버의 API 명세 openapi.json을 다시 생성해 커밋한 파일과 다르면 실패하는 확인을 커밋 훅에 더한다. 명세를 생성하는 명령은 이미 있다. 라우트, 스키마, 테스트 파일은 바꾸지 않는다.",
+			"files": [
+				"script/git-hook/check-api.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"server-guard-response-contracts-with-schemas"
+				],
+				"typescript": []
+			}
 		}
 	]
 }

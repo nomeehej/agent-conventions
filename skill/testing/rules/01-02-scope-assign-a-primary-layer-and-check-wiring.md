@@ -25,6 +25,7 @@ tags: testing, scope
 | 부품 하나의 프롭스에 따른 모양, 입력, 키보드와 마우스 조작, 접근성 | component |
 | 화면 구역의 응답, URL, 화면이 만드는 주소 | integration |
 | 화면에 도착하는 일, 화면 사이의 이동, 히스토리 | 앱 E2E |
+| HTTP 엔드포인트의 응답, 권한, 남은 상태 | integration. 프로세스 안에서 앱과 DB를 올립니다(`server-call-the-app-in-process`, `server-run-the-owned-database-for-real`) |
 
 같은 상태를 두 층에서 보지 않습니다.
 부품의 선택, 열림, 오류 표시는 component에서 단언합니다.

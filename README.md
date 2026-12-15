@@ -31,7 +31,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [React](https://agent-conventions.nomeehej.dev/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
 | [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
 | [CSS](https://agent-conventions.nomeehej.dev/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
-| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests on stories, and verification |
+| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests on stories, server and API tests, and verification |
 | [Figma](https://agent-conventions.nomeehej.dev/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
 | [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs and verification |
 | [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Plain-text design documents, `project.txt` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
@@ -44,7 +44,7 @@ Testing activates TypeScript and adds React or CSS when a story or the implement
 Blueprint activates Figma only when a Figma file is read as design material, and Testing only when test cases are derived from the design document.
 This keeps common rules in one place while each area owns its specific decisions.
 
-Testing conventions live under Coding. Unit tests run on Vitest, component tests run on Vitest through Storybook stories, and integration and E2E tests run on Playwright, all sharing the same rules for scenarios, expectations and isolation.
+Testing conventions live under Coding. Unit tests run on Vitest, component tests run on Vitest through Storybook stories, and integration and E2E tests run on Playwright for screens and on Vitest for code without a UI, all sharing the same rules for scenarios, expectations and isolation.
 Project-specific case IDs, folder numbering and report formats stay with the project.
 
 ## From a task to the relevant rules

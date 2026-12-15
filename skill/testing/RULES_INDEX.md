@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:530eaed6064a10f9b132d76a308967edfdf8d892d699e6f41ac95562df3f27ea`
+- Routing digest: `sha256:d872d4a2349557a9c649e0d53c16eea5d1e584e49bfeff8312981a2191e1cde9`
 
 ## Direct Companions
 
@@ -42,3 +42,8 @@
 - T09-01 | component-run-every-story-as-a-test | 부품 옆 \`\*.stories.tsx\`에 story를 추가하거나 \`tags\`로 테스트에서 뺄 때. Vitest \`storybook\` project의 수집 범위나 story 테스트 결과를 정할 때.
 - T09-02 | component-assert-the-state-each-play-reaches | story의 \`play\`를 추가하거나 \`play\`가 만든 상태의 단언을 바꿀 때. 제외: \`play\` 없이 args만 바꾸는 경우.
 - T09-03 | component-fail-stories-on-accessibility-violations | \`.storybook/preview\`나 story의 \`parameters.a11y\` 설정을 추가하거나 바꿀 때. story 테스트가 접근성 위반으로 실패해 예외를 두거나 설정 등급을 바꿀 때.
+- T10-01 | server-call-the-app-in-process | HTTP 엔드포인트 테스트에서 앱을 올리거나 요청을 보내는 방법을 정하거나 바꿀 때.
+- T10-02 | server-run-the-owned-database-for-real | 서버 테스트의 DB 준비, migration, 초기화를 추가하거나 바꿀 때. 서버 테스트에서 DB 조회 함수나 외부 서비스를 대체할 때. | reviewWith: data-isolate-and-restore-test-state, vitest-mock-dependencies-without-replacing-the-subject
+- T10-03 | server-follow-handler-branches | HTTP 엔드포인트의 테스트 사례를 정하거나 더하거나 줄일 때.
+- T10-04 | server-check-response-state-and-outgoing-calls | HTTP 엔드포인트 테스트의 단언을 추가하거나 바꿀 때. 서버 테스트의 준비 요청을 추가하거나 바꿀 때.
+- T10-05 | server-guard-response-contracts-with-schemas | HTTP 엔드포인트 테스트에서 응답 본문을 읽거나 비교할 때. API 명세의 생성이나 커밋 확인을 추가하거나 바꿀 때.

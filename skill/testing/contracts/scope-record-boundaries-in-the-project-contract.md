@@ -11,7 +11,7 @@
 | mock 모드의 앱을 띄우는 방법 | 빌드와 서버 명령, service worker를 막는 project(`network-share-handlers-across-browser-and-node`) |
 | 진짜와 대체의 경계 | 층마다 실제로 실행하는 것과 mock이 응답하는 것(`network-state-real-and-mocked-system-boundaries`) |
 | 부품의 직접 조회 | 부품이 서버를 직접 조회하는지, 조회한다면 story가 쓰는 mock API |
-| 예외 목록 | Playwright로 여는 부품의 이름과 이유(`scope-assign-one-runner-to-each-boundary`) |
+| 예외 목록 | Playwright로 여는 부품의 이름과 이유(`scope-assign-one-runner-to-each-boundary`), 실제 DB 서버를 띄우는 테스트의 이름과 이유(`server-run-the-owned-database-for-real`) |
 | 없는 층 | 없는 층과, 그래서 테스트가 보증하지 않는 것 |
 | 시각 비교 | 시각 비교를 두는지, 둔다면 어느 층 하나에 두는지(`baseline-align-visual-environment-and-matcher-options`) |
 

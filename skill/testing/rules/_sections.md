@@ -67,3 +67,11 @@
 모든 story는 렌더 테스트입니다.
 play가 만든 상태는 같은 play에서 단언합니다.
 접근성 위반은 실패로 봅니다.
+
+## 10. Server and API Tests (server)
+**TitleKo:** 서버와 API 테스트
+**Lead:** 프로세스 안 앱 호출, 실제 DB, 처리 분기마다 사례, 응답과 남은 상태의 확인, 응답 스키마
+**Impact:** HIGH
+**Description:** HTTP 엔드포인트는 앱과 자기 DB를 프로세스 안에 올려 integration으로 검증합니다.
+사례는 처리 분기를 따릅니다.
+결과는 응답, 남은 상태, 밖으로 나간 호출로 확인합니다.
