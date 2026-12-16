@@ -1047,6 +1047,7 @@ declare module "@/component/ui/select/select" {
 // 서버 데이터는 화면이 조회해 프롭으로 전달 → story는 args로 수신
 // DatePicker, getToday 는 위 컴포넌트 테스트 절의 선언을 함께 씀
 // OrderSummary: 프로젝트 계약이 정한 예외, 주문을 직접 조회해 프롭이 없음
+// Divider: 프롭이 없어 story가 하나
 // mockApi: story 하나의 응답만 덮음, 정상 응답은 공유 handler 가 답함
 // ----------------------------------------------------------------------------------------
 declare module "@story/mock-api" {
@@ -1066,6 +1067,9 @@ interface TextFieldProps {
 }
 declare module "@/component/ui/text-field/text-field" {
 	export const TextField: (props: TextFieldProps) => ReactElement;
+}
+declare module "@/component/ui/divider/divider" {
+	export const Divider: () => ReactElement;
 }
 declare module "@/component/ui/search-input/search-input" {
 	export const SearchInput: (props: SearchInputProps) => ReactElement;

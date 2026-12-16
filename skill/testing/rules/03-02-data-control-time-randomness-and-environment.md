@@ -43,8 +43,10 @@ flowchart LR
 공유 프로세스의 타임존이나 전역 난수 상태를 병렬 테스트가 서로 바꾸지 않게 합니다.
 `sb.mock`은 `.storybook/preview`에서만 등록합니다.
 `{ spy: true }`로 두면 값을 정하지 않은 story는 원래 구현을 씁니다.
-mock을 복구하는 `afterEach`를 더하지 않습니다.
-Storybook이 story를 시작할 때 mock을 복구하기 때문입니다.
+story가 정한 값은 preview의 `beforeEach`에서 `mockReset`으로 되돌립니다.
+Storybook은 story를 시작할 때 모듈 mock의 호출 기록만 지우기 때문입니다.
+Storybook이 story를 시작할 때 복구하는 대상은 `fn()` mock입니다.
+story마다 mock을 복구하는 `afterEach`는 더하지 않습니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
 [Vitest 문서: 날짜 mock과 복구](https://vitest.dev/guide/mocking/dates),
@@ -63,7 +65,7 @@ Storybook이 story를 시작할 때 mock을 복구하기 때문입니다.
 
 <<< ../examples/data-control-time-randomness-and-environment/03-correct.test.ts
 
-**Correct (story의 오늘 날짜는 preview에서 `sb.mock`으로 등록하고 `beforeEach`에서 값을 정합니다):**
+**Correct (preview가 오늘 날짜 모듈을 `sb.mock`으로 등록하고 되돌리며 story가 값을 정합니다):**
 
 <<< ../examples/data-control-time-randomness-and-environment/04-correct-1.tsx
 <<< ../examples/data-control-time-randomness-and-environment/04-correct-2.stories.tsx

@@ -18,6 +18,9 @@ export 이름은 그 story가 보여 주는 Figma 속성 값을 PascalCase로 �
 Figma `examples` 칸의 모습은 칸 이름을 그대로 씁니다.
 첫 story는 meta `args`의 기본값으로 렌더하는 story입니다.
 이 story는 같은 축의 다른 story와 갈리는 값(`Filled`)으로 부릅니다.
+속성 값도 `examples` 칸 이름도 없어 story가 하나뿐인 컴포넌트는 그 story를 `Default`로 부릅니다.
+갈리는 값이 없기 때문입니다.
+둘째 story를 더할 때 첫 story의 이름을 갈리는 값으로 바꿉니다.
 Figma 기본 variant는 코드 기본 프롭과 다를 수 있습니다.
 set의 왼쪽 위 variant가 Figma 기본이기 때문입니다.
 export 이름은 story id와 story 테스트 이름이 됩니다.
@@ -25,6 +28,7 @@ export 이름은 story id와 story 테스트 이름이 됩니다.
 | 이름 | 처리 |
 | --- | --- |
 | Figma 값과 다른 낱말(`Default`, `Empty`, `WithError`) | Figma 값(`Filled`, `Placeholder`, `Error`)으로 바꿉니다 |
+| story가 하나뿐인 컴포넌트의 `Default` | 그대로 둡니다. 둘째 story를 더할 때 갈리는 값으로 바꿉니다 |
 | `name`으로 바꾼 표시 이름 | 두지 않습니다. story id의 근거는 export 이름 하나입니다 |
 | JavaScript 전역과 겹치는 값(`Error`) | 지역 이름만 바꾸고 `export {ErrorStory as Error}`로 내보냅니다 |
 
@@ -37,3 +41,7 @@ export 이름은 story id와 story 테스트 이름이 됩니다.
 **Correct 1 (Figma 속성 값을 그대로 export 이름으로 씁니다):**
 
 <<< ../examples/file-name-stories-after-figma-property-values/02-correct.stories.tsx
+
+**Correct (속성 값이 없어 story가 하나뿐인 컴포넌트는 `Default`로 부릅니다):**
+
+<<< ../examples/file-name-stories-after-figma-property-values/03-correct.stories.tsx

@@ -18,7 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // [!code ++]
-export const Default: Story = {};
+export const Loaded: Story = {};
 
 export const Failed: Story = {
 	beforeEach: () => {

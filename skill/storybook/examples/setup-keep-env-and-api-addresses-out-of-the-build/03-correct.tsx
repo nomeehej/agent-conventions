@@ -1,8 +1,9 @@
 // .storybook/preview.tsx
 import type {Preview} from "@storybook/react-vite";
-import {sb} from "storybook/test";
+import {mocked, sb} from "storybook/test";
 
 import {AppProviders} from "@/app-providers";
+import {getToday} from "@/util/date/get-today";
 
 import "@/style/token.css";
 
@@ -20,6 +21,11 @@ const preview: Preview = {
 			</AppProviders>
 		),
 	],
+	// story가 정한 값을 되돌린다. Storybook은 모듈 mock의 호출 기록만 지우기 때문이다.
+	// [!code ++]
+	beforeEach: () => {
+		mocked(getToday).mockReset();
+	},
 };
 
 export default preview;
