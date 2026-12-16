@@ -1,0 +1,9 @@
+test/orders/orders.e2e.spec.ts
+# [!code ++]
+test/orders/orders-filter.integration.spec.ts
+# [!code ++]
+test/orders/orders-form.integration.spec.ts
+test/reports/reports.integration.spec.ts
+
+orders: 필터와 등록이 서로 다른 기능이라 integration 파일을 둘로 나눈다.
+reports: 주제가 기간 조회 하나라 화면 이름만 쓴다.

@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:d872d4a2349557a9c649e0d53c16eea5d1e584e49bfeff8312981a2191e1cde9`
+- Routing digest: `sha256:a19523faa0175fe0841abd42084c3430285c063f66512ae4ff14c827f69a91fa`
 
 ## Direct Companions
 
@@ -30,6 +30,7 @@
 - T05-02 | playwright-wait-for-state-and-register-events-before-actions | 브라우저 테스트의 대기, 상태 단언, 요청, 다운로드, 팝업 이벤트 검사를 바꿀 때.
 - T05-03 | playwright-share-fixtures-and-page-objects-at-real-boundaries | Playwright fixture, page object, 공통 준비 helper를 만들거나 공유 범위를 바꿀 때.
 - T05-04 | playwright-prepare-state-and-exercise-the-target-journey | 브라우저 테스트의 초기 URL, 인증 준비, 이동 경로, 업로드나 다운로드 여정을 바꿀 때.
+- T05-05 | playwright-keep-one-subject-per-spec-file-and-group-by-setup | spec 파일을 추가하거나 나누거나 합칠 때. 사례를 \`test.describe\`로 묶거나 그 묶음을 바꿀 때.
 - T06-01 | network-override-transport-and-keep-owned-logic-real | 화면 테스트의 API mock, 응답 덮어쓰기, 요청 본문 단언을 추가하거나 바꿀 때. 화면 테스트가 쓰는 공유 handler의 응답을 바꿀 때.
 - T06-02 | network-detect-unhandled-api-requests | mock 서버의 미처리 요청 정책, route fallback, handler 우선순위를 추가하거나 바꿀 때.
 - T06-03 | network-state-real-and-mocked-system-boundaries | 테스트의 실제 서버와 mock 경계를 정하거나 E2E, 인증, 저장 검증 범위를 설명할 때.

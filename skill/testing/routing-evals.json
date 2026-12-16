@@ -1115,6 +1115,26 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "split-screen-spec-by-subject",
+			"prompt": "주문 화면의 integration spec 하나에 필터 사례와 등록 사례가 describe 둘로 들어 있다. 기능마다 파일로 나누고 좁은 창 사례만 describe에 남긴다. 사례의 제목, 본문, locator, 응답, 가져오기, 러너 설정은 그대로다.",
+			"files": [
+				"test/orders/orders.integration.spec.ts",
+				"test/orders/orders-filter.integration.spec.ts",
+				"test/orders/orders-form.integration.spec.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-place-tests-by-owner-and-separate-runner-globs",
+					"playwright-keep-one-subject-per-spec-file-and-group-by-setup"
+				],
+				"typescript": []
+			}
 		}
 	]
 }

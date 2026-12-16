@@ -4,8 +4,8 @@
 | --- | --- | --- | --- |
 | unit | `src/**/*.test.ts` | Vitest, `npm run test:unit` | 대상 함수 |
 | component | `<부품>.stories.tsx` | Storybook Vitest addon, `npm run test:component` | 부품과 스타일. 서버 데이터는 `args` |
-| integration | `test/<화면>/<화면>.integration.spec.ts` | Playwright `integration`, `npm run test:integration` | mock 모드의 앱에서 연 화면 하나. API 응답은 mock |
-| 앱 E2E | `test/<화면>/<화면>.e2e.spec.ts` | Playwright `e2e`, `npm run test:e2e` | 앱, 라우터, 세션 전달. API 응답은 mock |
+| integration | `test/<화면>/<화면>-<주제>.integration.spec.ts` | Playwright `integration`, `npm run test:integration` | mock 모드의 앱에서 연 화면 하나. API 응답은 mock |
+| 앱 E2E | `test/<화면>/<화면>-<주제>.e2e.spec.ts` | Playwright `e2e`, `npm run test:e2e` | 앱, 라우터, 세션 전달. API 응답은 mock |
 
 - 실제 시스템 E2E는 없습니다. 실제 서버의 인증과 저장은 테스트가 보증하지 않습니다.
 - Playwright로 여는 부품은 없습니다.
