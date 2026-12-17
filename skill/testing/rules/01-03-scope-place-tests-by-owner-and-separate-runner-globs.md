@@ -23,7 +23,7 @@ tags: testing, scope
 | 골든 기준값 테스트 | 함수 테스트와 수집 project를 나누려고 `test/_golden/`에 모읍니다 |
 | 부품 story | 부품 옆(`<부품>.stories.tsx`)에 둡니다. Vitest `storybook` project가 수집합니다 |
 | 화면, 앱 여정 | 프로젝트에 구조가 없으면 `test/<화면>/<화면>-<주제>.integration.spec.ts`, `<화면>-<주제>.e2e.spec.ts`로 둡니다. 파일 하나의 범위는 `playwright-keep-one-subject-per-spec-file-and-group-by-setup`이 정합니다. `test/`의 폴더는 화면이나 여정의 이름을 따르고 부품 이름 폴더를 두지 않습니다 |
-| fixture, page object | 여러 테스트가 쓰므로 `test/_fixture/`에 모읍니다 |
+| fixture, 지원 파일 | 여러 테스트가 쓰므로 `test/_fixture/`에 모읍니다. 파일 하나의 범위는 `playwright-keep-one-subject-per-support-file`이 정합니다 |
 
 `storybook` project는 루트 vite 설정의 `test.projects`에 unit, golden과 나란히 둡니다.
 `.storybook/vite.config.ts`에 두면 Vitest가 읽지 않습니다.

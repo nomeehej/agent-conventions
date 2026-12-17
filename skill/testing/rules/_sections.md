@@ -32,10 +32,11 @@
 
 ## 5. Playwright Browser Tests (playwright)
 **TitleKo:** Playwright 브라우저 테스트
-**Lead:** locator 선택, 상태 대기와 이벤트 등록 순서, fixture와 page object, 사전조건과 검증 여정, spec 파일의 단위와 describe
+**Lead:** locator 선택, 상태 대기와 이벤트 등록 순서, fixture와 지원 파일, 사전조건과 검증 여정, spec 파일의 단위와 describe
 **Impact:** HIGH
 **Description:** 의미와 범위가 분명한 locator로 준비된 화면을 조작합니다.
-조건과 이벤트로 기다리고 fixture와 page object는 실제 반복 경계에 맞춥니다.
+조건과 이벤트로 기다리고 fixture와 지원 파일은 실제 반복 경계에 맞춥니다.
+지원 파일은 주제마다 두고 함수와 값으로 내보냅니다.
 spec 파일은 화면의 주제마다 나누고 describe는 준비가 다른 사례에만 씁니다.
 
 ## 6. Network Boundaries (network)

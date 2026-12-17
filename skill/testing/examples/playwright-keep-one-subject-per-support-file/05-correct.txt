@@ -1,0 +1,19 @@
+test/orders/orders-filter.integration.spec.ts
+test/orders/orders-form.integration.spec.ts
+test/orders/orders-form.e2e.spec.ts
+test/reports/reports.integration.spec.ts
+# [!code ++]
+test/_fixture/orders.ts
+# [!code ++]
+test/_fixture/orders-form.ts
+# [!code ++]
+test/_fixture/date-picker.ts
+# [!code ++]
+test/_fixture/sign-in.ts
+test/_fixture/test.ts
+
+orders.ts: 주문 화면의 필터와 등록 spec이 함께 쓰는 목록 locator.
+orders-form.ts: 등록 주제의 두 spec만 쓰는 모달 locator와 입력 값.
+date-picker.ts: 주문과 보고서 화면이 함께 쓰는 부품의 조작.
+sign-in.ts: 여러 화면이 쓰는 절차 하나. 파일 이름이 함수 이름이다.
+test.ts: 세션과 자원 수명을 묶는 fixture.

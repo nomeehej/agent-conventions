@@ -3,19 +3,20 @@
 **Impact: MEDIUM (테스트의 핵심 시나리오를 숨기지 않고 중복되는 준비와 탐색을 줄입니다)**
 
 공통 세션과 자원 수명은 fixture로 묶고 반복되는 locator와 화면 조작은 먼저 테스트 파일 안의 함수 하나로 묶습니다.
-같은 화면의 locator와 조작이 여러 파일에 퍼져 함께 고칠 일이 반복될 때 소유 화면의 page object로 올립니다.
+같은 화면의 locator와 조작이 여러 파일에 퍼져 함께 고칠 일이 반복될 때 그 주제의 지원 파일로 올립니다.
 한 번 쓰는 단언이나 작은 동작마다 helper를 만들지 않습니다.
 
 ```mermaid
 flowchart LR
 	q1{"세션이나 자원 수명을<br>여러 테스트가 공유하는가?"} -- 예 --> r1("fixture")
-	q1 -- 아니요 --> q2{"같은 화면의 locator를<br>여러 파일이 반복하는가?"} -- 예 --> r2("소유 화면의<br>page object")
+	q1 -- 아니요 --> q2{"같은 화면의 locator를<br>여러 파일이 반복하는가?"} -- 예 --> r2("그 주제의<br>지원 파일")
 	q2 -- 아니요 --> q3{"한 파일 안에서<br>반복하는가?"} -- 예 --> r3("파일 안의 함수")
 	q3 -- 아니요 --> r4("테스트 안에 그대로")
 ```
 
-page object는 시나리오 기대값을 숨기지 않습니다.
+지원 파일의 함수는 시나리오 기대값을 숨기지 않습니다.
 결과는 테스트가 단언하게 합니다.
+지원 파일의 단위와 형태는 `playwright-keep-one-subject-per-support-file`이 정합니다.
 fixture의 의존성 이름과 scope는 실제 사용 범위에 맞추고 테스트별 상태를 worker 전역으로 올리지 않습니다.
 fixture 콜백의 매개변수 구조분해는 `typescript/values-read-objects-through-chains`의 예외를 따릅니다.
 

@@ -939,6 +939,10 @@ declare module "@/service/msw/_constant/mock" {
 declare module "@test/_fixture/create-mock-route" {
 	export const createMockRoute: typeof import("./testing/examples/network-share-handlers-across-browser-and-node/03-correct").createMockRoute;
 }
+declare module "@test/_fixture/orders" {
+	export const orderRow: typeof import("./testing/examples/playwright-keep-one-subject-per-support-file/04-correct-1").orderRow;
+	export const statusFilter: typeof import("./testing/examples/playwright-keep-one-subject-per-support-file/04-correct-1").statusFilter;
+}
 declare module "@test/_fixture/test" {
 	export const test: typeof import("./testing/examples/network-share-handlers-across-browser-and-node/04-correct").test;
 	export const expect: typeof import("@playwright/test").expect;

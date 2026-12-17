@@ -1,4 +1,4 @@
-// test/_fixture/orders-page.ts
+// test/_fixture/orders.ts
 import type { Page } from "@playwright/test";
 
 // ----------------------------------------------------------------------------------------
@@ -6,14 +6,8 @@ import type { Page } from "@playwright/test";
 //
 // 목록과 상세 spec이 함께 사용한다.
 // ----------------------------------------------------------------------------------------
-export class OrdersPage {
-	constructor(private readonly page: Page) {}
-
-	// [!code ++]
-	orderRow(orderId: string) {
-		return this.page
-			.getByRole("table", { name: "주문 목록" })
-			.getByRole("row")
-			.filter({ hasText: orderId });
-	}
-}
+// [!code ++]
+export const orderRow = (page: Page, orderId: string) => page
+	.getByRole("table", { name: "주문 목록" })
+	.getByRole("row")
+	.filter({ hasText: orderId });

@@ -1135,6 +1135,25 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "plan-support-file-units",
+			"prompt": "설계만 요청받았다. test/_fixture/helpers.ts에 모인 보고서 화면의 locator 함수와 날짜 선택 부품의 조작 함수를 어느 파일로 나눌지, 주문 화면의 page object 클래스를 어떤 형태로 둘지 정한다. 코드를 쓰거나 타입, 가져오기, 공유 범위, 러너 설정을 바꾸지는 않는다.",
+			"files": [
+				"test/_fixture/helpers.ts",
+				"test/_fixture/orders-page.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-place-tests-by-owner-and-separate-runner-globs",
+					"playwright-keep-one-subject-per-support-file"
+				],
+				"typescript": []
+			}
 		}
 	]
 }

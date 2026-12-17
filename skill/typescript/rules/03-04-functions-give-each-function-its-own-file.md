@@ -53,6 +53,7 @@ flowchart LR
 | `_function` 폴더 | 함수 파일을 하위 폴더 없이 나열합니다 |
 | 타입, 상수 | `_function`에 파일로 두지 않습니다. 여러 파일이 쓰면 프레임워크 규칙이 정한 소유자의 역할 폴더에 둡니다 |
 | `helper.ts`, `helpers.ts`, `utils.ts` | 여러 보조를 모으는 파일로 만들지 않습니다 |
+| 테스트가 함께 쓰는 지원 파일 | 파일의 단위는 테스트 규칙이 정합니다 |
 
 참고: [Angular 가이드: 파일 하나에 개념 하나](https://angular.dev/style-guide#one-concept-per-file),
 [Angular: 막연한 파일 이름 금지](https://angular.dev/style-guide#match-file-names-to-the-typescript-identifier-within),
