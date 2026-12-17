@@ -1,3 +1,6 @@
+.storybook/
+# [!code ++]
+└── play-with-mouse.ts                   여러 story 파일이 쓰는 도우미
 src/component/
 ├── ui/
 │   ├── text-field/
