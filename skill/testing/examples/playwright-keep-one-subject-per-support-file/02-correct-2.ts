@@ -2,10 +2,10 @@
 import type { Page } from "@playwright/test";
 
 // [!code ++]
-export const selectDate = async (page: Page, label: string, day: string) => {
-	await page.getByRole("button", { name: label, exact: true }).click();
+export const selectDay = async (page: Page, day: string) => {
+	await page.getByRole("button", { name: "날짜 선택", exact: true }).click();
 	await page
-		.getByRole("dialog", { name: label })
+		.getByRole("dialog", { name: "날짜 선택" })
 		.getByRole("gridcell", { name: day, exact: true })
 		.click();
 };

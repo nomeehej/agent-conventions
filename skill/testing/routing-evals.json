@@ -1154,6 +1154,23 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "support-file-locator-edit-does-not-change-unit",
+			"prompt": "기존 test/_fixture/orders.ts의 orderRow 함수 안에서 page.locator('.order-row') 체인만 이름이 '주문 목록'인 table의 row로 바꾼다. 파일을 추가하거나 나누거나 합치지 않고 함수의 이름, 인자, 내보내는 형태, 가져오는 spec과 공유 범위는 그대로다.",
+			"files": [
+				"test/_fixture/orders.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"playwright-use-semantic-and-scoped-locators"
+				],
+				"typescript": []
+			}
 		}
 	]
 }

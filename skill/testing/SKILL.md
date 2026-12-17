@@ -15,7 +15,7 @@ metadata:
 **범위에 드는 것**
 
 - 단위, 컴포넌트, 화면과 서버의 통합, E2E의 설계, smoke와 sanity 선별, 테스트 코드의 시나리오 구간
-- fixture, story, page object, 생성 API mock의 조립, 골든과 이미지 기준값
+- fixture, story, 지원 파일, page object, 생성 API mock의 조립, 골든과 이미지 기준값
 - 테스트 러너 설정과 실행 결과, 결과서의 검증 범위
 - 서버 API 명세의 생성과 커밋한 명세를 비교하는 확인
 

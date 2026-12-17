@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:3215805d3dd949e34eecc0d07107d0d1808d53e7e2ac98a0b727f464a00fa9cc`
+- Routing digest: `sha256:bd58267b5f835c4a06da0d662546d507d476c7aab68017a5394524c0957224d8`
 
 ## Direct Companions
 
@@ -28,7 +28,7 @@
 - T04-02 | vitest-mock-dependencies-without-replacing-the-subject | Vitest의 모듈 mock, spy, 의존성 주입을 추가하거나 mock 범위를 바꿀 때. 제외: 네트워크 응답을 MSW handler나 page.route로 바꾸는 경우. | reviewWith: network-override-transport-and-keep-owned-logic-real
 - T05-01 | playwright-use-semantic-and-scoped-locators | Playwright의 요소 탐색, 필터, 클릭 대상 locator를 추가하거나 바꿀 때.
 - T05-02 | playwright-wait-for-state-and-register-events-before-actions | 브라우저 테스트의 대기, 상태 단언, 요청, 다운로드, 팝업 이벤트 검사를 바꿀 때.
-- T05-03 | playwright-share-fixtures-and-page-objects-at-real-boundaries | Playwright fixture, page object, 공통 준비 helper를 만들거나 공유 범위를 바꿀 때.
+- T05-03 | playwright-share-fixtures-and-page-objects-at-real-boundaries | Playwright fixture, page object, 지원 파일의 함수를 만들거나 공유 범위를 바꿀 때.
 - T05-04 | playwright-prepare-state-and-exercise-the-target-journey | 브라우저 테스트의 초기 URL, 인증 준비, 이동 경로, 업로드나 다운로드 여정을 바꿀 때.
 - T05-05 | playwright-keep-one-subject-per-spec-file-and-group-by-setup | spec 파일을 추가하거나 나누거나 합칠 때. 사례를 \`test.describe\`로 묶거나 그 묶음을 바꿀 때.
 - T05-06 | playwright-keep-one-subject-per-support-file | \`test/\_fixture/\`에 파일을 추가하거나 나누거나 합칠 때. 여러 spec이 함께 쓰는 locator, 화면 조작, 준비 코드의 형태를 정할 때.
