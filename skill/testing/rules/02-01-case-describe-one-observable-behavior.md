@@ -42,8 +42,11 @@ fixture, handler, story 선언과 러너 설정 자체에는 실행 사례처럼
 
 독립적인 실패 원인이면 테스트를 나누거나 입력별로 이름이 남는 매개변수화를 사용합니다.
 같은 여정의 여러 바퀴는 시나리오 문장이 있는 `test.step`으로 나눕니다.
+첫 바퀴도 step으로 씁니다.
+모든 바퀴가 함께 쓰는 준비만 step 밖의 GIVEN에 둡니다.
 GIVEN, WHEN, THEN 표시는 step 안에 다시 붙이지 않습니다.
 step 이름이 각 바퀴의 시나리오 문장이고 step 안은 행동과 검증이기 때문입니다.
+WHEN과 THEN 주석을 되풀이해 바퀴를 나누지 않습니다.
 주석과 step을 결과서로 읽는 프로젝트에서는 파서가 지원하는 형식을 유지합니다.
 GIVEN, WHEN, THEN 주석을 위해 Cucumber나 별도 BDD 러너를 추가하지 않습니다.
 
@@ -71,3 +74,7 @@ then](https://abseil.io/resources/swe-book/html/ch12.html#structure_tests_to_emp
 **Correct (E2E 사례는 GIVEN, WHEN, THEN 한 줄 주석으로 구간을 나눕니다):**
 
 <<< ../examples/case-describe-one-observable-behavior/05-correct.test.ts
+
+**Correct (같은 여정의 바퀴마다 시나리오 문장이 있는 `test.step`으로 나누고 함께 쓰는 준비만 GIVEN에 둡니다):**
+
+<<< ../examples/case-describe-one-observable-behavior/06-correct.test.ts

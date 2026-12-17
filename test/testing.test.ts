@@ -47,20 +47,31 @@ test("integration and E2E examples expose GIVEN, WHEN and THEN while unit and go
 		const source = await readFile(new URL(path, examplesUrl), "utf8");
 		const filePath = source.match(/^\/\/ (\S+\.(?:spec|test)\.ts)\n/)?.[1];
 		assert.ok(filePath, `${path} must start with the path of the test file`);
-		const caseCount = [...source.matchAll(/^\s*test(?:\(|\.each\()/gm)].length;
+		const caseSources = source.split(/^(?=[ \t]*test(?:\(|\.each\())/gm).slice(1);
+		const stepCases = caseSources.filter((caseSource) => caseSource.includes("test.step("));
+		const markedCases = caseSources.filter((caseSource) => !caseSource.includes("test.step("));
 		const phases = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
+		const markedPhases = [...markedCases.join("").matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
 
 		// THEN unit과 골든 사례는 구간 표시 없음, integration과 E2E 사례는 THEN으로 끝나는 구간과 설명
-		assert.ok(caseCount > 0, `${path} has no executable case`);
+		assert.ok(caseSources.length > 0, `${path} has no executable case`);
 		if (!/\.(?:integration|e2e)\.(?:spec|test)\.ts$/.test(filePath)) {
 			assert.deepEqual(phases, [], `${path} is a unit or golden case and keeps no GIVEN, WHEN, THEN blocks`);
 			continue;
 		}
-		const cases = phases
+		// 바퀴를 step으로 나눈 사례는 함께 쓰는 준비의 GIVEN만 둔다.
+		for (const stepCase of stepCases) {
+			const stepCasePhases = [...stepCase.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
+			assert.ok(
+				stepCasePhases.every((phase) => phase === "GIVEN"),
+				`${path} must keep only the shared GIVEN outside the steps of a case`,
+			);
+		}
+		const cases = markedPhases
 			.join(" ")
 			.split(/(?<=THEN)\s*/)
 			.filter(Boolean);
-		assert.equal(cases.length, caseCount, `${path} must end every case with THEN`);
+		assert.equal(cases.length, markedCases.length, `${path} must end every case with THEN`);
 		for (const phasesOfCase of cases.map((text) => text.split(" "))) {
 			const indexes = phasesOfCase.map((phase) => order.indexOf(phase));
 			assert.equal(phasesOfCase.at(-1), "THEN", `${path} must end every case with THEN`);
