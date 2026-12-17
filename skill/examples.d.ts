@@ -1048,6 +1048,7 @@ declare module "@/component/ui/select/select" {
 // DatePicker, getToday 는 위 컴포넌트 테스트 절의 선언을 함께 씀
 // OrderSummary: 프로젝트 계약이 정한 예외, 주문을 직접 조회해 프롭이 없음
 // Divider: 프롭이 없어 story가 하나
+// SaveButton: isBusy를 주지 않은 값에 낱말이 없어 첫 story를 반대 낱말로 부름
 // mockApi: story 하나의 응답만 덮음, 정상 응답은 공유 handler 가 답함
 // ----------------------------------------------------------------------------------------
 declare module "@story/mock-api" {
@@ -1070,6 +1071,13 @@ declare module "@/component/ui/text-field/text-field" {
 }
 declare module "@/component/ui/divider/divider" {
 	export const Divider: () => ReactElement;
+}
+interface SaveButtonProps {
+	isBusy?: boolean;
+	onClick: () => void;
+}
+declare module "@/component/ui/save-button/save-button" {
+	export const SaveButton: (props: SaveButtonProps) => ReactElement;
 }
 declare module "@/component/ui/search-input/search-input" {
 	export const SearchInput: (props: SearchInputProps) => ReactElement;
