@@ -22,7 +22,7 @@ tags: testing, data
 
 ```mermaid
 flowchart LR
-	q0{"story에서 현재<br>시각을 읽는가?"} -- 예 --> q3{"라이브러리가<br>Date.now로 읽는가?"} -- 예 --> r4("beforeEach에서 spyOn,<br>정리 함수로 복구")
+	q0{"story에서 현재<br>시각을 읽는가?"} -- 예 --> q3{"라이브러리가<br>Date.now로 읽는가?"} -- 예 --> r4("beforeEach에서<br>spyOn으로 고정")
 	q3 -- 아니요 --> r0("sb.mock으로 바꾸고<br>beforeEach에서 값 설정")
 	q0 -- 아니요 --> q1{"Node에서 현재<br>날짜를 읽는가?"} -- 예 --> r1("Date만 대체하고<br>종료 후 복구")
 	q1 -- 아니요 --> q2{"브라우저 타이머를<br>직접 진행하는가?"} -- 예 --> r2("clock.install 뒤<br>runFor, fastForward")
@@ -37,7 +37,7 @@ flowchart LR
 | 브라우저 날짜 | `page.clock.setFixedTime`으로 고정합니다. 타이머는 그대로 흐릅니다 |
 | 브라우저 타이머 | `page.clock.install` 뒤 `runFor`, `fastForward`로 진행합니다 |
 | story의 오늘 날짜 | 오늘을 돌려주는 모듈을 `.storybook/preview`에서 `sb.mock`으로 바꾸고 story의 `beforeEach`에서 값을 정합니다 |
-| story에서 라이브러리가 읽는 현재 시각 | story의 `beforeEach`에서 `storybook/test`의 `spyOn`으로 `Date.now`를 고정하고, 복구하는 정리 함수를 돌려줍니다 |
+| story에서 라이브러리가 읽는 현재 시각 | story의 `beforeEach`에서 `storybook/test`의 `spyOn`으로 `Date.now`를 고정합니다 |
 | Node에서 만드는 브라우저 테스트 응답 | 같은 기준 시각을 생성기에 전달합니다. 브라우저 clock이 Node의 `Date`를 바꾸지는 않습니다 |
 | 로케일, 타임존, 뷰포트 | 계약에 영향을 줄 때 러너 설정으로 명시합니다 |
 
@@ -47,18 +47,18 @@ flowchart LR
 `{ spy: true }`로 두면 값을 정하지 않은 story는 원래 구현을 씁니다.
 story가 정한 값은 preview의 `beforeEach`에서 `mockReset`으로 되돌립니다.
 Storybook은 story를 시작할 때 모듈 mock의 호출 기록만 지우기 때문입니다.
-Storybook이 story를 시작할 때 복구하는 대상은 `fn()` mock입니다.
+Storybook이 story를 시작할 때 복구하는 대상은 `storybook/test`의 `fn()` mock과 `spyOn`의 spy입니다.
 story마다 mock을 복구하는 `afterEach`는 더하지 않습니다.
 라이브러리가 `Date.now()`로 읽는 시각은 모듈 mock으로 바꿀 수 없습니다.
 이 시각만 story의 `beforeEach`에서 `spyOn`으로 고정합니다.
-Storybook 문서가 밝힌 복구 대상에 `spyOn`은 없습니다.
-그래서 `beforeEach`가 `Date.now`를 복구하는 정리 함수를 돌려줍니다.
+Storybook이 다음 story를 시작할 때 복구하므로 정리 함수는 더하지 않습니다.
 제품 코드가 직접 읽는 시각에는 `spyOn`을 쓰지 않고 그 모듈을 `sb.mock`으로 바꿉니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
 [Vitest 문서: 날짜 mock과 복구](https://vitest.dev/guide/mocking/dates),
 [Martin Fowler: 비결정적 테스트 없애기, 시계 감싸기](https://martinfowler.com/articles/nonDeterminism.html),
-[Storybook 문서: 모듈 mock](https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-modules).
+[Storybook 문서: 모듈 mock](https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-modules),
+[Storybook 소스: spy 복구](https://github.com/storybookjs/storybook/blob/next/code/core/src/test/spy.ts).
 
 **Incorrect 1 (실행하는 날의 날짜를 입력과 기대값에서 함께 읽습니다):**
 
@@ -77,6 +77,6 @@ Storybook 문서가 밝힌 복구 대상에 `spyOn`은 없습니다.
 <<< ../examples/data-control-time-randomness-and-environment/04-correct-1.tsx
 <<< ../examples/data-control-time-randomness-and-environment/04-correct-2.stories.tsx
 
-**Correct (라이브러리가 `Date.now()`로 읽는 시각을 story가 `spyOn`으로 고정하고 정리 함수로 복구합니다):**
+**Correct (라이브러리가 `Date.now()`로 읽는 시각을 story의 `beforeEach`가 `spyOn`으로 고정합니다):**
 
 <<< ../examples/data-control-time-randomness-and-environment/05-correct.stories.tsx
