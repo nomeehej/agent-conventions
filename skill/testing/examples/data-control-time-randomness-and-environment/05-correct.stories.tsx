@@ -22,8 +22,9 @@ type Story = StoryObj<typeof meta>;
 export const FiveMinutesOld: Story = {
 	beforeEach: () => {
 		// TanStack Query는 응답을 받은 시각을 Date.now()로 읽는다. Storybook이 다음 story 앞에서 복구한다.
+		// 이름을 비워야 Storybook의 action 기록이 Date.now()를 다시 부르지 않는다.
 		// [!code ++]
-		spyOn(Date, "now").mockReturnValue(new Date("2026-03-01T09:05:00+09:00").getTime());
+		spyOn(Date, "now").mockReturnValue(new Date("2026-03-01T09:05:00+09:00").getTime()).mockName("");
 
 		mockApi.use(getOrdersHandler(createGetOrdersStatus200({ ...mockOrders(), updatedAt: "2026-03-01T09:00:00+09:00" })));
 	},

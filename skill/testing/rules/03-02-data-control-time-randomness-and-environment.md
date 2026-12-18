@@ -37,7 +37,7 @@ flowchart LR
 | 브라우저 날짜 | `page.clock.setFixedTime`으로 고정합니다. 타이머는 그대로 흐릅니다 |
 | 브라우저 타이머 | `page.clock.install` 뒤 `runFor`, `fastForward`로 진행합니다 |
 | story의 오늘 날짜 | 오늘을 돌려주는 모듈을 `.storybook/preview`에서 `sb.mock`으로 바꾸고 story의 `beforeEach`에서 값을 정합니다 |
-| story에서 라이브러리가 읽는 현재 시각 | story의 `beforeEach`에서 `storybook/test`의 `spyOn`으로 `Date.now`를 고정합니다 |
+| story에서 라이브러리가 읽는 현재 시각 | story의 `beforeEach`에서 `storybook/test`의 `spyOn`으로 `Date.now`를 고정하고 `mockName("")`으로 이름을 비웁니다 |
 | Node에서 만드는 브라우저 테스트 응답 | 같은 기준 시각을 생성기에 전달합니다. 브라우저 clock이 Node의 `Date`를 바꾸지는 않습니다 |
 | 로케일, 타임존, 뷰포트 | 계약에 영향을 줄 때 러너 설정으로 명시합니다 |
 
@@ -52,13 +52,17 @@ story마다 mock을 복구하는 `afterEach`는 더하지 않습니다.
 라이브러리가 `Date.now()`로 읽는 시각은 모듈 mock으로 바꿀 수 없습니다.
 이 시각만 story의 `beforeEach`에서 `spyOn`으로 고정합니다.
 Storybook이 다음 story를 시작할 때 복구하므로 정리 함수는 더하지 않습니다.
+이 spy는 `mockName("")`으로 이름을 비웁니다.
+Storybook은 이름이 있는 spy의 호출을 action으로 기록하고, 그 기록이 `Date.now()`를 읽습니다.
+이름이 있으면 spy와 기록이 서로를 끝없이 불러 story가 멈춥니다.
 제품 코드가 직접 읽는 시각에는 `spyOn`을 쓰지 않고 그 모듈을 `sb.mock`으로 바꿉니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
 [Vitest 문서: 날짜 mock과 복구](https://vitest.dev/guide/mocking/dates),
 [Martin Fowler: 비결정적 테스트 없애기, 시계 감싸기](https://martinfowler.com/articles/nonDeterminism.html),
 [Storybook 문서: 모듈 mock](https://storybook.js.org/docs/writing-stories/mocking-data-and-modules/mocking-modules),
-[Storybook 소스: spy 복구](https://github.com/storybookjs/storybook/blob/next/code/core/src/test/spy.ts).
+[Storybook 소스: spy 복구](https://github.com/storybookjs/storybook/blob/next/code/core/src/test/spy.ts),
+[Storybook 이슈: `Date.now` spy의 재귀](https://github.com/storybookjs/storybook/issues/38135).
 
 **Incorrect 1 (실행하는 날의 날짜를 입력과 기대값에서 함께 읽습니다):**
 
