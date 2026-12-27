@@ -1,6 +1,6 @@
 ---
 title: Record Boundaries in the Project Contract
-titleKo: 프로젝트 계약에 층의 실행 방법과 없는 층을 적습니다
+titleKo: 프로젝트 계약의 테스트 층별 실행 방법과 없는 층 기록
 impact: MEDIUM
 impactDescription: 공통 규칙이 프로젝트에 맡긴 선택을 한곳에서 찾을 수 있고, 없는 층이 있는 것처럼 보고되지 않습니다
 appliesWhen:

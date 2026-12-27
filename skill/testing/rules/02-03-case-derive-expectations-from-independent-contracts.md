@@ -1,6 +1,6 @@
 ---
 title: Derive Expectations from Independent Contracts
-titleKo: 기대값은 구현과 독립된 계약에서 정합니다
+titleKo: 구현과 독립된 계약에서 정하는 기대값
 impact: HIGH
 impactDescription: 구현과 같은 오류를 기대값에서도 반복해 통과하는 테스트를 막습니다
 appliesWhen:
@@ -23,9 +23,12 @@ flowchart LR
 	q2 -- 아니요 --> r3("존재나 참 여부를 단언")
 ```
 
-구체적인 값이 계약이면 그 값과 구조를 확인합니다.
-존재나 참 여부가 계약일 때만 존재 단언을 사용합니다.
-관계가 계약이면 정렬 순서, 합계 보존처럼 그 관계와 실패 입력을 분명히 드러냅니다.
+| 계약 | 단언 |
+| --- | --- |
+| 구체적인 값 | 그 값과 구조를 확인합니다 |
+| 관계 | 정렬 순서, 합계 보존처럼 그 관계와 실패 입력을 분명히 드러냅니다 |
+| 존재나 참 여부 | 존재 단언을 사용합니다. 다른 계약에는 사용하지 않습니다 |
+
 기준값 갱신은 `baseline-keep-snapshots-stable-small-and-reviewed`를 따릅니다.
 
 참고: [Google Testing Blog:

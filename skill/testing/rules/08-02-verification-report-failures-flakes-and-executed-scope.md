@@ -1,6 +1,6 @@
 ---
 title: Report Failures Flakes and Executed Scope
-titleKo: 실행 범위와 실패 상태를 보존해 보고합니다
+titleKo: 실행 범위와 실패, 재시도, 미실행 상태의 구분 보고
 impact: HIGH
 impactDescription: 미실행과 재시도 통과를 성공으로 섞거나 오래된 결과서를 새 근거로 쓰지 않습니다
 appliesWhen:

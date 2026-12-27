@@ -1,6 +1,6 @@
 ---
 title: Mock Dependencies Without Replacing the Subject
-titleKo: 검증 대상의 실제 로직을 실행하고 필요한 의존성만 대체합니다
+titleKo: 필요한 의존성만 대체하는 mock 범위
 impact: HIGH
 impactDescription: mock 자체의 동작을 검증하다 실제 결함을 놓치는 일을 막습니다
 appliesWhen:

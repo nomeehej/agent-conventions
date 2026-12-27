@@ -1,6 +1,6 @@
 ---
 title: Align Visual Environment and Matcher Options
-titleKo: 시각 비교 환경과 matcher 설정을 맞춥니다
+titleKo: 시각 비교의 렌더 환경과 matcher 설정 일치
 impact: HIGH
 impactDescription: 렌더 환경 차이를 통제하고 허용치가 실제 비교에 적용되게 합니다
 appliesWhen:

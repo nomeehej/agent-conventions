@@ -1,6 +1,6 @@
 ---
 title: Assign One Runner to Each Boundary
-titleKo: 계약 하나는 러너 하나가 맡습니다
+titleKo: 테스트 계약별 러너 하나 배정
 impact: HIGH
 impactDescription: 같은 계약을 어느 러너로 쓸지 선택하는 일과 두 러너에 겹쳐 쓰는 일을 없앱니다
 appliesWhen:
@@ -16,12 +16,13 @@ tags: testing, scope, runner
 
 계약 하나는 러너 하나가 맡습니다.
 같은 층의 같은 계약을 두 러너로 테스트하지 않습니다.
+러너가 층을 정하지는 않습니다.
+이 규칙은 정해진 층에서 계약마다 러너를 하나로 고정합니다.
 
 ### 기본 러너
 
 아래 표는 기본값입니다.
 프로젝트 계약이 층마다의 실행 환경과 러너를 정했으면 그 계약을 따릅니다.
-계약에 적을 항목은 `scope-record-boundaries-in-the-project-contract`가 정합니다.
 
 | 대상 | 실행 경계 | 러너 |
 | --- | --- | --- |
@@ -33,7 +34,7 @@ tags: testing, scope, runner
 
 Storybook Vitest addon처럼 부품의 러너가 실제 브라우저에서 실행되면 부품을 Playwright로 다시 열지 않습니다.
 실제 포인터의 궤적, 프레임, 시간처럼 부품의 러너로 볼 수 없는 계약만 Playwright로 부품을 엽니다.
-그 부품의 이름과 이유는 프로젝트 계약의 예외 목록에 적습니다(`scope-record-boundaries-in-the-project-contract`).
+그 부품의 이름과 이유는 프로젝트 계약의 예외 목록에 적습니다.
 
 ### 한 층의 두 환경
 
@@ -42,16 +43,15 @@ Storybook Vitest addon처럼 부품의 러너가 실제 브라우저에서 실�
 
 | 단언이 읽는 결과 | 맡는 환경 |
 | --- | --- |
-| 흉내 낸 DOM이 계산하는 것 | 흉내 낸 DOM. 브라우저에서 다시 단언하지 않습니다. 이동과 앱의 연결을 확인하는 대표 사례는 글로 결과를 확인해도 됩니다 |
-| 흉내 낸 DOM이 계산하지 못하는 것(`vitest-assert-only-what-a-simulated-dom-computes`) | 실제 브라우저. 사례마다 까닭을 남깁니다(`scope-state-why-a-case-needs-a-browser`) |
+| 흉내 낸 DOM이 계산하는 결과 | 흉내 낸 DOM. 브라우저에서 다시 단언하지 않습니다. 이동과 앱의 연결을 확인하는 대표 사례는 글로 결과를 확인해도 됩니다 |
+| 흉내 낸 DOM이 계산하지 못하는 결과(`vitest-assert-only-what-a-simulated-dom-computes`) | 실제 브라우저. 사례마다 까닭을 남깁니다(`scope-state-why-a-case-needs-a-browser`) |
 
 같은 부품이 두 환경의 파일에 나와도 단언하는 계약이 다르면 겹친 테스트가 아닙니다.
 
-### 층과의 관계
+### 관련 규칙
 
-러너가 층을 정하지는 않습니다.
-층은 `scope-choose-the-smallest-reliable-boundary`가 정합니다.
-이 규칙은 정해진 층에서 계약마다 러너를 하나로 고정합니다.
+- `scope-choose-the-smallest-reliable-boundary`: 테스트의 층
+- `scope-record-boundaries-in-the-project-contract`: 프로젝트 계약에 적을 항목과 예외 목록
 
 **Incorrect (접힌 구역 부품의 story가 있는데 같은 열림을 앱을 열어 다시 봅니다):**
 

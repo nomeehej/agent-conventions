@@ -1,6 +1,6 @@
 ---
 title: Guard Response Contracts with Schemas
-titleKo: 응답 계약은 스키마와 생성한 명세로 지킵니다
+titleKo: 응답 계약의 스키마 확인과 생성 명세 비교
 impact: HIGH
 impactDescription: 응답의 모양이 바뀌면 테스트와 클라이언트의 생성 코드가 같은 자리에서 알아챕니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Show the Applied Library Version in the Storybook Title
-titleKo: 코드에 반영한 Figma 라이브러리 버전을 Storybook 제목에 보입니다
+titleKo: Storybook 제목의 Figma 라이브러리 반영 버전 표시
 impact: MEDIUM
 impactDescription: 공유한 Storybook을 여는 사람이 어느 라이브러리 버전까지 코드에 반영됐는지 바로 압니다
 appliesWhen:

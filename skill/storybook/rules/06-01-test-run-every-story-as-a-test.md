@@ -1,6 +1,6 @@
 ---
 title: Run Every Story as a Test
-titleKo: 모든 story를 테스트로 실행하고 돌 수 없는 story만 이유와 함께 뺍니다
+titleKo: 모든 story의 테스트 실행과 `!test` 제외 기준
 impact: HIGH
 impactDescription: 부품의 상태가 하나씩 테스트를 거치고 빠진 story의 수와 이유가 남습니다
 appliesWhen:
@@ -20,9 +20,9 @@ story 테스트는 `vitest run --project storybook`으로 실행합니다.
 
 | 상황 | 처리 |
 | --- | --- |
-| 렌더와 `play`가 돈다 | 태그를 달지 않습니다 |
-| 실패한다 | story나 부품을 고칩니다. `!test`로 가리지 않습니다 |
-| 테스트 브라우저에 없는 장치나 외부 시스템이 필요하다 | 그 story에만 `tags: ["!test"]`와 이유 한 줄을 둡니다. meta에는 달지 않습니다 |
+| 렌더와 `play`가 실패 없이 실행됨 | 태그를 달지 않습니다 |
+| 실패함 | story나 부품을 고칩니다. `!test`로 가리지 않습니다 |
+| 테스트 브라우저에 없는 장치나 외부 시스템이 필요함 | 그 story에만 `tags: ["!test"]`와 이유 한 줄을 둡니다. meta에는 달지 않습니다 |
 
 결과를 보고할 때는 수집한 story 수, 실행한 테스트 수, `!test`로 뺀 story 수와 이유를 함께 적습니다.
 수집한 수에서 뺀 수를 빼면 실행한 수와 같아야 합니다.

@@ -1,6 +1,6 @@
 ---
 title: Cover Relevant States and Boundaries
-titleKo: 계약에 해당하는 상태와 경계값을 선택합니다
+titleKo: 계약에 해당하는 상태와 경계값 선택
 impact: HIGH
 impactDescription: 정상 경로만 통과하는 테스트에서 빠지기 쉬운 회귀를 검출합니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Describe One Observable Behavior
-titleKo: 조건과 결과로 테스트 하나를 설명하고 integration, E2E는 GIVEN, WHEN, THEN으로 구간을 나눕니다
+titleKo: 조건과 결과를 적는 테스트 제목과 integration, E2E의 구간 주석
 impact: HIGH
 impactDescription: 실패한 제목만으로 깨진 동작과 필요한 사전조건을 찾을 수 있습니다
 appliesWhen:
@@ -24,19 +24,20 @@ integration과 E2E 사례의 기본 표기는 `// GIVEN 설명`처럼 라벨과 
 라벨 뒤 같은 줄에 그 사례의 조건, 행동, 결과를 프로젝트 주석 언어의 짧은 구로 적습니다.
 unit과 골든 테스트에는 구간 주석을 달지 않고 빈 줄로 준비, 실행, 단언을 나눕니다.
 
-| 구간 | 담는 것 |
+| 구간 | 담는 내용 |
 | --- | --- |
 | GIVEN | 입력, 응답 덮어쓰기, 세션, 준비 완료 대기 등 사전조건 |
 | WHEN | 검증할 이동, 사용자 액션 |
 | THEN | 반환값, DOM, URL 등 관찰 가능한 결과의 단언 |
 
-인자는 리터럴로 호출에 바로 넘기고 값을 담으려고 변수를 만들지 않습니다.
-준비 코드가 없으면 GIVEN 없이 WHEN, THEN만 씁니다.
-이미 그려진 상태만 확인하면 GIVEN, THEN만 남길 수 있습니다.
-`page.goto`는 이동이 검증 대상이면 WHEN, 다른 동작의 준비이면 GIVEN입니다.
-짧다는 이유로 실제 존재하는 구간을 숨기거나 빈 구간을 채우려고 불필요한 코드를 만들지 않습니다.
-fixture와 `test.use`가 준비한 조건은 GIVEN에 출처만 적고 주석을 위해 별칭을 만들지 않습니다.
-fixture, handler, story 선언과 러너 설정 자체에는 실행 사례처럼 세 구간을 붙이지 않습니다.
+- 준비 코드가 없으면 GIVEN 없이 WHEN, THEN만 씁니다.
+- 이미 그려진 상태만 확인하면 GIVEN, THEN만 남길 수 있습니다.
+- 짧다는 이유로 실제 존재하는 구간을 숨기지 않습니다. 빈 구간을 채우려고 불필요한 코드를 만들지도 않습니다.
+- `page.goto`는 이동이 검증 대상이면 WHEN, 다른 동작의 준비이면 GIVEN입니다.
+- fixture와 `test.use`가 준비한 조건은 GIVEN에 출처만 적습니다. 주석을 위해 별칭을 만들지 않습니다.
+- fixture, handler, story 선언과 러너 설정 자체에는 실행 사례처럼 세 구간을 붙이지 않습니다.
+- 인자는 리터럴로 호출에 바로 넘깁니다. 값을 담으려고 변수를 만들지 않습니다.
+- GIVEN, WHEN, THEN 주석을 위해 Cucumber나 별도 BDD 러너를 추가하지 않습니다.
 
 ### 여러 단계와 결과서
 
@@ -48,7 +49,6 @@ GIVEN, WHEN, THEN 표시는 step 안에 다시 붙이지 않습니다.
 step 이름이 각 바퀴의 시나리오 문장이고 step 안은 행동과 검증이기 때문입니다.
 WHEN과 THEN 주석을 되풀이해 바퀴를 나누지 않습니다.
 주석과 step을 결과서로 읽는 프로젝트에서는 파서가 지원하는 형식을 유지합니다.
-GIVEN, WHEN, THEN 주석을 위해 Cucumber나 별도 BDD 러너를 추가하지 않습니다.
 
 참고: [Software Engineering at Google: 동작 중심 테스트 구조, given, when,
 then](https://abseil.io/resources/swe-book/html/ch12.html#structure_tests_to_emphasize_behaviors),

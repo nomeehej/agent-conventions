@@ -1,6 +1,6 @@
 ---
 title: Use Semantic and Scoped Locators
-titleKo: 의미와 범위가 분명한 locator를 사용합니다
+titleKo: 의미와 소유 구역 기준의 Playwright locator 선택
 impact: HIGH
 impactDescription: DOM 순서와 서드파티 클래스 변경에 흔들리지 않고 의도한 요소를 조작합니다
 appliesWhen:
@@ -24,13 +24,11 @@ flowchart LR
 	q3 -- 아니요 --> r4("정확한 이름과<br>소유 구역으로 좁힘")
 ```
 
-`getByRole`의 `name`은 부분 일치입니다.
-다른 요소의 이름에 포함되면 `exact: true`로 정확한 이름을 씁니다.
-순서 자체가 계약인 행과 셀에는 인덱스를 사용할 수 있습니다.
-텍스트나 의미로 찾을 수 없는 canvas 등에는 명시적인 test id를 사용합니다.
-CSS 클래스와 좌표는 스타일이나 렌더 위치 자체를 검사할 때만 씁니다.
-일반 클릭의 기본 선택자로 삼지 않습니다.
-키보드와 포커스가 계약인 요소는 그 조작으로도 확인합니다.
+- `getByRole`의 `name`은 부분 일치입니다. 다른 요소의 이름에 포함되면 `exact: true`로 정확한 이름을 씁니다.
+- 순서 자체가 계약인 행과 셀에는 인덱스를 사용할 수 있습니다.
+- 텍스트나 의미로 찾을 수 없는 canvas 등에는 명시적인 test id를 사용합니다.
+- CSS 클래스와 좌표는 스타일이나 렌더 위치 자체를 검사할 때만 씁니다. 일반 클릭의 기본 선택자로 삼지 않습니다.
+- 키보드와 포커스가 계약인 요소는 그 조작으로도 확인합니다.
 
 참고: [Playwright 문서: locator의 role, 이름, test id](https://playwright.dev/docs/locators),
 [Testing Library 문서: 쿼리 우선순위](https://testing-library.com/docs/queries/about#priority),

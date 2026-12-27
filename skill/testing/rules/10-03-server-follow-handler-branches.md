@@ -1,6 +1,6 @@
 ---
 title: Follow the Branches of the Handler
-titleKo: 엔드포인트의 사례는 처리 분기를 따릅니다
+titleKo: HTTP 엔드포인트의 처리 분기별 사례 구성
 impact: HIGH
 impactDescription: 엔드포인트마다 권한과 실패가 빠지지 않고 아래 층이 이미 본 입력 조합이 HTTP 경계에서 되풀이되지 않습니다
 appliesWhen:

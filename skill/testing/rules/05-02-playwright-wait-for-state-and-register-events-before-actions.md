@@ -1,6 +1,6 @@
 ---
 title: Wait for State and Register Events Before Actions
-titleKo: 관찰 가능한 상태를 기다리고 이벤트 대기는 액션 전에 등록합니다
+titleKo: 화면 상태 대기와 액션 전 이벤트 대기 등록
 impact: HIGH
 impactDescription: 임의의 대기 시간과 이벤트 등록 순서로 생기는 불안정한 실패를 줄입니다
 appliesWhen:
@@ -14,6 +14,8 @@ tags: testing, playwright
 
 화면 상태는 `await expect`와 locator의 재시도 가능한 matcher로 기다립니다.
 요청, 다운로드, 팝업처럼 놓칠 수 있는 이벤트는 그 이벤트를 발생시키는 액션 전에 대기를 등록합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR

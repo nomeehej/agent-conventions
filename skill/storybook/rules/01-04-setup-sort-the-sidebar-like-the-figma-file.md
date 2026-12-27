@@ -1,6 +1,6 @@
 ---
 title: Sort the Sidebar Like the Figma Library
-titleKo: 사이드바는 Figma 라이브러리와 같은 차례로 정렬합니다
+titleKo: Figma 라이브러리와 같은 사이드바 정렬 순서
 impact: MEDIUM
 impactDescription: Figma 페이지 목록과 Storybook 사이드바가 같은 차례라 한쪽에서 본 부품을 다른 쪽에서 바로 찾습니다
 appliesWhen:

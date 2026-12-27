@@ -1,6 +1,6 @@
 ---
 title: Count Cases by Rule and Skip Useless Ones
-titleKo: 사례는 규칙을 따라 세고, 쓸모없는 사례는 쓰지 않습니다
+titleKo: 지키는 규칙 단위의 사례 수와 쓰지 않는 사례의 기준
 impact: HIGH
 impactDescription: 테스트의 수가 지키는 규칙의 수를 따르고, 깨진 테스트마다 무엇이 고장 났는지 알 수 있습니다
 appliesWhen:
@@ -59,8 +59,8 @@ tags: testing, case
 | integration | 화면 안에서 부품이 이어지는 흐름 | 사용자의 흐름 하나를 끝까지 따라가며 단언을 여럿 둡니다(`case-describe-one-observable-behavior`) |
 | 앱 E2E | 화면 사이의 여정과 배선 | 여정 하나. 화면 안의 상태 조합은 넣지 않습니다 |
 
-브라우저를 여는 사례는 준비가 비쌉니다.
-단언 하나마다 사례를 나누지 않습니다.
+브라우저를 여는 사례는 단언 하나마다 나누지 않습니다.
+준비가 비싸기 때문입니다.
 같은 흐름의 단계는 `case-describe-one-observable-behavior`대로 `test.step`으로 나눕니다.
 
 참고: [ISTQB CTFL 4.2: 블랙박스 테스트 기법](https://astqb.org/4-2-black-box-test-techniques/),

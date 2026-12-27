@@ -1,6 +1,6 @@
 ---
 title: Check the Response, the State and the Outgoing Calls
-titleKo: 결과는 응답, 남은 상태, 밖으로 나간 호출로 확인합니다
+titleKo: 엔드포인트의 응답, 남은 상태, 밖으로 나간 호출 확인
 impact: HIGH
 impactDescription: 상태 코드만 맞고 저장이나 알림이 빠진 처리를 테스트가 잡습니다
 appliesWhen:

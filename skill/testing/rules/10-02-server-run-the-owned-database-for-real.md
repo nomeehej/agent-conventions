@@ -1,6 +1,6 @@
 ---
 title: Run the Owned Database for Real
-titleKo: 자기 DB는 실제 엔진으로 올리고 테스트마다 새로 만듭니다
+titleKo: 서비스 전용 DB의 실제 엔진 실행과 테스트별 격리
 impact: HIGH
 impactDescription: 쿼리, 제약, migration이 테스트에서 실제로 실행되고 테스트가 서로의 데이터에 기대지 않습니다
 appliesWhen:
@@ -15,10 +15,9 @@ tags: testing, server, http
 **Impact: HIGH (쿼리, 제약, migration이 테스트에서 실제로 실행되고 테스트가 서로의 데이터에 기대지 않습니다)**
 
 서비스가 혼자 쓰는 DB는 대체하지 않고 실제 엔진으로 올립니다.
-migration은 실행마다 한 번 합니다.
-테스트마다 migration을 마친 결과에서 새 DB를 받습니다.
-DB를 여는 fixture가 테스트 뒤에 닫는 일도 맡습니다(`data-isolate-and-restore-test-state`).
 다른 서비스와 남의 API만 가짜 서버나 자기 래퍼로 대체합니다.
+
+### 판단 기준
 
 | 의존 | 테스트에서 |
 | --- | --- |
@@ -26,12 +25,19 @@ DB를 여는 fixture가 테스트 뒤에 닫는 일도 맡습니다(`data-isolat
 | 다른 팀이나 회사의 서비스 | 가짜 서버나 자기 래퍼의 대역. 답을 정하지 않은 요청은 실패 |
 | 시간 | 날짜만 고정(`data-control-time-randomness-and-environment`) |
 
+### 새 DB 준비
+
+migration은 실행마다 한 번 합니다.
+테스트마다 migration을 마친 결과에서 새 DB를 받습니다.
+DB를 여는 fixture가 테스트 뒤에 닫는 일도 맡습니다(`data-isolate-and-restore-test-state`).
 새 DB를 받는 방법은 엔진에 따라 선택합니다.
 
 | 엔진 | 새 DB를 받는 방법 |
 | --- | --- |
 | 프로세스 안에서 도는 엔진 | migration을 마친 상태를 떠 두었다가 테스트마다 엽니다 |
 | 서버 엔진 | 틀이 되는 DB를 복제하거나 트랜잭션을 되돌립니다 |
+
+### 테스트 층과 실제 서버
 
 앱을 프로세스 안에서 조립하면 DB가 서버 엔진이어도 integration입니다.
 

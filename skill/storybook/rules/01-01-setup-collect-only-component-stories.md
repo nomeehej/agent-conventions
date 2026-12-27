@@ -1,6 +1,6 @@
 ---
 title: Collect Only Component Stories and Keep Only the Addons in Use
-titleKo: Storybook은 부품 story만 모으고 쓰는 addon만 둡니다
+titleKo: 부품 story 수집 경로와 설치할 addon의 제한
 impact: HIGH
 impactDescription: CLI가 만든 예제 story, MDX, 쓰지 않는 addon이 사이드바와 빌드, 테스트 수에 섞이지 않습니다
 appliesWhen:

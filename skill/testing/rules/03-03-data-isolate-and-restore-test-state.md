@@ -1,6 +1,6 @@
 ---
 title: Isolate and Restore Test State
-titleKo: 테스트 상태와 자원을 격리하고 수명을 끝냅니다
+titleKo: 테스트별 상태 격리와 mock 복구, 자원 종료
 impact: HIGH
 impactDescription: 단독 실행과 전체 실행에서 같은 결과를 얻고 상태 누수를 막습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Share Handlers across Browser and Node
-titleKo: 같은 handler를 브라우저와 Node의 단일 응답 경계로 연결합니다
+titleKo: 브라우저와 Node의 공유 handler 목록 연결
 impact: HIGH
 impactDescription: 실행 환경에 따라 정상 데이터와 handler 우선순위가 달라지는 문제를 막습니다
 appliesWhen:
@@ -17,6 +17,8 @@ tags: testing, network, msw, playwright
 브라우저 mock과 Node 테스트는 같은 공유 handler 목록을 가져옵니다.
 응답 본문을 환경마다 복사하지 않고 어느 실행 경로가 요청을 처리하는지 하나로 정합니다.
 
+### 환경별 연결
+
 | 소비 환경 | 연결 방식 |
 | --- | --- |
 | 개발, mock 앱 E2E | mock 모드에서 `setupWorker`에 공유 handler 목록을 연결합니다 |
@@ -28,11 +30,15 @@ worker가 켜진 앱 E2E에서는 공유 handler의 응답을 그대로 씁니�
 `page.route`가 worker가 처리한 요청을 가로채지 못하기 때문입니다.
 응답을 덮는 사례는 service worker를 차단한 integration에 둡니다.
 
+### service worker 차단
+
 integration project는 service worker를 막은 채 앱을 엽니다.
 mock 모드의 앱이 시작할 때 MSW worker를 켜는 프로젝트는 아래 둘 중 하나로 맞춥니다.
 
 - worker 등록이 막혀도 앱이 뜨게 합니다.
 - 테스트용 빌드에서 worker를 켜지 않습니다.
+
+### `page.route` 콜백
 
 `page.route` 콜백은 메서드, URL, 헤더, 요청 본문과 응답 상태, 헤더, 본문을 보존합니다.
 cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 handler의 `baseUrl`도 맞춥니다.
@@ -41,6 +47,8 @@ cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 hand
 문서에 없기 때문입니다.
 처리되지 않은 API 요청은 실패로 연결하고 실제 호출 허용 목록만 통과시킵니다.
 `passthrough`를 무조건 네트워크로 보내지 않고 프로젝트의 실제 호출 계약을 확인합니다.
+
+### handler의 우선순위와 수명
 
 덮어쓰기 handler는 공유 handler보다 먼저 해석하고 요청 시작 전에 등록합니다.
 테스트별 handler 목록과 가로채기는 테스트마다 만들고 종료 시 해제합니다.

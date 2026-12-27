@@ -1,6 +1,6 @@
 ---
 title: Call the App in Process
-titleKo: HTTP 경계는 프로세스 안에서 앱을 조립해 호출합니다
+titleKo: HTTP 엔드포인트 테스트의 프로세스 안 앱 조립과 호출
 impact: HIGH
 impactDescription: 포트와 서버 프로세스 없이 라우팅, 미들웨어, 검증, 처리를 한 번에 지나가는 테스트를 unit에 가까운 속도로 씁니다
 appliesWhen:

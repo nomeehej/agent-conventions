@@ -1,6 +1,6 @@
 ---
 title: Prove Regressions Detect the Original Failure
-titleKo: 회귀 테스트가 원래 결함을 검출하는지 확인합니다
+titleKo: 회귀 테스트의 원래 결함 검출 확인
 impact: HIGH
 impactDescription: 수정한 구현에서 통과만 하는 테스트와 결함을 검출하는 테스트를 구분합니다
 appliesWhen:

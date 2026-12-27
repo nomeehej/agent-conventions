@@ -1,6 +1,6 @@
 ---
 title: Prepare State and Exercise the Target Journey
-titleKo: 사전조건을 직접 준비하고 검증할 여정은 실제로 수행합니다
+titleKo: 사전조건의 직접 준비와 검증할 여정의 실제 수행
 impact: HIGH
 impactDescription: 불필요한 탐색을 줄이면서 라우팅과 상태 전달의 연결을 실제로 검증합니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Control Time Randomness and Environment
-titleKo: 시간과 환경을 명시적인 테스트 입력으로 통제합니다
+titleKo: 결과에 영향을 주는 시각, 난수, 실행 환경의 고정
 impact: HIGH
 impactDescription: 실행 날짜와 실행 위치가 바뀌어도 같은 입력이 같은 결과를 냅니다
 appliesWhen:
@@ -19,6 +19,8 @@ tags: testing, data
 결과에 영향을 주는 시각과 환경을 테스트 입력으로 고정합니다.
 날짜 경계는 오프셋이 있는 기준 시각과 표시 타임존을 함께 정하고 모듈이 처음 값을 읽기 전에 적용합니다.
 모듈 최상위가 시각을 읽으면 `vi.hoisted`나 setup 파일에서 그 모듈을 가져오기 전에 적용합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -43,19 +45,29 @@ flowchart LR
 
 타이머 동작 자체를 검증할 때만 시간을 수동으로 진행합니다.
 공유 프로세스의 타임존이나 전역 난수 상태를 병렬 테스트가 서로 바꾸지 않게 합니다.
+
+### story의 모듈 mock
+
+제품 코드가 직접 읽는 시각에는 `spyOn`을 쓰지 않고 그 시각을 돌려주는 모듈을 `sb.mock`으로 바꿉니다.
 `sb.mock`은 `.storybook/preview`에서만 등록합니다.
 `{ spy: true }`로 두면 값을 정하지 않은 story는 원래 구현을 씁니다.
-story가 정한 값은 preview의 `beforeEach`에서 `mockReset`으로 되돌립니다.
-Storybook은 story를 시작할 때 모듈 mock의 호출 기록만 지우기 때문입니다.
-Storybook이 story를 시작할 때 복구하는 대상은 `storybook/test`의 `fn()` mock과 `spyOn`의 spy입니다.
-story마다 mock을 복구하는 `afterEach`는 더하지 않습니다.
+
+### story의 `Date.now` spy
+
 라이브러리가 `Date.now()`로 읽는 시각은 모듈 mock으로 바꿀 수 없습니다.
 이 시각만 story의 `beforeEach`에서 `spyOn`으로 고정합니다.
-Storybook이 다음 story를 시작할 때 복구하므로 정리 함수는 더하지 않습니다.
 이 spy는 `mockName("")`으로 이름을 비웁니다.
 Storybook은 이름이 있는 spy의 호출을 action으로 기록하고, 그 기록이 `Date.now()`를 읽습니다.
 이름이 있으면 spy와 기록이 서로를 끝없이 불러 story가 멈춥니다.
-제품 코드가 직접 읽는 시각에는 `spyOn`을 쓰지 않고 그 모듈을 `sb.mock`으로 바꿉니다.
+
+### story mock의 복구
+
+Storybook이 story를 시작할 때 복구하는 대상은 `storybook/test`의 `fn()` mock과 `spyOn`의 spy입니다.
+story마다 mock을 복구하는 `afterEach`는 더하지 않습니다.
+`Date.now` spy도 Storybook이 다음 story를 시작할 때 복구하므로 정리 함수를 더하지 않습니다.
+
+story가 모듈 mock에 정한 값은 preview의 `beforeEach`에서 `mockReset`으로 되돌립니다.
+Storybook은 story를 시작할 때 모듈 mock의 호출 기록만 지우기 때문입니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
 [Vitest 문서: 날짜 mock과 복구](https://vitest.dev/guide/mocking/dates),

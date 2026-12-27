@@ -1,6 +1,6 @@
 ---
 title: Reproduce the Parent Context with Values Copied from the Parent CSS
-titleKo: 부모 폭과 문맥은 실제 부모 CSS 값을 옮겨 재현합니다
+titleKo: 실제 부모 CSS 값을 옮긴 부모 폭과 문맥 재현
 impact: MEDIUM
 impactDescription: story의 부품이 화면에서와 같은 폭과 줄바꿈으로 렌더되고 부모가 바뀌면 고칠 자리를 출처로 찾습니다
 appliesWhen:

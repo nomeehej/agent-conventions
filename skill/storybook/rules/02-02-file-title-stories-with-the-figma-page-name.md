@@ -1,6 +1,6 @@
 ---
 title: Title Stories with the Figma Component Page Name
-titleKo: story `title`은 Figma 부품 페이지와 같은 이름으로 씁니다
+titleKo: Figma 부품 페이지 이름을 따르는 story `title`
 impact: HIGH
 impactDescription: Figma 페이지, 코드 폴더, 사이드바가 한 이름이라 하나만 알아도 나머지를 찾습니다
 appliesWhen:
@@ -21,7 +21,7 @@ Figma에서 다른 master에 속성으로 합쳐진 부품은 끝 마디에 부�
 그 부품은 자기 페이지가 없기 때문입니다.
 그 부품의 story는 design 링크를 합쳐진 master의 variant 노드에 잇습니다.
 
-| 바꾼 것 | 함께 할 일 |
+| 바꾼 이름 | 함께 할 일 |
 | --- | --- |
 | 부품 폴더 이름 | `title` 끝 마디와 Figma 부품 페이지 이름을 같은 이름으로 바꿉니다 |
 | `title` | story id와 URL이 바뀝니다. `design-regenerate-links-from-the-library-build`대로 링크 표를 고치고 다시 씁니다 |

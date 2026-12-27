@@ -1,6 +1,6 @@
 ---
 title: Keep One Subject per Support File
-titleKo: 지원 파일 하나에 주제 하나를 담고 함수와 값으로 내보냅니다
+titleKo: 지원 파일의 주제별 분리와 함수, 값 형태의 내보내기
 impact: MEDIUM
 impactDescription: 파일 이름으로 준비와 locator의 위치를 찾고 한 주제를 한 파일에서 고칩니다
 appliesWhen:
@@ -13,9 +13,9 @@ tags: testing, playwright
 
 **Impact: MEDIUM (파일 이름으로 준비와 locator의 위치를 찾고 한 주제를 한 파일에서 고칩니다)**
 
-지원 파일은 여러 spec이 함께 쓰는 locator, 화면 조작, 준비, 값을 담은 `test/_fixture/`의 파일입니다.
 지원 파일 하나에는 주제 하나를 담고 함수와 값으로 내보냅니다.
 spec을 쓰는 사람이 파일 이름으로 주제를 찾고 그 주제의 준비와 locator를 한 파일에서 읽기 때문입니다.
+지원 파일은 여러 spec이 함께 쓰는 locator, 화면 조작, 준비, 값을 담은 `test/_fixture/`의 파일입니다.
 
 ### 파일의 단위
 
@@ -34,12 +34,7 @@ spec을 쓰는 사람이 파일 이름으로 주제를 찾고 그 주제의 준�
 파일의 한 부분만 쓰는 spec과 다른 부분만 쓰는 spec이 따로 있으면 그 경계에서 파일을 나눕니다.
 `utils.ts`, `helpers.ts`, `common.ts`처럼 주제가 없는 이름의 파일은 만들지 않습니다.
 줄 수와 내보내는 이름의 수로 파일을 나누지 않습니다.
-
-spec 파일 안에 둘지 지원 파일로 올릴지는
-`playwright-share-fixtures-and-page-objects-at-real-boundaries`가 정합니다.
-응답의 정상 본문과 endpoint handler의 위치는
-`network-compose-generated-contracts-through-owned-builders`가 정합니다.
-사례마다 다른 응답은 그 규칙대로 spec에서 덮습니다.
+사례마다 다른 응답은 지원 파일이 아니라 spec에서 덮습니다.
 
 ### 형태
 
@@ -55,6 +50,11 @@ Playwright 문서의 page object는 클래스입니다.
 `typescript/functions-give-each-function-its-own-file`의 함수 하나당 파일 하나는 지원 파일에 적용하지 않습니다.
 절차 하나만 담은 파일에는 그 함수의 이름을 파일 이름으로 씁니다.
 세션과 자원 수명을 묶는 `test.extend`의 fixture도 주제 하나인 지원 파일에 둡니다.
+
+### 관련 규칙
+
+- `playwright-share-fixtures-and-page-objects-at-real-boundaries`: spec 파일 안에 둘지 지원 파일로 올릴지의 기준
+- `network-compose-generated-contracts-through-owned-builders`: 응답의 정상 본문과 endpoint handler의 위치
 
 참고: [Cypress 문서: 함수로 쓸 수 있는지 먼저
 묻기](https://docs.cypress.io/api/cypress-api/custom-commands#Best-Practices),

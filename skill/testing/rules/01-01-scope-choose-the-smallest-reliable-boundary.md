@@ -1,6 +1,6 @@
 ---
 title: Choose the Smallest Reliable Test Boundary
-titleKo: 신뢰를 얻을 수 있는 가장 작은 범위를 선택합니다
+titleKo: 계약이 실행되는 가장 작은 테스트 층 선택
 impact: HIGH
 impactDescription: 검증에 필요한 실제 경계를 유지하면서 실행 비용과 실패 원인을 줄입니다
 appliesWhen:
@@ -15,6 +15,8 @@ tags: testing, scope
 
 검증할 계약을 먼저 적고 그 계약이 실제로 실행되는 가장 작은 범위를 선택합니다.
 러너 이름이나 화면 수로 테스트 층을 정하지 않습니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -42,7 +44,7 @@ flowchart LR
 층과 실행 환경은 따로 정합니다.
 층은 무엇을 함께 올리는지로, 실행 환경은 계약이 무엇을 읽는지로 정합니다.
 
-| 계약이 읽는 것 | 실행 환경 |
+| 계약이 읽는 내용 | 실행 환경 |
 | --- | --- |
 | 함수의 결과값 | Node |
 | 글, 역할, 폼의 값, 클릭과 키의 처리, 응답에 따른 상태 | 흉내 낸 DOM(happy-dom, jsdom)이나 실제 브라우저. 프로젝트 계약이 하나로 정합니다 |
@@ -50,9 +52,12 @@ flowchart LR
 
 실제 브라우저가 필요하다는 이유로 층을 올리지 않습니다.
 부품 하나의 브라우저 동작은 component에서 봅니다.
-흉내 낸 DOM이 계산하지 못하는 결과는 `vitest-assert-only-what-a-simulated-dom-computes`가 정합니다.
 
 ### 화면 integration과 앱 E2E
+
+integration과 앱 E2E는 올리는 방법이 아니라 검증 대상으로 나눕니다.
+화면이 열려 있는 상태가 준비이고 계약이 그 화면 안에서 끝나면 integration입니다.
+화면에 도착하는 일, 화면 사이의 이동, 세션 전달, 파일 처리가 검증 대상이면 앱 E2E입니다.
 
 화면 integration은 화면 하나를 실제 provider, 라우터와 함께 올립니다.
 올리는 방법은 프로젝트 계약이 정합니다.
@@ -63,32 +68,35 @@ flowchart LR
 | mock 모드의 앱을 브라우저로 엽니다 | service worker를 막고 테스트의 mock API가 공유 handler 목록으로 정합니다 |
 | 화면을 흉내 낸 DOM에 렌더합니다 | Node의 mock 서버가 같은 공유 handler 목록으로 정합니다 |
 
-목록을 함께 쓰는 방법은 `network-share-handlers-across-browser-and-node`를 따릅니다.
 story나 부품을 따로 mount하는 테스트 전용 페이지(gallery)는 두지 않습니다.
 구역의 상태는 응답과 주소로 만들고 화면에 보이는 결과로 확인합니다.
 
-integration과 앱 E2E는 올리는 방법이 아니라 검증 대상으로 나눕니다.
-화면이 열려 있는 것이 준비이고 계약이 그 화면 안에서 끝나면 integration입니다.
-화면에 도착하는 일, 화면 사이의 이동, 세션 전달, 파일 처리가 검증 대상이면 앱 E2E입니다.
-화면 수로 층을 나누지 않습니다.
-
 ### 층별 분담
 
-함수의 입력 조합은 unit에, 부품 하나의 상태와 조작은 component에 둡니다.
-구역의 로딩, 빈 값, 실패와 조작은 integration에 둡니다.
-프로젝트 계약이 부품의 직접 조회를 정했다면 그 부품 하나로 닫히는 로딩, 빈 값, 실패는 component에 둡니다.
-이때 integration은 여러 구역에 걸친 것만 봅니다.
+| 검증할 내용 | 층 |
+| --- | --- |
+| 함수의 입력 조합 | unit |
+| 부품 하나의 상태와 조작 | component |
+| 구역의 로딩, 빈 값, 실패와 조작 | integration. 프로젝트 계약이 부품의 직접 조회를 정했다면 그 부품 하나로 닫히는 로딩, 빈 값, 실패는 component에 둡니다. 이때 integration은 여러 구역에 걸친 내용만 봅니다 |
+| 대표 여정과 연결이 끊겼을 때 실패할 사례 | 앱 E2E |
 
-앱 E2E에는 대표 여정과 연결이 끊겼을 때 실패할 사례를 남깁니다.
-mock 서버를 쓰는 앱 E2E가 증명하는 범위는 `network-state-real-and-mocked-system-boundaries`가 정합니다.
 단순 래퍼나 서드파티 자체의 동작을 반복하는 테스트는 추가하지 않습니다.
 
 ### UI가 없는 코드
 
 UI가 없는 코드도 같은 질문으로 나눕니다.
-순수 함수는 unit입니다.
-앱 조립, 프로세스 안의 저장소, 임시 폴더를 올리면 integration입니다.
-CLI나 서버를 실제 프로세스로 띄우면 E2E입니다.
+
+| 실행하는 대상 | 층 |
+| --- | --- |
+| 순수 함수 | unit |
+| 앱 조립, 프로세스 안의 저장소, 임시 폴더 | integration |
+| 실제 프로세스로 띄운 CLI나 서버 | E2E |
+
+### 관련 규칙
+
+- `vitest-assert-only-what-a-simulated-dom-computes`: 흉내 낸 DOM이 계산하지 못하는 결과
+- `network-share-handlers-across-browser-and-node`: 공유 handler 목록을 함께 쓰는 방법
+- `network-state-real-and-mocked-system-boundaries`: mock 서버를 쓰는 앱 E2E가 증명하는 범위
 
 참고: [Ham Vocke: 실용적인 테스트 피라미드](https://martinfowler.com/articles/practical-test-pyramid.html),
 [Kent C. Dodds: 테스트 층별 비용과 신뢰](https://kentcdodds.com/blog/write-tests),

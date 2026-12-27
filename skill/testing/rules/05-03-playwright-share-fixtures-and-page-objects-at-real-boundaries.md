@@ -1,6 +1,6 @@
 ---
 title: Share Fixtures and Page Objects at Real Boundaries
-titleKo: 공통 준비와 반복되는 화면 조작만 추출합니다
+titleKo: Playwright fixture와 화면 조작 함수의 추출 기준
 impact: MEDIUM
 impactDescription: 테스트의 핵심 시나리오를 숨기지 않고 중복되는 준비와 탐색을 줄입니다
 appliesWhen:

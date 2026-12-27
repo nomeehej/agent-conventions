@@ -1,6 +1,6 @@
 ---
 title: Fail Component Tests on Accessibility Violations
-titleKo: 접근성 위반은 부품 테스트를 실패시킵니다
+titleKo: 접근성 위반을 실패로 처리하는 부품 테스트
 impact: HIGH
 impactDescription: 이름 없는 dialog, label 없는 입력, 부족한 색 대비가 부품 단계에서 테스트 실패로 드러납니다
 appliesWhen:
@@ -17,10 +17,14 @@ tags: testing, component, accessibility
 경고로만 남기면 위반이 있어도 테스트가 통과하기 때문입니다.
 위반은 테스트가 아니라 부품이나 토큰에서 고칩니다.
 
-| 실행 환경 | axe가 판정하는 것 |
+### 환경별 판정
+
+| 실행 환경 | axe가 판정하는 항목 |
 | --- | --- |
 | 실제 브라우저 | 구조와 색 대비 |
 | 흉내 낸 DOM | 이름, label, 역할 같은 구조만 판정합니다. 색 대비는 위반이 아니라 판정 보류로 남습니다. 색이 다른 변형마다 브라우저 사례 하나로 확인합니다 |
+
+### 위반 처리
 
 | 상황 | 처리 |
 | --- | --- |
@@ -28,7 +32,9 @@ tags: testing, component, accessibility
 | 기존 프로젝트 | 위반 목록을 보고 고친 뒤 실패로 올립니다 |
 | 당장 고칠 수 없는 위반 | 그 사례에만 예외와 이유 한 줄을 둡니다. 고치면 지웁니다 |
 
-팝업, dialog처럼 portal로 나간 것은 연 뒤에 `document.body`를 검사합니다.
+### 검사 범위
+
+팝업, dialog처럼 portal로 나간 요소는 연 뒤에 `document.body`를 검사합니다.
 부품의 범위만 검사하면 portal의 내용이 빠지기 때문입니다.
 
 검사 전체를 끄거나 규칙과 요소를 검사에서 빼서 통과시키지 않습니다.

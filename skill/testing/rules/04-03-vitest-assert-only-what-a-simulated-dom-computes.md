@@ -1,6 +1,6 @@
 ---
 title: Assert Only What a Simulated DOM Computes
-titleKo: 흉내 낸 DOM에서는 그 환경이 계산하는 결과만 단언합니다
+titleKo: 흉내 낸 DOM에서 단언할 결과의 기준
 impact: HIGH
 impactDescription: 레이아웃과 CSS를 계산하지 않는 환경에서 화면이 깨져도 통과하는 단언을 막습니다
 appliesWhen:
