@@ -1,7 +1,7 @@
 # Blueprint 설계서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:af5490f8fc37257ecec06b843df6fc3b0a4724d31bd0612f77f46e9a1e3fd3f0`
+- Routing digest: `sha256:d2ce93115e3ae79c81471abd1586d96d30b14e22d401aa8d89449e21d951f939`
 
 ## Direct Companions
 
@@ -42,6 +42,6 @@
 - B05-01 | stage-split-work-into-gated-stages | 화면 설계서의 \`PLAN\`을 쓸 때. 구현 순서를 정하거나 바꿀 때. 제외: 설계서의 단계 표가 없는 작업 계획인 경우.
 - B05-02 | stage-report-done-with-the-check-command | 설계서의 구현 단계를 끝내고 보고할 때. 구현 단계 표의 상태를 \`Done\`으로 바꿀 때. | completionGate
 - B05-03 | stage-derive-checks-from-state-tables | 설계서의 상태 표나 흐름에서 테스트 케이스나 story를 뽑을 때. 화면 설계서의 \`Scenarios\` 표를 쓰거나 고칠 때. 단계별 검사 명령을 시나리오 ID로 정할 때.
-- B05-04 | stage-mirror-the-plan-to-the-board-when-used | ascada 보드를 쓰는 프로젝트에서 사용자가 설계서의 구현 계획을 보드에 올리라고 할 때. 보드에서 받은 단계 상태나 질의 답변을 설계서에 옮길 때. 제외: 보드를 쓰지 않거나 사용자가 올리라고 하지 않은 경우.
+- B05-04 | stage-mirror-the-plan-to-the-board-when-used | ascada 보드를 쓰는 프로젝트에서 사용자가 설계서의 구현 계획을 보드에 올리라고 할 때. 보드에서 받은 단계 상태나 질의 답변을 설계서에 옮길 때. 보드에 올린 설계서의 절을 고칠 때. 제외: 보드를 쓰지 않거나 사용자가 올리라고 하지 않은 경우.
 - B06-01 | verify-run-the-checks-before-handing-over | 설계서 작업을 마무리하거나 인계할 때. 설계서를 고친 뒤 완료로 보고할 때. | completionGate
 - B06-02 | verify-diff-facts-when-restyling-or-moving | 설계서의 문체를 바꾸거나 절을 옮길 때. 설계서의 절 이름이나 질의 id를 바꿀 때.

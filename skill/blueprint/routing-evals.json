@@ -523,7 +523,7 @@
 		},
 		{
 			"id": "BPE21-mirror-plan-to-board",
-			"prompt": "this project uses an ascada board and the user asks to put the orders list plan of docs/design/orders.txt on the board: one node per stage of the 구현 단계 table with its prerequisite stages and check command, and each open question card as a question on the node it blocks; keep the design file as the source.",
+			"prompt": "this project uses an ascada board and the user asks to put the orders list plan of docs/design/orders.txt on the board: one node per stage of the 구현 단계 table with its prerequisite stages and check command, and each open question card as a question on the node it blocks, or as a project question when it blocks no stage; keep the design file as the source.",
 			"files": [
 				"docs/design/orders.txt"
 			],
@@ -554,6 +554,25 @@
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
+					"verify-run-the-checks-before-handing-over"
+				]
+			}
+		},
+		{
+			"id": "BPE23-section-edit-of-a-mirrored-file",
+			"prompt": "the login design file docs/design/login.txt is already on the project's ascada board: add only the empty-state sentence row to its 화면 문구 table and write nothing width specific, and update the nugget that holds that section.",
+			"files": [
+				"docs/design/login.txt"
+			],
+			"expectedSkills": [
+				"blueprint"
+			],
+			"expectedSelected": {
+				"blueprint": [
+					"writing-draw-tables-as-ascii-grids",
+					"writing-write-only-what-tables-cannot-show",
+					"stage-report-done-with-the-check-command",
+					"stage-mirror-the-plan-to-the-board-when-used",
 					"verify-run-the-checks-before-handing-over"
 				]
 			}
