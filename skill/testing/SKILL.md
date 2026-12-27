@@ -16,7 +16,7 @@ metadata:
 
 - 단위, 컴포넌트, 화면과 서버의 통합, E2E의 설계, smoke와 sanity 선별, 테스트 코드의 시나리오 구간
 - fixture, story, 지원 파일, page object, 생성 API mock의 조립, 골든과 이미지 기준값
-- 테스트 러너 설정과 실행 결과, 결과서의 검증 범위
+- 층마다의 실행 환경과 러너 설정, 실행 결과, 결과서의 검증 범위
 - 서버 API 명세의 생성과 커밋한 명세를 비교하는 확인
 
 **범위에 들지 않는 것**
@@ -30,7 +30,7 @@ metadata:
 폴더 번호, 케이스 ID, 제목 언어, 결과서 형식은 프로젝트 계약을 유지한다.
 
 `convention-typescript`는 항상 함께 활성화한다.
-story의 React 렌더, 상태, provider를 바꿀 때만 `convention-react`를 켠다.
+story나 테스트가 렌더하는 React 구성, 상태, provider를 바꿀 때만 `convention-react`를 켠다.
 스타일시트, 클래스 계약, 토큰을 실제로 바꿀 때만 `convention-css`를 켠다.
 locator나 CSS 단언만 쓰는 spec에는 React, CSS를 자동으로 켜지 않는다.
 

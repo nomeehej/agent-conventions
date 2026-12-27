@@ -6,7 +6,7 @@ impactDescription: 부품의 상태가 하나씩 테스트를 거치고 빠진 s
 appliesWhen:
   - 부품 옆 `*.stories.tsx`에 story를 추가하거나 `tags`로 테스트에서 뺄 때
   - Vitest `storybook` project의 수집 범위나 story 테스트 결과를 정할 때
-tags: testing, component, story
+tags: story, test, vitest
 ---
 
 ## Run Every Story as a Test
@@ -27,18 +27,18 @@ story 테스트는 `vitest run --project storybook`으로 실행합니다.
 결과를 보고할 때는 수집한 story 수, 실행한 테스트 수, `!test`로 뺀 story 수와 이유를 함께 적습니다.
 수집한 수에서 뺀 수를 빼면 실행한 수와 같아야 합니다.
 어긋나면 돌지 않은 story를 찾습니다.
-수집 수와 실행 수의 구분은 `verification-report-failures-flakes-and-executed-scope`를 따릅니다.
+수집 수와 실행 수의 구분은 `testing/verification-report-failures-flakes-and-executed-scope`를 따릅니다.
 
 참고: [Storybook 문서: Vitest addon](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon).
 
 **Incorrect 1 (달력을 여는 story를 이유 없이 테스트에서 뺍니다):**
 
-<<< ../examples/component-run-every-story-as-a-test/01-incorrect.stories.tsx
+<<< ../examples/test-run-every-story-as-a-test/01-incorrect.stories.tsx
 
 **Correct 1 (태그 없이 두어 렌더와 `play`가 테스트로 실행됩니다):**
 
-<<< ../examples/component-run-every-story-as-a-test/02-correct.stories.tsx
+<<< ../examples/test-run-every-story-as-a-test/02-correct.stories.tsx
 
 **Correct (카메라가 필요한 story만 이유와 함께 뺍니다):**
 
-<<< ../examples/component-run-every-story-as-a-test/03-correct.stories.tsx
+<<< ../examples/test-run-every-story-as-a-test/03-correct.stories.tsx

@@ -1,7 +1,7 @@
 # Storybook 컨벤션 Rule Index
 
 - Skill: `storybook`
-- Routing digest: `sha256:d64158c49bbc8642bd3b19b454692422df503c779cac8cb3bbc33150cdb7dcb7`
+- Routing digest: `sha256:9fa2daae5868d19a5911fb551eb6368b0b6509d16e732f4637038cbda052ed02`
 
 ## Direct Companions
 
@@ -12,7 +12,7 @@
 
 ## Local Rules
 
-- S01-01 | setup-collect-only-component-stories | \`.storybook/main.ts\`의 \`stories\`, \`addons\`, \`framework\`, \`core\`를 추가하거나 바꿀 때. Storybook 패키지나 addon을 설치, 업그레이드하거나 \`storybook init\`, \`storybook add\`를 실행할 때. | reviewWith: testing/component-fail-stories-on-accessibility-violations
+- S01-01 | setup-collect-only-component-stories | \`.storybook/main.ts\`의 \`stories\`, \`addons\`, \`framework\`, \`core\`를 추가하거나 바꿀 때. Storybook 패키지나 addon을 설치, 업그레이드하거나 \`storybook init\`, \`storybook add\`를 실행할 때. | reviewWith: test-fail-stories-on-accessibility-violations
 - S01-02 | setup-wrap-every-story-in-the-app-providers | \`.storybook/preview.tsx\`의 데코레이터, 전역 CSS, \`parameters.layout\`을 추가하거나 바꿀 때. story나 meta에 provider를 감싸는 데코레이터를 넣으려 할 때.
 - S01-03 | setup-keep-env-and-api-addresses-out-of-the-build | \`.storybook/vite.config.ts\`, \`viteFinal\`, \`framework.options.builder\` 설정을 추가하거나 바꿀 때. \`.storybook/preview.tsx\`에서 모듈을 대체하거나 story에 env 값, API 주소를 넘기려 할 때.
 - S01-04 | setup-sort-the-sidebar-like-the-figma-file | \`.storybook/preview.tsx\`의 \`parameters.options.storySort\`를 추가하거나 바꿀 때. story 파일 안에서 story export의 차례를 바꾸거나 새 story를 끼워 넣을 때.
@@ -20,7 +20,7 @@
 - S02-02 | file-title-stories-with-the-figma-page-name | meta의 \`title\`을 쓰거나 바꿀 때. 부품 폴더 이름이나 Figma 부품 페이지 이름을 바꿀 때.
 - S02-03 | file-name-stories-after-figma-property-values | story export를 추가하거나 이름을 바꿀 때. Figma 속성 값이나 \`examples\` 칸 이름이 바뀌었을 때.
 - S03-01 | story-type-meta-with-satisfies-and-put-defaults-in-args | story 파일의 meta, \`Story\` 타입, meta나 story의 \`args\`를 추가하거나 바꿀 때. 콜백 프롭에 넘길 함수를 story에 둘 때.
-- S03-02 | story-reach-states-through-args-then-before-each-then-play | story의 상태를 \`args\`, \`beforeEach\`, \`play\`, \`loaders\`, 네트워크 mock 가운데 무엇으로 만들지 정하거나 바꿀 때. 프롭으로 열 수 없는 상태\(열린 팝업, 입력 뒤 모습\)를 story로 재현할 때. | reviewWith: testing/component-assert-the-state-each-play-reaches, testing/data-control-time-randomness-and-environment
+- S03-02 | story-reach-states-through-args-then-before-each-then-play | story의 상태를 \`args\`, \`beforeEach\`, \`play\`, \`loaders\`, 네트워크 mock 가운데 무엇으로 만들지 정하거나 바꿀 때. 프롭으로 열 수 없는 상태\(열린 팝업, 입력 뒤 모습\)를 story로 재현할 때. | reviewWith: test-assert-the-state-each-play-reaches, testing/data-control-time-randomness-and-environment
 - S03-03 | story-cover-every-figma-value-once | 부품에 프롭이나 상태를 더하거나 Figma 부품에 속성 값이 생겼을 때. story를 새로 쓰거나 조합 story를 더하거나 지울 때.
 - S03-04 | story-reproduce-parent-context-with-copied-values | story에 폭, 여백, 배경을 주는 데코레이터나 story 문맥 CSS를 추가하거나 바꿀 때. 부모 폭을 채우거나 부모 CSS에 따라 모양이 바뀌는 부품의 story를 쓸 때.
 - S04-01 | design-link-each-story-to-its-figma-node | story를 추가하거나 story가 보여 주는 Figma 노드가 바뀌었을 때. story나 meta의 \`parameters.design\`을 추가하거나 바꿀 때.
@@ -28,4 +28,7 @@
 - S04-03 | design-map-figma-properties-to-props-in-the-meta-box | Figma 속성 이름이나 값과 다른 프롭으로 story를 쓸 때. 부품 프롭이나 Figma 속성의 이름, 값을 바꿀 때.
 - S05-01 | docs-leave-usage-guidance-to-the-figma-library | MDX 문서, \`autodocs\` 태그, \`parameters.docs\`를 추가하거나 바꿀 때. story 파일에 사용 지침이나 디자인 의도를 적으려 할 때.
 - S05-02 | docs-show-the-applied-library-version | Figma 라이브러리의 새 버전을 코드와 story에 반영할 때. \`.storybook/manager.ts\`를 추가하거나 바꾸거나 Storybook 빌드를 공유할 때.
-- S06-01 | verify-build-storybook-and-run-story-tests | story, \`.storybook/\` 설정, design 링크 작업을 마무리하거나 완료로 보고할 때. | completionGate | reviewWith: testing/component-fail-stories-on-accessibility-violations, testing/component-run-every-story-as-a-test
+- S06-01 | test-run-every-story-as-a-test | 부품 옆 \`\*.stories.tsx\`에 story를 추가하거나 \`tags\`로 테스트에서 뺄 때. Vitest \`storybook\` project의 수집 범위나 story 테스트 결과를 정할 때.
+- S06-02 | test-assert-the-state-each-play-reaches | story의 \`play\`를 추가하거나 \`play\`가 만든 상태의 단언을 바꿀 때. 제외: \`play\` 없이 args만 바꾸는 경우.
+- S06-03 | test-fail-stories-on-accessibility-violations | \`.storybook/preview\`나 story의 \`parameters.a11y\` 설정을 추가하거나 바꿀 때. story 테스트가 접근성 위반으로 실패해 예외를 두거나 설정 등급을 바꿀 때.
+- S07-01 | verify-build-storybook-and-run-story-tests | story, \`.storybook/\` 설정, design 링크 작업을 마무리하거나 완료로 보고할 때. | completionGate | reviewWith: test-fail-stories-on-accessibility-violations, test-run-every-story-as-a-test

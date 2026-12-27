@@ -1,6 +1,6 @@
 ---
 name: convention-storybook
-description: Use when writing, renaming, or reviewing Storybook stories (`*.stories.tsx`), editing `.storybook/` configuration or story context CSS, linking stories to Figma nodes, or building Storybook and running story tests.
+description: Use when writing, renaming, or reviewing Storybook stories (`*.stories.tsx`), editing `.storybook/` configuration or story context CSS, linking stories to Figma nodes, configuring the Vitest `storybook` project, or building Storybook and running story tests.
 metadata:
   author: agent-conventions
   version: "1.0.0"
@@ -17,6 +17,7 @@ metadata:
 - `src/component/**/*.stories.tsx`의 meta, story, `args`, `beforeEach`, `play`, 데코레이터
 - `.storybook/`의 `main.ts`, `preview.tsx`, `manager.ts`, Storybook 전용 vite 설정, story 문맥 CSS
 - `parameters.design` 링크와 그 링크를 만드는 story id, 노드 id 표
+- `tags`, `parameters.a11y`, 루트 vite 설정의 `storybook` project
 - `storybook build`, story 테스트 실행, 결과 보고
 
 **범위에 들지 않는 것**

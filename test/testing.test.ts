@@ -100,7 +100,10 @@ test("Testing exposes suite selection, component tests and generated API composi
 		"scope-separate-test-level-from-suite-purpose",
 		"network-compose-generated-contracts-through-owned-builders",
 		"network-share-handlers-across-browser-and-node",
-		"component-run-every-story-as-a-test",
+		"scope-state-why-a-case-needs-a-browser",
+		"vitest-assert-only-what-a-simulated-dom-computes",
+		"component-assert-the-state-each-action-reaches",
+		"component-fail-on-accessibility-violations",
 	]) {
 		assert.ok(
 			document.rules.some((rule) => rule.fileName.endsWith(`-${id}.md`)),

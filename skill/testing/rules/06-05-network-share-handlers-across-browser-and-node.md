@@ -20,7 +20,8 @@ tags: testing, network, msw, playwright
 | 소비 환경 | 연결 방식 |
 | --- | --- |
 | 개발, mock 앱 E2E | mock 모드에서 `setupWorker`에 공유 handler 목록을 연결합니다 |
-| Node 함수 테스트(Vitest) | `setupServer`에 같은 공유 handler 목록을 연결합니다 |
+| Node에서 실행하는 Vitest 테스트(함수, 흉내 낸 DOM의 부품과 화면) | `setupServer`에 같은 공유 handler 목록을 연결합니다 |
+| 실제 브라우저에서 실행하는 Vitest 부품 테스트 | 테스트의 `setupWorker`에 같은 공유 handler 목록을 연결합니다 |
 | 브라우저 integration | service worker를 차단하고 `page.route` 콜백에서 `getResponse`로 공유 handler 목록을 해석합니다 |
 
 worker가 켜진 앱 E2E에서는 공유 handler의 응답을 그대로 씁니다.
@@ -48,6 +49,7 @@ cookie를 생략하는 `headers` 대신 `allHeaders`를 사용하고 상대 hand
 `once`, generator, 변경 가능한 저장소가 필요하면 테스트마다 factory에서 새 인스턴스를 만듭니다.
 
 참고: [MSW 문서: getResponse로 handler 목록 해석](https://mswjs.io/api/get-response),
+[MSW 문서: Vitest 브라우저 모드의 setupWorker](https://mswjs.io/docs/recipes/vitest-browser-mode),
 [Playwright 문서: service worker 차단](https://playwright.dev/docs/network#missing-network-events-and-service-workers),
 [Playwright 문서: set-cookie 헤더 읽기](https://playwright.dev/docs/api/class-response#response-header-value).
 

@@ -4,10 +4,11 @@
 
 ## 1. Test Scope and Ownership (scope)
 **TitleKo:** 범위와 배치
-**Lead:** 실행 경계 선택, 층별 책임과 연결 검증, 소유자별 배치와 러너 수집, smoke와 sanity 구분, 층별 러너, 프로젝트 계약
+**Lead:** 실행 경계와 환경 선택, 층별 책임과 연결 검증, 소유자별 배치와 러너 수집, smoke와 sanity 구분, 계약별 러너, 프로젝트 계약, 브라우저 사례의 까닭
 **Impact:** HIGH
 **Description:** 검증할 계약에 맞는 가장 작은 실행 범위를 선택하고 층별 책임과 소유 위치를 정합니다.
 프로젝트의 테스트 추가 정책과 러너 수집 경계를 유지합니다.
+층마다의 실행 환경과 러너는 프로젝트 계약이 정합니다.
 
 ## 2. Scenarios and Expectations (case)
 **TitleKo:** 시나리오와 기대값
@@ -25,10 +26,11 @@
 
 ## 4. Vitest Assertions and Mocking (vitest)
 **TitleKo:** Vitest 단언과 mock
-**Lead:** matcher 선택, 비동기 완료, 대체할 경계와 실행할 대상
+**Lead:** matcher 선택, 비동기 완료, 대체할 경계와 실행할 대상, 흉내 낸 DOM에서 단언할 결과
 **Impact:** HIGH
 **Description:** 값, 오류, 비동기 완료를 계약에 맞는 matcher로 확인합니다.
 검증 대상은 실제로 실행하고 필요한 의존 경계만 대체합니다.
+흉내 낸 DOM에서는 그 환경이 계산하는 결과만 단언합니다.
 
 ## 5. Playwright Browser Tests (playwright)
 **TitleKo:** Playwright 브라우저 테스트
@@ -63,12 +65,12 @@ spec 파일은 화면의 주제마다 나누고 describe는 준비가 다른 사
 
 ## 9. Component Tests (component)
 **TitleKo:** 컴포넌트 테스트
-**Lead:** Storybook Vitest addon의 story 실행, play 단언, 접근성 검사
+**Lead:** 조작 뒤의 상태 단언, 접근성 위반의 처리
 **Impact:** HIGH
-**Description:** 부품 하나를 story로 렌더해 프롭스, 입력, 상호작용, 접근성을 Storybook Vitest addon으로 검증합니다.
-모든 story는 렌더 테스트입니다.
-play가 만든 상태는 같은 play에서 단언합니다.
+**Description:** 부품 하나를 렌더해 프롭스, 입력, 상호작용, 접근성을 검증합니다.
+조작이 만든 상태는 같은 사례에서 단언합니다.
 접근성 위반은 실패로 봅니다.
+story를 테스트로 실행하는 방법은 Storybook 규칙이 정합니다.
 
 ## 10. Server and API Tests (server)
 **TitleKo:** 서버와 API 테스트

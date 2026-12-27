@@ -524,6 +524,7 @@
 					"file-name-stories-after-figma-property-values",
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				]
 			}
@@ -580,6 +581,7 @@
 					"file-name-stories-after-figma-property-values",
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				]
 			}

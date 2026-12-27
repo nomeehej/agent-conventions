@@ -83,10 +83,10 @@ npm run dev
    Kubb faker를 써도 관찰되는 값은 직접 덮고 seed를 기본 작성 절차로 요구하지 않는다.
 4. [네트워크 경계](convention/testing/06-network.md)의 생성 DTO와 faker → 소유 builder → endpoint handler 순서로 조립한다.
    공유 registry를 브라우저 worker와 Node bridge에 연결하고 spec에는 사례의 차이만 둔다.
-5. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/09-component.md)에서 story로 만든다.
-   Vitest addon이 그 story를 실행하게 한다.
-   `play` 단언은 story가 도달한 상태를 확인한다.
-   접근성 위반은 실패로 둔다.
+5. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/09-component.md)에서 확인한다.
+   조작이 만든 상태는 같은 사례에서 단언하고 접근성 위반은 실패로 둔다.
+   흉내 낸 DOM에서 실행하면 [그 환경이 계산하는 결과만](convention/testing/04-vitest.md) 단언한다.
+   story로 테스트하면 [story 테스트](convention/storybook/06-test.md)를 따른다.
 6. 서버의 엔드포인트는 [서버와 API 테스트](convention/testing/10-server.md)에서 프로세스 안에 앱과 실제 DB를 올린다.
    사례는 처리 분기마다 하나씩 둔다.
    응답, 남은 상태, 밖으로 나간 호출을 확인한다.

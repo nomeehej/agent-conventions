@@ -42,7 +42,15 @@ Figma와 이름이 다른 프롭은 meta 위 상자에 대응을 적습니다.
 사용 지침은 Figma 라이브러리에 둡니다.
 코드에 반영한 라이브러리 버전을 Storybook 제목에 보입니다.
 
-## 6. Verification (verify)
+## 6. Story Tests (test)
+**TitleKo:** story 테스트
+**Lead:** Storybook Vitest addon의 story 실행, play 단언, 접근성 검사 설정
+**Impact:** HIGH
+**Description:** 모든 story를 Storybook Vitest addon에서 렌더 테스트로 실행합니다.
+play가 만든 상태는 같은 play에서 단언합니다.
+접근성 위반은 실패로 봅니다.
+
+## 7. Verification (verify)
 **TitleKo:** 검증과 보고
 **Lead:** Storybook 빌드, story 테스트의 실행 수와 실패, 빠진 design 링크
 **Impact:** HIGH

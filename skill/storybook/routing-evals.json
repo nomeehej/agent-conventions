@@ -28,6 +28,7 @@
 					"design-link-each-story-to-its-figma-node",
 					"design-regenerate-links-from-the-library-build",
 					"design-map-figma-properties-to-props-in-the-meta-box",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -84,6 +85,8 @@
 					"story-reach-states-through-args-then-before-each-then-play",
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
+					"test-run-every-story-as-a-test",
+					"test-assert-the-state-each-play-reaches",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -95,8 +98,7 @@
 					"case-derive-expectations-from-independent-contracts",
 					"case-count-cases-by-rule-and-skip-useless-ones",
 					"vitest-assert-values-errors-and-async-completion",
-					"component-run-every-story-as-a-test",
-					"component-assert-the-state-each-play-reaches"
+					"component-assert-the-state-each-action-reaches"
 				]
 			}
 		},
@@ -151,6 +153,8 @@
 					"setup-sort-the-sidebar-like-the-figma-file",
 					"docs-leave-usage-guidance-to-the-figma-library",
 					"docs-show-the-applied-library-version",
+					"test-run-every-story-as-a-test",
+					"test-fail-stories-on-accessibility-violations",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -161,8 +165,7 @@
 				"react": [],
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs",
-					"component-run-every-story-as-a-test",
-					"component-fail-stories-on-accessibility-violations"
+					"component-fail-on-accessibility-violations"
 				]
 			}
 		},
@@ -227,6 +230,7 @@
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
 					"design-regenerate-links-from-the-library-build",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -261,6 +265,7 @@
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
 					"design-regenerate-links-from-the-library-build",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -289,6 +294,7 @@
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
 					"design-regenerate-links-from-the-library-build",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
@@ -314,6 +320,7 @@
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
 					"design-regenerate-links-from-the-library-build",
+					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": []
@@ -336,6 +343,8 @@
 					"story-reach-states-through-args-then-before-each-then-play",
 					"story-cover-every-figma-value-once",
 					"design-link-each-story-to-its-figma-node",
+					"test-run-every-story-as-a-test",
+					"test-assert-the-state-each-play-reaches",
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [],
@@ -343,8 +352,96 @@
 					"case-derive-expectations-from-independent-contracts",
 					"case-count-cases-by-rule-and-skip-useless-ones",
 					"vitest-assert-values-errors-and-async-completion",
-					"component-run-every-story-as-a-test",
-					"component-assert-the-state-each-play-reaches"
+					"component-assert-the-state-each-action-reaches"
+				]
+			}
+		},
+		{
+			"id": "assert-play-state-in-component-story",
+			"prompt": "기존 부품 옆 story PickDay의 play가 달력에서 30일을 클릭하고 끝난다. 부품 spec에서 확인한 값으로 args.onChange가 '2026-05-30'으로 호출됐는지 단언을 play 끝에 더한다. story 이름, args, meta, 접근성 설정, 러너 설정과 가져오기는 그대로다.",
+			"files": [
+				"src/component/ui/date-picker/date-picker.stories.tsx"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript",
+				"testing"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"test-assert-the-state-each-play-reaches",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": [],
+				"testing": [
+					"case-derive-expectations-from-independent-contracts",
+					"component-assert-the-state-each-action-reaches"
+				]
+			}
+		},
+		{
+			"id": "enable-accessibility-error-in-preview",
+			"prompt": "새 프로젝트의 .storybook/preview.tsx에 접근성 검사를 켠다. parameters.a11y.test를 'error'로 두고, 토큰 교체 전까지 색 대비를 고치지 못하는 Secondary story에만 'todo'와 이유 한 줄을 단다. 다른 story, args, 러너 설정은 그대로다.",
+			"files": [
+				".storybook/preview.tsx",
+				"src/component/ui/button/button.stories.tsx"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript",
+				"testing"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"test-fail-stories-on-accessibility-violations",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": [],
+				"testing": [
+					"component-fail-on-accessibility-violations"
+				]
+			}
+		},
+		{
+			"id": "exclude-camera-story-from-test-run",
+			"prompt": "카메라가 있어야 열리는 BarcodeScanner의 Scanning story를 story 테스트에서 뺀다. 그 story에만 tags ['!test']와 이유 한 줄을 달고 다른 story의 태그, play, 러너 설정과 이름은 그대로 둔다.",
+			"files": [
+				"src/component/widget/barcode-scanner/barcode-scanner.stories.tsx"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript",
+				"testing"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"test-run-every-story-as-a-test",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": [],
+				"testing": []
+			}
+		},
+		{
+			"id": "add-storybook-project-to-vitest",
+			"prompt": "루트 vite.config.ts의 test.projects에 부품 옆 *.stories.tsx를 수집하는 storybook project를 unit, golden 옆에 더한다. package.json에는 --project storybook을 붙인 test:component 스크립트를 추가하고 test:unit에도 --project unit을 붙인다. story 파일과 테스트 본문은 바꾸지 않는다.",
+			"files": [
+				"vite.config.ts",
+				"package.json"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript",
+				"testing"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"test-run-every-story-as-a-test",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": [],
+				"testing": [
+					"scope-place-tests-by-owner-and-separate-runner-globs"
 				]
 			}
 		}
