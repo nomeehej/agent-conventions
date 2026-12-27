@@ -1,0 +1,4 @@
+검사           ❖ select, ❖ date-picker, 위반 3. 고치지 않음
+  ❖ select       40:31  레이어 이름 Frame 12        layer-name-layers-by-role
+  ❖ select       40:2   State 순서 Disabled, Hover  property-share-axis-names-values-and-order
+  ❖ date-picker  52:7   노란 노트에 날짜 없음       note-sign-dated-notes-and-remove-them-when-settled

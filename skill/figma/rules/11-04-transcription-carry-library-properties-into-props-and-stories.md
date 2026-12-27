@@ -22,7 +22,9 @@ tags: transcription, props, story, library
 | --- | --- |
 | master 이름 `select` | 부품 폴더 `src/component/ui/select/`, story title `component/ui/select` |
 | `VARIANT` 축 `Size`의 `Small`, `Medium`, `Large` | 프롭 `size`의 `"small"`, `"medium"`, `"large"` |
-| `State=Disabled`, `State=Error` | boolean 프롭 `disabled`, `error` |
+| `State=Disabled`, `State=Error`, `State=Loading` | boolean 프롭 `disabled`, `error`, `loading` |
+| 상태만 따로 뺀 master `loading-button` | 본 부품 `button`의 `loading` 프롭. story `Loading`은 이 master에서 meta 기본값과 같은 variant에 잇습니다 |
+| `State=Open` | 부모가 여닫는 부품만 `open` 프롭으로 받습니다. 스스로 여닫는 부품은 프롭을 더하지 않고 story `Open`의 `play`로 엽니다 |
 | `State=Hover`, `State=Focus`, `State=Pressed` | 프롭이 아니라 CSS 의사 클래스 |
 | `TEXT`, `BOOLEAN`, `INSTANCE_SWAP`, `SLOT` 속성 | 글자, 켜기, 아이콘, `children` 같은 프롭 |
 | 프롭이 되는 속성 값 하나 | story 하나. export 이름은 그 값의 PascalCase입니다. 첫 story는 meta `args`의 기본값으로 렌더하는 story입니다 |

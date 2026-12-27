@@ -42,7 +42,13 @@ tags: verify, report, handoff
 
 비어 있는 항목도 지우지 않고 "없음"으로 둡니다.
 없다는 사실도 확인한 결과입니다.
-코드도 Figma도 바꾸지 않은 읽기 작업은 읽은 노드, `get_design_context`, 질문 항목만 적습니다.
+
+코드도 Figma도 바꾸지 않은 작업은 아래 항목만 적습니다.
+
+| 작업 | 항목 |
+| --- | --- |
+| 디자인을 읽기만 함 | 읽은 노드, `get_design_context`, 질문, 차이. 차이에는 `측정 대상 없음`을 적습니다 |
+| 라이브러리 검사만 돌림 | 검사. 검사한 페이지와 위반 수를 적고 위반마다 페이지, node id, 어긋난 규칙을 한 줄로 적습니다 |
 
 **Incorrect 1 (무엇을 읽고 가정했는지 남기지 않습니다):**
 
@@ -55,3 +61,7 @@ tags: verify, report, handoff
 **Correct (라이브러리를 고친 작업은 바뀐 master, 새 토큰, Changelog 줄을 남깁니다):**
 
 <<< ../examples/verify-report-reads-decisions-and-gaps/03-correct.txt
+
+**Correct (라이브러리 검사만 돌린 작업은 위반마다 위치와 어긋난 규칙을 적습니다):**
+
+<<< ../examples/verify-report-reads-decisions-and-gaps/04-correct.txt

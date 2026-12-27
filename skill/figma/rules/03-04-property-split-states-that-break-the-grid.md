@@ -24,6 +24,8 @@ tags: property, variant, split
 | 다른 축의 일부와만 어울림 | 쓰지 않는 조합은 만들지 않습니다 |
 
 뺀 master는 본 master와 같은 섹션에 두고 축 이름과 값은 본 master와 같게 씁니다.
+코드에서는 본 부품의 프롭이라 `loading-button` 폴더를 만들지 않습니다.
+설명의 코드 경로에는 본 부품의 경로를 적습니다.
 
 **Incorrect 1 (폭이 다른 Loading을 같은 set에 넣어 열이 어긋납니다):**
 

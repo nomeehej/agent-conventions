@@ -421,7 +421,7 @@
 		},
 		{
 			"id": "FGE14-settle-merged-checkbox-note",
-			"prompt": "the dated note on ❖ checkbox in the library file (figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds) says checkbox-button was merged into checkbox's Label property and asks the code to follow; the code merge has shipped, so settle the note, drop the checkbox-button card under 코드에만 있음 in # ui, and record the change.",
+			"prompt": "the dated note on ❖ checkbox in the library file (figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds) says checkbox-button was merged into checkbox's Label property and asks the code to follow; the code merge has shipped, so settle the note, drop the checkbox-button line from the 코드에만 있음 card in # ui (app-providers stays), and record the change.",
 			"files": [
 				"figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds"
 			],

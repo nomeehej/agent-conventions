@@ -24,6 +24,7 @@ tags: file, naming, page, storybook
 | 코드 폴더 | `src/component/ui/date-picker/` |
 | Storybook title | `component/ui/date-picker` |
 | 아이콘 | 페이지 `❖ icon`(`# foundation` 묶음), master `icon/pin`. 코드는 `src/asset/icon/pin.svg`. 코드 부품이 아니라 `asset/icon/`의 파일과 짝이라 위 이름 규칙의 예외입니다 |
+| 상태만 따로 뺀 master | 페이지 `❖ button`, master `loading-button`. 코드에서는 `button`의 `loading` 프롭이고 같은 이름의 폴더가 없어 위 이름 규칙의 예외입니다 |
 
 - 페이지는 표지 → 안내 → foundation → `ui` → `widget` → utility 차례로 둡니다.
 - `ui`, `widget` 묶음 안은 이름 순이라 코드 폴더 목록, Storybook 사이드바와 순서가 같습니다.
