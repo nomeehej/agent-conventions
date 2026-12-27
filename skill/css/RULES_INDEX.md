@@ -1,7 +1,7 @@
 # CSS 컨벤션 Rule Index
 
 - Skill: `css`
-- Routing digest: `sha256:dd6252c09a5afb4681cc059b301df224c4a34d3db7d0f44a1b2dc7768f93fdfb`
+- Routing digest: `sha256:36d87007313e94db1ce8236609275b5b1d6bb7f6c92827f56aebd04813f426d4`
 
 ## Direct Companions
 

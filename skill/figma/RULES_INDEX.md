@@ -1,7 +1,7 @@
 # Figma 컨벤션 Rule Index
 
 - Skill: `figma`
-- Routing digest: `sha256:f67797e7d5cec2cad8a6497f8f829e8744a1476d07932df78f623756f08937f3`
+- Routing digest: `sha256:8e82aa24b93c2f8da55527dda82fa1b826aa643f9160b3c639c62d43427c169b`
 
 ## Direct Companions
 
@@ -45,7 +45,7 @@
 - F08-03 | read-call-design-context-only-on-small-unmatched-nodes | 스크린샷과 메타데이터에서 본 요소의 저장소 대응물을 찾을 때. \`get\_design\_context\`를 부르거나 그 대상 노드를 선택할 때. \`get\_design\_context\` 응답이 코드 대신 메타데이터로 오거나 성기다고 알릴 때.
 - F08-04 | read-take-copy-from-the-render-not-layer-names | Figma 화면의 문구, 컬럼 이름을 JSX에 옮기거나 컴포넌트 종류를 선택할 때. 스크린샷과 레이어 이름이 서로 다른 글자를 보여 줄 때. 설계 문서에 Figma 화면의 문구나 열 이름을 적을 때.
 - F08-05 | read-collect-hidden-layers-and-annotations | Figma 메타데이터에 \`hidden="true"\` 노드가 있을 때. 화면 프레임 밖에 메모, 변경 이력, 상태 설명 프레임이 있을 때.
-- F09-01 | intent-ask-when-ux-notes-and-gui-disagree | Figma 메모, 변경 이력, 와이어프레임이 GUI 화면과 다른 조건, 순서, 문구를 말할 때. 같은 화면이 UX 파일과 GUI 파일에 다르게 그려져 있을 때.
+- F09-01 | intent-ask-when-ux-notes-and-gui-disagree | Figma 메모, 변경 이력, 와이어프레임에 GUI 화면과 다른 조건, 순서, 문구가 있을 때. 같은 화면이 UX 파일과 GUI 파일에 다르게 그려져 있을 때.
 - F09-02 | intent-fill-undrawn-states-with-project-parts | 서버 데이터 목록, 입력, 비동기 동작이 있는 Figma 화면을 구현하거나 설계 문서로 옮길 때. 제외: 서버 데이터, 입력, 비동기 동작이 없는 정적 화면인 경우.
 - F09-03 | intent-treat-frame-sizes-and-sample-text-as-samples | Figma 노드의 \`width\`, \`height\`, 좌표를 CSS 값으로 옮길 때. 샘플 문구 길이에 맞춰 칸 폭이나 줄 수를 정할 때. 제외: 라이브러리 master의 \`Size\`별 치수를 옮기는 경우. | reviewWith: css/layout-keep-layout-intent-explicit, css/layout-reach-for-intrinsic-sizing-before-breakpoints
 - F09-04 | intent-implement-interactions-the-design-implies | Figma에 정렬 아이콘, 펼침 화살표, 정보 아이콘, 링크 색 문구가 있을 때. 행, 카드, 탭처럼 누를 수 있어 보이는 요소를 구현할 때.

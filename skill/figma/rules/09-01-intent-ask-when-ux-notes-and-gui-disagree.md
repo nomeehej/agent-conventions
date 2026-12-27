@@ -4,7 +4,7 @@ titleKo: UX 메모와 GUI 화면이 어긋나면 구현 전에 질문합니다
 impact: HIGH
 impactDescription: 어긋난 두 디자인 중 하나를 말없이 선택해 구현했다가 되돌리는 비용을 막습니다
 appliesWhen:
-  - Figma 메모, 변경 이력, 와이어프레임이 GUI 화면과 다른 조건, 순서, 문구를 말할 때
+  - Figma 메모, 변경 이력, 와이어프레임에 GUI 화면과 다른 조건, 순서, 문구가 있을 때
   - 같은 화면이 UX 파일과 GUI 파일에 다르게 그려져 있을 때
 tags: intent, ux, questions
 ---

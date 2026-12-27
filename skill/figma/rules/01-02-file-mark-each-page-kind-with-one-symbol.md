@@ -40,6 +40,6 @@ Plugin API 문서에서 구분선 이름은 별표, en dash, em dash, 공백만�
 
 <<< ../examples/file-mark-each-page-kind-with-one-symbol/01-incorrect.markdown
 
-**Correct 1 (기호 하나로 종류를 말하고 묶음 사이에 구분선을 둡니다):**
+**Correct 1 (기호 하나로 종류를 표시하고 묶음 사이에 구분선을 둡니다):**
 
 <<< ../examples/file-mark-each-page-kind-with-one-symbol/02-correct.markdown

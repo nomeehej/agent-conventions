@@ -18,7 +18,7 @@ tags: release, node-id, link
 master와 variant는 지우고 다시 만들지 않고 제자리에서 고칩니다.
 화면 파일의 인스턴스와 Storybook design 링크가 node id를 가리킵니다.
 다시 만들면 id가 바뀌어 인스턴스가 끊깁니다.
-그러면 링크가 없는 노드를 엽니다.
+링크도 이미 없어진 노드를 가리킵니다.
 
 | 변경 | 처리 |
 | --- | --- |
