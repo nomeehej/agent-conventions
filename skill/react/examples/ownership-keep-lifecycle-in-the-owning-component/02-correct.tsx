@@ -8,16 +8,16 @@ export const ChartCard = (props: ChartCardProps) => {
 
 		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리한다.
 		const instance = mountChart(containerRef.current);
-		const handleResize = (_event: UIEvent) => {
+		const handleWindowResize = (_event: UIEvent) => {
 			instance.resize();
 		};
 
-		window.addEventListener("resize", handleResize);
+		window.addEventListener("resize", handleWindowResize);
 		chartRef.current = instance;
 
 		return () => {
 			chartRef.current = null;
-			window.removeEventListener("resize", handleResize);
+			window.removeEventListener("resize", handleWindowResize);
 			instance.dispose();
 		};
 	}, []);

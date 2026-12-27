@@ -22,7 +22,8 @@ tags: state, zustand
 | --- | --- |
 | 도메인 판별 | 초기화, 레이아웃 등 한 경계에 모읍니다. 화면은 `permissionStore.canEditProduct` 같은 결과만 읽습니다 |
 | 스토어 채우기 | 소유자가 분명한 경계의 `useEffect`에서 처리합니다. 쿼리에는 `onSuccess` 같은 성공 콜백이 없기 때문입니다 |
-| 채워지기 전 렌더 | 판단을 읽는 화면은 판단이 채워진 뒤에 렌더합니다. 이펙트는 커밋 뒤에 돌기 때문입니다. 라우트 프레임이 자식 라우트를 늦게 그리는 방법은 `ownership-group-screens-under-route-frames`를 따릅니다 |
+| 채워지기 전 렌더 | 판단을 읽는 화면은 판단이 채워진 뒤에 렌더합니다. 이펙트는 커밋 뒤에 돌기 때문입니다. 라우트 프레임은 판단이 `undefined`인 동안 자식 라우트를 그리지 않습니다 |
+| 스토어의 초기값 | 판단은 `undefined`로 시작합니다. `false`로 시작하면 아직 모르는 상태와 권한이 없는 상태를 구분하지 못합니다 |
 | 이펙트 예외 근거 | `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 공유 이유를 남깁니다. `state-calculate-derived-values-during-render`의 예외이기 때문입니다 |
 | 이펙트의 스토어 접근 | 선택자로 `set` 함수만 꺼내고 값 의존성은 그대로 적습니다. 스토어 객체 전체에 의존하면 `set`마다 다시 실행됩니다 |
 
@@ -44,3 +45,7 @@ tags: state, zustand
 **Correct 2 (초기화 경계에서 스토어를 채우고 스토어에서는 `set` 함수만 선택합니다):**
 
 <<< ../examples/state-store-derived-authority/04-correct.ts
+
+**Correct (같은 라우트 프레임이 판단이 채워진 뒤에 자식 라우트를 그립니다):**
+
+<<< ../examples/state-store-derived-authority/05-correct.tsx

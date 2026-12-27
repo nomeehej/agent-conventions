@@ -68,7 +68,7 @@ ESLint를 함께 쓰는 프로젝트는 `@stylistic/multiline-comment-style`을 
 
 | 설정 예외 | 적용 범위와 이유 |
 | --- | --- |
-| 테스트의 `noMagicNumbers` 해제 | Vitest의 `*.test.ts`와 Playwright의 `*.spec.ts`에서 리터럴 자체가 기대 계약인 값에 적용합니다. 설정값끼리 비교하도록 바꾸지 않습니다. 소스가 이미 이름 붙인 값은 테스트도 가져다 씁니다 |
+| 테스트의 `noMagicNumbers` 해제 | Vitest의 `*.test.ts`, `*.test.tsx`와 Playwright의 `*.spec.ts`에 적용합니다. 표본값, 경계값, 기대값은 소스가 이름을 붙였어도 `typescript/values-declare-meaningful-numbers`에 따라 테스트에 직접 적기 때문입니다 |
 | 도구 설정 파일의 `noDefaultExport` 해제 | `vite.config.ts`처럼 도구가 `default`를 요구하는 진입점에 적용합니다. 내보내기 규칙의 예외를 설정에 반영합니다 |
 
 참고: [ESLint Stylistic 문서: multiline-comment-style](https://eslint.style/rules/multiline-comment-style),

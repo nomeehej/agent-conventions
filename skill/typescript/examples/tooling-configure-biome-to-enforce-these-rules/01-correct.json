@@ -48,7 +48,7 @@
 	},
 	"overrides": [
 		{
-			"includes": ["**/*.test.ts", "**/*.spec.ts"],
+			"includes": ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts"],
 			"linter": {"rules": {"style": {"noMagicNumbers": "off"}}}
 		},
 		{

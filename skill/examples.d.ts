@@ -579,7 +579,7 @@ declare const useMediaSave: (
 	options?: ApiMutationOptions<void, {data: unknown}>,
 ) => UseMutationResult<void, {data: unknown}>;
 interface PermissionStore {
-	canEditProduct: boolean;
+	canEditProduct: boolean | undefined;
 	setCanEditProduct: (value: boolean) => void;
 }
 declare const usePermissionStore: {
@@ -637,7 +637,7 @@ declare const formatAmount: (amount: Amount) => string;
 declare const formatPercent: (rate: number | null) => string;
 declare const formatSignedPercent: (value: number) => string;
 declare const handleListItemClick: (productId: string) => MouseEventHandler<HTMLButtonElement>;
-declare const handleChange: (value: string) => void;
+declare const handleDatePickerChange: (value: string) => void;
 declare const handleFilterToggleClick: MouseEventHandler<HTMLButtonElement>;
 declare const setPage: Dispatch<number>;
 declare const setProductNameError: Dispatch<string>;

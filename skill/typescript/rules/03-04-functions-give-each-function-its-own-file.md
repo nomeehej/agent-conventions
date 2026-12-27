@@ -17,21 +17,21 @@ tags: functions, boundaries
 
 **Impact: HIGH (대표 함수 하나의 흐름을 그 함수 안에서 읽고 여럿이 쓰는 함수는 자기 파일에서 찾습니다)**
 
-이름을 붙인 보조 함수는 소유자를 지워도 계산이 남는지 먼저 보고 부르는 대표 함수의 수로 자리를 정합니다.
+이름을 붙인 보조 함수는 루트 `util`로 올릴 계산인지 먼저 보고 부르는 대표 함수의 수로 자리를 정합니다.
 보조 함수에 이름을 붙일지는 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
 
 ### 판단 기준
 
 ```mermaid
 flowchart LR
-	q1{"소유자를 지워도<br>계산이 남는가?"} -- 예 --> r3("루트 util")
+	q1{"소유자를 지워도 남고<br>폴더 이름을 지을 수 있는가?"} -- 예 --> r3("루트 util")
 	q1 -- 아니요 --> q2{"부르는 대표 함수가<br>둘 이상인가?"} -- 예 --> r2("_function 의 자기 파일")
 	q2 -- 아니요 --> r1("대표 안 지역 함수")
 ```
 
 | 보조 함수 | 자리 |
 | --- | --- |
-| 소유자를 지워도 남는 계산 | `functions-promote-owner-free-functions-to-root-util`을 따릅니다 |
+| 소유자를 지워도 남고 받는 값의 종류로 폴더 이름을 지을 수 있는 계산 | 루트 `util`입니다. `functions-promote-owner-free-functions-to-root-util`을 따릅니다 |
 | 대표 하나만 부름 | 대표 안 지역 `const` 함수로 두고 처음 부르는 줄보다 위에서 정의합니다. 테스트가 직접 가져가는 함수는 아래 `테스트가 확인하는 함수` 절을 따릅니다 |
 | 같은 소유자의 대표 둘 이상이 부름 | `_function/<보조>.ts`에 내보낸 함수로 둡니다 |
 

@@ -18,7 +18,9 @@ tags: events, naming
 `on*` 프롭에 연결하는 핸들러의 이름은 `handle` + 대상 + 프롭 이름에서 `on`을 뗀 부분입니다.
 `handleTableRowSelect`, `handleProductSave`가 그 예입니다.
 대상은 프롭이 있는 요소나 컴포넌트 또는 그 동작이 다루는 도메인 대상입니다.
-같은 컴포넌트에서 이름이 겹치지 않도록 대상이 다르면 대상 이름을 넣습니다.
+대상은 컴포넌트에 핸들러가 하나뿐이어도 넣습니다.
+핸들러가 늘 때 먼저 있던 이름을 바꾸지 않기 위해서입니다.
+`addEventListener`에 넘기는 핸들러도 `handleWindowResize`처럼 대상과 이벤트를 넣습니다.
 
 `on*`은 프롭 이름에만 씁니다.
 `onClick`을 처리하는 구현은 `handleRowClick`처럼 이름 짓습니다.

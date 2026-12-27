@@ -39,7 +39,7 @@ flowchart LR
 
 식 하나로 적히는 계산은 한 대표 안에서 되풀이해도 이름을 붙이지 않고 쓰는 자리마다 적습니다.
 줄 수나 쓰는 횟수가 아니라 식 하나로 적히는지로 가릅니다.
-소유자를 지워도 남는 계산은 지역 함수로 두지 않고 `functions-promote-owner-free-functions-to-root-util`을 따릅니다.
+루트 `util`로 올릴 계산은 지역 함수로 두지 않고 `functions-promote-owner-free-functions-to-root-util`을 따릅니다.
 파일로 뺀 함수는 바깥 변수, 훅, 컴포넌트 상태 없이도 뜻이 통해야 합니다.
 
 ### 추출을 검토하는 사유
