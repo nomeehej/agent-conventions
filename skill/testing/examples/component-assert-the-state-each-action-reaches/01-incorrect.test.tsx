@@ -8,8 +8,8 @@ import { DatePicker } from "@/component/ui/date-picker/date-picker";
 // [!code error]
 test("달력에서 날짜를 누르면 그 날짜를 알린다", async () => {
 	const user = userEvent.setup();
-	const handleChange = vi.fn();
-	render(<DatePicker label="시작일" value="2026-05-01" onChange={handleChange} />);
+	const handleDatePickerChange = vi.fn();
+	render(<DatePicker label="시작일" value="2026-05-01" onChange={handleDatePickerChange} />);
 
 	await user.click(screen.getByRole("button", { name: "달력 열기" }));
 	await user.click(await screen.findByRole("gridcell", { name: "30" }));

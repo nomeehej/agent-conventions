@@ -1,6 +1,6 @@
 ---
 title: Cover Every Figma Property Value at Least Once
-titleKo: Figma 속성 값마다 story 하나 이상 작성
+titleKo: Figma 속성 값마다 story 하나 작성
 impact: HIGH
 impactDescription: Figma에 그린 값이 빠짐없이 story로 렌더되고 조합을 늘어놓지 않아 story 수가 값 수를 따라갑니다
 appliesWhen:
@@ -13,7 +13,8 @@ tags: story, coverage, figma
 
 **Impact: HIGH (Figma에 그린 값이 빠짐없이 story로 렌더되고 조합을 늘어놓지 않아 story 수가 값 수를 따라갑니다)**
 
-Figma 부품의 속성 값마다 meta 기본값에서 그 값만 바꾼 story를 하나 이상 둡니다.
+Figma 부품의 속성 값마다 meta 기본값에서 그 값만 바꾼 story를 하나 둡니다.
+클릭이나 입력 뒤의 상태를 `play`로 만든 story는 이 수에 넣지 않습니다.
 값의 모든 조합을 story로 만들지 않고 화면이 쓰는 조합만 둡니다.
 
 | Figma | story |

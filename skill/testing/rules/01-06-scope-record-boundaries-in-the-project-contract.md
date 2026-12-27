@@ -23,7 +23,8 @@ tags: testing, scope, documentation
 | 진짜와 대체의 경계 | 층마다 실제로 실행하는 것과 mock이 응답하는 것(`network-state-real-and-mocked-system-boundaries`) |
 | 부품의 직접 조회 | 부품이 서버를 직접 조회하는지, 조회한다면 부품 테스트나 story가 쓰는 mock API |
 | 브라우저 사례의 까닭 | 같은 경계를 브라우저 없는 환경에서도 테스트하면 까닭의 목록과 표시 이름, 표시가 빠진 사례를 막는 검사(`scope-state-why-a-case-needs-a-browser`) |
-| 예외 목록 | Playwright로 여는 부품의 이름과 이유(`scope-assign-one-runner-to-each-boundary`), 실제 DB 서버를 띄우는 테스트의 이름과 이유(`server-run-the-owned-database-for-real`) |
+| 예외 목록 | Playwright로 여는 부품의 이름과 이유(`scope-assign-one-runner-to-each-boundary`), 일부 테스트만 DB 서버를 띄우면 그 테스트의 이름과 이유(`server-run-the-owned-database-for-real`) |
+| 파일 사이의 격리 | 격리를 끈 project가 있으면 그 이름, 따로 격리한 파일과 이유, 순서를 섞은 실행의 횟수(`data-isolate-and-restore-test-state`) |
 | 없는 층 | 없는 층과, 그래서 테스트가 보증하지 않는 것 |
 | 시각 비교 | 시각 비교를 두는지, 둔다면 어느 층 하나에 두는지(`baseline-align-visual-environment-and-matcher-options`) |
 

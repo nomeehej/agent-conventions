@@ -867,6 +867,9 @@ declare module "@/util/number/format-quantity" {
 declare module "@/util/order/format-order-count" {
 	export const formatOrderCount: (count: number) => string;
 }
+declare module "@/util/request/retry-request" {
+	export const retryRequest: <T>(request: () => Promise<T>) => Promise<T>;
+}
 declare module "@/util/date/normalize-date-range" {
 	// ----------------------------------------------------------------------------------------
 	// 기간 보정의 입력과 출력, 입력에서는 두 날짜 모두 빈 문자열 허용

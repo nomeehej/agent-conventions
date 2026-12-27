@@ -20,7 +20,7 @@ tags: testing, network, kubb, faker, msw
 ### 작성 순서
 
 생성기를 사용하는 프로젝트에서는 다음 순서로 실제 산출물의 계약을 조립합니다.
-생성하지 않는 프로젝트는 기존 타입 기반 테스트 데이터와 handler를 사용합니다.
+생성하지 않는 프로젝트에서 응답을 덮는 방법은 `network-override-transport-and-keep-owned-logic-real`이 정합니다.
 
 1. OpenAPI와 생성 설정에서 DTO, status별 factory, handler signature를 확인합니다.
 2. 소유 도메인 builder에서 DTO faker를 호출하고 관찰되는 값과 관계를 고정합니다.

@@ -25,24 +25,27 @@ tags: testing, server, http
 | 다른 팀이나 회사의 서비스 | 가짜 서버나 자기 래퍼의 대역. 답을 정하지 않은 요청은 실패 |
 | 시간 | 날짜만 고정(`data-control-time-randomness-and-environment`) |
 
+### 엔진 선택
+
+| 상황 | 엔진 |
+| --- | --- |
+| 제품의 DB를 프로세스 안에서 실행할 수 있음(SQLite, Postgres의 PGlite) | 프로세스 안에서 도는 엔진 |
+| 여러 연결의 잠금처럼 그 엔진이 다루지 못하는 동작 | 그 테스트만 서버 엔진. 프로젝트 계약에 적습니다(`scope-record-boundaries-in-the-project-contract`) |
+| 제품의 DB를 프로세스 안에서 실행할 수 없음 | 서버 엔진 |
+
+앱을 프로세스 안에서 조립하면 DB가 서버 엔진이어도 integration입니다.
+
 ### 새 DB 준비
 
 migration은 실행마다 한 번 합니다.
 테스트마다 migration을 마친 결과에서 새 DB를 받습니다.
 DB를 여는 fixture가 테스트 뒤에 닫는 일도 맡습니다(`data-isolate-and-restore-test-state`).
-새 DB를 받는 방법은 엔진에 따라 선택합니다.
+새 DB를 받는 방법은 위에서 정한 엔진에 따라 다릅니다.
 
 | 엔진 | 새 DB를 받는 방법 |
 | --- | --- |
 | 프로세스 안에서 도는 엔진 | migration을 마친 상태를 떠 두었다가 테스트마다 엽니다 |
 | 서버 엔진 | 틀이 되는 DB를 복제하거나 트랜잭션을 되돌립니다 |
-
-### 테스트 층과 실제 서버
-
-앱을 프로세스 안에서 조립하면 DB가 서버 엔진이어도 integration입니다.
-
-여러 연결의 잠금처럼 프로세스 안의 엔진이 다루지 못하는 동작을 볼 때만 실제 서버를 띄웁니다.
-그 테스트는 프로젝트 계약에 적습니다(`scope-record-boundaries-in-the-project-contract`).
 
 참고: [Vladimir Khorikov: 프로세스 밖의 의존 가운데 mock으로 바꿀
 것](https://enterprisecraftsmanship.com/posts/when-to-mock/),

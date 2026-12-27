@@ -1,6 +1,6 @@
 ---
 title: Count Cases by Rule and Skip Useless Ones
-titleKo: 지키는 규칙 단위의 사례 수와 쓰지 않는 사례의 기준
+titleKo: 지키는 규칙 단위의 사례 수와 쓰지 않거나 지우는 사례의 기준
 impact: HIGH
 impactDescription: 테스트의 수가 지키는 규칙의 수를 따르고, 깨진 테스트마다 무엇이 고장 났는지 알 수 있습니다
 appliesWhen:
@@ -45,6 +45,10 @@ tags: testing, case
 돈, 권한, 데이터 손실처럼 고장의 값이 큰 규칙은 더 촘촘하게 씁니다.
 그때도 가장 가벼운 실행 경계에서 사례를 늘립니다.
 
+앱과 DB, 프로세스, 브라우저를 시작하는 테스트의 표는 행마다 코드의 다른 분기를 지나갑니다.
+같은 분기를 값만 바꿔 지나가는 행은 그 판정을 맡은 함수의 unit 테스트로 옮깁니다.
+판정이 쿼리에 있으면 옮길 함수가 없으므로 경계의 양쪽 행을 남깁니다.
+
 사례의 수와 커버리지 수치는 목표로 삼지 않습니다.
 기대값은 구현을 보지 않고 적습니다(`case-derive-expectations-from-independent-contracts`).
 
@@ -63,6 +67,29 @@ tags: testing, case
 준비가 비싸기 때문입니다.
 같은 흐름의 단계는 `case-describe-one-observable-behavior`대로 `test.step`으로 나눕니다.
 
+### 지우거나 합치기 전의 증거
+
+사례를 지우거나 합치기 전에 그 사례가 잡던 고장과 그 고장을 잡는 남은 사례의 이름을 변경 설명에 적습니다.
+잡을 고장이 없는 사례와 기한이 지난 사례는 그 이유만 적습니다.
+
+```mermaid
+flowchart LR
+	q1{"잡을 고장이 없거나<br>더는 생기지 않는가?"} -- 예 --> r1("지움")
+	q1 -- 아니요 --> q2{"그 고장을 잡는<br>남은 사례의 이름을<br>말할 수 있는가?"} -- 예 --> r1
+	q2 -- 아니요 --> q3{"고장을 일부러 넣으면<br>남은 사례가<br>실패하는가?"} -- 예 --> r1
+	q3 -- 아니요 --> r2("남김")
+```
+
+일부러 넣은 고장은 확인한 뒤 되돌립니다.
+커버리지가 겹친다는 것과 실패한 적이 없다는 것은 증거가 아닙니다.
+같은 코드를 지나가도 단언하는 결과가 다를 수 있기 때문입니다.
+고장을 잡는 남은 사례가 있어도 그 사례에 없는 단언은 옮긴 뒤에 지웁니다.
+
+### 기한이 있는 사례
+
+끝난 migration과 없앤 기능을 확인하는 사례는 그 고장이 아직 생길 수 있는 동안만 둡니다.
+지우는 날과 이유를 제목 위 주석에 적고 그날이 지나면 지웁니다.
+
 참고: [ISTQB CTFL 4.2: 블랙박스 테스트 기법](https://astqb.org/4-2-black-box-test-techniques/),
 [Kent C. Dodds: 적고 긴 테스트 쓰기](https://kentcdodds.com/blog/write-fewer-longer-tests),
 [Google Testing Blog: 변경만 감지하는
@@ -76,6 +103,14 @@ tags: testing, case
 
 <<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/02-correct.test.ts
 
+**Incorrect 2 (커버리지와 실패 이력만 보고 사례를 지웁니다):**
+
+<<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/03-incorrect.txt
+
+**Correct 2 (지운 사례마다 잡던 고장과 남은 사례를 적습니다):**
+
+<<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/04-correct.txt
+
 **Correct (화면에서는 건수 표시가 목록과 이어졌는지를 흐름 하나로 봅니다):**
 
-<<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/03-correct.test.ts
+<<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/05-correct.test.ts

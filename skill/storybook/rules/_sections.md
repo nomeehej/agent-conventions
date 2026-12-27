@@ -23,7 +23,7 @@ Figma, 코드, Storybook을 이름 하나로 잇습니다.
 **Lead:** satisfies로 쓴 meta와 기본 args, args와 beforeEach와 play의 차례, Figma 값마다 story, 부모 문맥 재현
 **Impact:** HIGH
 **Description:** 기본값은 타입 검사를 받는 meta에 두고 story에는 바꾼 값만 둡니다.
-상태는 가장 가벼운 수단으로 만들고 Figma 속성 값마다 story를 하나 이상 둡니다.
+상태는 가장 가벼운 수단으로 만들고 Figma 속성 값마다 story를 하나 둡니다.
 부모 폭은 실제 부모 CSS 값을 옮겨 재현합니다.
 
 ## 4. Design Links (design)

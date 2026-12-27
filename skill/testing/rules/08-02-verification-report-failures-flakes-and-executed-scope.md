@@ -5,6 +5,7 @@ impact: HIGH
 impactDescription: 미실행과 재시도 통과를 성공으로 섞거나 오래된 결과서를 새 근거로 쓰지 않습니다
 appliesWhen:
   - 테스트를 실행하고 그 결과를 보고할 때
+  - 실패한 테스트를 고치거나 지울 때
   - 결과서, 커버리지, skip, retry, CI 종료 코드를 추가하거나 바꿀 때
 tags: testing, verification
 ---
@@ -27,6 +28,19 @@ tags: testing, verification
 고정된 전역 비율보다 변경한 계약과 중요한 분기의 누락을 먼저 확인합니다.
 테스트를 바꾸면 그 범위와 프로젝트 필수 검사를 실행하고 미실행은 미실행으로 적습니다.
 
+### 실패한 테스트
+
+실패를 없애려고 테스트를 지우거나 건너뛰거나 단언을 약하게 하지 않습니다.
+접근성 위반의 예외처럼 다른 규칙이 조건을 정한 예외는 그 규칙을 따릅니다.
+기대값을 먼저 요구사항과 대조합니다.
+
+| 대조한 결과 | 처리 |
+| --- | --- |
+| 기대값이 요구사항과 같음 | 실패의 원인이 있는 코드나 테스트의 준비를 고칩니다. 기대값은 그대로 둡니다 |
+| 요구사항이 바뀌어 기대값이 낡음 | 바뀐 요구사항대로 기대값을 고칩니다 |
+| 요구사항 문서와 이번 요청이 서로 어긋남 | 코드와 테스트를 고치지 않고 멈춰 보고합니다 |
+| 요구사항을 확인할 수 없음 | 코드와 테스트를 고치지 않고 멈춰 보고합니다 |
+
 참고: [Playwright 문서: 재시도와 flaky 분류](https://playwright.dev/docs/test-retries#retries),
 [Martin Fowler: 테스트 커버리지](https://martinfowler.com/bliki/TestCoverage.html),
 [Martin Fowler: 비결정적 테스트와 격리](https://martinfowler.com/articles/nonDeterminism.html).
@@ -38,3 +52,11 @@ tags: testing, verification
 **Correct 1 (실행 상태와 검증 범위를 구분해 남깁니다):**
 
 <<< ../examples/verification-report-failures-flakes-and-executed-scope/02-correct.txt
+
+**Incorrect 2 (코드의 결과에 맞춰 기대값을 바꾸고 통과로 보고합니다):**
+
+<<< ../examples/verification-report-failures-flakes-and-executed-scope/03-incorrect.txt
+
+**Correct 2 (요구사항과 어긋난 곳을 적고 고치기 전에 확인을 받습니다):**
+
+<<< ../examples/verification-report-failures-flakes-and-executed-scope/04-correct.txt

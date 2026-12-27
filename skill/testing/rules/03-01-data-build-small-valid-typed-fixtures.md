@@ -37,7 +37,7 @@ seed는 기본 작성 절차가 아닙니다.
 ### 유의 사항
 
 - 외부의 잘못된 입력이 대상이면 그 입력 경계에서 `unknown`이나 실제 수신 형식으로 전달합니다.
-- 테스트 표본값과 기대값은 제품 정책 상수를 가져오지 않고 직접 적을 수 있습니다.
+- 테스트 표본값과 기대값은 제품 정책 상수를 가져오지 않고 직접 적습니다.
 
 참고: [Software Engineering at Google: 테스트 본문은 완결되고
 간결하게](https://abseil.io/resources/swe-book/html/ch12.html#make_your_tests_complete_and_concise),

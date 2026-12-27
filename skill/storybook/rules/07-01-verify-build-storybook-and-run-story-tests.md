@@ -20,8 +20,13 @@ tags: verify, build, test, report
 | 항목 | 적을 내용 |
 | --- | --- |
 | `storybook build` | 성공 여부를 적습니다 |
-| `vitest run --project storybook` | 실행, 통과, 실패 수를 적습니다. `run` 없이 돌리면 watch 모드로 끝나지 않습니다. 바꾼 story 파일의 story가 `vitest list --project storybook` 목록에 있는지 확인합니다 |
+| `vitest run --project storybook` | 전체 story 수, `!test`로 뺀 수와 이유, 실행, 통과, 실패 수를 적습니다. `run` 없이 돌리면 watch 모드로 끝나지 않습니다. 바꾼 story 파일의 story가 `vitest list --project storybook` 목록에 있는지 확인합니다 |
 | design 링크 | `parameters.design`이 없는 story 수를 적습니다. `코드에만 있음` 부품은 이름과 함께 따로 셉니다 |
+
+전체 story 수는 `storybook build`가 만든 `index.json`에서 `type`이 `story`인 항목의 수입니다.
+그 가운데 `tags`에 `test`가 없는 항목이 `!test`로 뺀 story입니다.
+전체 story 수에서 뺀 수를 빼면 실행한 수와 같아야 합니다.
+어긋나면 실행되지 않은 story를 찾습니다.
 
 참고: [Storybook 문서: CI 실행](https://storybook.js.org/docs/writing-tests/integrations/vitest-addon#in-ci),
 [Storybook 문서: 정적 빌드](https://storybook.js.org/docs/sharing/publish-storybook).

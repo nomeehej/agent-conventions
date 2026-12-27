@@ -1177,6 +1177,62 @@
 				],
 				"typescript": []
 			}
+		},
+		{
+			"id": "turn-off-isolation-between-files",
+			"prompt": "vitest.config.ts의 unit project에서 isolate만 false로 바꾼다. 사례마다 상태를 되돌리는 setup 파일과 순서를 섞은 실행은 이미 있고 프로젝트 문서에도 적혀 있다. 테스트 파일, 수집 패턴, 이름과 타입은 그대로다.",
+			"files": [
+				"vitest.config.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"data-isolate-and-restore-test-state"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "advance-fake-timer-instead-of-waiting",
+			"prompt": "기존 재시도 함수의 unit이 setTimeout으로 3.1초를 실제로 기다린다. 그 대기를 vi.useFakeTimers와 vi.advanceTimersByTimeAsync(3000)으로 바꾸고 afterEach에서 vi.useRealTimers로 복구한다. 제목, 단언, 기대값, 이름과 타입은 그대로다.",
+			"files": [
+				"src/util/request/retry-request.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"data-control-time-randomness-and-environment",
+					"data-isolate-and-restore-test-state",
+					"vitest-assert-values-errors-and-async-completion"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "failing-case-after-requirement-change",
+			"prompt": "수량을 소수 한 자리로 표시하도록 요구사항이 바뀌어 기존 사례 하나가 실패한다. 요구사항 문서와 대조한 뒤 그 사례의 기대값만 '0.00'에서 '0.0'으로 고치고 실행 결과를 보고한다. 버그 수정이 아니다. 입력, matcher, 제목, import는 그대로다.",
+			"files": [
+				"src/util/number/format-quantity.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-derive-expectations-from-independent-contracts",
+					"vitest-assert-values-errors-and-async-completion",
+					"verification-prove-regressions-detect-the-original-failure",
+					"verification-report-failures-flakes-and-executed-scope"
+				],
+				"typescript": []
+			}
 		}
 	]
 }

@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:a2722bbd9f8df97b9810366a35973371e177342e6b91420cc86b18250ca1129f`
+- Routing digest: `sha256:d732b54dd7c6cd04516a0de5d6afcdd06a9e20e9773ad4e418b091cc38ac9c77`
 
 ## Direct Companions
 
@@ -23,8 +23,8 @@
 - T02-03 | case-derive-expectations-from-independent-contracts | 기대값을 추가, 변경하거나 테스트 안에서 기대 결과를 계산할 때.
 - T02-04 | case-count-cases-by-rule-and-skip-useless-ones | 테스트 사례를 더하거나 줄일 때. 사례를 얼마나 쓸지 정할 때. 되풀이하는 사례를 정리할 때. 제외: 기존 사례의 제목, 단언, 입력값만 고치는 경우.
 - T03-01 | data-build-small-valid-typed-fixtures | 테스트 데이터, 응답 생성기, 데이터 타입과 덮어쓰기 값을 추가하거나 바꿀 때.
-- T03-02 | data-control-time-randomness-and-environment | 테스트나 story가 현재 시각이나 난수를 읽는 코드를 추가하거나 바꿀 때. 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때. 제외: 날짜 리터럴만 함수 인자로 넘기는 경우. 제외: 시각 비교의 렌더 환경만 맞추는 경우.
-- T03-03 | data-isolate-and-restore-test-state | 공유 context, 저장소, 캐시, mock, 타이머, 구독의 생성이나 초기화, 종료를 바꿀 때.
+- T03-02 | data-control-time-randomness-and-environment | 테스트나 story가 현재 시각, 타이머, 난수를 쓰는 코드를 추가하거나 바꿀 때. 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때. 제외: 날짜 리터럴만 함수 인자로 넘기는 경우. 제외: 시각 비교의 렌더 환경이나 화면 상태의 대기만 바꾸는 경우.
+- T03-03 | data-isolate-and-restore-test-state | 공유 context, 저장소, 캐시, mock, 타이머, 구독의 생성이나 초기화, 종료를 바꿀 때. 테스트 파일 사이의 격리를 끄거나 켤 때.
 - T04-01 | vitest-assert-values-errors-and-async-completion | Vitest 단언, 예외 검사, Promise 반환이나 비동기 테스트 본문을 추가, 변경할 때.
 - T04-02 | vitest-mock-dependencies-without-replacing-the-subject | Vitest의 모듈 mock, spy, 의존성 주입을 추가하거나 mock 범위를 바꿀 때. 제외: 네트워크 응답을 MSW handler나 page.route로 바꾸는 경우. | reviewWith: network-override-transport-and-keep-owned-logic-real
 - T04-03 | vitest-assert-only-what-a-simulated-dom-computes | happy-dom이나 jsdom에서 실행하는 부품, 화면 테스트의 단언을 추가하거나 바꿀 때. 브라우저에서 실행하던 사례를 흉내 낸 DOM으로 옮길 때.
@@ -42,7 +42,7 @@
 - T07-01 | baseline-keep-snapshots-stable-small-and-reviewed | JSON 골든, snapshot, serializer, 기준값 갱신을 추가하거나 바꿀 때.
 - T07-02 | baseline-align-visual-environment-and-matcher-options | 이미지 기준값, 캡처 대상, 렌더 안정화, 비교 허용치나 matcher 설정을 바꿀 때.
 - T08-01 | verification-prove-regressions-detect-the-original-failure | 버그 재현 테스트를 추가하거나 기존 실패 테스트와 기준값을 수정할 때.
-- T08-02 | verification-report-failures-flakes-and-executed-scope | 테스트를 실행하고 그 결과를 보고할 때. 결과서, 커버리지, skip, retry, CI 종료 코드를 추가하거나 바꿀 때.
+- T08-02 | verification-report-failures-flakes-and-executed-scope | 테스트를 실행하고 그 결과를 보고할 때. 실패한 테스트를 고치거나 지울 때. 결과서, 커버리지, skip, retry, CI 종료 코드를 추가하거나 바꿀 때.
 - T09-01 | component-assert-the-state-each-action-reaches | 부품 테스트나 story의 \`play\`에 클릭, 입력을 추가하거나 그 뒤의 단언을 바꿀 때. 제외: 조작 없이 렌더만 하는 사례의 프롭만 바꾸는 경우.
 - T09-02 | component-fail-on-accessibility-violations | 부품 테스트나 story의 접근성 검사를 추가하거나 바꿀 때. 접근성 위반의 예외를 두거나 위반의 처리 등급을 바꿀 때.
 - T10-01 | server-call-the-app-in-process | HTTP 엔드포인트 테스트에서 앱을 올리거나 요청을 보내는 방법을 정하거나 바꿀 때.

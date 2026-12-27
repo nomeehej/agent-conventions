@@ -1,4 +1,4 @@
-// test/reports/reports.e2e.spec.ts
+// test/reports/reports.integration.spec.ts
 import { expect, test } from "@playwright/test";
 import dayjs from "dayjs";
 
@@ -7,13 +7,14 @@ const scenario_clock = {
 	date: "2026-03-01",
 } as const;
 
-test.use({ timezoneId: "Asia/Seoul" });
+// service worker가 처리한 요청은 page.route가 가로채지 못하므로 차단한다.
+test.use({ serviceWorkers: "block", timezoneId: "Asia/Seoul" });
 
 test("응답과 화면이 같은 기준 날짜를 사용한다", async ({ page }) => {
 	// GIVEN 브라우저와 Node가 공유하는 날짜
 	await page.clock.setFixedTime(dayjs(scenario_clock.instant).toDate());
 
-	// 생성기가 없는 프로젝트라서 응답을 직접 덮어쓴다.
+	// 공유 handler 목록이 없는 프로젝트라서 응답을 직접 덮어쓴다.
 	await page.route("**/api/reports/range", async (route) => {
 		await route.fulfill({
 			json: { startDate: scenario_clock.date, endDate: scenario_clock.date },

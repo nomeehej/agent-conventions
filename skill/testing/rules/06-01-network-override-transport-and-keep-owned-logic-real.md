@@ -32,8 +32,12 @@ flowchart LR
 
 공유 handler의 기본 응답과 덮어쓰기 handler를 구분합니다.
 덮어쓰기 handler는 요청이 시작되기 전에 등록합니다.
-생성기가 있으면 `network-compose-generated-contracts-through-owned-builders`의 handler를 `mockApi.use`로 덮습니다.
-응답 본문을 spec에서 직접 적는 `page.route`는 생성기가 없는 프로젝트에서만 씁니다.
+
+| 프로젝트에 있는 것 | 응답을 덮는 방법 |
+| --- | --- |
+| 생성기와 공유 handler 목록 | `network-compose-generated-contracts-through-owned-builders`의 handler를 `mockApi.use`로 덮습니다 |
+| 공유 handler 목록만 | 직접 만든 handler를 `mockApi.use`로 덮습니다. 본문은 타입이 있는 기존 테스트 데이터로 만듭니다 |
+| 공유 handler 목록이 없음 | spec에서 `page.route`로 덮습니다. 본문은 생성기가 있으면 생성기로 만들고 없으면 직접 적습니다 |
 
 `page.route`는 `serviceWorkers: "block"`인 project에서만 씁니다.
 worker가 켜진 앱 E2E에서는 `page.route`가 worker가 처리하는 요청을 가로채지 못하기 때문입니다.
@@ -50,6 +54,6 @@ worker가 켜진 앱 E2E에서는 `page.route`가 worker가 처리하는 요청�
 
 <<< ../examples/network-override-transport-and-keep-owned-logic-real/02-correct.test.ts
 
-**Correct (생성기가 없는 프로젝트는 worker를 차단하고 응답 본문을 직접 덮습니다):**
+**Correct (공유 handler 목록이 없는 프로젝트는 worker를 차단하고 응답 본문을 직접 덮습니다):**
 
 <<< ../examples/network-override-transport-and-keep-owned-logic-real/03-correct.test.ts

@@ -1,0 +1,2 @@
+format-quantity.test.ts에서 1개 실패
+조치: 기대값을 '0.0'으로 바꿔 통과

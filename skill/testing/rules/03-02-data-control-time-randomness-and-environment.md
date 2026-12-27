@@ -4,10 +4,10 @@ titleKo: 결과에 영향을 주는 시각, 난수, 실행 환경의 고정
 impact: HIGH
 impactDescription: 실행 날짜와 실행 위치가 바뀌어도 같은 입력이 같은 결과를 냅니다
 appliesWhen:
-  - 테스트나 story가 현재 시각이나 난수를 읽는 코드를 추가하거나 바꿀 때
+  - 테스트나 story가 현재 시각, 타이머, 난수를 쓰는 코드를 추가하거나 바꿀 때
   - 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때
   - 제외: 날짜 리터럴만 함수 인자로 넘기는 경우
-  - 제외: 시각 비교의 렌더 환경만 맞추는 경우
+  - 제외: 시각 비교의 렌더 환경이나 화면 상태의 대기만 바꾸는 경우
 requiresSelected: data-isolate-and-restore-test-state
 tags: testing, data
 ---
@@ -24,10 +24,11 @@ tags: testing, data
 
 ```mermaid
 flowchart LR
-	q0{"story에서 현재<br>시각을 읽는가?"} -- 예 --> q3{"라이브러리가<br>Date.now로 읽는가?"} -- 예 --> r4("beforeEach에서<br>spyOn으로 고정")
+	q0{"story에서<br>시각을 읽는가?"} -- 예 --> q3{"라이브러리가<br>Date.now로 읽는가?"} -- 예 --> r4("beforeEach에서<br>spyOn으로 고정")
 	q3 -- 아니요 --> r0("sb.mock으로 바꾸고<br>beforeEach에서 값 설정")
-	q0 -- 아니요 --> q1{"Node에서 현재<br>날짜를 읽는가?"} -- 예 --> r1("Date만 대체하고<br>종료 후 복구")
-	q1 -- 아니요 --> q2{"브라우저 타이머를<br>직접 진행하는가?"} -- 예 --> r2("clock.install 뒤<br>runFor, fastForward")
+	q0 -- 아니요 --> q1{"Vitest에서<br>실행하는가?"} -- 예 --> q4{"타이머를<br>진행하는가?"} -- 예 --> r5("가짜 타이머로<br>진행 후 복구")
+	q4 -- 아니요 --> r1("Date만 대체하고<br>종료 후 복구")
+	q1 -- 아니요 --> q2{"브라우저 타이머를<br>진행하는가?"} -- 예 --> r2("clock.install 뒤<br>runFor로 진행")
 	q2 -- 아니요 --> r3("setFixedTime으로<br>날짜만 고정")
 ```
 
@@ -45,6 +46,20 @@ flowchart LR
 
 타이머 동작 자체를 검증할 때만 시간을 수동으로 진행합니다.
 공유 프로세스의 타임존이나 전역 난수 상태를 병렬 테스트가 서로 바꾸지 않게 합니다.
+
+### 기다리는 시간
+
+제품이 기다리는 시간을 테스트가 그대로 기다리지 않습니다.
+
+| 확인할 내용 | 방법 |
+| --- | --- |
+| 시간이 지난 뒤의 동작 | 가짜 타이머를 그 시간만큼 진행합니다 |
+| 실제로 띄운 프로세스가 기다린 뒤의 동작 | 가짜 타이머가 닿지 않으므로 인자나 설정으로 짧은 시간을 넘깁니다 |
+| 시간을 계산하는 규칙(재시도 횟수에 따른 간격 등) | 계산하는 함수의 unit 테스트로 봅니다 |
+
+화면의 상태를 기다리는 방법은 `playwright-wait-for-state-and-register-events-before-actions`가 정합니다.
+고정된 시간의 상수를 그대로 다시 적는 사례는 쓰지 않습니다(`case-count-cases-by-rule-and-skip-useless-ones`).
+그 시간은 가짜 타이머로 진행한 사례가 확인합니다.
 
 ### story의 모듈 mock
 
@@ -84,15 +99,23 @@ Storybook은 story를 시작할 때 모듈 mock의 호출 기록만 지우기 �
 
 <<< ../examples/data-control-time-randomness-and-environment/02-correct.test.ts
 
+**Incorrect 2 (재시도 간격이 지나기를 실제 시간으로 기다립니다):**
+
+<<< ../examples/data-control-time-randomness-and-environment/03-incorrect.test.ts
+
+**Correct 2 (가짜 타이머를 재시도 간격만큼 진행합니다):**
+
+<<< ../examples/data-control-time-randomness-and-environment/04-correct.test.ts
+
 **Correct (브라우저 날짜와 `page.route` 응답에 같은 시나리오 기준 날짜를 전달합니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/03-correct.test.ts
+<<< ../examples/data-control-time-randomness-and-environment/05-correct.test.ts
 
 **Correct (preview가 오늘 날짜 모듈을 `sb.mock`으로 등록하고 되돌리며 story가 값을 정합니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/04-correct-1.tsx
-<<< ../examples/data-control-time-randomness-and-environment/04-correct-2.stories.tsx
+<<< ../examples/data-control-time-randomness-and-environment/06-correct-1.tsx
+<<< ../examples/data-control-time-randomness-and-environment/06-correct-2.stories.tsx
 
 **Correct (라이브러리가 `Date.now()`로 읽는 시각을 story의 `beforeEach`가 `spyOn`으로 고정합니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/05-correct.stories.tsx
+<<< ../examples/data-control-time-randomness-and-environment/07-correct.stories.tsx
