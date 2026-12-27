@@ -7,12 +7,12 @@ import {defineConfig} from "vite";
 //
 // 부품 렌더에 필요한 별칭만 사용한다.
 //
-//   envDir
-//      false이면 공유하는 정적 빌드에 API 주소가 들어가지 않는다.
-//      env 파일을 읽지 않기 때문이다.
+//   envPrefix
+//      env 값 중에서는 STORYBOOK_ 값만 빌드에 들어간다.
+//      정하지 않으면 코드가 참조하는 VITE_ 값도 공유하는 정적 빌드에 들어간다.
 // ----------------------------------------------------------------------------------------
 export default defineConfig({
 	// [!code ++]
-	envDir: false,
+	envPrefix: "STORYBOOK_",
 	resolve: {alias: {"@": fileURLToPath(new URL("../src", import.meta.url))}},
 });

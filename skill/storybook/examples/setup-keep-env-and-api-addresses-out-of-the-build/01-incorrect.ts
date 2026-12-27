@@ -4,7 +4,7 @@ import {defineConfig} from "vite";
 
 export default defineConfig({
 	// [!code error]
-	envDir: "env",
+	envDir: false,
 	resolve: {alias: {"@": fileURLToPath(new URL("../src", import.meta.url))}},
 	// [!code error]
 	server: {proxy: {"/api": "https://admin-api.example.com"}},
