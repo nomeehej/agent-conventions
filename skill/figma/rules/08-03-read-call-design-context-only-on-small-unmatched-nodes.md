@@ -1,6 +1,6 @@
 ---
 title: Call get_design_context Only on Small Unmatched Nodes
-titleKo: `get_design_context`는 대응물이 없는 작은 노드에만 부릅니다
+titleKo: `get_design_context` 호출을 대응물 없는 작은 노드로 제한
 impact: CRITICAL
 impactDescription: 가장 비싼 도구의 비용이 디자인 파일의 정리 상태를 따라 불어나지 않게 막습니다
 appliesWhen:
@@ -20,6 +20,8 @@ tags: mcp, budget, design-context
 대응물은 저장소나 프로젝트가 쓰는 UI 라이브러리에 이미 있는 컴포넌트입니다.
 스크린샷과 메타데이터를 읽은 뒤 요소마다 대응물을 먼저 찾고 없는 요소만 남깁니다.
 
+### 판단 기준
+
 ```mermaid
 flowchart LR
 	q1{"글자만 읽으려는<br>노드인가?"} -- 아니요 --> q2{"대응물이<br>있는가?"} -- 아니요 --> q3{"자손 노드가<br>40개를 넘는가?"} -- 아니요 --> r4("그 노드만<br>코드로 읽음")
@@ -27,8 +29,6 @@ flowchart LR
 	q2 -- 예 --> r2("부르지 않고<br>스크린샷으로 확인")
 	q3 -- 예 --> r3("필요한 자식 하나로<br>좁혀 다시 판정")
 ```
-
-### 대상 판정
 
 | 대상 | 판정 |
 | --- | --- |

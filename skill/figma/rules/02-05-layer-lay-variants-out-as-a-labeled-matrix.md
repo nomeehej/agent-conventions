@@ -1,6 +1,6 @@
 ---
 title: Lay Variants Out as a Labeled Matrix
-titleKo: variant는 이름표를 단 행렬로 놓습니다
+titleKo: 이름표를 단 행렬로 variant 배치
 impact: MEDIUM
 impactDescription: 행렬만 보고 빠진 조합을 찾고 끌어다 놓은 인스턴스가 늘 같은 기본 variant로 나옵니다
 appliesWhen:
@@ -14,12 +14,8 @@ tags: layer, variant, matrix
 **Impact: MEDIUM (행렬만 보고 빠진 조합을 찾고 끌어다 놓은 인스턴스가 늘 같은 기본 variant로 나옵니다)**
 
 variant는 행에 `Size` → `State`, 열에 나머지 속성을 두는 행렬로 놓습니다.
-Figma는 set의 왼쪽 위 variant를 기본 variant로 씁니다.
-`Size`를 작은 것부터 행에 두므로 기본 variant는 `Size=Small`입니다.
-코드의 기본 프롭 값(`Medium`)과 다를 수 있습니다.
-행렬 차례를 바꾸면 `defaultVariant`가 무엇인지 다시 확인합니다.
 
-| 자리 | 놓는 것 |
+| 항목 | 기준 |
 | --- | --- |
 | 행 | `Size` → `State`. 둘 다 없으면 마지막 속성 |
 | 열 | 나머지 속성. `Color` → `Variant`. 나머지가 없으면 마지막 행 속성 |
@@ -27,9 +23,13 @@ Figma는 set의 왼쪽 위 variant를 기본 variant로 씁니다.
 | 상자 왼쪽 끝 | 페이지의 모든 master 상자를 한 기준선에 맞춥니다 |
 | 한 줄에 놓인 상자 | 위 끝을 맞춥니다 |
 
-이름표와 선은 보라 한 색입니다.
-Figma가 set과 component를 그리는 색이라 문서 표시로 읽히고 제품 색과 섞이지 않습니다.
-색, 글꼴을 바꿀 때는 `_Matrix` 부품만 고칩니다.
+- Figma는 set의 왼쪽 위 variant를 기본 variant로 씁니다.
+- `Size`를 작은 것부터 행에 두므로 기본 variant는 `Size=Small`입니다.
+  코드의 기본 프롭 값(`Medium`)과 다를 수 있습니다.
+- 행렬 차례를 바꾸면 `defaultVariant`가 무엇인지 다시 확인합니다.
+- 이름표와 선은 보라 한 색입니다.
+  Figma가 set과 component를 그리는 색이라 문서 표시로 읽히고 제품 색과 섞이지 않습니다.
+- 색, 글꼴을 바꿀 때는 `_Matrix` 부품만 고칩니다.
 
 참고: [Figma 도움말: 컴포넌트 속성](https://help.figma.com/hc/en-us/articles/5579474826519).
 

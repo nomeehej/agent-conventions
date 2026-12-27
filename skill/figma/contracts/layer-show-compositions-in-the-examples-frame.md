@@ -12,7 +12,7 @@ variant 하나로 보여 줄 수 있는 story는 예시를 만들지 않고 그 
 | frame 이름 | `examples`. 합친 코드 부품의 예시는 `examples/<부품>` |
 | 맨 위 | `_header`. 예시 칸 이름 목록과 Storybook 경로 |
 | 칸 | 인스턴스만 둡니다. master를 두지 않고 칸 이름표는 `_captions`로 답니다 |
-| 자리 | 섹션과 같은 x, 같은 폭. 칸은 master 상자와 같은 기준선부터 놓습니다 |
+| 위치 | 섹션과 같은 x, 같은 폭. 칸은 master 상자와 같은 기준선부터 놓습니다 |
 | 행렬에 안 보이는 켜기 속성 | `Options` 칸 하나에 모아도 됩니다 |
 
 **Incorrect 1 (master를 복사해 조합을 그리고 variant 하나로 되는 story까지 예시로 둡니다):**

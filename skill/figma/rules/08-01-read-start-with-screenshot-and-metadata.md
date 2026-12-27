@@ -1,6 +1,6 @@
 ---
 title: Start with the Screenshot and Metadata
-titleKo: Figma 노드는 스크린샷과 메타데이터부터 읽습니다
+titleKo: 메타데이터와 스크린샷이 먼저인 Figma 읽기 순서
 impact: CRITICAL
 impactDescription: 한 화면을 읽는 비용을 레이어 정리 상태와 무관하게 예측할 수 있는 범위로 묶습니다
 appliesWhen:
@@ -22,7 +22,7 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 
 ### 도구별 역할과 비용
 
-| 도구 | 얻는 것 | 비용(LLM 토큰) |
+| 도구 | 얻는 정보 | 비용(LLM 토큰) |
 | --- | --- | --- |
 | `get_screenshot` | 시각 기준. 실제 문구, 색, 배치 | 픽셀 수에 비례합니다. 1600px 한 장이 약 3k입니다 |
 | `get_metadata` | 노드 트리, 타입, 이름, 좌표, 크기, `hidden` | 노드당 약 35입니다. 노드 270개가 약 10k입니다 |
@@ -44,9 +44,13 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 4. `get_screenshot`을 `maxDimension: 1600`으로 부릅니다.
 
 설계 문서의 근거 자료로 읽을 때는 여기서 끝납니다.
-코드로 옮길 때는 `get_variable_defs`를 `source-map-figma-values-to-project-tokens`에 따라 한 번 부릅니다.
-`get_code_connect_map`은 `transcription-reuse-project-components-before-new-markup`에 따라 화면 프레임에 한 번 부릅니다.
-대응물이 없는 요소만 `read-call-design-context-only-on-small-unmatched-nodes`에 따라 코드로 읽습니다.
+코드로 옮길 때는 아래 호출을 더합니다.
+
+| 도구 | 호출 | 따르는 규칙 |
+| --- | --- | --- |
+| `get_variable_defs` | 한 번 | `source-map-figma-values-to-project-tokens` |
+| `get_code_connect_map` | 화면 프레임에 한 번 | `transcription-reuse-project-components-before-new-markup` |
+| `get_design_context` | 대응물이 없는 요소만 | `read-call-design-context-only-on-small-unmatched-nodes` |
 
 `get_screenshot` 응답은 수명이 짧은 URL입니다.
 바로 내려받아 파일로 읽습니다.

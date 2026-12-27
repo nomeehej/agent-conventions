@@ -1,6 +1,6 @@
 ---
 title: Share Axis Names, Values, and Order
-titleKo: variant 속성 이름, 값, 순서는 모든 master가 같게 씁니다
+titleKo: 모든 master 공통의 variant 속성 이름, 값, 순서
 impact: CRITICAL
 impactDescription: 부품을 바꿔 끼워도 값이 풀리지 않고 Figma 값이 코드 프롭 값과 story 이름으로 같은 말로 이어집니다
 appliesWhen:
@@ -27,10 +27,10 @@ variant 이름도 이 순서로 적습니다. `Color=Primary, Variant=Fill, Size
 | 내용 | 부품마다 정합니다. 입력 부품은 `Value`(`Placeholder`, `Filled`) |
 | `State` | `Default`, `Hover`, `Focus`, `Pressed`, `Open`, `Error`, `Loading`, `Disabled` 가운데 해당하는 것을 이 순서로 |
 
-종류 자리에는 `Color`, `Severity`, `Variant`, `Type` 가운데 그 부품이 쓰는 것만 둡니다.
-입력 부품(`text-field`, `select`, `date-picker`)은 같은 축 `Size` × `Value` × `State`를 씁니다.
-값 순서를 바로잡는 방법은 `script-check-plugin-api-pitfalls-before-writing`이 정합니다.
-값이 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
+- 순서의 종류 위치에는 `Color`, `Severity`, `Variant`, `Type` 가운데 그 부품이 쓰는 속성만 둡니다.
+- 입력 부품(`text-field`, `select`, `date-picker`)은 같은 축 `Size` × `Value` × `State`를 씁니다.
+- 값 순서를 바로잡는 방법은 `script-check-plugin-api-pitfalls-before-writing`이 정합니다.
+- 값이 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
 
 참고: [Figma 도움말: 컴포넌트 속성](https://help.figma.com/hc/en-us/articles/5579474826519).
 

@@ -1,6 +1,6 @@
 ---
 title: Edit Masters in Place to Keep Node IDs
-titleKo: master는 지우고 다시 만들지 않고 제자리에서 고칩니다
+titleKo: node id를 지키는 master 제자리 수정
 impact: CRITICAL
 impactDescription: 인스턴스와 Storybook design 링크가 가리키는 node id가 그대로 유지되어 고친 뒤에도 연결이 끊기지 않습니다
 appliesWhen:
@@ -27,10 +27,10 @@ master와 variant는 지우고 다시 만들지 않고 제자리에서 고칩니
 | master 합치기, 지우기 | `Breaking` 줄을 남기고 Storybook design 링크를 다시 만듭니다 |
 | master, variant 이름 바꾸기 | node id는 그대로라 링크의 `node-id`는 유효합니다. `Breaking` 줄을 남기고 story id와 export 이름이 바뀌면 링크 표의 키를 고칩니다 |
 
-복제한 variant의 속성 연결은 `script-check-plugin-api-pitfalls-before-writing`의 함정 표대로 다시 겁니다.
-새 값은 속성 패널 순서의 맨 뒤에 붙습니다.
-끝에 오지 않을 값은 함정 표의 속성 값 순서 행대로 옮깁니다.
-스크립트가 실패해 다시 돌릴 때도 지우고 만드는 길로 우회하지 않습니다.
+- 복제한 variant의 속성 연결은 `script-check-plugin-api-pitfalls-before-writing`의 함정 표대로 다시 겁니다.
+- 새 값은 속성 패널 순서의 맨 뒤에 붙습니다.
+  끝에 오지 않을 값은 함정 표의 속성 값 순서 행대로 옮깁니다.
+- 스크립트가 실패해 다시 돌릴 때도 지우고 만드는 길로 우회하지 않습니다.
 
 참고: [addon-designs](https://github.com/storybookjs/addon-designs).
 

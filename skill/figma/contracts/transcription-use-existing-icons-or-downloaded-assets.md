@@ -19,11 +19,10 @@ flowchart LR
 | 같은 글리프가 없음 | 그 노드에 `download_assets`를 불러 `svgAssets` 항목을 받아 저장소의 `asset/icon/`에 저장합니다. `defaultFormat`은 넘기지 않습니다 |
 | 사진, 상품 이미지처럼 데이터가 주는 그림 | 에셋으로 두지 않고 서버 응답의 이미지 URL을 씁니다 |
 
-아이콘 하나가 필요할 때 `get_design_context` 대신 `download_assets`를 부르면 코드 없이 에셋만 옵니다.
-`download_assets`는 원격 서버 전용입니다.
-데스크톱 서버면 `get_design_context`가 내려받은 에셋을 씁니다.
-모양을 보고 SVG `path`를 손으로 그리지 않습니다.
-내려받은 SVG의 `width`, `height`는 지우지 않습니다.
+- 아이콘 하나가 필요할 때 `get_design_context` 대신 `download_assets`를 부르면 코드 없이 에셋만 옵니다.
+- `download_assets`는 원격 서버 전용입니다. 데스크톱 서버면 `get_design_context`가 내려받은 에셋을 씁니다.
+- 모양을 보고 SVG `path`를 손으로 그리지 않습니다.
+- 내려받은 SVG의 `width`, `height`는 지우지 않습니다.
 
 참고: [Figma: download_assets](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/#download_assets).
 

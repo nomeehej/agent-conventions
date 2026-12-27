@@ -1,6 +1,6 @@
 ---
 title: Derive Properties from Code and Measured Stories
-titleKo: 코드 부품을 master로 그릴 때는 코드와 story 측정에서 속성을 끌어냅니다
+titleKo: 코드와 story 측정에 근거한 master 속성 도출
 impact: HIGH
 impactDescription: 코드가 정한 모양과 상태가 빠짐없이 옮겨지고 제안 상태와 새 토큰이 근거와 함께 남습니다
 appliesWhen:
@@ -26,10 +26,10 @@ tags: script, reverse-engineering, measurement, storybook
 | 5 | 레이어 구조, 조립할 master, 예시, story와 Figma 대응을 정합니다 | 레이어 구조, 조립, 예시, story → Figma |
 | 6 | `use_figma` 스크립트로 그립니다 | 노트, 위험과 확인할 것 |
 
-제안 상태의 표시는 `property-draw-missing-states-as-marked-proposals`가 정합니다.
-새 토큰 목록은 `script-write-one-script-at-a-time-from-one-owner`가 정합니다.
-Figma가 먼저인 부품은 위 표의 차례를 거꾸로 밟지 않습니다.
-master에서 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
+- 제안 상태의 표시는 `property-draw-missing-states-as-marked-proposals`가 정합니다.
+- 새 토큰 목록은 `script-write-one-script-at-a-time-from-one-owner`가 정합니다.
+- Figma가 먼저인 부품은 위 표의 차례를 거꾸로 밟지 않습니다.
+  master에서 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
 
 **Incorrect 1 (스크린샷 하나로 짐작해 기본 상태만 그립니다):**
 

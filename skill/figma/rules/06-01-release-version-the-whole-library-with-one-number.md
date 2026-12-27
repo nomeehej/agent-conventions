@@ -1,6 +1,6 @@
 ---
 title: Version the Whole Library with One Number
-titleKo: 버전은 라이브러리 전체에 번호 하나로 붙입니다
+titleKo: 라이브러리 전체의 단일 버전 번호
 impact: HIGH
 impactDescription: 서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 나타냅니다
 appliesWhen:

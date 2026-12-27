@@ -1,6 +1,6 @@
 ---
 title: Use Sections Only for Master Groups
-titleKo: 섹션은 개발에 넘기는 master 묶음에만 씁니다
+titleKo: 섹션 용도를 개발에 넘기는 master 묶음으로 제한
 impact: HIGH
 impactDescription: Ready for dev 표시가 개발에 넘길 master에만 붙어 Dev Mode에서 볼 곳이 헷갈리지 않습니다
 appliesWhen:
@@ -14,12 +14,12 @@ tags: layer, section, dev-mode
 **Impact: HIGH (Ready for dev 표시가 개발에 넘길 master에만 붙어 Dev Mode에서 볼 곳이 헷갈리지 않습니다)**
 
 섹션은 개발에 넘기는 master 묶음에만 씁니다.
+예시, 목차, 안내, 토큰 견본은 frame에 둡니다.
 Ready for dev는 섹션, frame, 컴포넌트에 표시할 수 있습니다.
 이 skill은 섹션 단위로 표시하기로 정했습니다.
 그래서 섹션이면 개발에 넘길 대상으로 보입니다.
-예시, 목차, 안내, 토큰 견본은 frame에 둡니다.
 
-| 놓는 것 | 틀 | 이름 |
+| 놓는 대상 | 틀 | 이름 |
 | --- | --- | --- |
 | master와 그 이름표, 노트, `_header` | 섹션. ❖ 페이지마다 하나 | 부품 이름. `select` |
 | story 조합 예시 | frame | `examples`. 합친 코드 부품은 `examples/<부품>` |

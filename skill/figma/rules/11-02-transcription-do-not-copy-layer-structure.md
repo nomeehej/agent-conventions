@@ -1,6 +1,6 @@
 ---
 title: Do Not Copy Layer Structure into the DOM
-titleKo: 레이어 구조를 DOM으로 복제하지 않습니다
+titleKo: 레이어 구조의 DOM 복제 금지
 impact: HIGH
 impactDescription: 디자이너가 도형을 쌓은 방식이 래퍼, 절대 좌표, 임의 값 클래스로 코드에 남지 않습니다
 appliesWhen:
@@ -14,12 +14,12 @@ tags: transcription, layers, markup
 
 **Impact: HIGH (디자이너가 도형을 쌓은 방식이 래퍼, 절대 좌표, 임의 값 클래스로 코드에 남지 않습니다)**
 
-`get_design_context` 코드는 레이어 트리를 그대로 펼친 결과라 디자이너가 도형을 쌓은 방식이 DOM에 남습니다.
-옮기기 전에 그 묶음이 화면에서 무엇을 하는지 한 문장으로 말합니다.
-그 뜻을 CSS 선언이나 컴포넌트로 다시 씁니다.
+`get_design_context` 코드의 레이어 구조는 DOM으로 옮기지 않고 그 뜻을 CSS 선언이나 컴포넌트로 다시 씁니다.
+이 코드는 레이어 트리를 그대로 펼친 결과라 옮기면 디자이너가 도형을 쌓은 방식이 DOM에 남기 때문입니다.
+옮기기 전에 레이어 묶음이 화면에서 무엇을 하는지 한 문장으로 말합니다.
 출력의 클래스는 한 개도 옮기지 않습니다.
 
-| 출력에 보이는 것 | 뜻 | 옮기는 법 |
+| 출력에 보이는 내용 | 뜻 | 옮기는 법 |
 | --- | --- | --- |
 | 회전한 선을 감싼 `div` 여러 겹과 `img` | 구분선 | `border`, `gap` |
 | `absolute`, `inset-[…]`, 좌표 | 쌓은 배치 | `flex`, `grid` 흐름 배치 |

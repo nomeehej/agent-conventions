@@ -1,6 +1,6 @@
 ---
 title: Check Plugin API Pitfalls Before Writing
-titleKo: Plugin API 스크립트는 알려진 함정을 먼저 확인하고 씁니다
+titleKo: 스크립트 작성 전 Plugin API 함정 확인
 impact: HIGH
 impactDescription: 오류 없이 돌았지만 속성 연결이 빠지거나 색, 순서, 크기가 틀어진 결과를 publish 전에 막습니다
 appliesWhen:

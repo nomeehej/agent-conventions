@@ -1,6 +1,6 @@
 ---
 title: Choose the Node Each Tool Reads
-titleKo: 스크린샷은 화면 프레임에, 메타데이터는 메모 래퍼에 부릅니다
+titleKo: MCP 도구별로 읽을 Figma 노드 선택
 impact: HIGH
 impactDescription: 같은 비용으로 화면 글자와 메모를 놓치지 않고 읽습니다
 appliesWhen:
@@ -18,14 +18,14 @@ tags: mcp, node, url
 래퍼를 스크린샷으로 찍으면 화면의 글자가 읽히지 않습니다.
 화면 프레임에 메타데이터를 부르면 옆에 붙은 메모와 이력을 놓칩니다.
 
+### 판단 기준
+
 ```mermaid
 flowchart LR
 	q1{"URL에 node-id가<br>있는가?"} -- 예 --> q2{"메모를 감싼<br>래퍼인가?"} -- 아니요 --> r3("메타데이터 뒤 그 프레임에<br>스크린샷, 변수")
 	q1 -- 아니요 --> r1("노드 URL을 요청")
 	q2 -- 예 --> r2("메타데이터로 찾은<br>화면 프레임에 스크린샷")
 ```
-
-### 노드별 도구
 
 | 노드 | 메타데이터에서 알아보는 법 | 부를 도구 |
 | --- | --- | --- |
@@ -34,13 +34,12 @@ flowchart LR
 | 반복 단위, 컴포넌트 | 같은 `name`과 크기로 여러 번 나오는 `frame`, `instance` | `read-call-design-context-only-on-small-unmatched-nodes`가 정합니다 |
 | 라이브러리 master set | `Size=Medium, State=Default` 같은 이름의 자식 variant가 여럿인 노드 | `get_screenshot`은 set 하나, `get_metadata`는 variant 하나, 속성 축과 variant id는 읽기 전용 `use_figma` |
 
-래퍼 id만 받았으면 메타데이터에서 화면 프레임 id를 찾아 스크린샷을 그 id로 부릅니다.
-화면 프레임이 둘 이상이면 요청이 가리키는 상태의 프레임을 선택합니다.
-나머지는 상태 목록에 적습니다.
-래퍼의 첫 응답으로 노드 수×35가 예산을 넘는다고 알게 되면 이후에는 래퍼 대신 화면 프레임과 메모 프레임에 따로 부릅니다.
-master set은 노드 수가 variant 수에 비례해 늘어 set 전체에 `get_metadata`를 부르면 예산을 넘기 쉽습니다.
-variant 135개 set이 그 예입니다.
-속성 축과 variant id는 `use_figma`로 `componentPropertyDefinitions`와 `children`의 `name`, `id`를 읽어 얻습니다.
+- 래퍼 id만 받았으면 메타데이터에서 화면 프레임 id를 찾아 스크린샷을 그 id로 부릅니다.
+- 화면 프레임이 둘 이상이면 요청이 가리키는 상태의 프레임을 선택합니다. 나머지는 상태 목록에 적습니다.
+- 래퍼의 첫 응답에서 노드 수×35가 예산을 넘으면 이후에는 래퍼 대신 화면 프레임과 메모 프레임에 따로 부릅니다.
+- master set은 노드 수가 variant 수에 비례해 늘어 set 전체에 `get_metadata`를 부르면 예산을 넘기 쉽습니다.
+  variant 135개 set이 그 예입니다.
+- 속성 축과 variant id는 `use_figma`로 `componentPropertyDefinitions`와 `children`의 `name`, `id`를 읽어 얻습니다.
 
 ### URL 읽기
 

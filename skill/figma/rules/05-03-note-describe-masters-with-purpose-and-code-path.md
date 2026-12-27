@@ -1,6 +1,6 @@
 ---
 title: Describe Masters with Purpose and Code Path
-titleKo: master 설명은 용도 한 줄과 코드 경로로 씁니다
+titleKo: master 설명의 구성과 목차 카드의 상태 말
 impact: MEDIUM
 impactDescription: 화면 디자이너는 부품을 선택할 때 용도를, 개발은 Dev Mode에서 코드 위치를 바로 읽습니다
 appliesWhen:

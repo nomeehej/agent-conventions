@@ -1,6 +1,6 @@
 ---
 title: Carry Library Properties into Props and Stories
-titleKo: master로 부품을 구현하면 속성 축은 프롭으로, 값은 story로 옮깁니다
+titleKo: 프롭과 story로 옮기는 master 속성 축과 값
 impact: HIGH
 impactDescription: Figma 값, 프롭 값, story 이름이 한 말로 이어져 빠진 상태가 드러나고 design 링크가 그 variant를 바로 엽니다
 appliesWhen:
@@ -29,10 +29,10 @@ tags: transcription, props, story, library
 | variant 노드, 예시 칸 노드 | 그 story의 `parameters.design` |
 | `코드에 없는 제안.` variant | 구현할지 정해 story 파일 위 상자와 보고에 남깁니다 |
 
-프롭 값이 Figma 값과 다르면(`Variant=Fill`과 `variant="contained"`) story 파일 위 상자에 대응을 적습니다.
-master의 `Size`별 높이와 안쪽 여백은 표본이 아니라 그 크기 값의 기준입니다.
-`intent-treat-frame-sizes-and-sample-text-as-samples`는 화면 프레임의 치수에만 겁니다.
-master를 읽는 MCP 호출은 `read-choose-the-node-each-tool-reads`의 master set 행이 정합니다.
+- 프롭 값이 Figma 값과 다르면(`Variant=Fill`과 `variant="contained"`) story 파일 위 상자에 대응을 적습니다.
+- master의 `Size`별 높이와 안쪽 여백은 표본이 아니라 그 크기 값의 기준입니다.
+  `intent-treat-frame-sizes-and-sample-text-as-samples`는 화면 프레임의 치수에만 겁니다.
+- master를 읽는 MCP 호출은 `read-choose-the-node-each-tool-reads`의 master set 행이 정합니다.
 
 참고: [Storybook 문서: 이름과 계층](https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy),
 [addon-designs](https://github.com/storybookjs/addon-designs).

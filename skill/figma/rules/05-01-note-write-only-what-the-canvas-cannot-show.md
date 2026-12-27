@@ -1,6 +1,6 @@
 ---
 title: Write Only What the Canvas Cannot Show
-titleKo: 노트에는 캔버스가 보여 주지 못하는 것만 씁니다
+titleKo: 캔버스에 보이지 않는 내용만 쓰는 노트
 impact: MEDIUM
 impactDescription: 노트가 드물어 남은 노트는 읽히고 그림이 바뀌어도 노트와 그림이 어긋나지 않습니다
 appliesWhen:

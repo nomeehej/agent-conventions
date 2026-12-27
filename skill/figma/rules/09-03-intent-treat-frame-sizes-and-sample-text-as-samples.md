@@ -1,6 +1,6 @@
 ---
 title: Treat Frame Sizes and Sample Text as Samples
-titleKo: 프레임 폭, 고정 크기, 샘플 문구는 표본으로 읽습니다
+titleKo: 프레임 폭, 고정 크기, 샘플 문구의 표본 해석
 impact: HIGH
 impactDescription: 한 기기 폭과 샘플 데이터로 그린 치수가 다른 폭과 실제 데이터에서 넘치거나 비어 보이지 않습니다
 appliesWhen:

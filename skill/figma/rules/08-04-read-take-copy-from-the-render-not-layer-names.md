@@ -1,6 +1,6 @@
 ---
 title: Take Copy from the Render, Not Layer Names
-titleKo: 문구와 컴포넌트 종류는 레이어 이름이 아니라 Figma 스크린샷에서 읽습니다
+titleKo: 레이어 이름이 아닌 스크린샷 기준의 문구와 컴포넌트 종류
 impact: HIGH
 impactDescription: 디자이너가 이름을 바꾼 레이어 때문에 화면과 다른 문구가 코드에 들어가지 않습니다
 appliesWhen:
@@ -14,9 +14,9 @@ tags: mcp, metadata, copy
 
 **Impact: HIGH (디자이너가 이름을 바꾼 레이어 때문에 화면과 다른 문구가 코드에 들어가지 않습니다)**
 
+레이어 이름은 위치를 찾는 표지로만 쓰고 글자는 Figma 스크린샷에서 읽습니다.
 `get_metadata`의 `text` 노드는 내용 없이 `name`만 싣습니다.
 디자이너가 레이어 이름이나 문구 한쪽만 고치면 화면과 달라집니다.
-레이어 이름은 위치를 찾는 표지로만 쓰고 글자는 Figma 스크린샷에서 읽습니다.
 스크린샷과 레이어 이름이 다르면 스크린샷을 따르고 두 값을 보고의 출처 항목에 함께 적습니다.
 
 | 정보 | 먼저 볼 곳 | 레이어 이름의 쓸모 |

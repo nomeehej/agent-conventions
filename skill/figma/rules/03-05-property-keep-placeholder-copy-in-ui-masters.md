@@ -1,6 +1,6 @@
 ---
 title: Keep Placeholder Copy in UI Masters
-titleKo: ui master 안 글자는 더미로 둡니다
+titleKo: ui master 안 더미 글자 사용
 impact: MEDIUM
 impactDescription: 범용 부품에 업무 문구가 박히지 않아 어느 화면에 놓아도 바꿀 글자가 바로 보입니다
 appliesWhen:

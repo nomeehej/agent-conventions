@@ -1,6 +1,6 @@
 ---
 title: Implement the Interactions the Design Implies
-titleKo: 정렬 아이콘, 펼침 화살표처럼 동작을 암시하는 표시는 동작으로 구현합니다
+titleKo: 정렬 아이콘과 펼침 화살표 같은 표시의 동작 구현
 impact: MEDIUM
 impactDescription: 동작 표시를 그림으로만 옮겨 눌러도 반응 없는 화면을 만들지 않습니다
 appliesWhen:

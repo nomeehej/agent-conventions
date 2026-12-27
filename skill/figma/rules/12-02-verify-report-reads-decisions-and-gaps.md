@@ -1,6 +1,6 @@
 ---
 title: Report What Was Read, Decided, and Left Open
-titleKo: 보고에 읽은 노드, 대응표, 남은 질문과 차이를 남깁니다
+titleKo: 읽은 노드, 대응표, 남은 질문과 차이 보고
 impact: MEDIUM
 impactDescription: 다음 사람이 같은 MCP 호출을 되풀이하지 않고 확인할 곳을 바로 찾습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Draw Missing States as Marked Proposals
-titleKo: 코드에 없는 상태도 제안으로 표시해 그립니다
+titleKo: 코드에 없는 상태의 제안 작성과 표시
 impact: HIGH
 impactDescription: 디자인 시스템에 필요한 상태가 빠지지 않고 무엇이 코드에 있고 무엇이 제안인지 개발이 바로 압니다
 appliesWhen:
@@ -24,9 +24,9 @@ tags: property, state, proposal
 | Disabled | 기존 disabled 변수 |
 | 화면이 쓰지 않는 크기 | 같은 묶음 부품의 같은 `Size` 높이 |
 
-맞는 변수가 없으면 새 변수를 `script-write-one-script-at-a-time-from-one-owner`의 목록에 올립니다.
-GUI 담당 디자이너의 확인이 필요하면 노란 노트로 묻습니다.
-제안을 코드에 구현할지는 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
+- 맞는 변수가 없으면 새 변수를 `script-write-one-script-at-a-time-from-one-owner`의 목록에 올립니다.
+- GUI 담당 디자이너의 확인이 필요하면 노란 노트로 묻습니다.
+- 제안을 코드에 구현할지는 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
 
 **Incorrect 1 (제안 표시 없이 코드에 없는 새 색으로 Hover를 그립니다):**
 

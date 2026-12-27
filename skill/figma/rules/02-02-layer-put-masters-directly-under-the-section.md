@@ -1,6 +1,6 @@
 ---
 title: Put Masters Directly Under the Section
-titleKo: master는 감싸는 frame 없이 섹션 바로 아래에 둡니다
+titleKo: 감싸는 frame 없이 섹션 바로 아래 master 배치
 impact: HIGH
 impactDescription: 레이어 목록 맨 위에서 master를 바로 찾고 검사와 링크 도구가 깊이 하나에서 master를 찾습니다
 appliesWhen:
@@ -18,7 +18,7 @@ master는 감싸는 frame 없이 섹션 바로 아래에 둡니다.
 섹션 바로 아래에서 master를 찾는 검사도 깨집니다.
 섹션 안 레이어는 레이어 목록 위에서부터 아래 차례로 둡니다.
 
-| 차례 | 레이어 | 담는 것 |
+| 차례 | 레이어 | 내용 |
 | --- | --- | --- |
 | 1 | master | set이나 단독 component. 본 부품이 먼저 |
 | 2 | 보조 master | `.select/option`처럼 다른 master 안에서만 쓰는 부품 |

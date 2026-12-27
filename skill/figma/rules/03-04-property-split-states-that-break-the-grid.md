@@ -1,6 +1,6 @@
 ---
 title: Split States That Break the Grid
-titleKo: 행렬의 오와 열을 깨는 상태만 따로 master로 뺍니다
+titleKo: 행렬의 오와 열을 깨는 상태의 master 분리
 impact: HIGH
 impactDescription: 모양이 다른 상태 하나 때문에 행렬이 무너지지 않고 축이 독립인 큰 set은 한 set으로 남습니다
 appliesWhen:

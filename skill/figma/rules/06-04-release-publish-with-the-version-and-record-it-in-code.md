@@ -1,6 +1,6 @@
 ---
 title: Publish with the Version and Record It in Code
-titleKo: publish 설명 첫 줄에 버전을 적고 코드에 반영한 버전을 남깁니다
+titleKo: publish 설명의 버전과 코드의 반영 버전 기록
 impact: HIGH
 impactDescription: 화면 디자이너와 개발이 번호 하나로 어디까지 받았는지 맞추고 Dev Mode 상태가 실제 반영과 맞습니다
 appliesWhen:
@@ -16,12 +16,7 @@ tags: release, publish, dev-mode
 
 publish 설명 첫 줄에 `DS 1.1.0`을, 다음 줄부터 그 릴리스 칸의 줄을 적습니다.
 이름 붙인 버전은 따로 만들지 않습니다. 설명이 버전 기록과 받는 쪽 Updates 창에 그대로 남기 때문입니다.
-publish는 사람이 Figma에서 직접 합니다. Plugin API에 없기 때문입니다.
-Done with changes도 사람이 표시합니다.
-새로 그린 섹션은 개발에 넘길 때 사람이 Ready for dev로 표시합니다.
-표시한 섹션을 고치면 Figma가 `Changed`로 바꿉니다.
-릴리스 담당은 Done with changes를 눌러 Ready for dev로 되돌립니다.
-`Completed`는 Education, Organization, Government, Enterprise 요금제에서만 쓸 수 있어 필수로 두지 않습니다.
+급한 고침 하나만 낼 때도 번호(`DS 1.0.1`)와 Changelog 줄을 씁니다.
 
 | 누가 | 차례 |
 | --- | --- |
@@ -29,7 +24,14 @@ Done with changes도 사람이 표시합니다.
 | 개발 | 반영한 버전을 Storybook 제목(`brandTitle`)에 적고 그 뒤 릴리스 칸만 읽습니다. PR 제목에 `DS 1.1.0`과 부품 이름을 씁니다 |
 | 화면 디자이너 | Updates 창에서 설명을 보고 받습니다. `Breaking`이 든 릴리스는 publish 전에 알림을 받습니다 |
 
-급한 고침 하나만 낼 때도 번호(`DS 1.0.1`)와 Changelog 줄을 씁니다.
+publish는 사람이 Figma에서 직접 합니다. Plugin API에 없기 때문입니다.
+Done with changes도 사람이 표시합니다.
+
+| Dev Mode 상태 | 처리 |
+| --- | --- |
+| Ready for dev | 새로 그린 섹션을 개발에 넘길 때 사람이 표시합니다 |
+| `Changed` | Ready for dev로 표시한 섹션을 고치면 Figma가 이 상태로 바꿉니다. 릴리스 담당은 Done with changes를 눌러 Ready for dev로 되돌립니다 |
+| `Completed` | 필수로 두지 않습니다. Education, Organization, Government, Enterprise 요금제에서만 쓸 수 있기 때문입니다 |
 
 참고: [Figma 도움말: 라이브러리 publish](https://help.figma.com/hc/en-us/articles/360025508373),
 [Figma 도움말: 섹션](https://help.figma.com/hc/en-us/articles/9771500257687),

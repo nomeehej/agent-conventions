@@ -1,6 +1,6 @@
 ---
 title: Grow Masters Downward for Attached Text
-titleKo: 오류나 도움말 글이 붙는 master는 아래로 늘어나게 둡니다
+titleKo: 오류나 도움말 글이 붙는 master의 아래 방향 확장
 impact: MEDIUM
 impactDescription: 오류 글이 붙어도 입력칸 자리가 그대로라 화면 파일의 줄 맞춤이 깨지지 않습니다
 appliesWhen:

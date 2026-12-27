@@ -1,6 +1,6 @@
 ---
 title: Name Variables After Code Tokens
-titleKo: 변수는 역할 경로로 짓고 Web 코드 문법에 코드 토큰을 적습니다
+titleKo: 변수의 역할 경로 이름, scope, Web 코드 문법
 impact: HIGH
 impactDescription: 변수 목록에 쓰임새에 맞는 변수만 보이고 Dev Mode가 코드에 있는 토큰 이름을 그대로 보여 줍니다
 appliesWhen:
@@ -16,8 +16,8 @@ tags: variable, token, scope, code-syntax
 semantic 변수 이름은 쓰임새를 첫 마디로 둔 역할 경로입니다.
 경로는 `text/`, `border/`, `bg/`, `fill/`, `icon/`, `action/`, `effect/`, `chart/`입니다.
 값은 primitive 변수의 별칭입니다.
-scope는 그 쓰임새만 엽니다.
 semantic 컬렉션에 모드가 여럿이면 모든 모드에 별칭을 겁니다.
+scope는 그 쓰임새만 열고 `ALL_SCOPES`로 두지 않습니다.
 Web 코드 문법에는 코드에 있는 토큰 이름을 `var(--app-…)`로 그대로 적고 Figma 이름에서 지어내지 않습니다.
 
 | 경로 | scope |
@@ -31,7 +31,6 @@ Web 코드 문법에는 코드에 있는 토큰 이름을 `var(--app-…)`로 �
 | `chart/` | 그 변수가 쓰이는 곳만. `SHAPE_FILL`, `STROKE_COLOR`, `TEXT_FILL` 가운데 선택합니다 |
 | primitive | 비웁니다. publish에서도 숨깁니다 |
 
-scope를 `ALL_SCOPES`로 두지 않습니다.
 Figma 문서에서는 줄임말보다 온전한 낱말을 권합니다.
 다만 `bg/`는 짧은 경로를 쓰기로 한 우리 선택입니다.
 

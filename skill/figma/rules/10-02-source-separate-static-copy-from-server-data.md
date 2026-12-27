@@ -1,6 +1,6 @@
 ---
 title: Separate Static Copy from Server Data
-titleKo: 고정 문구와 서버 데이터를 나눠 글자의 출처를 정합니다
+titleKo: 고정 문구와 서버 데이터로 나누는 글자 출처
 impact: HIGH
 impactDescription: Figma 샘플 값을 하드코딩하지 않고 고정 문구를 응답 필드에서 찾지도 않습니다
 appliesWhen:
