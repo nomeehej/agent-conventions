@@ -4,18 +4,20 @@
 
 ## 1. Test Scope and Ownership (scope)
 **TitleKo:** 범위와 배치
-**Lead:** 실행 경계와 환경 선택, 층별 책임과 연결 검증, 소유자별 배치와 러너 수집, smoke와 sanity 구분, 계약별 러너, 프로젝트 계약, 브라우저 사례의 까닭
+**Lead:** 층과 환경 선택, 층별 책임과 연결 검증, 소유자별 배치와 러너 수집, smoke와 sanity 구분, 계약별 러너, 프로젝트 계약, 브라우저 사례의 까닭
 **Impact:** HIGH
-**Description:** 검증할 계약에 맞는 가장 작은 실행 범위를 선택하고 층별 책임과 소유 위치를 정합니다.
+**Description:** 사례가 시작하는 것으로 층을 나누고 검증할 계약에 맞는 가장 작은 층을 선택합니다.
+층별 책임과 소유 위치를 정합니다.
 프로젝트의 테스트 추가 정책과 러너 수집 경계를 유지합니다.
 층마다의 실행 환경과 러너는 프로젝트 계약이 정합니다.
 
 ## 2. Scenarios and Expectations (case)
 **TitleKo:** 시나리오와 기대값
-**Lead:** 시나리오 표기, 상태와 경계값 선택, 구현과 독립된 기대값, 사례의 수와 쓰지 않는 사례
+**Lead:** 시나리오 표기, 상태와 경계값 선택, 구현과 독립된 기대값, 사례의 수와 쓰지 않는 사례, 층마다 남기는 사례, 기존 사례의 판정과 증거
 **Impact:** HIGH
 **Description:** integration, E2E 사례는 GIVEN, WHEN, THEN으로 조건, 행동, 결과를 드러내고 상태와 경계값을 선택합니다.
 기대값은 검증 대상 구현과 독립된 계약에서 정합니다.
+기존 사례는 남김, 합침, 내림, 지움으로 판정하고 증거를 적습니다.
 
 ## 3. Test Data and Isolation (data)
 **TitleKo:** 데이터와 격리
@@ -65,12 +67,12 @@ spec 파일은 화면의 주제마다 나누고 describe는 준비가 다른 사
 
 ## 9. Component Tests (component)
 **TitleKo:** 컴포넌트 테스트
-**Lead:** 조작 뒤의 상태 단언, 접근성 위반의 처리
+**Lead:** 조작 뒤의 상태 단언, 접근성 위반의 처리, 렌더와 조작 도구
 **Impact:** HIGH
 **Description:** 부품 하나를 렌더해 프롭스, 입력, 상호작용, 접근성을 검증합니다.
 조작이 만든 상태는 같은 사례에서 단언합니다.
 접근성 위반은 실패로 봅니다.
-story를 테스트로 실행하는 방법은 Storybook 규칙이 정합니다.
+기본은 실제 브라우저에서 실행하는 Vitest와 Testing Library입니다.
 
 ## 10. Server and API Tests (server)
 **TitleKo:** 서버와 API 테스트

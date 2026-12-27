@@ -1,4 +1,4 @@
-// src/component/ui/date-picker/date-picker.test.tsx
+// src/component/ui/date-picker/date-picker.browser.test.tsx
 import { render } from "@testing-library/react";
 import axe from "axe-core";
 import { test } from "vitest";

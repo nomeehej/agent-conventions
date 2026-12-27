@@ -4,7 +4,7 @@ titleKo: 조작과 같은 사례에 두는 부품 상태 단언
 impact: HIGH
 impactDescription: 상호작용이 깨지면 부품이 렌더되더라도 테스트가 실패합니다
 appliesWhen:
-  - 부품 테스트나 story의 `play`에 클릭, 입력을 추가하거나 그 뒤의 단언을 바꿀 때
+  - 부품 테스트에 클릭, 입력을 추가하거나 그 뒤의 단언을 바꿀 때
   - 제외: 조작 없이 렌더만 하는 사례의 프롭만 바꾸는 경우
 tags: testing, component
 ---
@@ -28,7 +28,7 @@ tags: testing, component
 
 부품 사례에는 GIVEN, WHEN, THEN 주석을 달지 않습니다.
 구간 주석은 `case-describe-one-observable-behavior`대로 integration, E2E 사례만 씁니다.
-story의 `play`에서 쓰는 API는 Storybook 규칙이 정합니다.
+조작에 쓰는 도구는 `component-render-and-act-with-testing-library`가 정합니다.
 
 참고: [Testing Library 문서: user-event](https://testing-library.com/docs/user-event/intro).
 

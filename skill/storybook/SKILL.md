@@ -1,6 +1,6 @@
 ---
 name: convention-storybook
-description: Use when writing, renaming, or reviewing Storybook stories (`*.stories.tsx`), editing `.storybook/` configuration or story context CSS, linking stories to Figma nodes, configuring the Vitest `storybook` project, or building Storybook and running story tests.
+description: Use when a project uses Storybook and the work is writing, renaming, or reviewing Storybook stories (`*.stories.tsx`), editing `.storybook/` configuration or story context CSS, linking stories to Figma nodes, configuring the Vitest `storybook` project, or building Storybook and running story tests.
 metadata:
   author: agent-conventions
   version: "1.0.0"
@@ -8,13 +8,15 @@ metadata:
 
 # Storybook Convention Router
 
+Storybook을 쓰는 프로젝트에만 적용한다.
+
 ## 1. 변경 범위 판정
 
 요청, 계획, diff에서 아래를 가른다.
 
 **범위에 드는 것**
 
-- `src/component/**/*.stories.tsx`의 meta, story, `args`, `beforeEach`, `play`, 데코레이터
+- `src/component/**/*.stories.tsx`의 meta, story, `args`, `beforeEach`, `play`, 데코레이터, 시각 고정
 - `.storybook/`의 `main.ts`, `preview.tsx`, `manager.ts`, Storybook 전용 vite 설정, story 문맥 CSS
 - `parameters.design` 링크와 그 링크를 만드는 story id, 노드 id 표
 - `tags`, `parameters.a11y`, 루트 vite 설정의 `storybook` project
@@ -25,7 +27,7 @@ metadata:
 - 화면 전체 story. 화면은 integration과 앱 mock 모드가 맡는다
 - story를 고치지 않는 부품 코드 변경(프롭, 속성 값을 더하면 제외)
 
-적용되지 않는 규칙의 선택 사항을 새로 들여와 스스로 범위를 넓히지 않는다.
+적용되지 않는 규칙으로 범위를 넓히지 않는다.
 
 `convention-typescript`는 항상 함께 활성화한다.
 데코레이터, `render`, preview처럼 story가 렌더하는 JSX를 바꿀 때만 `convention-react`를 켠다.

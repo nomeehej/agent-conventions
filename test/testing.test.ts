@@ -47,7 +47,7 @@ test("integration and E2E examples expose GIVEN, WHEN and THEN while unit and go
 		const source = await readFile(new URL(path, examplesUrl), "utf8");
 		const filePath = source.match(/^\/\/ (\S+\.(?:spec|test)\.ts)\n/)?.[1];
 		assert.ok(filePath, `${path} must start with the path of the test file`);
-		const caseSources = source.split(/^(?=[ \t]*test(?:\(|\.each\())/gm).slice(1);
+		const caseSources = source.split(/^(?=[ \t]*test(?:\(|\.each\(|\.skipIf\())/gm).slice(1);
 		const stepCases = caseSources.filter((caseSource) => caseSource.includes("test.step("));
 		const markedCases = caseSources.filter((caseSource) => !caseSource.includes("test.step("));
 		const phases = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
@@ -104,6 +104,9 @@ test("Testing exposes suite selection, component tests and generated API composi
 		"vitest-assert-only-what-a-simulated-dom-computes",
 		"component-assert-the-state-each-action-reaches",
 		"component-fail-on-accessibility-violations",
+		"component-render-and-act-with-testing-library",
+		"case-keep-cases-that-need-what-the-layer-starts",
+		"case-judge-existing-cases-with-evidence",
 	]) {
 		assert.ok(
 			document.rules.some((rule) => rule.fileName.endsWith(`-${id}.md`)),
@@ -117,5 +120,5 @@ test("Testing exposes suite selection, component tests and generated API composi
 	assert.match(overview.content, /testing\/09-component\.md/);
 	assert.match(scope.content, /smoke/);
 	assert.match(scope.content, /sanity/);
-	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.stories.tsx")));
+	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.test.tsx")));
 });

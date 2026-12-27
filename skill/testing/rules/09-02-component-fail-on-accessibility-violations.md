@@ -4,7 +4,7 @@ titleKo: 접근성 위반을 실패로 처리하는 부품 테스트
 impact: HIGH
 impactDescription: 이름 없는 dialog, label 없는 입력, 부족한 색 대비가 부품 단계에서 테스트 실패로 드러납니다
 appliesWhen:
-  - 부품 테스트나 story의 접근성 검사를 추가하거나 바꿀 때
+  - 부품 테스트 파일을 새로 쓰거나 부품 테스트의 접근성 검사를 바꿀 때
   - 접근성 위반의 예외를 두거나 위반의 처리 등급을 바꿀 때
 tags: testing, component, accessibility
 ---
@@ -45,8 +45,6 @@ axe 규칙은 아래 경우에만 끕니다.
 | `color-contrast` | 흉내 낸 DOM | 그 환경은 색 대비를 판정하지 못합니다 |
 | `region` | `document.body`를 검사하는 부품 테스트 | 부품 하나에는 화면의 landmark가 없습니다 |
 | 위반한 규칙 | 당장 고칠 수 없는 위반이 있는 사례 하나 | 그 사례의 다른 규칙과 다른 사례의 검사는 그대로 남습니다 |
-
-story의 접근성 설정과 예외는 Storybook 규칙이 정합니다.
 
 참고: [axe-core 문서: JSDOM 지원 범위](https://github.com/dequelabs/axe-core#supported-browsers).
 

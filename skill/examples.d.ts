@@ -1017,6 +1017,16 @@ declare module "@/route/order/order-schema" {
 declare module "@/util/order/is-valid-quantity" {
 	export const isValidQuantity: (quantity: number) => boolean;
 }
+declare module "@/util/date/is-month" {
+	export const isMonth: (text: string) => boolean;
+}
+declare module "@test/_fixture/start-postgres" {
+	export const hasDocker: boolean;
+	export const startPostgres: () => Promise<{database: import("@test/_fixture/create-test-database").TestDatabase; stop: () => Promise<void>}>;
+}
+declare module "@/database/order/lock-order" {
+	export const lockOrder: (database: import("@test/_fixture/create-test-database").TestDatabase, id: string) => Promise<boolean>;
+}
 
 // ----------------------------------------------------------------------------------------
 // 컴포넌트 테스트 예제가 렌더하는 부품
@@ -1046,6 +1056,9 @@ declare module "@/component/widget/barcode-scanner/barcode-scanner" {
 }
 declare module "@/component/ui/fold/fold" {
 	export const Fold: (props: FoldProps) => ReactElement;
+}
+declare module "vitest/browser" {
+	export const userEvent: {hover: (element: Element) => Promise<void>; unhover: (element: Element) => Promise<void>};
 }
 declare module "@/util/date/get-today" {
 	export const getToday: () => string;

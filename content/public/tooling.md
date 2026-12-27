@@ -122,7 +122,7 @@ skill은 `SKILL.md` → activated `RULES_INDEX.md` 전체 scan과 completion gat
 현재 제공하는 skill은 위 표의 일곱 가지입니다.
 
 Testing은 Coding에 배치합니다.
-테스트 층과 실행 환경, 선별 목적, GWT, 데이터와 격리, 부품 테스트의 단언과 접근성을 다룹니다.
+테스트 층과 실행 환경, 층마다 남기는 사례, 기존 사례의 판정과 증거, 선별 목적, GWT, 데이터와 격리, 부품 테스트의 단언과 접근성을 다룹니다.
 층마다의 러너는 기본값만 두고 프로젝트 계약이 정합니다.
 Kubb 등의 생성 계약에서 소유 mock과 handler를 조립하고 브라우저와 Node가 공유하는 작성 흐름을 포함합니다.
 Vitest, Playwright, 기준값과 실행 결과도 같은 규칙 체계로 읽습니다.
@@ -132,7 +132,7 @@ locator나 CSS 단언만으로는 활성화하지 않습니다.
 
 Figma와 Storybook은 Tool에 배치합니다.
 Figma는 라이브러리 파일의 페이지, 레이어, 속성, 변수, 노트, 배포와 Figma 쓰기를 다루고, 이어서 디자인을 읽어 구현하는 순서를 다룹니다.
-Storybook은 설정, 부품마다 story 파일 하나, Figma 속성 값을 따른 story 이름, design 링크, 문서와 검증을 다룹니다.
+Storybook은 Storybook을 쓰는 프로젝트에만 적용하며 설정, 부품마다 story 파일 하나, Figma 속성 값을 따른 story 이름, design 링크, 문서와 검증을 다룹니다.
 story를 Vitest addon으로 실행하는 방법도 Storybook의 test 절이 정합니다.
 단언과 접근성에 공통인 기준은 Testing의 component 절이 정합니다.
 

@@ -16,6 +16,8 @@ tags: story, coverage, figma
 Figma 부품의 속성 값마다 meta 기본값에서 그 값만 바꾼 story를 하나 둡니다.
 클릭이나 입력 뒤의 상태를 `play`로 만든 story는 이 수에 넣지 않습니다.
 값의 모든 조합을 story로 만들지 않고 화면이 쓰는 조합만 둡니다.
+값마다 두는 story는 값을 보여 주는 자료이므로 글만 달라도 둡니다.
+테스트 사례를 줄이는 기준(`testing/case-keep-cases-that-need-what-the-layer-starts`)은 단언이 있는 story에만 씁니다.
 
 | Figma | story |
 | --- | --- |

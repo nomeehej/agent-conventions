@@ -97,6 +97,7 @@
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
 					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
 					"vitest-assert-values-errors-and-async-completion",
 					"component-assert-the-state-each-action-reaches"
 				]
@@ -351,7 +352,9 @@
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
 					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
 					"vitest-assert-values-errors-and-async-completion",
+					"network-override-transport-and-keep-owned-logic-real",
 					"component-assert-the-state-each-action-reaches"
 				]
 			}
@@ -443,6 +446,27 @@
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs"
 				]
+			}
+		},
+		{
+			"id": "set-today-in-component-story",
+			"prompt": "date-picker의 PickToday story가 오늘 버튼을 누르면 오늘 날짜를 callback에 넘기는지 본다. play와 단언은 이미 있다. getToday 모듈을 preview에서 sb.mock으로 등록하고 preview의 beforeEach에서 되돌리며, story의 beforeEach에서 '2026-03-01'을 돌려주게 한다. 다른 story와 부품 코드는 그대로다.",
+			"files": [
+				".storybook/preview.tsx",
+				"src/component/ui/date-picker/date-picker.stories.tsx"
+			],
+			"expectedSkills": [
+				"storybook",
+				"typescript"
+			],
+			"expectedSelected": {
+				"storybook": [
+					"setup-keep-env-and-api-addresses-out-of-the-build",
+					"story-reach-states-through-args-then-before-each-then-play",
+					"test-fix-the-time-a-story-reads",
+					"verify-build-storybook-and-run-story-tests"
+				],
+				"typescript": []
 			}
 		}
 	]

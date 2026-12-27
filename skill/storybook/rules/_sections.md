@@ -44,7 +44,7 @@ Figma와 이름이 다른 프롭은 meta 위 상자에 대응을 적습니다.
 
 ## 6. Story Tests (test)
 **TitleKo:** story 테스트
-**Lead:** Storybook Vitest addon의 story 실행, play 단언, 접근성 검사 설정
+**Lead:** Storybook Vitest addon의 story 실행, play 단언, 접근성 검사 설정, story가 읽는 시각
 **Impact:** HIGH
 **Description:** 모든 story를 Storybook Vitest addon에서 렌더 테스트로 실행합니다.
 play가 만든 상태는 같은 play에서 단언합니다.

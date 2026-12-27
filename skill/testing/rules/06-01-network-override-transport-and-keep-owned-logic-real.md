@@ -1,10 +1,10 @@
 ---
 title: Override Transport and Keep Owned Logic Real
-titleKo: 화면 테스트의 네트워크 응답 교체와 실제 처리 유지
+titleKo: 화면과 부품 테스트의 네트워크 응답 교체와 실제 처리 유지
 impact: HIGH
 impactDescription: 요청 조립과 응답 변환, provider, 화면 상태의 실제 연결을 확인합니다
 appliesWhen:
-  - 화면 테스트의 API mock, 응답 덮어쓰기, 요청 본문 단언을 추가하거나 바꿀 때
+  - 화면이나 부품 테스트의 API mock, 응답 덮어쓰기, 요청 본문 단언을 추가하거나 바꿀 때
   - 화면 테스트가 쓰는 공유 handler의 응답을 바꿀 때
 tags: testing, network
 ---
@@ -13,7 +13,7 @@ tags: testing, network
 
 **Impact: HIGH (요청 조립과 응답 변환, provider, 화면 상태의 실제 연결을 확인합니다)**
 
-화면 상태를 검증할 때는 네트워크 경계에서 필요한 응답만 교체합니다.
+화면이나 부품의 상태를 검증할 때는 네트워크 경계에서 필요한 응답만 교체합니다.
 화면의 hook, 응답 매퍼, provider를 대체하거나 DOM을 직접 써서 기대 화면을 만들지 않습니다.
 
 ### 요청 확인

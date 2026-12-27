@@ -38,7 +38,9 @@
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"case-describe-one-observable-behavior",
 					"case-cover-relevant-states-and-boundaries",
-					"case-count-cases-by-rule-and-skip-useless-ones"
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence"
 				],
 				"typescript": []
 			}
@@ -424,10 +426,10 @@
 			}
 		},
 		{
-			"id": "story-render-activates-react",
-			"prompt": "기존 부품 옆 story 하나의 render JSX 조건만 수정한다. 이미 있는 args.isLoading과 두 컴포넌트를 써서 JSX 삼항을 두 && 분기로 바꾼다. args, 타입, 이름, import, play, tags와 CSS는 그대로다.",
+			"id": "component-test-render-activates-react",
+			"prompt": "기존 부품 테스트의 사례 하나가 렌더하는 wrapper의 JSX 조건만 수정한다. 이미 있는 isLoading과 두 컴포넌트를 써서 JSX 삼항을 두 && 분기로 바꾼다. 제목, 단언, 타입, 이름, import와 CSS는 그대로다.",
 			"files": [
-				"src/component/widget/order-summary/order-summary.stories.tsx"
+				"src/component/widget/order-summary/order-summary.browser.test.tsx"
 			],
 			"expectedSkills": [
 				"testing",
@@ -802,25 +804,6 @@
 			}
 		},
 		{
-			"id": "control-today-in-component-story",
-			"prompt": "date-picker의 PickToday story가 오늘 버튼을 누르면 오늘 날짜를 callback에 넘기는지 본다. play와 단언은 이미 있다. getToday 모듈을 preview에서 sb.mock으로 등록하고 story의 beforeEach에서 '2026-03-01'을 돌려주게 한다. 다른 story와 부품 코드는 그대로다.",
-			"files": [
-				".storybook/preview.tsx",
-				"src/component/ui/date-picker/date-picker.stories.tsx"
-			],
-			"expectedSkills": [
-				"testing",
-				"typescript"
-			],
-			"expectedSelected": {
-				"testing": [
-					"data-control-time-randomness-and-environment",
-					"data-isolate-and-restore-test-state"
-				],
-				"typescript": []
-			}
-		},
-		{
 			"id": "split-component-and-integration-layers",
 			"prompt": "설계만 요청받았다. 날짜 선택 부품의 달력 열기와 날짜 선택, 주문 화면에서 URL의 날짜가 입력란에 연결되는 구역 동작을 어느 층이 맡을지 정하고 같은 상태를 두 층에서 보지 않게 나눈다. 두 테스트 파일의 위치도 정한다. 테스트 코드는 쓰지 않는다.",
 			"files": [
@@ -841,10 +824,10 @@
 			}
 		},
 		{
-			"id": "change-component-story-args-only",
-			"prompt": "부품 옆 button.stories.tsx에서 Secondary story의 args children 문구만 '저장'에서 '확인'으로 바꾼다. tags, play, parameters, meta, 러너 설정과 이름은 그대로다.",
+			"id": "change-component-test-props-only",
+			"prompt": "부품 옆 button.browser.test.tsx에서 조작 없이 접근성만 검사하는 사례의 children 문구만 '저장'에서 '확인'으로 바꾼다. 제목, 단언, setup, 러너 설정과 이름은 그대로다.",
 			"files": [
-				"src/component/ui/button/button.stories.tsx"
+				"src/component/ui/button/button.browser.test.tsx"
 			],
 			"expectedSkills": [
 				"testing",
@@ -856,8 +839,8 @@
 			}
 		},
 		{
-			"id": "move-part-check-from-playwright-to-story",
-			"prompt": "접힌 구역 부품의 열림을 앱 E2E와 부품 story가 함께 테스트한다. 두 러너 가운데 어느 쪽이 맡을지 정하고, 맡지 않는 test/fold/fold.e2e.spec.ts를 지운다. story의 play와 단언, 다른 테스트, 이름과 타입은 그대로다.",
+			"id": "move-part-check-from-playwright-to-component-test",
+			"prompt": "접힌 구역 부품의 열림을 앱 E2E와 부품 옆 fold.browser.test.tsx가 함께 테스트한다. 두 러너 가운데 어느 쪽이 맡을지 정하고, 맡지 않는 test/fold/fold.e2e.spec.ts를 지운다. 부품 테스트의 사례와 단언, 다른 테스트, 이름과 타입은 그대로다.",
 			"files": [
 				"test/fold/fold.e2e.spec.ts"
 			],
@@ -869,7 +852,9 @@
 				"testing": [
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"scope-assign-one-runner-to-each-boundary",
-					"case-count-cases-by-rule-and-skip-useless-ones"
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence"
 				],
 				"typescript": []
 			}
@@ -924,7 +909,9 @@
 				"testing": [
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"case-cover-relevant-states-and-boundaries",
-					"case-count-cases-by-rule-and-skip-useless-ones"
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence"
 				],
 				"typescript": []
 			}
@@ -1002,6 +989,8 @@
 					"scope-assign-a-primary-layer-and-check-wiring",
 					"case-cover-relevant-states-and-boundaries",
 					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence",
 					"server-follow-handler-branches"
 				],
 				"typescript": []
@@ -1158,7 +1147,7 @@
 		},
 		{
 			"id": "split-component-layer-by-environment",
-			"prompt": "설계만 요청받았다. Storybook을 쓰지 않는 프로젝트의 부품 테스트를 happy-dom과 실제 브라우저로 나눈다. 단언마다 어느 환경의 러너가 맡을지, 브라우저 사례에 남길 까닭의 목록, 두 파일의 이름과 project의 수집 패턴을 정하고 프로젝트 문서의 층 표에 환경과 러너를 적는다. 테스트 코드는 쓰지 않는다.",
+			"prompt": "설계만 요청받았다. 프로젝트의 부품 테스트를 happy-dom과 실제 브라우저로 나눈다. 단언마다 어느 환경의 러너가 맡을지, 브라우저 사례에 남길 까닭의 목록, 두 파일의 이름과 project의 수집 패턴을 정하고 프로젝트 문서의 층 표에 환경과 러너를 적는다. 테스트 코드는 쓰지 않는다.",
 			"files": [
 				"AGENTS.md",
 				"vite.config.ts"
@@ -1232,6 +1221,108 @@
 					"verification-report-failures-flakes-and-executed-scope"
 				],
 				"typescript": []
+			}
+		},
+		{
+			"id": "judge-existing-cases-without-code-change",
+			"prompt": "설계만 요청받았다. 주문 목록의 integration 사례 열두 개를 남김, 합침, 더 가벼운 층으로 내림, 지움으로 판정하고 사례마다 잡던 고장과 남은 사례를 적은 대조표를 쓴다. 테스트 코드와 러너 설정은 바꾸지 않는다.",
+			"files": [
+				"docs/order-list-cases.txt"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-assign-a-primary-layer-and-check-wiring",
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "delete-cases-past-their-day",
+			"prompt": "없앤 쿠폰 기능의 옛 주소를 확인하는 integration 사례 둘을 지운다. 제목 위 주석에 적힌 지우는 날이 지났다. 다른 사례와 파일은 그대로다.",
+			"files": [
+				"test/coupon/coupon.integration.spec.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"case-judge-existing-cases-with-evidence"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "reset-hover-between-component-cases",
+			"prompt": "실제 브라우저에서 실행하는 fold.browser.test.tsx의 기존 hover 사례가 user-event의 hover로 밑줄을 확인해 실패한다. vitest/browser의 userEvent.hover로 바꾸고 afterEach에서 unhover로 포인터를 되돌린다. 단언과 기대값, 제목, 부품 코드는 그대로다.",
+			"files": [
+				"src/component/ui/fold/fold.browser.test.tsx"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"component-render-and-act-with-testing-library"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "run-docker-case-in-ci",
+			"prompt": "Docker가 없으면 건너뛰는 기존 DB 테스트가 CI에서도 건너뛴 채 통과한다. test.skipIf의 조건에 CI가 아닌지를 더해 CI에서는 실행하게 한다. 사례의 본문과 단언, 제목은 그대로다.",
+			"files": [
+				"src/database/order/lock-order.integration.test.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"verification-report-failures-flakes-and-executed-scope"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "write-first-component-test-file",
+			"prompt": "새 부품 coupon-field의 부품 테스트 파일을 처음 쓴다. 프로젝트 계약대로 실제 브라우저의 Vitest와 Testing Library를 쓴다. 코드를 입력하고 적용을 누르면 callback이 그 코드를 받는 사례, 만료된 쿠폰의 오류를 보이는 사례, 접근성 사례를 둔다. 기대값은 부품 spec에서 확인했다. setup 파일과 러너 설정은 이미 있고 부품 코드는 바꾸지 않는다.",
+			"files": [
+				"src/component/ui/coupon-field/coupon-field.browser.test.tsx"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"scope-place-tests-by-owner-and-separate-runner-globs",
+					"case-describe-one-observable-behavior",
+					"case-cover-relevant-states-and-boundaries",
+					"case-derive-expectations-from-independent-contracts",
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"vitest-assert-values-errors-and-async-completion",
+					"component-assert-the-state-each-action-reaches",
+					"component-fail-on-accessibility-violations",
+					"component-render-and-act-with-testing-library"
+				],
+				"typescript": [
+					"naming-use-consistent-file-and-symbol-naming",
+					"naming-import-by-absolute-path"
+				]
 			}
 		}
 	]

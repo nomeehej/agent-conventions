@@ -29,7 +29,7 @@ Storybook 전용 vite 설정에는 부품 렌더에 필요한 별칭과 플러�
 | `envDir: false` | env 값을 막는 수단으로 쓰지 않습니다. Storybook이 루트 env 파일을 환경 변수로 올리고 Vite는 `envDir`와 상관없이 환경 변수를 읽습니다 |
 | `public`, `staticDirs`의 파일 | 내부 주소와 비밀 값이 든 파일을 두지 않습니다. 빌드 결과에 그대로 복사됩니다 |
 | `loadEnv`, API 주소, 프록시 | 싣지 않습니다. `ui`, `widget`은 서버를 부르지 않습니다. 프로젝트 계약이 직접 조회를 정한 부품의 요청에는 story mock API가 답합니다 |
-| CLI가 Storybook 전용 vite 설정에 넣은 Vitest `storybook` project | 루트 vite 설정의 `test.projects`로 옮깁니다. Vitest는 Storybook 전용 vite 설정을 읽지 않습니다. project를 둘 위치는 `testing/scope-place-tests-by-owner-and-separate-runner-globs`가 정합니다 |
+| CLI가 Storybook 전용 vite 설정에 넣은 Vitest `storybook` project | 루트 vite 설정의 `test.projects`로 옮기고 `extends: true`로 루트 설정을 물려받게 합니다. Vitest는 Storybook 전용 vite 설정을 읽지 않습니다. project를 둘 위치는 `testing/scope-place-tests-by-owner-and-separate-runner-globs`가 정합니다 |
 
 env 값의 동작은 Storybook 10의 Vite 빌더 기준입니다.
 설정을 바꾸면 빌드 결과에서 내부 주소를 검색해 없는지 확인합니다.
@@ -39,7 +39,7 @@ env 값의 동작은 Storybook 10의 Vite 빌더 기준입니다.
 모듈 대체는 `.storybook/preview.tsx`의 `sb.mock`에서만 `{spy: true}`로 등록합니다.
 그러면 값을 정하지 않은 story는 원래 구현을 씁니다.
 
-- story가 정한 값은 preview의 `beforeEach`에서 되돌립니다(`testing/data-control-time-randomness-and-environment`).
+- story가 정한 값은 preview의 `beforeEach`에서 되돌립니다(`test-fix-the-time-a-story-reads`).
 - 모듈 경로는 preview 기준 상대 경로에 확장자까지 씁니다. `@/` 별칭은 받지 않습니다.
 
 참고: [Storybook 문서: Vite 설정](https://storybook.js.org/docs/builders/vite#override-the-default-configuration),

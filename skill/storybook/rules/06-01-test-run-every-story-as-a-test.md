@@ -17,6 +17,11 @@ tags: story, test, vitest
 `test` 태그가 기본으로 붙어 story마다 렌더 테스트가 됩니다.
 `play`가 있으면 렌더 뒤에 함께 실행됩니다.
 story 테스트는 `vitest run --project storybook`으로 실행합니다.
+project를 두는 자리는 `setup-keep-env-and-api-addresses-out-of-the-build`가 정합니다.
+
+story를 테스트로 쓰는 프로젝트에서 부품 층의 러너는 이 addon입니다.
+프로젝트 계약의 층 표에 그렇게 적습니다.
+story가 확인하는 상태를 다른 러너로 다시 확인하지 않습니다(`testing/scope-assign-one-runner-to-each-boundary`).
 
 | 상황 | 처리 |
 | --- | --- |

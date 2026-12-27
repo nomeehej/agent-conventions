@@ -31,21 +31,21 @@ The conventions grow from actual project work, with changes to the rules and the
 | [React](https://agent-conventions.nomeehej.dev/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
 | [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
 | [CSS](https://agent-conventions.nomeehej.dev/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
-| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels and suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests, server and API tests, and verification |
+| [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels by what each case starts, which cases to keep, merge, move or delete, suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests, server and API tests, and verification |
 | [Figma](https://agent-conventions.nomeehej.dev/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
-| [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | Storybook setup, one story file per component, stories named after Figma property values, Figma design links, docs, story tests and verification |
+| [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | For projects that use Storybook: setup, one story file per component, stories named after Figma property values, Figma design links, docs, story tests and verification |
 | [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Plain-text design documents, `project.txt` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
 
 The skills declare their dependencies explicitly.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.
 Figma activates React and CSS according to the implementation work involved, and Storybook when stories or design links change.
 Storybook activates TypeScript and adds React, CSS or Testing when story JSX, story styles, or play assertions and story test settings change.
-Testing activates TypeScript and adds React or CSS when a story, a test render or the implementation changes those areas.
+Testing activates TypeScript and adds React or CSS when a test render or the implementation changes those areas.
 Blueprint activates Figma only when a Figma file is read as design material, and Testing only when test cases are derived from the design document.
 This keeps common rules in one place while each area owns its specific decisions.
 
-Testing conventions live under Coding. By default, unit tests run on Vitest, component tests run on Vitest through Storybook stories, and integration and E2E tests run on Playwright for screens and on Vitest for code without a UI.
-A project can assign another environment or runner to each level in its own contract, such as a simulated DOM for components and screens, and all levels share the same rules for scenarios, expectations and isolation.
+Testing conventions live under Coding. By default, unit tests run on Vitest, component tests run on Vitest in a real browser with Testing Library, and integration and E2E tests run on Playwright for screens and on Vitest for code without a UI.
+A project can assign another environment or runner to each level in its own contract, such as a simulated DOM for components and screens or Storybook stories for components, and all levels share the same rules for scenarios, expectations and isolation.
 Project-specific case IDs, folder numbering and report formats stay with the project.
 
 ## From a task to the relevant rules

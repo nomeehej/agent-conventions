@@ -35,7 +35,7 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 - CSS 작업은 `convention-css`를 사용한다.
 - 테스트 설계, 작성, 검토는 `convention-testing`을 사용한다.
 - Figma 라이브러리 구성과 디자인 구현은 `convention-figma`를 사용한다.
-- Storybook story와 설정은 `convention-storybook`을 사용한다.
+- Storybook을 쓰는 프로젝트의 story와 설정은 `convention-storybook`을 사용한다.
 - 설계서 작성, 질문 정리, 단계 보고는 `convention-blueprint`를 사용한다.
 ```
 
@@ -73,20 +73,23 @@ npm run dev
 
 ## 테스트를 작성하는 흐름
 
-1. [범위와 배치](convention/testing/01-scope.md)에서 unit, component, integration, 앱 E2E의 실행 경계를 정한다.
+1. [범위와 배치](convention/testing/01-scope.md)에서 사례가 시작하는 것에 따라 unit, component, integration, 앱 E2E의 층을 정한다.
    smoke는 배포한 산출물의 대표 진입, sanity는 변경점과 인접 흐름의 선별이다.
    둘은 테스트 층과 구분한다.
 2. [시나리오와 기대값](convention/testing/02-case.md)에서 GIVEN, WHEN, THEN의 조건, 행동, 결과를 먼저 적는다.
    실행되는 예제도 같은 블록 주석을 사용한다.
    설정, handler, story 선언에는 빈 구간을 만들지 않는다.
+   같은 절의 표로 층마다 남기는 사례를 정한다.
+   기존 사례는 남김, 합침, 내림, 지움으로 판정하고 지우기 전에 증거를 적는다.
 3. [데이터와 격리](convention/testing/03-data.md)에서 화면이 읽는 값, 참조 관계, 날짜를 명시한다.
    Kubb faker를 써도 관찰되는 값은 직접 덮고 seed를 기본 작성 절차로 요구하지 않는다.
 4. [네트워크 경계](convention/testing/06-network.md)의 생성 DTO와 faker → 소유 builder → endpoint handler 순서로 조립한다.
    공유 registry를 브라우저 worker와 Node bridge에 연결하고 spec에는 사례의 차이만 둔다.
 5. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/09-component.md)에서 확인한다.
    조작이 만든 상태는 같은 사례에서 단언하고 접근성 위반은 실패로 둔다.
+   기본 도구는 실제 브라우저에서 실행하는 Vitest와 Testing Library다.
    흉내 낸 DOM에서 실행하면 [그 환경이 계산하는 결과만](convention/testing/04-vitest.md) 단언한다.
-   story로 테스트하면 [story 테스트](convention/storybook/06-test.md)를 따른다.
+   Storybook의 story로 테스트하는 프로젝트는 [story 테스트](convention/storybook/06-test.md)를 따른다.
 6. 서버의 엔드포인트는 [서버와 API 테스트](convention/testing/10-server.md)에서 프로세스 안에 앱과 실제 DB를 올린다.
    사례는 처리 분기마다 하나씩 둔다.
    응답, 남은 상태, 밖으로 나간 호출을 확인한다.

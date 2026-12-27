@@ -1,7 +1,7 @@
 # Storybook 컨벤션 Rule Index
 
 - Skill: `storybook`
-- Routing digest: `sha256:95e7e57423e2a76a3cc3a4a5420f8b955025b87e6e02986374bf7ed64f1dbef1`
+- Routing digest: `sha256:11c0f68da2a7e6091bd8fa8f4029647383d7a0ccaab4001531583965ca1d19f6`
 
 ## Direct Companions
 
@@ -20,7 +20,7 @@
 - S02-02 | file-title-stories-with-the-figma-page-name | meta의 \`title\`을 쓰거나 바꿀 때. 부품 폴더 이름이나 Figma 부품 페이지 이름을 바꿀 때.
 - S02-03 | file-name-stories-after-figma-property-values | story export를 추가하거나 이름을 바꿀 때. Figma 속성 값이나 \`examples\` 칸 이름이 바뀌었을 때.
 - S03-01 | story-type-meta-with-satisfies-and-put-defaults-in-args | story 파일의 meta, \`Story\` 타입, meta나 story의 \`args\`를 추가하거나 바꿀 때. 콜백 프롭에 넘길 함수를 story에 둘 때.
-- S03-02 | story-reach-states-through-args-then-before-each-then-play | story의 상태를 \`args\`, \`beforeEach\`, \`play\`, \`loaders\`, 네트워크 mock 가운데 무엇으로 만들지 정하거나 바꿀 때. 프롭으로 열 수 없는 상태\(열린 팝업, 입력 뒤 모습\)를 story로 재현할 때. | reviewWith: test-assert-the-state-each-play-reaches, testing/data-control-time-randomness-and-environment
+- S03-02 | story-reach-states-through-args-then-before-each-then-play | story의 상태를 \`args\`, \`beforeEach\`, \`play\`, \`loaders\`, 네트워크 mock 가운데 무엇으로 만들지 정하거나 바꿀 때. 프롭으로 열 수 없는 상태\(열린 팝업, 입력 뒤 모습\)를 story로 재현할 때. | reviewWith: test-assert-the-state-each-play-reaches, test-fix-the-time-a-story-reads
 - S03-03 | story-cover-every-figma-value-once | 부품에 프롭이나 상태를 더하거나 Figma 부품에 속성 값이 생겼을 때. story를 새로 쓰거나 조합 story를 더하거나 지울 때.
 - S03-04 | story-reproduce-parent-context-with-copied-values | story에 폭, 여백, 배경을 주는 데코레이터나 story 문맥 CSS를 추가하거나 바꿀 때. 부모 폭을 채우거나 부모 CSS에 따라 모양이 바뀌는 부품의 story를 쓸 때.
 - S04-01 | design-link-each-story-to-its-figma-node | story를 추가하거나 story가 보여 주는 Figma 노드가 바뀌었을 때. story나 meta의 \`parameters.design\`을 추가하거나 바꿀 때.
@@ -31,4 +31,5 @@
 - S06-01 | test-run-every-story-as-a-test | 부품 옆 \`\*.stories.tsx\`에 story를 추가하거나 \`tags\`로 테스트에서 뺄 때. Vitest \`storybook\` project의 수집 범위나 story 테스트 결과를 정할 때.
 - S06-02 | test-assert-the-state-each-play-reaches | story의 \`play\`를 추가하거나 \`play\`가 만든 상태의 단언을 바꿀 때. 제외: \`play\` 없이 args만 바꾸는 경우.
 - S06-03 | test-fail-stories-on-accessibility-violations | \`.storybook/preview\`나 story의 \`parameters.a11y\` 설정을 추가하거나 바꿀 때. story 테스트가 접근성 위반으로 실패해 예외를 두거나 설정 등급을 바꿀 때.
+- S06-04 | test-fix-the-time-a-story-reads | story나 preview에서 현재 시각을 읽는 부품의 값을 정하거나 되돌릴 때. story에서 \`Date.now\`나 시각을 읽는 모듈을 대체할 때. 제외: 날짜를 \`args\`로만 넘기는 경우. | reviewWith: testing/data-control-time-randomness-and-environment
 - S07-01 | verify-build-storybook-and-run-story-tests | story, \`.storybook/\` 설정, design 링크 작업을 마무리하거나 완료로 보고할 때. | completionGate | reviewWith: test-fail-stories-on-accessibility-violations, test-run-every-story-as-a-test

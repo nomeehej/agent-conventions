@@ -23,16 +23,17 @@ tags: testing, scope, runner
 
 아래 표는 기본값입니다.
 프로젝트 계약이 층마다의 실행 환경과 러너를 정했으면 그 계약을 따릅니다.
+이미 다른 도구로 부품을 테스트하는 프로젝트는 그 도구를 계약에 적고 계속 씁니다.
 
-| 대상 | 실행 경계 | 러너 |
+| 대상 | 층 | 러너 |
 | --- | --- | --- |
 | 함수와 모듈 | unit | Vitest |
-| 부품 하나 | component | Storybook Vitest addon |
+| 부품 하나 | component | 실제 브라우저에서 실행하는 Vitest와 Testing Library |
 | 화면 하나 | integration | Playwright |
 | 앱 | 앱 E2E | Playwright |
 | UI가 없는 코드 | unit, integration, E2E | Vitest |
 
-Storybook Vitest addon처럼 부품의 러너가 실제 브라우저에서 실행되면 부품을 Playwright로 다시 열지 않습니다.
+부품의 러너가 실제 브라우저에서 실행되므로 부품을 Playwright로 다시 열지 않습니다.
 실제 포인터의 궤적, 프레임, 시간처럼 부품의 러너로 볼 수 없는 계약만 Playwright로 부품을 엽니다.
 그 부품의 이름과 이유는 프로젝트 계약의 예외 목록에 적습니다.
 
@@ -51,12 +52,13 @@ Storybook Vitest addon처럼 부품의 러너가 실제 브라우저에서 실�
 ### 관련 규칙
 
 - `scope-choose-the-smallest-reliable-boundary`: 테스트의 층
+- `component-render-and-act-with-testing-library`: 부품을 렌더하고 조작하는 도구
 - `scope-record-boundaries-in-the-project-contract`: 프로젝트 계약에 적을 항목과 예외 목록
 
-**Incorrect (접힌 구역 부품의 story가 있는데 같은 열림을 앱을 열어 다시 봅니다):**
+**Incorrect (접힌 구역 부품의 테스트가 있는데 같은 열림을 앱을 열어 다시 봅니다):**
 
 <<< ../examples/scope-assign-one-runner-to-each-boundary/01-incorrect.test.ts
 
-**Correct (부품의 열림은 그 부품의 story 하나가 봅니다):**
+**Correct (부품의 열림은 그 부품의 사례 하나가 봅니다):**
 
-<<< ../examples/scope-assign-one-runner-to-each-boundary/02-correct.stories.tsx
+<<< ../examples/scope-assign-one-runner-to-each-boundary/02-correct.test.tsx

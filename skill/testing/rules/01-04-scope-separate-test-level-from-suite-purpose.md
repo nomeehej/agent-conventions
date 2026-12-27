@@ -2,7 +2,7 @@
 title: Separate Test Level from Suite Purpose
 titleKo: 테스트 층과 smoke, sanity 선별 목적의 구분
 impact: HIGH
-impactDescription: 실행 경계와 선별 목적을 나눠 필요한 검증을 빠짐없이 선택합니다
+impactDescription: 층과 선별 목적을 나눠 필요한 검증을 빠짐없이 선택합니다
 appliesWhen:
   - smoke, sanity, regression의 선정 기준, 태그, 실행 명령을 정하거나 바꿀 때
 tags: testing, scope, smoke, sanity
@@ -10,9 +10,9 @@ tags: testing, scope, smoke, sanity
 
 ## Separate Test Level from Suite Purpose
 
-**Impact: HIGH (실행 경계와 선별 목적을 나눠 필요한 검증을 빠짐없이 선택합니다)**
+**Impact: HIGH (층과 선별 목적을 나눠 필요한 검증을 빠짐없이 선택합니다)**
 
-unit, integration, E2E는 실행 경계입니다.
+unit, integration, E2E는 사례가 시작하는 것으로 나눈 층입니다.
 smoke, sanity, regression은 실행 목적과 선택 범위입니다.
 smoke, sanity, regression을 unit, integration, E2E와 나란한 층으로 두지 않습니다.
 
