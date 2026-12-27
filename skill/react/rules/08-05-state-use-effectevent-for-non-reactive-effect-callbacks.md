@@ -1,6 +1,6 @@
 ---
 title: Use useEffectEvent for Non-reactive Effect Callbacks
-titleKo: 비반응형 이펙트 콜백은 `useEffectEvent`로 분리합니다
+titleKo: 비반응형 이펙트 콜백의 `useEffectEvent` 분리
 impact: MEDIUM
 impactDescription: 콜백은 최신 값을 읽고 이펙트는 구독 조건의 변화에만 반응합니다
 appliesWhen:

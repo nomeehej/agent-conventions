@@ -1,6 +1,6 @@
 ---
 title: Use Lazy State Initializers for Expensive Defaults
-titleKo: 무거운 초기값 계산은 초기화 함수로 감쌉니다
+titleKo: 무거운 `useState` 초기값의 초기화 함수 전달
 impact: MEDIUM
 impactDescription: 무거운 초기 상태 계산이 이후 렌더에서 반복되지 않습니다
 appliesWhen:

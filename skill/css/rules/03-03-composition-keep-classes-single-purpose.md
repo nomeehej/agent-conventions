@@ -1,6 +1,6 @@
 ---
 title: Keep Classes Single-purpose
-titleKo: 기본 스타일과 상태를 한 클래스에 섞지 않습니다
+titleKo: 기본 스타일과 상태의 클래스 분리
 impact: MEDIUM
 impactDescription: 기본 스타일과 상태를 분리해 상태만 켜고 끌 수 있습니다
 appliesWhen:

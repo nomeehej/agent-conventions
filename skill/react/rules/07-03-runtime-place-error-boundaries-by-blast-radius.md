@@ -1,6 +1,6 @@
 ---
 title: Place Error Boundaries by How Much Should Survive
-titleKo: 오류 뒤에도 유지할 화면 범위에 맞춰 경계를 둡니다
+titleKo: 오류 뒤 유지할 화면 범위에 따른 오류 경계 배치
 impact: HIGH
 impactDescription: 쿼리 실패를 정해진 경계에서 처리하고 필요한 화면을 유지합니다
 appliesWhen:
@@ -19,7 +19,7 @@ tags: screen, errors
 앱 경계는 반드시 둡니다.
 초기 실패를 받을 경계가 없으면 화면 전체가 빈 채로 남을 수 있기 때문입니다.
 
-### 경계를 둘 층
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -54,6 +54,7 @@ flowchart LR
 오류 포착 구현은 `ui`의 `ErrorBoundary`에서 한 번만 제공합니다.
 이 구현은 `react-error-boundary` 같은 라이브러리에 맡길 수 있습니다.
 라우터가 주는 라우트 오류 화면과 `ui`의 `ErrorBoundary`를 같은 실패 범위에 겹쳐 쓰지 않습니다.
+
 `react-error-boundary`를 쓰면 정상 화면은 유지하면서 오류 상태만 초기화하도록 URL 변경을 `resetKeys`에 연결합니다.
 경계의 `key`는 바꾸지 않습니다.
 재시도 버튼은 대체 화면에서 오류 경계의 재시도 함수를 호출합니다.

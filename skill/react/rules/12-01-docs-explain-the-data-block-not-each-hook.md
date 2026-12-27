@@ -1,6 +1,6 @@
 ---
 title: Explain the Data Block Instead of Each Hook
-titleKo: 훅마다 상자를 달지 않고 데이터 블록 위 상자 하나로 설명합니다
+titleKo: 데이터 블록 위 주석 상자를 두는 기준
 impact: MEDIUM
 impactDescription: 컴포넌트 본문의 주석이 훅 수만큼 늘지 않고 데이터 흐름의 이유가 한곳에 모입니다
 appliesWhen:

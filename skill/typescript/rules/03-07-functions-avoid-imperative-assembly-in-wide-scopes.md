@@ -1,6 +1,6 @@
 ---
 title: Avoid Imperative Assembly in Wide Scopes
-titleKo: 넓은 스코프에서 `let` 재할당과 `push`로 값을 쌓지 않습니다
+titleKo: 넓은 스코프의 `let` 재할당과 `push` 누적 금지
 impact: HIGH
 impactDescription: 분기로 공유 지역 변수를 바꾸지 않아 넓은 스코프의 값 조립이 선언형으로 남습니다
 appliesWhen:

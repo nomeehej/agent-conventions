@@ -1,6 +1,6 @@
 ---
 title: Prefer Children Over Render Props for Static Composition
-titleKo: 정적 조립에서는 렌더 프롭 대신 `children`을 씁니다
+titleKo: 정적 조립의 렌더 프롭 대신 `children` 사용
 impact: MEDIUM
 impactDescription: 실행 문맥이 필요 없는 조립을 JSX 구조로 바로 읽을 수 있습니다
 appliesWhen:

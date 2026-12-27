@@ -1,6 +1,6 @@
 ---
 title: Choose Interface for Object Contracts and Type for Type Composition
-titleKo: 독립 객체 계약은 `interface`, 타입 조합은 `type`으로 선언합니다
+titleKo: 객체 계약의 `interface`와 타입 조합의 `type` 구분
 impact: MEDIUM
 impactDescription: 선언 형식만 보고도 필드 계약인지 타입 사이의 관계인지 구분할 수 있습니다
 appliesWhen:

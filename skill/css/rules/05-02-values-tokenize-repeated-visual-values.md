@@ -1,6 +1,6 @@
 ---
 title: Use Global Tokens and Do Not Create Local Ones
-titleKo: 여러 파일이 쓰는 값은 전역 토큰으로 씁니다
+titleKo: 여러 파일이 쓰는 값의 전역 토큰화
 impact: MEDIUM
 impactDescription: 여러 파일이 쓰는 값은 전역 토큰으로 모으고 나머지는 선언 자리에 그대로 둡니다
 appliesWhen:

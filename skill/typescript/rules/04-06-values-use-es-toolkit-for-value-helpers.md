@@ -1,6 +1,6 @@
 ---
 title: Use es-toolkit for Value Helpers
-titleKo: 값을 다루는 보조 함수는 `es-toolkit`을 먼저 사용합니다
+titleKo: 값 보조 함수의 `es-toolkit` 우선 사용
 impact: HIGH
 impactDescription: 중복 제거와 표기 변환을 파일마다 다르게 만들지 않고 검증된 구현 하나로 모읍니다
 appliesWhen:
@@ -15,9 +15,9 @@ tags: values, es-toolkit
 
 **Impact: HIGH (중복 제거와 표기 변환을 파일마다 다르게 만들지 않고 검증된 구현 하나로 모읍니다)**
 
-### 쓸 함수 선택
-
 값을 다루는 보조 함수는 `es-toolkit`을 기본으로 쓰고 `lodash`는 새로 들이지 않습니다.
+
+### 작업별 함수
 
 | 작업 | 사용할 함수 |
 | --- | --- |
@@ -38,15 +38,18 @@ tags: values, es-toolkit
 
 ### 교체 전 확인
 
-| 교체 전 확인 | 지킬 계약 |
+| 확인 사항 | 지킬 계약 |
 | --- | --- |
 | 이름은 같지만 제거 대상이 다름 | `filter(isNotNil)`을 씁니다. `filter((x) => x != null)`을 `compact`로 바꾸면 `0`, `""`, `false`도 사라지기 때문입니다 |
 | 중복 제거 후 남는 항목과 순서 | `Map`은 마지막 항목과 키의 최초 삽입 순서, `uniqBy`는 첫 항목을 남깁니다. 배열을 뒤집어 교체할 때도 남는 항목과 결과 순서가 같은지 확인합니다 |
 | 빈 목록의 최소, 최대 | `minBy`, `maxBy` 결과의 `undefined`만 검사합니다. 사전 `length` 검사와 값 추출용 중간 `map`은 제거합니다. 빈 목록의 `Math.min()`은 `Infinity`입니다. 큰 배열의 스프레드는 호출 스택을 넘길 수 있습니다 |
 | 표준 메서드로 끝나지 않는 연산 | 직접 여러 줄로 구현하기 전에 `es-toolkit`에서 찾습니다 |
 
-날짜는 `values-handle-dates-with-dayjs`, 정렬은 `values-prefer-immutable-array-sorting`을 따릅니다.
-반복 조회는 `values-use-set-and-map-for-repeated-lookups`에 따라 `Set`, `Map`으로 처리합니다.
+### 관련 규칙
+
+- `values-handle-dates-with-dayjs`: 날짜
+- `values-prefer-immutable-array-sorting`: 정렬
+- `values-use-set-and-map-for-repeated-lookups`: `Set`, `Map`으로 처리하는 반복 조회
 
 참고: [es-toolkit 문서: 소개(lodash와 비교한 크기와 속도)](https://es-toolkit.dev/intro.html),
 [es-toolkit 문서: compact(falsy 값을 모두 제거)](https://es-toolkit.dev/reference/array/compact.html),

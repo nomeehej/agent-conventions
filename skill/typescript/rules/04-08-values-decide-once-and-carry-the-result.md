@@ -1,6 +1,6 @@
 ---
 title: Decide Once and Carry the Result
-titleKo: 판정은 한 번만 하고 결과를 데이터로 전달합니다
+titleKo: 반복 판정 대신 판정 결과의 데이터 전달
 impact: HIGH
 impactDescription: 같은 판정을 반복하지 않고 사용처가 전달된 결과를 사용합니다
 appliesWhen:

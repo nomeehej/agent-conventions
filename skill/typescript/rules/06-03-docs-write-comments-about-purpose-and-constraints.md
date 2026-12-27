@@ -1,6 +1,6 @@
 ---
 title: Write Comments About Purpose and Constraints
-titleKo: 주석에는 이름에 없는 목적과 제약을 문장으로 적습니다
+titleKo: 이름에 없는 목적과 제약을 적는 주석
 impact: HIGH
 impactDescription: 몇 해 뒤에 코드를 여는 사람도 주석을 한눈에 읽고 고칠 수 있습니다
 appliesWhen:

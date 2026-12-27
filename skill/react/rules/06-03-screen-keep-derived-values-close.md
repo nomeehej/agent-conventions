@@ -1,6 +1,6 @@
 ---
 title: Keep Derived Values Close to Where They Are Used
-titleKo: 파생값은 쓰는 자리 가까이에 둡니다
+titleKo: 파생값 계산의 사용처 배치
 impact: MEDIUM
 impactDescription: 파생값의 출처를 유지하고 화면 상단의 별칭과 준비 코드를 줄입니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Declare Each Class in One Block
-titleKo: 한 클래스의 선언은 한 블록에 모읍니다
+titleKo: 한 클래스 선언의 한 블록 배치
 impact: MEDIUM
 impactDescription: 한 클래스의 선언을 한 블록에서 확인하고 수정합니다
 appliesWhen:
@@ -19,7 +19,7 @@ tags: selector, cascade, maintainability
 
 | 형태 | 판정 |
 | --- | --- |
-| 기본 클래스와 수정자 | 각자 블록을 둡니다. 서로 다른 클래스이기 때문입니다. 수정자 블록은 기본 클래스 블록 뒤에 둡니다. 명시도가 같기 때문입니다. 린트가 순서를 잡지 못합니다 |
+| 기본 클래스와 수정자 | 각자 블록을 둡니다. 서로 다른 클래스이기 때문입니다. 명시도가 같으므로 수정자 블록은 기본 클래스 블록 뒤에 둡니다. 린트는 이 순서를 잡지 못합니다 |
 | 쉼표로 묶어 선언을 나눔 | `selector-do-not-group-classes-with-commas` 규칙이 금지합니다 |
 | `@media`, `@supports`, `@container` 안의 재선언 | 허용합니다. 조건이 다른 별개 블록이기 때문입니다 |
 

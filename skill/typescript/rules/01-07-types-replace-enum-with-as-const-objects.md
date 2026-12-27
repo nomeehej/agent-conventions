@@ -1,6 +1,6 @@
 ---
 title: Replace `enum` With `as const` Objects
-titleKo: `enum` 대신 `as const` 객체를 씁니다
+titleKo: `enum` 대신 `as const` 객체 사용
 impact: MEDIUM
 impactDescription: 객체로 실행 값을 선언하고 같은 값에서 타입을 추출합니다
 appliesWhen:

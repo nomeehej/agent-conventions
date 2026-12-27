@@ -1,6 +1,6 @@
 ---
 title: Do Not Build Structural Variants With Modifiers
-titleKo: 수정자는 상태와 반복되는 모양에만 씁니다
+titleKo: 상태와 반복되는 모양에만 쓰는 수정자
 impact: MEDIUM
 impactDescription: 일회성 배치 보정이 수정자로 늘어나지 않게 합니다
 appliesWhen:

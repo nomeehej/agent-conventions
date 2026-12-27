@@ -1,6 +1,6 @@
 ---
 title: Use Foreign Classes Only Under Your Own Root
-titleKo: 다른 소유자의 클래스는 내 최상위 블록 안에서만 씁니다
+titleKo: 내 최상위 블록 안에서만 쓰는 다른 소유자 클래스
 impact: CRITICAL
 impactDescription: 다른 소유자의 스타일을 덮어써도 해당 인스턴스에만 적용되도록 제한합니다
 appliesWhen:
@@ -16,10 +16,10 @@ tags: ownership, third-party
 
 **Impact: CRITICAL (다른 소유자의 스타일을 덮어써도 해당 인스턴스에만 적용되도록 제한합니다)**
 
-### 선택자 판정
-
 다른 소유자의 클래스는 **내 최상위 클래스 블록 안에서 `&`로 시작하는 선택자**로만 씁니다.
 내 블록 이름이 아니면 외부 라이브러리, 다른 화면, `widget` 모두 같은 기준을 적용합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -36,6 +36,8 @@ flowchart LR
 | `.productDetailPage__root { & .chartCard__caption { } }` | 허용. 다만 `ownership-change-other-owners-through-their-api`의 세 방법이 맞지 않을 때만입니다 |
 | `.productsPage__sidebar .MuiTreeItem-label { }` | 금지. 최상위 블록 안에서 `&`로 시작해야 합니다 |
 | `.productsPage__sidebarToolbar .productsPage__sidebarTitle { }` | 이 규칙의 대상이 아닙니다. 같은 소유자의 클래스끼리 이은 선택자이기 때문입니다 |
+
+### 유의 사항
 
 다른 소유자의 DOM 경로는 결합자 개수를 제한하지 않습니다.
 그 경로는 우리가 정하지 않기 때문입니다.

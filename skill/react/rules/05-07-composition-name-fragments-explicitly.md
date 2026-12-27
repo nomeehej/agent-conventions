@@ -1,6 +1,6 @@
 ---
 title: Write Fragments as `Fragment`, Not the Shorthand
-titleKo: `<>` 단축 문법 대신 `Fragment`를 그대로 씁니다
+titleKo: `<>` 단축 문법 대신 `Fragment` 사용
 impact: MEDIUM
 impactDescription: Fragment를 검색하고 변경 내역에서 식별하기 쉽습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Extract Support Functions Only When the Boundary Is Real
-titleKo: 보조 함수는 공유하거나 문장을 되풀이하거나 함수 형태가 필수일 때만 만듭니다
+titleKo: 공유, 계산 반복, 필수 함수 형태에 따른 보조 함수 추출
 impact: HIGH
 impactDescription: 불필요한 함수 분리를 줄여 호출부에서 처리 흐름을 읽을 수 있습니다
 appliesWhen:
@@ -17,10 +17,11 @@ tags: functions, boundaries
 
 **Impact: HIGH (불필요한 함수 분리를 줄여 호출부에서 처리 흐름을 읽을 수 있습니다)**
 
-### 이름을 붙이는 사유
-
+보조 함수는 공유하거나 문장이 필요한 계산을 되풀이하거나 함수 형태가 필수일 때만 만듭니다.
 한 곳에서만 쓰는 단계는 호출부에 둡니다.
 대표 함수는 파일이 내보내는 함수이고 컴포넌트 파일에서는 컴포넌트입니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -52,8 +53,11 @@ flowchart LR
 
 분기를 줄이려면 추출 전에 `absence-check-once-at-the-boundary`와
 `values-decide-once-and-carry-the-result`를 먼저 봅니다.
-함수 배치는 `functions-give-each-function-its-own-file`이 정합니다.
-루트 승격은 `functions-promote-owner-free-functions-to-root-util`이 정합니다.
+
+### 관련 규칙
+
+- `functions-give-each-function-its-own-file`: 함수 배치
+- `functions-promote-owner-free-functions-to-root-util`: 루트 승격
 
 참고: [John Carmack: Inlined Code](https://number-none.com/blow/john_carmack_on_inlined_code.html),
 [Carson Gross: Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/),

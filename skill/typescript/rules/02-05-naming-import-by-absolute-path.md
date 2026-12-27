@@ -1,6 +1,6 @@
 ---
 title: Import by Absolute Path
-titleKo: 가져오기 경로는 `@/`로 씁니다
+titleKo: 심볼 가져오기의 `@/` 절대경로 표기
 impact: CRITICAL
 impactDescription: 가져오기 경로를 통일하고 가져오는 파일의 위치로 접근 범위를 판단합니다
 appliesWhen:
@@ -15,13 +15,10 @@ tags: naming, imports
 
 **Impact: CRITICAL (가져오기 경로를 통일하고 가져오는 파일의 위치로 접근 범위를 판단합니다)**
 
-### 경로 표기
-
 심볼은 `@/` 절대경로로 가져옵니다.
-편집기의 `typescript.preferences.importModuleSpecifier`를 `non-relative`로 두면 자동 가져오기가 이 형식을 만듭니다.
-`noRestrictedImports`가 상대경로를 막습니다.
-기본값 `shortest`에서는 자동 가져오기가 가까운 파일에 상대경로를 만들기 때문입니다.
 심볼 없이 같은 폴더의 파일만 불러올 때는 `./`를 허용하고 `../`는 쓰지 않습니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -33,6 +30,12 @@ flowchart LR
 접근 가능한 소유 경계는 경로 표기가 아니라 가져오는 파일의 위치로 판단합니다.
 가져오기 방향은 프레임워크 규칙을 따릅니다.
 
+### 도구 설정
+
+편집기의 `typescript.preferences.importModuleSpecifier`를 `non-relative`로 두면 자동 가져오기가 이 형식을 만듭니다.
+기본값 `shortest`에서는 자동 가져오기가 가까운 파일에 상대경로를 만듭니다.
+`noRestrictedImports`가 상대경로를 막습니다.
+
 ### `src` 아래 루트 폴더
 
 | `src` 아래 루트 | 담는 것 |
@@ -42,7 +45,7 @@ flowchart LR
 | `route` 또는 `routes.tsx` | 라우트 트리 선언. 파일 하나면 `src/routes.tsx`로 두고, 여러 선언 파일이 필요하면 `src/route`로 묶습니다. 선언 방식은 활성화된 프레임워크 규칙이 정합니다 |
 | `constant` | 프로젝트 전반의 상수 |
 | `config` | 환경마다 달라지는 값 |
-| `util` | 프로젝트 전반의 함수. 받는 값의 종류별 폴더로 묶습니다 |
+| `util` | 프로젝트 전반의 함수. `functions-promote-owner-free-functions-to-root-util`에 따라 받는 값의 종류별 폴더로 묶습니다 |
 | `type` | 프로젝트 전반의 계약 |
 | `hook` | 여러 소유자가 쓰는 훅 |
 | `store` | 여러 화면의 공유 상태. 파일 이름은 활성화된 프레임워크 규칙이 정합니다 |
@@ -51,8 +54,6 @@ flowchart LR
 
 루트의 소유자는 프로젝트입니다.
 `constant`, `type`, `hook`에도 소유자 아래 역할 폴더의 규칙을 적용합니다.
-`util`은 받는 값의 종류로 폴더를 나눕니다.
-이는 `functions-promote-owner-free-functions-to-root-util`이 정합니다.
 배치는 `naming-place-project-constants-in-the-root-constant-folder`와
 `functions-give-each-function-its-own-file`이 정합니다.
 

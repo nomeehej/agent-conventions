@@ -1,6 +1,6 @@
 ---
 title: Give Each CSS File Its Own Block
-titleKo: CSS 파일마다 고유한 블록 이름을 하나씩 씁니다
+titleKo: CSS 파일별 고유한 블록 이름 하나
 impact: CRITICAL
 impactDescription: 파일마다 네임스페이스를 구분해 전역 클래스 충돌을 막습니다
 appliesWhen:

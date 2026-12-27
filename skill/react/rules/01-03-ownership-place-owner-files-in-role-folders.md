@@ -1,6 +1,6 @@
 ---
 title: Keep Owner Folders Flat with Role Folders
-titleKo: 폴더는 라우트와 컴포넌트마다 하나이고 안은 평평하게 두며 `_`는 역할 폴더에만 씁니다
+titleKo: 라우트, 컴포넌트별 평평한 폴더와 `_` 역할 폴더 배치
 impact: HIGH
 impactDescription: 파일 자리와 이름 앞 `_`를 따지지 않고 경로만 보고 소유자와 역할을 압니다
 appliesWhen:
@@ -15,9 +15,9 @@ tags: ownership
 
 **Impact: HIGH (파일 자리와 이름 앞 `_`를 따지지 않고 경로만 보고 소유자와 역할을 압니다)**
 
+폴더는 라우트나 컴포넌트 단위로 만들고 안은 평평하게 둡니다.
 폴더로 컴포넌트 계층을 나타내지 않습니다.
 화면 안의 호출 계층은 진입 파일의 조립과 가져오기로 드러납니다.
-라우트 그룹과 라우트 프레임의 자리는 `ownership-group-screens-under-route-frames`가 정합니다.
 
 ### 폴더와 파일 배치
 
@@ -27,22 +27,19 @@ tags: ownership
 | `component/ui`, `component/widget` 아래 폴더 | 컴포넌트 하나가 폴더 하나입니다 |
 | 폴더 안 | 컴포넌트 파일을 폴더 바로 아래에 나열합니다. 컴포넌트를 위한 하위 폴더는 만들지 않습니다 |
 | 진입 파일 | 폴더와 이름이 같습니다. 화면은 `<folder>-page`입니다 |
+| 진입 파일과 그 CSS만 있는 화면 | `page/not-found-page.tsx`처럼 `page`나 라우트 그룹 바로 아래에 폴더 없이 둡니다. 컴포넌트 파일이나 역할 폴더가 하나라도 생기면 화면 폴더를 만들고 안으로 옮깁니다 |
 | 같은 화면을 여러 URL이 엶 | 진입 파일 하나에 프롭으로 차이를 전달합니다 |
 | 지원 코드를 같이 쓰는 다른 화면 | 같은 폴더에 둡니다. 진입 파일 이름은 `<folder>-<변형>-page`입니다 |
 | `page`, `component` 아래 이름 앞 `_` | 역할 폴더 네 개에만 씁니다. 컴포넌트, 함수, CSS 파일에는 붙이지 않습니다 |
 | 역할 폴더 안 | 하위 폴더 없이 파일을 나열합니다 |
 | 폴더 밖에서 가져오기 | `ui`, `widget`은 진입 파일과 역할 폴더만 가져옵니다. 화면은 라우터가 진입 파일만 가져옵니다 |
 
-라우트 폴더와 `ui`, `widget`의 컴포넌트 폴더가 소유자입니다.
-진입 파일과 그 CSS만 있는 화면은 `page/not-found-page.tsx`처럼 `page`나 라우트 그룹 바로 아래에 폴더 없이 둡니다.
-컴포넌트 파일이나 역할 폴더가 하나라도 생기면 화면 폴더를 만들고 안으로 옮깁니다.
-폴더 안에 둘 컴포넌트는 `composition-create-components-only-when-required`가 정합니다.
-가져오기 경계는 `ownership-keep-component-imports-flowing-downward`를 따릅니다.
-검사는 `tooling-enable-the-biome-react-domain`이 정합니다.
-
 ### 역할 폴더
 
-| 역할 폴더 | 담는 것 |
+라우트 폴더와 `ui`, `widget`의 컴포넌트 폴더가 소유자입니다.
+역할 폴더는 소유자마다 필요한 폴더만 만듭니다.
+
+| 역할 폴더 | 담는 내용 |
 | --- | --- |
 | `_constant` | 입력을 받지 않는 상수, 기본값, 기준값, 파서 묶음 등 선언형 계약 |
 | `_function` | 이름 붙여 내보낸 도메인 계산 |
@@ -55,7 +52,7 @@ tags: ownership
 함수 안 보조는 테스트하려고 빼지 않습니다(`typescript/functions-give-each-function-its-own-file`).
 컨텍스트 객체는 `_hook`에 따로 두지 않습니다.
 그 프로바이더를 렌더하는 컴포넌트 파일에 둡니다(`strategy-choose-single-composition-compound-and-variants`).
-역할 폴더는 필요한 것만 만듭니다.
+
 `ui`, `widget`의 역할 폴더는 외부에서도 가져올 수 있는 공개 영역입니다.
 화면의 역할 폴더는 그 화면 안에서만 씁니다.
 
@@ -68,14 +65,17 @@ URL 구간 이름을 그대로 따르기 때문입니다.
 루트의 `constant`, `type`, `hook`은 같은 규칙을 따르되 `_`를 붙이지 않습니다.
 프로젝트가 소유하는 역할 폴더이기 때문입니다.
 
-| 함께 판단할 내용       | 기준                                                                  |
-|------------------------|-----------------------------------------------------------------------|
-| 컴포넌트를 만들 조건   | `composition-create-components-only-when-required`                    |
-| 보조 함수 추출         | `typescript/functions-extract-helpers-only-when-the-boundary-is-real` |
-| 보조 함수의 자리       | `typescript/functions-give-each-function-its-own-file`                |
-| 파일 이름과 심볼       | `ownership-name-component-files-after-their-symbols`                  |
-| 루트에만 두는 `util`   | `typescript/functions-promote-owner-free-functions-to-root-util`      |
-| 루트에만 두는 `config` | `typescript/naming-read-environment-values-through-config-env`        |
+### 관련 규칙
+
+- `ownership-group-screens-under-route-frames`: 라우트 그룹과 라우트 프레임의 위치
+- `composition-create-components-only-when-required`: 컴포넌트를 만들 조건, 폴더 안에 둘 컴포넌트
+- `ownership-name-component-files-after-their-symbols`: 파일 이름과 심볼
+- `ownership-keep-component-imports-flowing-downward`: 가져오기 경계
+- `typescript/functions-extract-helpers-only-when-the-boundary-is-real`: 보조 함수 추출
+- `typescript/functions-give-each-function-its-own-file`: 보조 함수의 위치
+- `typescript/functions-promote-owner-free-functions-to-root-util`: 루트에만 두는 `util`
+- `typescript/naming-read-environment-values-through-config-env`: 루트에만 두는 `config`
+- `tooling-enable-the-biome-react-domain`: 검사
 
 참고: [Next.js 문서: 비공개 폴더
 `_folder`](https://nextjs.org/docs/app/getting-started/project-structure#private-folders),

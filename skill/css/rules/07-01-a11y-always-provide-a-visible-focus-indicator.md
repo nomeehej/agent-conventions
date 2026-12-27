@@ -1,6 +1,6 @@
 ---
 title: Always Provide a Visible Focus Indicator
-titleKo: 포커스 표시는 항상 눈에 보이게 남깁니다
+titleKo: 눈에 보이는 포커스 표시 유지
 impact: HIGH
 impactDescription: 포커스 위치를 형태로 구분해 키보드 사용자가 현재 위치를 알 수 있습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Store Shared Derived Decisions Only When They Are Truly Shared
-titleKo: 파생 판단은 여러 화면이 함께 쓸 때만 스토어로 올립니다
+titleKo: 파생 판단을 스토어에 올리는 기준
 impact: HIGH
 impactDescription: 같은 도메인 판별 로직이 여러 화면에 퍼지지 않습니다
 appliesWhen:

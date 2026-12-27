@@ -1,6 +1,6 @@
 ---
 title: Combine Multiple Queries With `combine`
-titleKo: 여러 쿼리를 합칠 때는 `combine`을 씁니다
+titleKo: `combine`을 사용한 여러 쿼리 결과 조합
 impact: MEDIUM
 impactDescription: 여러 응답의 가공 위치를 통일하고 화면 본문의 별칭을 줄입니다
 appliesWhen:
@@ -17,6 +17,8 @@ tags: data, query
 
 둘 이상의 쿼리 결과를 하나로 합칠 때는 값을 렌더하는 내용물에서 `combine`을 인라인으로 씁니다.
 결과를 합칠 필요와 요청을 병렬로 시작할 필요는 따로 판단합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -36,14 +38,20 @@ flowchart LR
 `useSuspenseQuery`, `useSuspenseQueries`는 `enabled`를 받지 않습니다.
 필수 입력이 없으면 쿼리를 호출하는 자식의 렌더를 보류합니다.
 독립적인 Suspense 쿼리도 같은 컴포넌트에서 따로 호출하면 앞 요청부터 순서대로 실행됩니다.
+
+### 인라인 `combine`의 참조
+
 인라인 `combine`은 렌더마다 다시 실행됩니다.
 그래도 `useCallback`을 더하지 않습니다.
 결과는 구조 공유로 안정적이기 때문입니다.
 공식 문서에서는 안정 참조를 권합니다.
 다만 이 규칙은 `perf-avoid-defensive-memoization`을 따릅니다.
 무거운 `combine`만 실측 뒤에 안정 참조로 뺍니다.
-한 쿼리만 가공하면 `data-shape-query-data-with-select`를 따릅니다.
-조합을 커스텀 훅으로 옮기는 기준은 `ownership-prefer-plain-ts-for-local-react-helpers`가 정합니다.
+
+### 관련 규칙
+
+- `data-shape-query-data-with-select`: 한 쿼리만 가공하는 경우
+- `ownership-prefer-plain-ts-for-local-react-helpers`: 조합을 커스텀 훅으로 옮기는 기준
 
 참고: [TanStack Query 문서: `useQueries`의
 `combine`](https://tanstack.com/query/latest/docs/framework/react/reference/functions/useQueries),

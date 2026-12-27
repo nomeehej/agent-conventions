@@ -1,6 +1,6 @@
 ---
 title: Do Not Define Components Inside Components
-titleKo: 컴포넌트 안에서 컴포넌트를 정의하지 않습니다
+titleKo: 컴포넌트 안 컴포넌트 정의 금지
 impact: HIGH
 impactDescription: 렌더마다 컴포넌트 타입을 다시 만들어 생기는 재마운트와 상태 초기화를 막습니다
 appliesWhen:

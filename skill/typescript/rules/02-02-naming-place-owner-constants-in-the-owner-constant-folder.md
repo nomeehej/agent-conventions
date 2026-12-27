@@ -1,6 +1,6 @@
 ---
 title: Place Owner-only Constants in the Owner `_constant` Folder
-titleKo: 한 소유자의 여러 파일이 쓰는 상수는 소유자 `_constant` 폴더에 둡니다
+titleKo: 한 소유자의 여러 파일이 쓰는 상수의 `_constant` 폴더 배치
 impact: HIGH
 impactDescription: 소유자 전용 상수를 함께 관리하고 파일 이름과 상수 이름에서 소유자 표현을 반복하지 않습니다
 appliesWhen:

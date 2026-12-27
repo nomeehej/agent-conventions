@@ -1,6 +1,6 @@
 ---
 title: Change Other Owners Through Their API
-titleKo: 다른 소유자의 모습은 해당 소유자의 API로 바꿉니다
+titleKo: 다른 소유자의 모습을 바꾸는 방법의 순서
 impact: HIGH
 impactDescription: 다른 소유자의 모습을 바꿀 때 배치 조정, 변형 노출, 레이어 이동을 순서대로 판단합니다
 appliesWhen:

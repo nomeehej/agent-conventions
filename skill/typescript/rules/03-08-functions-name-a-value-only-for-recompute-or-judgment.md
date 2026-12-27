@@ -1,6 +1,6 @@
 ---
 title: Name a Value Only to Prevent Recompute or Explain a Judgment
-titleKo: 변수는 재계산을 막거나 복잡한 판정에 이름을 붙일 때만 만듭니다
+titleKo: 재계산 방지와 복합 판정을 위한 지역 변수
 impact: HIGH
 impactDescription: 사용 횟수보다 계산 비용과 판정의 복잡성을 기준으로 변수 선언 여부를 판단합니다
 appliesWhen:

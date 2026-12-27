@@ -1,6 +1,6 @@
 ---
 title: Order Declarations Top Down
-titleKo: 파일 안 선언은 위에서 아래로 읽히게 놓습니다
+titleKo: 파일 안 선언의 배치 순서
 impact: HIGH
 impactDescription: 파일을 열면 내보낸 계약과 대표 함수가 위쪽에 보이고 초기화 순서 오류가 생기지 않습니다
 appliesWhen:

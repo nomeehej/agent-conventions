@@ -1,6 +1,6 @@
 ---
 title: Handle Mutation Failure Where the Mutation Is Called
-titleKo: 뮤테이션 실패는 호출한 자리에서 처리합니다
+titleKo: 뮤테이션을 호출한 곳의 실패 처리
 impact: HIGH
 impactDescription: 저장 실패를 놓치지 않고 호출한 자리에서 처리합니다
 appliesWhen:
@@ -18,11 +18,12 @@ tags: data, mutation, errors
 
 뮤테이션 실패는 입력 문맥을 유지할 수 있도록 호출한 자리에서 처리합니다.
 기본은 `mutate`와 `useMutation`의 `onError`, `onSuccess`입니다.
-`mutate()`에 넘긴 콜백은 mutation이 끝나기 전에 호출한 컴포넌트가 사라지면 실행되지 않습니다.
+
+`mutate()`에 넘긴 콜백은 뮤테이션이 끝나기 전에 호출한 컴포넌트가 사라지면 실행되지 않습니다.
 이동이나 무효화처럼 반드시 실행돼야 하는 처리는 `useMutation` 옵션의 콜백에 둡니다.
 핸들러에서는 호출과 중복 호출 차단만 합니다.
 
-### 호출 방식 선택
+### 판단 기준
 
 ```mermaid
 flowchart LR

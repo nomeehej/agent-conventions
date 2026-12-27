@@ -1,6 +1,6 @@
 ---
 title: Justify Convention Exceptions With a Checkable Reason Comment
-titleKo: 컨벤션 예외에는 확인할 수 있는 이유를 적습니다
+titleKo: 컨벤션 예외의 확인 가능한 이유 주석
 impact: MEDIUM
 impactDescription: 예외가 취향인지 근거가 있는지 코드에서 바로 드러납니다
 appliesWhen:
@@ -15,10 +15,10 @@ tags: docs, comments
 
 **Impact: MEDIUM (예외가 취향인지 근거가 있는지 코드에서 바로 드러납니다)**
 
-### 확인할 수 있는 근거
-
 규칙이 허용한 예외에는 다른 사람이 확인할 수 있는 근거를 주석으로 남깁니다.
 “성능을 위해”, “안전하게”, “필요해서”처럼 확인할 수 없는 말은 예외의 근거가 되지 않습니다.
+
+### 확인할 수 있는 근거
 
 | 근거 | 적을 내용 |
 | --- | --- |
@@ -27,7 +27,7 @@ tags: docs, comments
 | 제품 명세, 티켓 | 결정이 기록된 위치 |
 | 상수 | 파일 위쪽이나 `constant`, `_constant` 폴더에 선언된 이름 |
 
-### 주석 자리
+### 주석 위치
 
 예외 이유는 고정 항목 `예외`로 적습니다.
 주석 언어가 영어면 `Exception`입니다.
@@ -39,8 +39,12 @@ flowchart LR
 	q2 -- 예 --> r2("프레임워크 규칙이<br>정한 자리")
 ```
 
-예외가 걸린 줄 바로 위에 `// 예외: …` 한 줄로 적습니다.
-예외가 걸린 줄이 상자 바로 아래면 상자와 코드 사이에 끼우지 않고 상자에 `예외` 항목으로 적습니다.
+| 예외가 걸린 줄 | 적는 위치 |
+| --- | --- |
+| 상자 바로 아래의 줄 | 상자와 코드 사이에 끼우지 않고 상자에 `예외` 항목으로 적습니다 |
+| 상자 바로 아래가 아닌 JSX 요소 | 프레임워크 규칙이 정한 자리에 적습니다 |
+| 그 밖의 줄 | 그 줄 바로 위에 `// 예외: …` 한 줄로 적습니다 |
+
 어투와 상자 모양은 `docs-write-comments-about-purpose-and-constraints`를 따릅니다.
 
 참고: [Biome 문서: 억제 주석 형식 `biome-ignore 규칙: 설명`](https://biomejs.dev/analyzer/suppressions/),

@@ -1,6 +1,6 @@
 ---
 title: Place Suspense Boundaries at the Section Owner
-titleKo: `Suspense` 경계는 쿼리를 부르는 내용물 바로 위에 둡니다
+titleKo: 쿼리를 부르는 내용물 바로 위 `Suspense` 경계 배치
 impact: HIGH
 impactDescription: 초기 로딩을 쿼리를 부르는 내용물 바로 위의 경계에서 처리합니다
 appliesWhen:

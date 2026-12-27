@@ -1,6 +1,6 @@
 ---
 title: Do Not Create Screen-local Custom Hooks for Pure Logic
-titleKo: 순수 계산을 감싸는 화면 전용 훅을 만들지 않습니다
+titleKo: 순수 계산을 감싸는 화면 전용 훅 금지
 impact: HIGH
 impactDescription: 실제 상태, 생명주기, 컨텍스트가 필요한 경우에만 React 훅을 사용합니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Configure Stylelint to Enforce These Rules
-titleKo: `stylelint`로 자동 검사할 규칙을 설정합니다
+titleKo: `stylelint` 자동 검사 규칙 설정
 impact: MEDIUM
 impactDescription: 자동 검사 범위를 설정으로 고정하고 의미 판단은 리뷰에 남깁니다
 appliesWhen:
@@ -16,9 +16,9 @@ tags: tooling, stylelint, automation
 
 **Impact: MEDIUM (자동 검사 범위를 설정으로 고정하고 의미 판단은 리뷰에 남깁니다)**
 
-### 규칙별 담당
-
 `stylelint-config-standard`를 확장해 아래 규칙을 적용하고 기계가 확인하지 못하는 의미는 리뷰에서 판단합니다.
+
+### 구성
 
 | Stylelint 규칙 | 담당 컨벤션 |
 | --- | --- |

@@ -1,6 +1,6 @@
 ---
 title: Namespace Keyframes and Respect Reduced Motion
-titleKo: `@keyframes` 이름에 소유자를 붙이고 `prefers-reduced-motion`을 따릅니다
+titleKo: `@keyframes` 이름의 소유자 표시와 움직임 감소 설정 처리
 impact: CRITICAL
 impactDescription: 전역 애니메이션 이름 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다
 appliesWhen:

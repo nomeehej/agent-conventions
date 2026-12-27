@@ -1,6 +1,6 @@
 ---
 title: Keep Component Imports Flowing Downward
-titleKo: 컴포넌트 가져오기는 레이어 방향을 지키고 폴더 밖에서는 진입 파일과 역할 폴더만 가져옵니다
+titleKo: 컴포넌트 가져오기의 레이어 방향과 폴더 경계
 impact: CRITICAL
 impactDescription: 공개 범위를 벗어난 가져오기를 막아 컴포넌트 소유 관계를 유지합니다
 appliesWhen:
@@ -19,7 +19,6 @@ tags: ownership
 가져오기는 아래 레이어 방향과 폴더 경계를 **모두** 지킵니다.
 경로 모양이 아니라 가져오는 파일의 위치로 판정합니다.
 모든 경로가 `@/`로 시작하기 때문입니다.
-소유자, 진입 파일, 역할 폴더의 정의는 `ownership-place-owner-files-in-role-folders`를 따릅니다.
 
 ### 레이어 방향
 
@@ -57,13 +56,17 @@ flowchart LR
 | 다른 화면이나 라우트 프레임 안의 파일 | 없음. 역할 폴더도 같고 같은 그룹 안의 화면끼리도 같습니다 |
 | 진입 파일이 아닌 컴포넌트 파일 | 같은 폴더의 파일 |
 
-테스트 파일은 마운트할 컴포넌트를 폴더 밖에서도 직접 가져옵니다.
-진입 파일이 아닌 컴포넌트의 프롭스 타입도 폴더 밖에서 가져오지 않습니다.
-폴더 밖과 함께 쓰는 계약은 `_type`에 둡니다.
-`ui`, `widget`의 역할 폴더는 외부에서 쓴다는 이유만으로 루트로 옮기지 않습니다.
-소유자의 공개 영역이기 때문입니다.
-함수를 루트 `util`로 올릴지는 `typescript/functions-promote-owner-free-functions-to-root-util`이 정합니다.
-검사는 `tooling-enable-the-biome-react-domain`의 플러그인과 경로 설정이 맡습니다.
+### 유의 사항
+
+- 테스트 파일은 마운트할 컴포넌트를 폴더 밖에서도 직접 가져옵니다.
+- 진입 파일이 아닌 컴포넌트의 프롭스 타입도 폴더 밖에서 가져오지 않습니다. 폴더 밖과 함께 쓰는 계약은 `_type`에 둡니다.
+- `ui`, `widget`의 역할 폴더는 외부에서 쓴다는 이유만으로 루트로 옮기지 않습니다. 소유자의 공개 영역이기 때문입니다.
+
+### 관련 규칙
+
+- `ownership-place-owner-files-in-role-folders`: 소유자, 진입 파일, 역할 폴더의 정의
+- `typescript/functions-promote-owner-free-functions-to-root-util`: 함수를 루트 `util`로 올리는 기준
+- `tooling-enable-the-biome-react-domain`: 플러그인과 경로 설정으로 하는 검사
 
 참고: [Feature-Sliced Design: 레이어 가져오기
 규칙](https://feature-sliced.design/docs/reference/layers#import-rule-on-layers).

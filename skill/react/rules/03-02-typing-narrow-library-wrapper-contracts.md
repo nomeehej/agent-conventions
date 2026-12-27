@@ -1,6 +1,6 @@
 ---
 title: Narrow the Contract a Library Wrapper Opens
-titleKo: 라이브러리 래퍼는 필요한 프롭만 공개합니다
+titleKo: 라이브러리 래퍼의 공개 프롭 제한
 impact: CRITICAL
 impactDescription: 화면의 라이브러리 의존성을 제한하고 교체 시 수정 범위를 줄입니다
 appliesWhen:
@@ -22,7 +22,7 @@ tags: typing, wrapper, contracts
 래퍼는 디자인 시스템의 경계라서 라이브러리 교체와 Figma, Storybook 이름 맞춤이 한 곳에서 끝납니다.
 래퍼는 화면에 필요한 계약만 엽니다.
 
-### 프롭 종류별 선언
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -41,19 +41,21 @@ flowchart LR
 `export type ButtonProps = MuiButtonProps`처럼 원본 프롭스 전체를 공개하지 않습니다.
 스타일 주입 지점까지 열면 `css/composition-inject-classes-only-at-the-entry-point`의 경계를 지킬 수 없습니다.
 
+인덱스 접근은 이미 있는 프롭을 그대로 열 때만 씁니다.
+라이브러리 컴포넌트가 상속으로 받는 프롭도 그 공개 프롭스 타입(`MuiTableRowProps["selected"]`)으로 접근합니다.
+값을 직접 적어 계약을 좁히는 선언은 의도적으로 좁힐 때만 허용합니다.
+이때 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
+
 ### 자기 프롭 구분
 
 `IconButtonProps`의 `icon`은 래퍼만 받는 자기 프롭입니다.
 래퍼 `TableRowProps`의 `selected`는 자기 프롭이 아닙니다.
 안쪽 `MuiTableRowProps`도 받기 때문입니다.
-인덱스 접근은 이미 있는 프롭을 그대로 열 때만 씁니다.
-라이브러리 컴포넌트가 상속으로 받는 프롭도 그 공개 프롭스 타입(`MuiTableRowProps["selected"]`)으로 접근합니다.
 
-| 함께 판단할 내용 | 기준 |
-| --- | --- |
-| 값을 직접 적어 계약을 좁힘 | 의도적으로 좁힐 때만 허용합니다. `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다 |
-| `ref` 공개 | `composition-open-ref-props-only-for-imperative-contracts` |
-| 프롭 전달 방식 | `typing-choose-wrapper-shape-and-forwarding` |
+### 관련 규칙
+
+- `composition-open-ref-props-only-for-imperative-contracts`: `ref` 공개
+- `typing-choose-wrapper-shape-and-forwarding`: 프롭 전달 방식
 
 참고: [TypeScript 핸드북: 인덱스 접근 타입](https://www.typescriptlang.org/docs/handbook/2/indexed-access-types.html),
 [Hyrum의 법칙](https://www.hyrumslaw.com/).

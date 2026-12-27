@@ -1,6 +1,6 @@
 ---
 title: Declare Core Tokens Once and Fall Back Everywhere Else
-titleKo: 대체값은 공통 토큰 밖의 `var()`에만 둡니다
+titleKo: 공통 토큰 밖 `var()`의 대체값
 impact: HIGH
 impactDescription: 공통 토큰 수정 위치를 하나로 유지하고 대체값 중복을 막습니다
 appliesWhen:
@@ -14,10 +14,10 @@ tags: variables, fallbacks, tokens
 
 **Impact: HIGH (공통 토큰 수정 위치를 하나로 유지하고 대체값 중복을 막습니다)**
 
-### 대체값을 붙이는 자리
-
 항상 주입되는 **공통 토큰 목록**을 `:root`나 전역 테마 스타일시트 한 곳에 선언합니다.
 `var()`에 대체값을 붙일지는 그 목록과 대조해 정합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR

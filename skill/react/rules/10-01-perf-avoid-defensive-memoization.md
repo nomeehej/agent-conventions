@@ -1,6 +1,6 @@
 ---
 title: Do Not Memoize Without a Confirmed Reason
-titleKo: 확인한 이유가 없으면 `useMemo`, `useCallback`, `memo`를 쓰지 않습니다
+titleKo: `useMemo`, `useCallback`, `memo`의 허용 근거
 impact: HIGH
 impactDescription: 효과를 확인하지 않은 방어적 `useMemo`, `useCallback`, `memo`를 막습니다
 appliesWhen:

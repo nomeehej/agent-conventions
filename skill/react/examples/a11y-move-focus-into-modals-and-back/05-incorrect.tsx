@@ -1,4 +1,4 @@
-export const ProductMemoDialog = (props: ProductMemoDialogProps) => {
+export const ProductMemoModal = (props: ProductMemoModalProps) => {
 	const titleId = useId();
 
 	const showModalOnMount = (dialog: HTMLDialogElement | null) => {

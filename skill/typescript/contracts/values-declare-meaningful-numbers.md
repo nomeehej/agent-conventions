@@ -6,6 +6,7 @@
 한 파일만 쓰는 숫자는 그 파일 위쪽에 `snake_case` 주제 접두사 이름으로 선언합니다.
 다른 파일도 쓰게 되면 소유자를 지워도 남는 숫자는 루트 `constant`에 둡니다.
 소유자와 함께 사라지는 숫자는 소유자의 `_constant`에 둡니다.
+배치는 `naming-place-project-constants-in-the-root-constant-folder`가 정합니다.
 
 | 숫자의 용도 | 처리 |
 | --- | --- |
@@ -16,8 +17,6 @@
 | 테스트의 표본값, 경계값, 기대값 | 직접 적습니다. 기대값을 제품 정책 상수에서 가져와 함께 바뀌게 하지 않습니다 |
 | `??`, `\|\|` 오른쪽이나 기본 매개변수 | `absence-expose-optional-values-instead-of-silent-fallbacks`를 따릅니다 |
 | 여러 숫자가 한 뜻을 이룸 | 배열 대신 `{first: 0x1100, last: 0x115f}`처럼 이름 있는 객체 필드로 둡니다 |
-
-배치는 `naming-place-project-constants-in-the-root-constant-folder`가 정합니다.
 
 참고: [Biome 문서: noMagicNumbers 규칙](https://biomejs.dev/linter/rules/no-magic-numbers/).
 

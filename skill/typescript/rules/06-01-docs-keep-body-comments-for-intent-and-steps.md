@@ -1,6 +1,6 @@
 ---
 title: Keep Body Comments for Intent and Steps
-titleKo: 본문 주석은 그 줄만의 이유를 `//` 한 줄로 적고 긴 본문은 구획 상자로 나눕니다
+titleKo: 함수 본문의 한 줄 이유 주석과 구획 상자
 impact: MEDIUM
 impactDescription: 코드를 옮겨 적은 주석은 막고 읽는 데 필요한 설명은 남깁니다
 appliesWhen:

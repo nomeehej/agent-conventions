@@ -6,7 +6,7 @@
 `package.json`에 `react@>=16`이 있을 때 React 검사가 적용됩니다.
 기본 설정은 `typescript/tooling-configure-biome-to-enforce-these-rules`를 따릅니다.
 
-### 도메인 검사와 추가 설정
+### 구성
 
 | 검사 | 컨벤션 적용 범위 | 추가 설정, 리뷰 |
 | --- | --- | --- |
@@ -16,17 +16,8 @@
 | `style/noRestrictedImports` + `overrides` | `react/ownership-keep-component-imports-flowing-downward`의 레이어, 라우트 방향 | 아래 경로 설정을 추가합니다. 폴더 경계는 GritQL 플러그인이 검사합니다 |
 | `plugins`의 GritQL 파일 | `react/ownership-keep-component-imports-flowing-downward`의 폴더 경계, `react/composition-create-components-only-when-required`의 파일 하나에 컴포넌트 하나 | 아래 두 파일을 등록합니다 |
 | `style/useFilenamingConvention`의 `match` | `react/ownership-place-owner-files-in-role-folders`의 파일 이름 앞 `_` 금지 | 폴더 이름은 검사 대상이 아니라 역할 폴더는 통과합니다 |
-
-### 접근성 검사
-
-| `a11y/*` | 내용 |
-| --- | --- |
-| 컨벤션 적용 범위 | `react/a11y-give-interactive-elements-an-accessible-name`의 일부 |
-| 켜는 곳 | 도메인이 아닌 `preset: "recommended"` |
-| 리뷰 | 실제 접근 가능한 이름 |
-
-`a11y` 검사는 `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents`,
-`useSemanticElements`, `noStaticElementInteractions`, `useFocusableInteractive`를 포함합니다.
+| `a11y/*`. `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents`, `useSemanticElements`, `noStaticElementInteractions`, `useFocusableInteractive`를 포함 | `react/a11y-give-interactive-elements-an-accessible-name`의 일부 | 도메인이 아닌 `preset: "recommended"`에서 켭니다. 실제 접근 가능한 이름은 리뷰에서 확인합니다 |
+| `suspicious/noCommentText` | `react/docs-describe-jsx-blocks-above-the-return`의 JSX 자식 자리에 글자로 적은 `//` | `preset: "recommended"`에 있습니다. `{/* */}` 주석과 `화면 구성` 상자는 대응 검사가 없어 리뷰에서 확인합니다 |
 
 ### 가져오기 경로 제한
 
@@ -39,13 +30,14 @@
 라우트가 늘면 해당 `overrides`도 추가합니다.
 `overrides` 각 항목에 기본 설정의 경로 패턴을 함께 적습니다.
 `overrides`는 규칙 옵션을 통째로 바꾸기 때문입니다.
+
+### GritQL 플러그인
+
 폴더 경계는 `noRestrictedImports`로 판정하지 못합니다.
 가져오는 파일의 위치에 따라 달라지기 때문입니다.
 GritQL 플러그인이 폴더 경계를 맡습니다.
 
-### 폴더 경계와 파일 하나에 컴포넌트 하나
-
-| 플러그인 | 잡는 것 | 통과하는 것 |
+| 플러그인 | 잡는 코드 | 통과하는 코드 |
 | --- | --- | --- |
 | `no-outside-non-entry-import.grit` | 폴더 밖에서 `ui`, `widget`의 진입 파일이 아닌 파일, 화면 폴더의 `-page`, `-frame`이 아닌 파일을 가져옴 | 같은 폴더의 파일, 역할 폴더, `src` 밖의 테스트 |
 | `one-component-per-file.grit` | 대문자 이름의 화살표 함수나 `NiceModal.create(…)` 선언이 한 파일에 둘 이상 | story 파일 |
@@ -56,13 +48,6 @@ Biome 2.5.15까지는 `src/**`로 적은 플러그인이 어느 파일에도 실
 
 `one-component-per-file.grit`는 화살표 함수와 `NiceModal.create`만 셉니다.
 `memo`로 감싼 컴포넌트, 타입을 붙인 `const X: FC = …`, `function` 선언은 리뷰에서 확인합니다.
-`one-component-per-file.grit`는 이들을 세지 않기 때문입니다.
-
-### 주석
-
-JSX 자식 자리에 글자로 적은 `//`는 `preset: "recommended"`의 `suspicious/noCommentText`가 잡습니다.
-`{/* */}` 주석과 `화면 구성` 상자는 대응 검사가 없습니다.
-`react/docs-describe-jsx-blocks-above-the-return`에 따라 리뷰합니다.
 
 ### 켜지 않는 규칙
 

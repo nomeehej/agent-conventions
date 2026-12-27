@@ -1,6 +1,6 @@
 ---
 title: Declare Functions as Arrow Consts
-titleKo: 함수는 `const` 화살표로 선언합니다
+titleKo: 함수의 `const` 화살표 선언
 impact: MEDIUM
 impactDescription: 함수 선언과 본문 형식을 통일해 변경 범위를 줄이고 선언 순서를 확인하기 쉽게 합니다
 appliesWhen:
@@ -17,10 +17,11 @@ tags: functions, declarations
 
 **Impact: MEDIUM (함수 선언과 본문 형식을 통일해 변경 범위를 줄이고 선언 순서를 확인하기 쉽게 합니다)**
 
-### 선언과 본문 형식
-
 이름 붙인 함수는 `const` 화살표로 선언합니다.
 객체에 담는 함수도 화살표로 씁니다.
+
+### 선언과 본문 형식
+
 본문이 값을 돌려주는 식 하나뿐이면 중괄호와 `return` 없이 식 본문으로 씁니다.
 문장이 있으면 블록으로 열고 값을 반환할 때 `return`을 적습니다.
 식 본문이 객체 리터럴이면 `({…})`처럼 괄호로 감쌉니다.

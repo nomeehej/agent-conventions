@@ -1,6 +1,6 @@
 ---
 title: Shape React Query Data in query.select
-titleKo: 응답 가공은 `query.select`에서 합니다
+titleKo: 응답 가공의 `query.select` 배치
 impact: HIGH
 impactDescription: 응답 가공을 쿼리에 모아 화면이 원본 구조에 의존하지 않게 합니다
 appliesWhen:

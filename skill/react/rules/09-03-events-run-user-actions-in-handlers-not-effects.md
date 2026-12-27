@@ -1,6 +1,6 @@
 ---
 title: Run User Actions in Handlers, Not Effects
-titleKo: 사용자 액션은 이펙트가 아니라 핸들러에서 실행합니다
+titleKo: 사용자 액션의 핸들러 실행과 이펙트 분리
 impact: HIGH
 impactDescription: 사용자 액션이 무관한 이펙트 재실행으로 반복되지 않습니다
 appliesWhen:

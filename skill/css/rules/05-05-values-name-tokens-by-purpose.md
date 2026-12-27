@@ -1,6 +1,6 @@
 ---
 title: Name Tokens by Purpose, Not by Value
-titleKo: 토큰 이름은 값이 아니라 쓰임으로 짓습니다
+titleKo: 토큰의 쓰임 기반 이름
 impact: MEDIUM
 impactDescription: 값이 바뀌어도 토큰 이름이 쓰임을 나타내고 일관된 형식을 유지합니다
 appliesWhen:

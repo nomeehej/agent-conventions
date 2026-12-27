@@ -1,6 +1,6 @@
 ---
 title: Open ref Props Only for Real Imperative Contracts
-titleKo: 직접 제어해야 할 때만 `ref` 프롭을 엽니다
+titleKo: 직접 제어에 필요한 `ref` 프롭의 공개 기준
 impact: MEDIUM
 impactDescription: 사용하지 않는 명령형 계약이 공용 컴포넌트에 늘어나지 않습니다
 appliesWhen:

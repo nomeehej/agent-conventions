@@ -1,6 +1,6 @@
 ---
 title: Expose Only Compound Parts the Consumer Assembles
-titleKo: 합성 부품은 조립에 필요한 것만 공개합니다
+titleKo: 합성 컴포넌트에서 공개할 부품의 기준
 impact: MEDIUM
 impactDescription: 내부 구조를 공개 계약과 분리해 이후 변경 범위를 줄입니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Name Types by Role and Lifetime
-titleKo: 타입 이름은 값의 역할과 수명으로 짓습니다
+titleKo: 값의 역할과 수명 기반 타입 이름
 impact: HIGH
 impactDescription: 이름만 읽고 값이 무엇이며 어느 시점에 존재하는지 구분할 수 있습니다
 appliesWhen:
@@ -15,10 +15,10 @@ tags: naming, types, ownership
 
 **Impact: HIGH (이름만 읽고 값이 무엇이며 어느 시점에 존재하는지 구분할 수 있습니다)**
 
-### 역할어 선택
-
 값의 역할과 수명을 판단한 뒤 의미를 더하는 역할어만 붙입니다.
 도메인 명사로 충분하면 `ChartPoint`, `TableRow`처럼 씁니다.
+
+### 역할어 선택
 
 | 역할어 | 사용하는 때 |
 | --- | --- |
@@ -42,7 +42,7 @@ tags: naming, types, ownership
 역할어 둘 이상이 맞으면 더 좁은 쪽(`Draft`, `Snapshot`, `Payload`)을 선택합니다.
 그래도 갈리면 역할어 없이 도메인 명사만 씁니다.
 
-### 이름을 정하는 기준
+### 대상별 이름 기준
 
 | 이름을 정할 대상 | 기준 |
 | --- | --- |
@@ -52,8 +52,7 @@ tags: naming, types, ownership
 | 타입과 파일 이름 | `summary-snapshot.ts`처럼 실제 명사를 씁니다 |
 | 외부, 생성된 계약 | 이름과 `DTO` 같은 접미사를 보존합니다. 내부 계약에는 이를 구별용 접미사로 붙이지 않습니다 |
 | `Props`, `Handle`, `Slot`, `Renderer` | 활성화된 프레임워크 규칙을 따릅니다 |
-
-단순 가공, 표시 결과에는 `VM`, `ViewModel`, 막연한 `Model`과 그 대응 파일 이름을 쓰지 않습니다.
+| 단순 가공, 표시 결과 | `VM`, `ViewModel`, 막연한 `Model`과 그 대응 파일 이름을 쓰지 않습니다 |
 
 참고: [Google TS: 설명하는 이름](https://google.github.io/styleguide/tsguide.html#descriptive-names),
 [Martin Fowler: 유비쿼터스 언어](https://martinfowler.com/bliki/UbiquitousLanguage.html).

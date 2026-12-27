@@ -1,6 +1,6 @@
 ---
 title: Calculate Derived Values During Rendering
-titleKo: 파생값은 렌더 중에 계산합니다
+titleKo: 파생값의 상태 복제 대신 렌더 중 계산
 impact: HIGH
 impactDescription: 지금 입력으로 구할 수 있는 값은 상태에 두지 않고 렌더에서 계산합니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Use Block, Element, and Modifier Syntax
-titleKo: 클래스 이름은 BEM 형식 `블록__요소--수정자`로 씁니다
+titleKo: 클래스 이름의 BEM 형식 `블록__요소--수정자`
 impact: HIGH
 impactDescription: 클래스 이름에서 소유자와 역할을 확인할 수 있습니다
 appliesWhen:
@@ -14,6 +14,9 @@ tags: naming, class-grammar, ownership, bem
 **Impact: HIGH (클래스 이름에서 소유자와 역할을 확인할 수 있습니다)**
 
 클래스 이름은 BEM 문법 `<block>__<element>[--<modifier>]`로 씁니다.
+
+### 구성
+
 다른 규칙에서도 아래 한국어 이름을 씁니다.
 
 | 자리 | 읽는 이름 | 담는 것 |
@@ -23,6 +26,8 @@ tags: naming, class-grammar, ownership, bem
 | `modifier` | 수정자 | 클래스 뒤에 `--`로 붙는 이름 |
 
 CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블록 이름"으로 부릅니다.
+
+### BEM 관례와의 차이
 
 흔히 쓰는 BEM 표기와는 두 군데가 다릅니다.
 
@@ -34,6 +39,8 @@ CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블
 바깥 요소도 `__root`로 쓰면 전역 클래스와 겹치지 않습니다.
 `.table`, `.card`처럼 블록 이름만 쓴 클래스가 생기지 않기 때문입니다.
 `table__`로 검색하면 한 소유자의 클래스를 모두 찾을 수 있습니다.
+
+### 유의 사항
 
 블록 이름에는 `ui`, `wg`, `pg` 같은 레이어 이름을 넣지 않습니다.
 레이어는 파일이 놓인 폴더로 드러납니다.

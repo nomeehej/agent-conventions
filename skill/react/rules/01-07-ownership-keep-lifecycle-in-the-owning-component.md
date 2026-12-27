@@ -1,6 +1,6 @@
 ---
 title: Keep Library Lifecycle in the Owning Component
-titleKo: 라이브러리 생명주기는 소유 컴포넌트에서 관리합니다
+titleKo: 라이브러리 생명주기의 소유 컴포넌트 배치
 impact: MEDIUM
 impactDescription: 외부 라이브러리의 생명주기와 실행 흐름을 소유 컴포넌트에서 확인할 수 있습니다
 appliesWhen:

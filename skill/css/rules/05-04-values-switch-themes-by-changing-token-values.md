@@ -1,6 +1,6 @@
 ---
 title: Switch Themes by Changing Token Values
-titleKo: 테마는 토큰 값만 바꿔서 전환합니다
+titleKo: 토큰 값만 바꾸는 테마 전환
 impact: HIGH
 impactDescription: 테마 분기가 한 파일에만 있어 색을 하나 더할 때 파일 여러 개를 열지 않습니다
 appliesWhen:

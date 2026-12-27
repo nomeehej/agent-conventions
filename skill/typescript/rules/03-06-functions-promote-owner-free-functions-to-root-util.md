@@ -1,6 +1,6 @@
 ---
 title: Promote Owner-Free Functions to the Root util Folder
-titleKo: 소유자를 지워도 남는 함수만 루트 `util`로 올립니다
+titleKo: 소유자를 지워도 남는 함수의 루트 `util` 승격
 impact: HIGH
 impactDescription: 소유자 전용 함수를 구분하고 호출부 수가 달라져도 배치 기준을 유지합니다
 appliesWhen:
@@ -15,9 +15,9 @@ tags: functions, boundaries
 
 **Impact: HIGH (소유자 전용 함수를 구분하고 호출부 수가 달라져도 배치 기준을 유지합니다)**
 
-### 승격 판단
-
 루트 `util` 승격은 호출부 수가 아니라 소유자를 지워도 계산이 남는지로 판단합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -43,14 +43,14 @@ flowchart LR
 | 종류 폴더 안 | 함수마다 파일 하나를 둡니다. 그 함수만 쓰는 보조는 함수 안 지역 함수로 둡니다 |
 | 소유자 아래 `_function` | 종류 폴더 없이 함수 파일을 나열합니다 |
 
-### 두 소유자 공유
+### 두 소유자의 공유
 
 | 두 소유자가 공유하는 것 | 처리 |
 | --- | --- |
 | 표시까지 같음 | 활성화된 프레임워크 규칙이 소유자를 정합니다 |
 | 한 소유자의 주제인 계산 | 그 소유자의 `_function`에 둡니다. 다른 소유자가 가져올 수 있는지는 활성화된 프레임워크 규칙이 정합니다 |
 | 코드 모양만 같은 계산 | 각 소유자가 따로 갖습니다 |
-| 프로젝트 전반의 계산임 | 루트 `util`로 올립니다 |
+| 프로젝트 전반의 계산 | 루트 `util`로 올립니다 |
 
 참고: [Kent C. Dodds: 코로케이션](https://kentcdodds.com/blog/colocation),
 [Sandi Metz: 잘못된 추상화](https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction).

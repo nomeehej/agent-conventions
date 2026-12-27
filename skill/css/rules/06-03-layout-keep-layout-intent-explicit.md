@@ -1,6 +1,6 @@
 ---
 title: Keep Layout Intent Explicit
-titleKo: 레이아웃의 기준과 역할을 클래스 이름과 선언에 드러냅니다
+titleKo: 레이아웃 기준과 역할의 명시
 impact: MEDIUM
 impactDescription: 조상 DOM을 찾아보지 않고 `sticky`, `fixed`의 기준과 각 요소의 배치 역할을 파악합니다
 appliesWhen:

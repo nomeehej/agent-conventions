@@ -1,6 +1,6 @@
 ---
 title: Do Not Add Wrapper Elements for Styling
-titleKo: 스타일 때문에 요소를 새로 감싸지 않습니다
+titleKo: 스타일용 래퍼 요소 추가 제한
 impact: HIGH
 impactDescription: 래퍼 요소는 부모 레이아웃 계산을 바꾸고 역할 없는 클래스를 늘립니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Group Breakpoints at the Bottom of the File
-titleKo: `@media` 브레이크포인트는 파일 맨 아래에 모읍니다
+titleKo: `@media` 브레이크포인트의 파일 맨 아래 배치
 impact: MEDIUM
 impactDescription: 각 브레이크포인트에서 달라지는 스타일을 한 블록에서 확인합니다
 appliesWhen:

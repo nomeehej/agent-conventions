@@ -1,6 +1,6 @@
 ---
 title: Place Project-wide Constants in the Root `constant` Folder
-titleKo: 프로젝트 전반의 상수는 루트 `constant` 폴더에 주제별 파일로 둡니다
+titleKo: 프로젝트 전반 상수의 루트 `constant` 폴더 배치
 impact: HIGH
 impactDescription: 프로젝트 전반의 상수를 주제별로 모아 위치와 이름을 일관되게 유지합니다
 appliesWhen:
@@ -14,11 +14,11 @@ tags: naming, constant
 
 **Impact: HIGH (프로젝트 전반의 상수를 주제별로 모아 위치와 이름을 일관되게 유지합니다)**
 
-### 상수 자리 선택
-
+프로젝트 전반이 쓰는 상수는 루트 `constant` 폴더에 주제별 파일로 둡니다.
 한 파일만 쓰는 상수는 그 파일 위쪽에 둡니다.
 다른 파일도 쓰게 되면 그때 아래 흐름으로 자리를 정해 옮깁니다.
-소유자 전용 배치는 `naming-place-owner-constants-in-the-owner-constant-folder`를 따릅니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -34,6 +34,9 @@ flowchart LR
 | 한 소유자의 여러 파일 | `<owner>/_constant/<주제>.ts` | `<주제>_<이름>` |
 | 프로젝트 전반 | `constant/<주제>.ts` | `<주제>_<이름>` |
 
+소유자 전용 배치는 `naming-place-owner-constants-in-the-owner-constant-folder`를 따릅니다.
+`constant`에는 코드와 함께 바뀌는 값만 둡니다.
+
 ### 선언과 내보내기
 
 | 선언 대상 | 규범 |
@@ -48,7 +51,6 @@ flowchart LR
 | 색상, 간격 등 디자인 토큰 | 스타일시트의 CSS 변수를 단일 출처로 둡니다 |
 
 파일, 심볼 표기는 `naming-use-consistent-file-and-symbol-naming`을 따릅니다.
-`constant`에는 코드와 함께 바뀌는 값만 둡니다.
 
 참고: [Kent C. Dodds: 코로케이션](https://kentcdodds.com/blog/colocation),
 [Google TS: 내보내기 공개 범위](https://google.github.io/styleguide/tsguide.html#export-visibility).

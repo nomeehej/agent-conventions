@@ -1,6 +1,6 @@
 ---
 title: Mark Unused Parameters With an Underscore Prefix
-titleKo: 쓰지 않는 매개변수도 밑줄을 붙여 남깁니다
+titleKo: 쓰지 않는 매개변수의 유지와 `_` 접두사
 impact: MEDIUM
 impactDescription: 계약에 있는 매개변수를 유지하면서 사용하지 않는 매개변수를 표시합니다
 appliesWhen:

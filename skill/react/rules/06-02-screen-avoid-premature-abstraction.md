@@ -1,6 +1,6 @@
 ---
 title: Avoid Premature Abstraction in Screen Code
-titleKo: 화면 코드를 미리 추상화하지 않습니다
+titleKo: 화면 코드의 이른 추상화 금지
 impact: HIGH
 impactDescription: 추측에 따른 추출을 줄이고 실제 재사용 경계에 맞춰 코드를 배치합니다
 appliesWhen:

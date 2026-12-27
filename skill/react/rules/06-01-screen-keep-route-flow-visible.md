@@ -1,6 +1,6 @@
 ---
 title: Keep Route Entry Files Focused on Screen Flow
-titleKo: 라우트 진입 파일은 화면 흐름 조립에 집중합니다
+titleKo: 라우트 진입 파일과 경계 아래 내용물의 책임 구분
 impact: HIGH
 impactDescription: 진입 파일만 봐도 화면 흐름을 따라갈 수 있습니다
 appliesWhen:
@@ -22,7 +22,7 @@ tags: screen, routes, flow
 
 ### 라우트 진입의 책임
 
-| 라우트 진입의 책임 | 범위 |
+| 책임 | 범위 |
 | --- | --- |
 | 경계 배치 | `Suspense`와 오류 경계를 진입이 놓습니다. 경계 수는 `runtime-place-suspense-boundaries-at-the-section-owner`를 따릅니다 |
 | 경계 밖 JSX | 경계 위, 옆에 놓이는 필터 입력, 배치 요소 같은 JSX를 진입이 직접 적습니다. 컴포넌트로 뗄지는 `composition-create-components-only-when-required`가 정합니다 |
@@ -38,6 +38,8 @@ tags: screen, routes, flow
 | 여러 응답을 합친 파생값 | 값을 렌더하는 내용물이 인라인 `combine`을 소유합니다 |
 | 화면 이동 | 이동을 일으키는 컴포넌트가 라우터의 이동 API를 직접 부릅니다. 진입은 이동 흐름을 따로 조립하지 않습니다 |
 
+### 대체 화면이 없는 화면
+
 그 화면 모양의 대체 화면(스켈레톤)이 없으면 진입이 내용물을 겸합니다.
 이때만 진입이 쿼리를 직접 부릅니다.
 이때 경계는 라우트 프레임의 공용 경계가 맡습니다.
@@ -45,11 +47,12 @@ tags: screen, routes, flow
 
 ### 여러 곳이 읽는 같은 데이터
 
-한 경계 아래에서는 내용물 하나가 쿼리를 한 번 부릅니다.
-구역들은 그 값을 읽습니다.
-경계가 다른 내용물끼리는 같은 데이터가 필요해도 프롭으로 내리지 않고 각자 같은 쿼리 키로 읽습니다.
-같은 데이터 요청이 여러 번 나가면 `staleTime`, `refetchOnMount`, 쿼리 키가 서로 같은지 먼저 확인합니다.
-부모의 대기로 자식 요청이 늦어지면 대기 전에 실행되는 컴포넌트에서 같은 쿼리 키를 `usePrefetchQuery`로 먼저 요청합니다.
+| 상황 | 처리 |
+| --- | --- |
+| 한 경계 아래의 구역들이 같은 데이터를 읽음 | 내용물 하나가 쿼리를 한 번 부르고 구역들은 그 값을 읽습니다 |
+| 경계가 다른 내용물끼리 같은 데이터가 필요함 | 프롭으로 내리지 않고 각자 같은 쿼리 키로 읽습니다 |
+| 같은 데이터 요청이 여러 번 나감 | `staleTime`, `refetchOnMount`, 쿼리 키가 서로 같은지 먼저 확인합니다 |
+| 부모의 대기로 자식 요청이 늦어짐 | 대기 전에 실행되는 컴포넌트에서 같은 쿼리 키를 `usePrefetchQuery`로 먼저 요청합니다 |
 
 참고: [TkDodo: React Query와 컴포넌트 계층의 관심사
 분리](https://tkdodo.eu/blog/react-query-as-a-state-manager#a-note-on-separation-of-concerns),

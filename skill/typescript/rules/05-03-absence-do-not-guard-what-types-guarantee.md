@@ -1,6 +1,6 @@
 ---
 title: Do Not Guard What the Types Already Guarantee
-titleKo: 타입이 보장하는 것을 다시 검사하지 않습니다
+titleKo: 타입이 보장하는 조건의 재검사 금지
 impact: HIGH
 impactDescription: 불필요한 검사를 줄이고 값이 실제로 없을 수 있는 경우만 확인합니다
 appliesWhen:
@@ -17,9 +17,9 @@ tags: absence
 
 **Impact: HIGH (불필요한 검사를 줄이고 값이 실제로 없을 수 있는 경우만 확인합니다)**
 
-### 다시 검사하지 않을 것
-
 타입이 이미 보장하는 조건은 다시 검사하지 않습니다.
+
+### 판단 기준
 
 | 검사 대상 | 처리 |
 | --- | --- |

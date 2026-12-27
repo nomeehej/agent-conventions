@@ -1,6 +1,6 @@
 ---
 title: Name Elements and Modifiers by Role
-titleKo: 요소와 수정자는 역할로 이름을 짓습니다
+titleKo: 요소와 수정자의 역할 기반 이름
 impact: MEDIUM
 impactDescription: 구조나 치수 대신 역할을 이름에 담아 UI의 어느 부분인지 구분합니다
 appliesWhen:

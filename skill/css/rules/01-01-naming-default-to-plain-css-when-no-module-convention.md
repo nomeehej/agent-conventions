@@ -1,6 +1,6 @@
 ---
 title: Default to Plain CSS Unless the Project Explicitly Standardizes on CSS Modules
-titleKo: 프로젝트 표준이 없으면 CSS Modules 대신 일반 CSS를 씁니다
+titleKo: CSS Modules 표준이 없는 프로젝트의 일반 CSS 사용
 impact: MEDIUM
 impactDescription: 클래스 이름이 전역에서 고유해야 블록 이름으로 소유자를 되짚을 수 있습니다
 appliesWhen:

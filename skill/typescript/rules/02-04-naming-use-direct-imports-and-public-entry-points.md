@@ -1,6 +1,6 @@
 ---
 title: Use Direct Imports and Dedicated Public Entry Points
-titleKo: `index.ts` 배럴을 만들지 않고 필요한 파일에서 바로 가져옵니다
+titleKo: `index.ts` 배럴 금지와 직접 가져오기
 impact: MEDIUM
 impactDescription: 배럴이나 재노출 계층 없이 선언의 출처를 직접 확인할 수 있습니다
 appliesWhen:

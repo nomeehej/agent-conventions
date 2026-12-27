@@ -1,6 +1,6 @@
 ---
 title: Read Environment Values Through `config/env.ts`
-titleKo: 환경 값은 `config/env.ts`를 거쳐서 읽습니다
+titleKo: `config/env.ts`를 거치는 환경 값 읽기
 impact: HIGH
 impactDescription: 환경마다 달라지는 값이 쓰는 파일로 흩어지지 않고 한 파일에서 읽힙니다
 appliesWhen:
@@ -16,11 +16,11 @@ tags: naming, config
 
 **Impact: HIGH (환경마다 달라지는 값이 쓰는 파일로 흩어지지 않고 한 파일에서 읽힙니다)**
 
-### 값의 자리
-
 환경 값은 루트 `config/env.ts`에서만 읽고 `env_` 상수로 내보냅니다.
 다른 파일은 그 이름을 씁니다.
 `import.meta.env`와 `process.env`는 직접 읽지 않습니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -33,9 +33,9 @@ flowchart LR
 `config`는 루트에만 둡니다.
 배포 환경은 프로젝트 단위이기 때문입니다.
 
-### 읽을 때 확인할 것
+### 읽을 때 확인 사항
 
-| 읽을 때 확인할 것 | 처리 |
+| 확인 사항 | 처리 |
 | --- | --- |
 | 키가 없음 | 리터럴로 덮지 않고 `absence-expose-optional-values-instead-of-silent-fallbacks`에 따라 드러냅니다 |
 | `VITE_` 등 외부 접두사 | 읽는 자리에서 내부 이름으로 바꿔 앱 안에 퍼지지 않게 합니다 |

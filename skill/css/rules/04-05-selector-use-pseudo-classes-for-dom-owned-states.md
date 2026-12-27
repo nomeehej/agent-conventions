@@ -1,6 +1,6 @@
 ---
 title: Use Pseudo-classes for DOM-owned States
-titleKo: DOM이 표현하는 상태는 가상 클래스로 씁니다
+titleKo: DOM 상태의 가상 클래스와 앱 상태의 수정자 구분
 impact: HIGH
 impactDescription: DOM 상태와 앱 상태를 구분해 같은 상태를 중복 표현하지 않습니다
 appliesWhen:

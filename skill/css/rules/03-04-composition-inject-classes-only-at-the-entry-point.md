@@ -1,6 +1,6 @@
 ---
 title: Inject Classes Only at the Component Entry Point
-titleKo: 외부 클래스는 컴포넌트 진입점에서만 받습니다
+titleKo: 컴포넌트 진입점 한 곳의 외부 클래스 주입
 impact: HIGH
 impactDescription: 클래스 주입을 한 곳으로 제한해 사용처가 내부 구조에 의존하지 않게 합니다
 appliesWhen:

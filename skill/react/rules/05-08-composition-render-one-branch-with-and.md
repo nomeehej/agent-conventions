@@ -1,6 +1,6 @@
 ---
 title: Render JSX Branches With Explicit Conditions
-titleKo: JSX 분기는 조건을 각각 적습니다
+titleKo: JSX 분기별 `&&` 조건 표기와 삼항 제한
 impact: HIGH
 impactDescription: 각 요소 바로 앞에 표시 조건이 남아 화면 분기를 바로 읽을 수 있습니다
 appliesWhen:
@@ -31,9 +31,9 @@ flowchart LR
 | 문자열, 숫자 같은 값 하나나 프롭으로 넘기는 요소 하나를 선택함. `endIcon={isOpen ? <ChevronUp /> : <ChevronDown />}`이 그 예 | 이때만 삼항을 씁니다 |
 
 서로 다른 분기는 같은 판별값을 기준으로 조건이 겹치지 않게 적습니다.
-숨긴 하위 트리의 상태를 보존해야 하면 `composition-use-activity-only-to-preserve-mounted-subtrees`를 따릅니다.
 `&&` 왼쪽에는 숫자를 두지 않고 길이, 개수는 비교식으로 바꿉니다.
 거짓으로 평가되는 `0`과 `NaN`도 화면에 그대로 렌더됩니다.
+숨긴 하위 트리의 상태를 보존해야 하면 `composition-use-activity-only-to-preserve-mounted-subtrees`를 따릅니다.
 
 참고: [React 문서: 논리 AND 연산자와 숫자 `0`
 함정](https://react.dev/learn/conditional-rendering#logical-and-operator-).

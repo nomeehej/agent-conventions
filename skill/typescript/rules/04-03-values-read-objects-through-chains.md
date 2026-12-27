@@ -1,6 +1,6 @@
 ---
 title: Read Object Fields Through Chains, Not Destructuring
-titleKo: 객체는 구조분해하지 않고 체인으로 읽습니다
+titleKo: 객체 구조분해 대신 필드 체인 읽기
 impact: HIGH
 impactDescription: 값이 어느 객체에서 왔는지가 쓰는 자리마다 남아 이름만 보고 출처를 되짚지 않습니다
 appliesWhen:

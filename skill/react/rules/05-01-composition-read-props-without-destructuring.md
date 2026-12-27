@@ -1,6 +1,6 @@
 ---
 title: Read Props Through the Props Object Without Destructuring
-titleKo: 프롭스는 구조분해하지 않고 `props`로 읽습니다
+titleKo: 프롭스 구조분해 대신 `props` 체인 읽기
 impact: HIGH
 impactDescription: 값이 프롭스에서 왔다는 사실이 쓰는 자리마다 그대로 남습니다
 appliesWhen:

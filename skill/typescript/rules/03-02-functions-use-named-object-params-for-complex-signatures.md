@@ -1,6 +1,6 @@
 ---
 title: Use Named Object Params for Complex Signatures
-titleKo: 시그니처가 복잡해지면 이름 붙인 객체 매개변수로 묶습니다
+titleKo: 복잡한 시그니처의 이름 붙인 객체 매개변수
 impact: MEDIUM
 impactDescription: 긴 시그니처를 읽기 쉽게 유지하고 인자 위치를 헷갈리지 않으면서 입력을 늘립니다
 appliesWhen:

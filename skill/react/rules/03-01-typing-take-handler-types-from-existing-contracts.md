@@ -1,6 +1,6 @@
 ---
 title: Take React Handler and Wrapper Prop Types From Existing Contracts
-titleKo: 핸들러와 래퍼 프롭스 타입은 기존 계약에서 가져옵니다
+titleKo: 핸들러와 래퍼 프롭스 타입의 기존 계약 재사용
 impact: MEDIUM
 impactDescription: 같은 시그니처를 직접 다시 적어 생기는 계약 불일치를 막습니다
 appliesWhen:

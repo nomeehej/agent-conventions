@@ -1,6 +1,6 @@
 ---
 title: Name Functions by What Comes Out
-titleKo: 함수 이름은 결과나 효과가 드러나게 짓습니다
+titleKo: 결과나 효과가 드러나는 함수 이름
 impact: MEDIUM
 impactDescription: 함수 이름으로 반환값이나 효과를 파악할 수 있습니다
 appliesWhen:
@@ -13,13 +13,13 @@ tags: functions, naming
 
 **Impact: MEDIUM (함수 이름으로 반환값이나 효과를 파악할 수 있습니다)**
 
-### 역할별 동사
-
 함수 이름은 호출 뒤 얻는 값이나 효과를 구체적으로 드러냅니다.
 첫 동사는 결과가 입력에서 어떻게 나왔는지를 나타냅니다.
 한 역할에는 동사 하나만 씁니다.
 입력은 이름에 반복하지 않습니다.
 시그니처가 설명하기 때문입니다.
+
+### 역할별 동사
 
 | 반환값의 역할 | 동사 | 예 |
 | --- | --- | --- |
@@ -40,6 +40,15 @@ tags: functions, naming
 | 비동기 I/O, 여러 요청 조율 | `load`, `fetch` | `loadProductExport` |
 | 참, 거짓 판정 | `is`, `has`, `can`, `should` | `shouldShowSummary` |
 
+| 함수의 역할 | 동사 | 예 |
+| --- | --- | --- |
+| 저장, 삭제 | `save`, `remove` | `saveProduct` |
+| 조건 위반 시 예외 | `assert` | `assertLoggedIn` |
+| 검사 결과 또는 오류 | `validate` | `validateProductForm` |
+| 도메인 동작 | 실제 업무 동사 | `submitOrder`, `cancelBooking` |
+
+### 헷갈리는 짝
+
 | 헷갈리는 짝 | 가르는 기준 |
 | --- | --- |
 | `to`와 `build` | 입력 하나나 항목 하나가 결과 하나에 대응하면 `to`, 여러 필드를 모아 입력에 없던 구조를 만들면 `build` |
@@ -48,12 +57,7 @@ tags: functions, naming
 | `get`과 `calculate` | 있는 값을 꺼내기만 하면 `get`, 계산해서 만들면 `calculate` |
 | `sort`, `filter`와 원본 변경 | 둘 다 새 목록을 돌려줍니다. 원본을 바꾸는 함수는 `values-prefer-immutable-array-sorting`에 따라 만들지 않습니다 |
 
-| 함수의 역할 | 동사 | 예 |
-| --- | --- | --- |
-| 저장, 삭제 | `save`, `remove` | `saveProduct` |
-| 조건 위반 시 예외 | `assert` | `assertLoggedIn` |
-| 검사 결과 또는 오류 | `validate` | `validateProductForm` |
-| 도메인 동작 | 실제 업무 동사 | `submitOrder`, `cancelBooking` |
+### 이름에 적는 결과
 
 소유자 경로가 이미 드러내는 도메인은 이름에서 뺍니다.
 반환 타입 이름보다 호출부가 쓰는 결과 개념을 적습니다.
@@ -62,7 +66,7 @@ tags: functions, naming
 
 ### 쓰지 않는 동사
 
-같은 역할에 동사를 둘 두지 않고 결과를 나타내지 않는 동사는 첫 동사로 쓰지 않습니다.
+결과를 나타내지 않는 동사는 첫 동사로 쓰지 않습니다.
 아래 동사는 직접 짓는 이름에서 표의 동사로 바꿉니다.
 
 | 쓰지 않는 동사 | 바꿔 쓰는 동사 |

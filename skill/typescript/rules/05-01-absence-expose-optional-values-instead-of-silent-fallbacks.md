@@ -1,6 +1,6 @@
 ---
 title: Expose Optional Values Instead of Silent Fallbacks
-titleKo: 없음은 빈 값이나 선언된 이름으로 한 번만 채웁니다
+titleKo: 없음을 채우는 빈 값과 선언된 이름
 impact: CRITICAL
 impactDescription: 없는 데이터가 실제 값처럼 보이지 않고 기본값의 출처가 이름으로 남습니다
 appliesWhen:
@@ -17,10 +17,10 @@ tags: absence
 
 **Impact: CRITICAL (없는 데이터가 실제 값처럼 보이지 않고 기본값의 출처가 이름으로 남습니다)**
 
-### 채우는 값
-
 없음을 채우는 값은 빈 값이거나 선언된 이름입니다.
 그 밖의 값으로는 채우지 않고 없음을 타입에 남깁니다.
+
+### 판단 기준
 
 | 채우는 값 | 예 | 처리 |
 | --- | --- | --- |
@@ -39,7 +39,6 @@ tags: absence
 ### 기본값 표현
 
 선언된 이름은 한 파일만 쓰면 그 파일 위쪽에, 여러 파일이 쓰면 `constant`나 소유자의 `_constant`에 둡니다.
-이유 주석을 붙이기만 해서는 규칙을 충족하지 못합니다.
 
 | 기본값 표현 | 판정 |
 | --- | --- |
@@ -73,10 +72,13 @@ tags: absence
 | `null`, `undefined`만 없음으로 취급 | `??` |
 | `0`, `false`, 빈 문자열까지 없음으로 취급하는 계약 | `\|\|` |
 
-선언된 이름이어도 기본값의 의미가 맞아야 합니다.
-`0`, `false`가 유효하면 `??`를 씁니다.
-소비처가 `readonly`를 받지 못하면 빈 배열 상수를 쓰지 않고 경계에서 `[]`로 채웁니다.
-채우는 위치는 `absence-resolve-defaults-at-the-boundary`가 정합니다.
+### 유의 사항
+
+- 선언된 이름이어도 기본값의 의미가 맞아야 합니다.
+- `0`, `false`가 유효하면 `??`를 씁니다.
+- 위반인 대체값은 이유 주석을 붙이기만 해서는 규칙을 충족하지 못합니다.
+- 소비처가 `readonly`를 받지 못하면 빈 배열 상수를 쓰지 않고 경계에서 `[]`로 채웁니다.
+- 채우는 위치는 `absence-resolve-defaults-at-the-boundary`가 정합니다.
 
 참고: [MDN: ?? 연산자](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing),
 [Rust 문서: 해시 맵 조회의 `unwrap_or(0)`, `or_insert(0)`](https://doc.rust-lang.org/book/ch08-03-hash-maps.html),

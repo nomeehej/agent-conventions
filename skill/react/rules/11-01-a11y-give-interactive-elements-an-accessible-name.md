@@ -1,6 +1,6 @@
 ---
 title: Give Interactive Elements an Accessible Name
-titleKo: 클릭, 입력 요소에는 접근 가능한 이름을 붙입니다
+titleKo: 클릭과 입력 요소의 접근 가능한 이름
 impact: HIGH
 impactDescription: 스크린 리더와 테스트가 요소를 이름으로 찾을 수 있습니다
 appliesWhen:

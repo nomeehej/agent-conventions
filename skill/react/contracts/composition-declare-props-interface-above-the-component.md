@@ -3,6 +3,7 @@
 **Impact: MEDIUM (계약과 구현을 일정한 순서로 읽을 수 있습니다)**
 
 프롭스는 `<컴포넌트 이름>Props`라는 `interface`로 선언하고 해당 컴포넌트 바로 위에 둡니다.
+계약을 먼저 읽게 하기 위해서입니다.
 프롭스 타입을 파일 맨 위에 따로 두지 않습니다.
 
 | 상황 | 선언과 공개 위치 |
@@ -11,9 +12,8 @@
 | 합성 부품 | 프롭스 형태가 같아도 부품마다 자기 파일에 `<부품 이름>Props`를 선언합니다 |
 | 폴더 밖과 함께 쓰는 계약 | 소유자 `_type` 폴더에 둡니다 |
 
-`interface`를 컴포넌트 바로 위에 붙여 계약을 먼저 읽게 합니다.
-설명할 것이 있으면 그 위에 상자를 둡니다.
-합성 공개 부품도 같습니다.
+설명할 내용이 있으면 `interface` 위에 상자를 둡니다.
+합성 공개 부품도 선언 위치와 상자의 기준이 같습니다.
 
 참고: [React TypeScript Cheatsheet: 타입과
 인터페이스](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/basic_type_example/).

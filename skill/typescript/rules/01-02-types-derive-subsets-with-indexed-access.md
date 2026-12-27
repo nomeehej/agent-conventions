@@ -1,6 +1,6 @@
 ---
 title: Derive Subsets With Indexed Access Instead of `Pick`
-titleKo: 부분집합은 `Pick` 대신 인덱스 접근 `interface`로 파생합니다
+titleKo: `Pick` 대신 인덱스 접근을 쓰는 부분집합 타입 파생
 impact: HIGH
 impactDescription: 뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다
 appliesWhen:
@@ -15,13 +15,12 @@ tags: types
 
 **Impact: HIGH (뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다)**
 
-### 필드를 뽑는 방식
-
 기존 계약의 일부 필드는 `interface`에 `원본["필드"]`로 적고 `Pick`은 쓰지 않습니다.
 `Pick`은 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
 뽑은 필드가 타입 인자 안의 문자열로만 남기 때문입니다.
 필드 선언으로 검색해도 걸리지 않습니다.
-계약 전체를 재사용할지는 `types-reuse-existing-contracts-before-new-types`가 정합니다.
+
+### 판단 기준
 
 | 원본에 필드가 추가될 때 | 선언 방식 | 예 |
 | --- | --- | --- |
@@ -34,6 +33,7 @@ tags: types
 원본에서 필드 이름을 바꾸거나 지울 때는 그 이름을 뺀 `Omit`을 검색해 함께 고칩니다.
 `ReturnType`, `Parameters`, `Awaited`는 대상이 아닙니다.
 필드를 뽑는 연산이 아니기 때문입니다.
+계약 전체를 재사용할지는 `types-reuse-existing-contracts-before-new-types`가 정합니다.
 
 ### 값을 좁혀 받는 방식
 

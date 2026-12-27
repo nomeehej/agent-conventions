@@ -1,6 +1,6 @@
 ---
 title: Invalidate the Queries a Mutation Changed
-titleKo: 뮤테이션이 바꾼 쿼리는 `invalidateQueries`로 다시 맞춥니다
+titleKo: 뮤테이션이 바꾼 쿼리의 `invalidateQueries` 갱신
 impact: HIGH
 impactDescription: 저장으로 바뀐 서버 상태를 관련 쿼리에 반영합니다
 appliesWhen:
@@ -18,7 +18,7 @@ tags: data, mutation
 뮤테이션이 바꾼 서버 상태는 해당 데이터를 소유한 쿼리 키로 `invalidateQueries`하여 다시 맞춥니다.
 낙관적 갱신과 사용자가 누르는 새로 고침 버튼은 이 규칙의 대상이 아닙니다.
 
-### 갱신 방법 선택
+### 판단 기준
 
 ```mermaid
 sequenceDiagram

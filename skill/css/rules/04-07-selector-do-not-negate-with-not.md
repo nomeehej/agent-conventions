@@ -1,6 +1,6 @@
 ---
 title: Do Not Negate With `:not()`
-titleKo: 선택자에 `:not()`을 쓰지 않습니다
+titleKo: 선택자의 `:not()` 사용 제한
 impact: MEDIUM
 impactDescription: 기본 모습을 기본 블록에 두어 부정 조건을 따로 해석하지 않게 합니다
 appliesWhen:

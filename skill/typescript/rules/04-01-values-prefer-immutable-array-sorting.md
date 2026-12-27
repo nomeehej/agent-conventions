@@ -1,6 +1,6 @@
 ---
 title: Prefer Immutable Array Sorting
-titleKo: 원본을 바꾸지 않고 배열을 정렬합니다
+titleKo: 원본을 바꾸지 않는 배열 정렬
 impact: HIGH
 impactDescription: 프롭스, 상태, 모듈 상수에서 온 배열을 정렬할 때 원본이 바뀌는 버그를 피합니다
 appliesWhen:

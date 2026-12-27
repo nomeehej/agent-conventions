@@ -1,6 +1,6 @@
 ---
 title: Compose Classes With `clsx()`
-titleKo: 클래스는 `clsx()`로 조합합니다
+titleKo: `clsx()`를 사용한 클래스 조합
 impact: MEDIUM
 impactDescription: 기본 클래스와 상태 수정자 조합을 TSX에서 한눈에 읽을 수 있습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Use Role-Based File, Symbol, and Constant Naming
-titleKo: 파일과 심볼은 역할에 맞는 표기를 씁니다
+titleKo: 파일과 심볼의 역할별 이름 표기
 impact: HIGH
 impactDescription: 파일과 심볼의 표기가 역할을 드러내 읽는 사람이 종류를 바로 압니다
 appliesWhen:
@@ -14,10 +14,10 @@ tags: naming, constants
 
 **Impact: HIGH (파일과 심볼의 표기가 역할을 드러내 읽는 사람이 종류를 바로 압니다)**
 
-### 역할별 표기
-
 파일과 심볼은 선언 문법이 아니라 역할에 맞게 이름 짓습니다.
 `const`로 선언해도 함수, 훅, 스키마, API 결과, 요청 객체, 지역 파생값을 불변 데이터 상수로 보지 않습니다.
+
+### 역할별 표기
 
 | 자리 | 표기 |
 | --- | --- |
@@ -28,15 +28,18 @@ tags: naming, constants
 | 모듈 스코프 불변 데이터 상수, 값 집합과 그 소유 하위 키 | `snake_case` |
 | 그 외 변수, 함수, 함수를 값으로 담은 객체, 객체 키, 스키마 키, 타입 필드 | `camelCase` |
 
+불변 데이터 상수는 한 번 선언해 같은 의미로 쓰는 리터럴, 기본값, 값 집합, 조회표입니다.
 이름 앞의 `_`는 `kebab-case` 표기에 더하는 접두사입니다.
 `_constant` 같은 역할 폴더에만 붙이고 파일에는 붙이지 않습니다.
 
-불변 데이터 상수는 한 번 선언해 같은 의미로 쓰는 리터럴, 기본값, 값 집합, 조회표입니다.
-함수 이름은 `functions-name-functions-by-what-comes-out`의 동사 접두사로 시작합니다.
-상수는 주제 접두사와 `snake_case`로 종류를 드러냅니다.
-한 단어 상수는 만들지 않습니다.
-함수 파일 이름은 내보낸 이름(`format-usd.ts` → `formatUsd`), 상수 파일 이름은 공유하는 주제(`api.ts` → `api_*`)입니다.
-컴포넌트 파일 이름도 내보낸 이름(`chart-card.tsx` → `ChartCard`)입니다.
+### 이름의 기준
+
+| 대상 | 이름 |
+| --- | --- |
+| 함수 | `functions-name-functions-by-what-comes-out`의 동사 접두사로 시작합니다 |
+| 상수 | 주제 접두사와 `snake_case`로 종류를 드러냅니다. 한 단어 상수는 만들지 않습니다 |
+| 함수 파일, 컴포넌트 파일 | 내보낸 이름. `format-usd.ts` → `formatUsd`, `chart-card.tsx` → `ChartCard` |
+| 상수 파일 | 공유하는 주제. `api.ts` → `api_*` |
 
 ### 외부 계약이 정한 이름
 

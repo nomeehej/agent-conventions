@@ -1,6 +1,6 @@
 ---
 title: Preserve Response and Store Origin Down to the JSX
-titleKo: 응답, 뮤테이션, 스토어는 JSX까지 원본 이름으로 읽습니다
+titleKo: JSX까지 유지하는 응답, 뮤테이션, 스토어의 원본 이름
 impact: CRITICAL
 impactDescription: 별칭을 추적하지 않고 사용처에서 값의 출처를 확인할 수 있습니다
 appliesWhen:

@@ -1,6 +1,6 @@
 ---
 title: Use Named Handlers Instead of Hiding Logic in JSX
-titleKo: JSX 안 로직은 이름 붙인 핸들러로 뺍니다
+titleKo: JSX 안 로직의 이름 붙인 핸들러 분리
 impact: MEDIUM
 impactDescription: 부수효과, 분기, 비동기 흐름을 일반 코드 흐름에서 읽습니다
 appliesWhen:

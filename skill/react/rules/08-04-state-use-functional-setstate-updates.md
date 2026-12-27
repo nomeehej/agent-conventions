@@ -1,6 +1,6 @@
 ---
 title: Use Functional setState Updates When Based on Previous State
-titleKo: 이전 상태로 계산하는 갱신은 함수형 `setState`로 씁니다
+titleKo: 이전 상태 기반 갱신의 함수형 `setState` 사용
 impact: HIGH
 impactDescription: 이전 상태에 의존하는 갱신에서 오래된 값을 사용하는 오류를 막습니다
 appliesWhen:

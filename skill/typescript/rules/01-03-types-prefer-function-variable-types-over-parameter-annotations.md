@@ -1,6 +1,6 @@
 ---
 title: Prefer Function Variable Types Over Parameter Annotations
-titleKo: 매개변수마다 표기하지 않고 함수를 담는 변수에 타입을 붙입니다
+titleKo: 매개변수별 표기 대신 함수 변수 타입 지정
 impact: MEDIUM
 impactDescription: 호출 계약을 한곳에서 읽고 같은 시그니처를 반복 선언하지 않습니다
 appliesWhen:

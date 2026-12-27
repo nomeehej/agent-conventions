@@ -1,6 +1,6 @@
 ---
 title: Avoid Boolean Prop Proliferation in Shared Components
-titleKo: 공용 컴포넌트의 모드를 불리언 조합으로 늘리지 않습니다
+titleKo: 공용 컴포넌트의 모드별 불리언 프롭 제한
 impact: MEDIUM
 impactDescription: 모드별 분기와 조합을 컴포넌트 구조에서 확인할 수 있습니다
 appliesWhen:

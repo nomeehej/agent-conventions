@@ -2,15 +2,16 @@
 
 **Impact: MEDIUM (자동 검사와 리뷰의 역할을 구분해 판단이 필요한 내용에 집중합니다)**
 
-### 설정이 담당하는 것
-
 기계적으로 판정할 수 있는 규칙은 아래 Biome 설정으로 검사합니다.
 의미 판단은 리뷰에서 확인합니다.
+
+### 구성
 
 | Biome 규칙 | 담당 컨벤션 |
 | --- | --- |
 | `style/noEnum`, `style/useAsConstAssertion` | `typescript/types-replace-enum-with-as-const-objects` |
 | `style/noRestrictedImports` | `typescript/naming-import-by-absolute-path`. 심볼 없는 상대경로 예외는 `./*.css` 패턴으로 근사합니다 |
+| `style/useImportType`, `style/noDefaultExport`, `performance/noNamespaceImport`, `performance/noBarrelFile`, `performance/noReExportAll` | `typescript/naming-use-direct-imports-and-public-entry-points`의 가져오기, 이름 붙인 내보내기, 배럴 제한 |
 | `style/useNamingConvention`, `style/useFilenamingConvention` | `typescript/naming-use-consistent-file-and-symbol-naming`의 심볼, 파일 표기 |
 | `style/useConsistentArrowReturn`의 `style: "asNeeded"` | `typescript/functions-declare-functions-as-arrow-consts`의 식 본문. 식 하나만 돌려주는 블록 본문을 고칩니다 |
 | `style/noParameterAssign`, `style/useConst`, `style/noNestedTernary` | `typescript/functions-avoid-imperative-assembly-in-wide-scopes`의 재할당, 중첩 삼항 제한 |
@@ -20,21 +21,9 @@
 | `suspicious/noExplicitAny`, `style/noNonNullAssertion` | `typescript/types-narrow-unknown-instead-of-asserting` |
 | `plugins`의 GritQL 파일 | `typescript/absence-expose-optional-values-instead-of-silent-fallbacks`의 `??`, `\|\|` 오른쪽 리터럴과 이어진 `??`. `[]`와 조회 바로 뒤의 `0`, `""`는 통과합니다 |
 
-`typescript/naming-use-direct-imports-and-public-entry-points`의 가져오기, 이름 붙인 내보내기, 배럴 제한은
-아래 규칙이 담당합니다.
-
-- `style/useImportType`
-- `style/noDefaultExport`
-- `performance/noNamespaceImport`
-- `performance/noBarrelFile`
-- `performance/noReExportAll`
-
-기본 매개변수, 삼항, 음수 리터럴(`?? -1`), 템플릿 리터럴, 문자열 연결의 대체값은 리뷰합니다.
-GritQL 검사 밖이기 때문입니다.
-빈 값이 없을 때도 사실인지와 이어진 `||`도 리뷰합니다.
 `recommended`에 이미 든 규칙도 담당 컨벤션을 드러내려고 설정에 명시합니다.
 
-### 리뷰가 담당하는 것
+### 도구 한계와 리뷰
 
 | 대상 | 도구 한계 | 처리 |
 | --- | --- | --- |
@@ -52,6 +41,12 @@ GritQL 검사 밖이기 때문입니다.
 | `as`, `@ts-expect-error` | 의도를 구분하지 못함 | 위의 타입 좁히기 규칙에 따라 리뷰합니다 |
 | 블록 주석 `/* */`, `/** */`, 주석 상자 모양 | Biome에 주석 모양 규칙이 없음 | `typescript/docs-write-comments-about-purpose-and-constraints`에 따라 리뷰합니다 |
 | `config/env.ts` 밖의 `import.meta.env`, `process.env` | 대응 검사가 없음 | `typescript/naming-read-environment-values-through-config-env`에 따라 리뷰합니다 |
+
+기본 매개변수, 삼항, 음수 리터럴(`?? -1`), 템플릿 리터럴, 문자열 연결의 대체값은 리뷰합니다.
+GritQL 검사 밖이기 때문입니다.
+빈 값이 없을 때도 사실인지와 이어진 `||`도 리뷰합니다.
+
+### ESLint 병용 설정
 
 ESLint를 함께 쓰는 프로젝트는 `@stylistic/multiline-comment-style`을 `separate-lines`, `checkJSDoc: true`로 켭니다.
 여러 줄 블록 주석과 JSDoc을 `//` 줄 주석으로 바꾸게 합니다.

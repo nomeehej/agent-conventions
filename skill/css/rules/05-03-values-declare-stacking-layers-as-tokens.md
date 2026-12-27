@@ -1,6 +1,6 @@
 ---
 title: Declare Stacking Layers as Tokens in One Place
-titleKo: `z-index` 층은 토큰 파일 한 곳에 선언합니다
+titleKo: `z-index` 층의 토큰 파일 선언
 impact: MEDIUM
 impactDescription: 층 순서를 한 파일에서 확인하고 `z-index` 숫자를 임의로 늘리지 않습니다
 appliesWhen:
@@ -14,10 +14,10 @@ tags: values, layering
 
 **Impact: MEDIUM (층 순서를 한 파일에서 확인하고 `z-index` 숫자를 임의로 늘리지 않습니다)**
 
-### 층 토큰
-
 층은 전역 토큰 파일에 한 번 선언하고 `z-index`에서는 토큰 이름만 씁니다.
 숫자를 직접 쓰거나 사용처에서 층 사이 값을 만들지 않습니다.
+
+### 구성
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |

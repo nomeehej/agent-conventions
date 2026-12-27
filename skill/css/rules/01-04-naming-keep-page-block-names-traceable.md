@@ -1,6 +1,6 @@
 ---
 title: Keep Page Block Names Traceable to Their Screen
-titleKo: 화면이 소유한 블록 이름에 화면 이름을 드러냅니다
+titleKo: 화면이 소유한 블록 이름의 화면 이름 표시
 impact: MEDIUM
 impactDescription: 클래스 이름에서 해당 화면을 추적할 수 있습니다
 appliesWhen:

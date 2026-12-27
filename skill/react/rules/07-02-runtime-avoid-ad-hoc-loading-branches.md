@@ -1,6 +1,6 @@
 ---
 title: Avoid Ad-hoc Loading and Failure Branches in Screen Bodies
-titleKo: 화면 본문에 초기 로딩, 실패 분기를 추가하지 않습니다
+titleKo: 화면 본문의 초기 로딩과 실패 분기 제한
 impact: HIGH
 impactDescription: 초기 로딩과 실패는 경계가 맡고 화면 본문에는 데이터가 있는 경로만 남습니다
 appliesWhen:

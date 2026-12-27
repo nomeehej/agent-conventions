@@ -1,6 +1,6 @@
 ---
 title: Describe JSX Blocks in a Box Above the Return
-titleKo: JSX 블록 설명은 `return` 위 `화면 구성` 상자에 모읍니다
+titleKo: JSX 블록 설명의 `return` 위 `화면 구성` 상자 배치
 impact: HIGH
 impactDescription: JSX 주석 자리를 한곳으로 정해 화면 구역의 역할을 반환 전에 읽을 수 있습니다
 appliesWhen:
@@ -18,19 +18,26 @@ tags: docs, jsx, comments
 JSX 자식 자리에는 주석을 두지 않습니다.
 구역 설명은 `return` 바로 위 `화면 구성` 상자에 모읍니다.
 요소 하나의 이유는 그 요소의 여는 태그 안에 `//` 한 줄로 적습니다.
-상자 모양과 낱말은 `typescript/docs-write-comments-about-purpose-and-constraints`를 따릅니다.
 
-여러 줄로 펼친 형제 블록이 둘 이상이면 `화면 구성` 상자를 두고 블록마다 이름을 항목으로 두고 역할을 들여 씁니다.
+### 판단 기준
+
+여러 줄로 펼친 형제 블록이 둘 이상이면 `화면 구성` 상자를 둡니다.
+상자에는 블록마다 이름을 항목으로 두고 역할을 들여 씁니다.
 한 줄 요소와 블록 하나뿐인 반환에는 상자를 의무로 두지 않습니다.
 역할이 이름만으로 안 보이면 적어도 됩니다.
+상자 모양과 낱말은 `typescript/docs-write-comments-about-purpose-and-constraints`를 따릅니다.
 
-| 자리 | 모양 |
+### 주석 위치
+
+| 위치 | 모양 |
 | --- | --- |
 | `return` 바로 위 | 제목이 `상품 목록 화면 구성`처럼 무엇의 화면 구성인지 나타내는 상자. 항목 이름은 블록의 컴포넌트 이름이나 BEM 클래스 이름입니다 |
 | 여는 태그 안 속성 사이 | 요소 하나의 이유를 `//` 한 줄로 적습니다. 규칙이 허용한 예외는 `// 예외: …`입니다 |
 | JSX 자식 자리 | `{/* */}`를 포함해 주석을 두지 않습니다 |
 
-| 설명 내용 | 기준 |
+### 설명 내용
+
+| 내용 | 기준 |
 | --- | --- |
 | 블록의 역할 | 그 블록이 맡은 책임을 짧게 적습니다. Suspense 경계처럼 블록 밖과의 관계가 있으면 덧붙입니다 |
 | 규칙이 허용한 예외의 이유 | `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따르고 그 요소의 여는 태그 안에 둡니다 |

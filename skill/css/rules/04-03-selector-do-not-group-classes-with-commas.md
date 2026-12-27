@@ -1,6 +1,6 @@
 ---
 title: Do Not Group Classes With Commas to Share Declarations
-titleKo: 공통 선언을 쓰려고 클래스를 쉼표로 묶지 않습니다
+titleKo: 공통 선언을 위한 클래스 쉼표 묶음 금지
 impact: MEDIUM
 impactDescription: 공통 선언도 각 클래스에 두어 전체 스타일을 한 곳에서 읽습니다
 appliesWhen:
@@ -15,10 +15,10 @@ tags: selector, duplication, maintainability
 
 **Impact: MEDIUM (공통 선언도 각 클래스에 두어 전체 스타일을 한 곳에서 읽습니다)**
 
-### 공통 선언 처리
-
 공통 선언을 공유하려고 여러 클래스를 `,`로 묶지 않습니다.
 중복되더라도 각 클래스 블록에 선언을 모두 적어 한 클래스의 스타일을 한 곳에서 읽게 합니다.
+
+### 판단 기준
 
 | 형태 | 처리 |
 | --- | --- |

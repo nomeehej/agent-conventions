@@ -1,6 +1,6 @@
 ---
 title: Name Query and Mutation Bindings Consistently
-titleKo: 쿼리, 뮤테이션 바인딩에 `response`, `mutation` 접두사를 붙입니다
+titleKo: 쿼리와 뮤테이션 바인딩의 `response`, `mutation` 접두사
 impact: MEDIUM
 impactDescription: 지역 바인딩 이름으로 생성된 API 훅을 쉽게 찾을 수 있습니다
 appliesWhen:
@@ -21,8 +21,12 @@ TanStack Query 문서의 `query`, `mutation` 같은 이름으로는 생성된 �
 
 | 바인딩 | 이름 |
 | --- | --- |
-| 생성된 단일 API 훅 | 조회 훅은 `use`를, 이름 맨 앞에 `Get`이 오면 `useGet`까지를 `response`로 바꿉니다. 뮤테이션 훅은 `use`만 `mutation`으로 바꿉니다. 나머지 낱말은 모두 유지합니다. 이름 중간의 `Get`도 그대로 둡니다 |
+| 생성된 조회 훅 하나 | `use`를 `response`로 바꿉니다. 이름 맨 앞에 `Get`이 오면 `useGet`까지 바꿉니다 |
+| 생성된 뮤테이션 훅 하나 | `use`만 `mutation`으로 바꿉니다 |
 | 여러 쿼리를 합친 바인딩 | `response` 뒤에 결과 이름을 씁니다. `useSuspenseQueries`를 사용하면 끝에 `Suspense`를 유지합니다 |
+
+훅 하나를 받는 바인딩은 훅 이름의 나머지 낱말을 모두 유지합니다.
+이름 중간의 `Get`도 그대로 둡니다.
 
 **Incorrect 1 (쿼리와 뮤테이션 바인딩 이름이 제각각입니다):**
 

@@ -445,7 +445,7 @@ declare const ProductBrowseActions: () => ReactElement;
 declare const ProductEditActions: () => ReactElement;
 declare const ProductSearchField: () => ReactElement;
 declare const ProductMemoForm: (props: {productId: string}) => ReactElement;
-interface ProductMemoDialogProps {
+interface ProductMemoModalProps {
 	productId: string;
 	onClose: () => void;
 }

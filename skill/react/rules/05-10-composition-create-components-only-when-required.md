@@ -1,6 +1,6 @@
 ---
 title: Create Components Only When Something Requires Them
-titleKo: 컴포넌트는 요구하는 표시가 있을 때만 만들고 파일 하나에 하나만 둡니다
+titleKo: 컴포넌트를 만드는 조건과 파일별 컴포넌트 하나
 impact: HIGH
 impactDescription: 파일 목록이 곧 컴포넌트 목록이 되고 만들지 말지를 코드의 표시로 판정합니다
 appliesWhen:
@@ -24,7 +24,7 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 컴포넌트는 아래 표의 표시가 코드에 있을 때만 만들고 나머지는 부모의 JSX로 둡니다.
 `page`, `widget`, `ui`에 같은 표를 씁니다.
 
-### 컴포넌트를 요구하는 표시
+### 판단 기준
 
 | 요구하는 쪽 | 경우 | 코드의 표시 |
 | --- | --- | --- |
@@ -36,6 +36,8 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 | 다른 파일 | story, 테스트가 마운트함 | `.stories.tsx`, 테스트 파일의 import |
 | 관례 | 대체 화면, 새 창의 내용 | `fallback` 프롭에 넣는 JSX, 새 창에 렌더하는 내용 |
 
+### 조건부, 반복 JSX의 훅
+
 조건부로 렌더하는 JSX만 쓰는 훅이 있으면 그 JSX를 컴포넌트로 둡니다.
 그 훅을 부모로 올리지 않습니다.
 같은 JSX를 여러 번 렌더하면서 각자 훅이 있어야 할 때도 같습니다.
@@ -44,33 +46,42 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 상태는 부모로 올리면 JSX가 사라져도 남습니다.
 부모로 올린 상태는 여러 번 렌더하는 JSX끼리 나눠 쓰게 됩니다.
 
-관례 줄은 React가 강제하지 않지만 이름 있는 단위라 컴포넌트로 둡니다.
-`fallback` 프롭에 `ui` 컴포넌트 하나만 넣으면 새로 만들 것이 없습니다.
-그 화면 모양을 따르는 대체 화면과 새 창 내용은 그 화면의 `page`에 두고 `-skeleton`, `-window`로 이름 짓습니다.
-새 창은 `window.open`으로 연 창의 `document.body`에 `createPortal`로 렌더하는 내용입니다.
-모달은 본문을 `NiceModal.create((props: XProps) => …)` 안에 바로 적어 파일의 컴포넌트를 하나로 둡니다.
+### 대체 화면, 새 창, 모달
+
+`판단 기준` 표의 관례 줄은 React가 강제하지 않지만 이름 있는 단위라 컴포넌트로 둡니다.
+
+| 대상 | 두는 법 |
+| --- | --- |
+| 그 화면 모양을 따르는 대체 화면 | 그 화면의 `page`에 두고 `-skeleton`으로 이름 짓습니다 |
+| 새 창의 내용. `window.open`으로 연 창의 `document.body`에 `createPortal`로 렌더하는 내용 | 그 화면의 `page`에 두고 `-window`로 이름 짓습니다 |
+| `fallback` 프롭에 넣는 `ui` 컴포넌트 하나 | 새로 만들 컴포넌트가 없습니다 |
+| 모달 | 본문을 `NiceModal.create((props: XProps) => …)` 안에 바로 적어 파일의 컴포넌트를 하나로 둡니다 |
 
 ### 경계 하나에 내용물 하나
 
 `Suspense` 하나 안에 화면 구역이 여럿 보여도 경계 아래 내용물 컴포넌트는 하나입니다.
-표의 다른 줄이 요구하는 것만 그 안에서 따로 둡니다.
+`판단 기준` 표의 다른 줄이 요구하는 컴포넌트만 그 안에서 따로 둡니다.
 내용물이 길어져도 나누지 않고 구역은 `docs-explain-the-data-block-not-each-hook`의 데이터 블록 상자와
 `docs-describe-jsx-blocks-above-the-return`의 `화면 구성` 상자로 가릅니다.
-경계의 자리와 수는 `runtime-place-suspense-boundaries-at-the-section-owner`가 정합니다.
 
-### 이유가 되지 않는 것
+### 컴포넌트를 만들 이유가 되지 않는 경우
 
 | 이유 | 처리 |
 | --- | --- |
 | 길다 | 부모의 JSX로 둡니다 |
 | 쿼리, 뮤테이션을 호출함 | 부모의 JSX로 둡니다. 나누는 기준은 `Suspense`이고 쿼리가 아닙니다 |
-| 지역 상태가 있음, 폼(`useForm`)임 | 부모의 JSX로 둡니다. 조건부로 렌더하거나 여러 번 렌더하는 JSX만 쓰는 상태와 폼은 위 표의 훅 줄을 따릅니다 |
+| 지역 상태가 있음, 폼(`useForm`)임 | 부모의 JSX로 둡니다. 조건부로 렌더하거나 여러 번 렌더하는 JSX만 쓰는 상태와 폼은 `판단 기준` 표의 훅 줄을 따릅니다 |
 | 같은 JSX가 두 번 이상 필요함 | 쓰는 자리마다 적습니다. 같은 JSX를 이미 적은 다른 화면이 있으면 `widget`으로 옮깁니다 |
-| 감싸기만 하는 래퍼, 부모도 읽는 컨텍스트로 분기만 함 | 부모의 JSX로 둡니다. 진입 파일이 묶는 합성 부품은 위 표의 폴더 밖 줄을 따릅니다 |
+| 감싸기만 하는 래퍼, 부모도 읽는 컨텍스트로 분기만 함 | 부모의 JSX로 둡니다. 진입 파일이 묶는 합성 부품은 `판단 기준` 표의 폴더 밖 줄을 따릅니다 |
 
 측정된 성능 문제처럼 목록 밖의 이유로 만들면 이유 주석을 답니다.
 주석 모양은 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따릅니다.
-파일 배치는 `ownership-place-owner-files-in-role-folders`, 검사는 `tooling-enable-the-biome-react-domain`을 따릅니다.
+
+### 관련 규칙
+
+- `ownership-place-owner-files-in-role-folders`: 파일 배치
+- `runtime-place-suspense-boundaries-at-the-section-owner`: 경계의 위치와 수
+- `tooling-enable-the-biome-react-domain`: 검사
 
 참고: [Carson Gross: Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/),
 [John Carmack: 인라인 코드](https://number-none.com/blow/john_carmack_on_inlined_code.html),

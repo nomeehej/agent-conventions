@@ -8,8 +8,12 @@ TanStack Query 문서의 `query`, `mutation` 같은 이름으로는 생성된 �
 
 | 바인딩 | 이름 |
 | --- | --- |
-| 생성된 단일 API 훅 | 조회 훅은 `use`를, 이름 맨 앞에 `Get`이 오면 `useGet`까지를 `response`로 바꿉니다. 뮤테이션 훅은 `use`만 `mutation`으로 바꿉니다. 나머지 낱말은 모두 유지합니다. 이름 중간의 `Get`도 그대로 둡니다 |
+| 생성된 조회 훅 하나 | `use`를 `response`로 바꿉니다. 이름 맨 앞에 `Get`이 오면 `useGet`까지 바꿉니다 |
+| 생성된 뮤테이션 훅 하나 | `use`만 `mutation`으로 바꿉니다 |
 | 여러 쿼리를 합친 바인딩 | `response` 뒤에 결과 이름을 씁니다. `useSuspenseQueries`를 사용하면 끝에 `Suspense`를 유지합니다 |
+
+훅 하나를 받는 바인딩은 훅 이름의 나머지 낱말을 모두 유지합니다.
+이름 중간의 `Get`도 그대로 둡니다.
 
 **Requires selected:** `docs-explain-the-data-block-not-each-hook`, `typescript/naming-use-consistent-file-and-symbol-naming` (함께 적용)
 

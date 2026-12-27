@@ -1,6 +1,6 @@
 ---
 title: Write Modifiers as Conditions Instead of Assembling Class Names
-titleKo: 수정자는 조건으로 적고 클래스 이름을 조립하지 않습니다
+titleKo: 수정자의 조건식 표기와 클래스 이름 조립 금지
 impact: HIGH
 impactDescription: 클래스 이름이 코드에 문자열로 남아 CSS와 사용처를 한 번의 검색으로 함께 고칩니다
 appliesWhen:

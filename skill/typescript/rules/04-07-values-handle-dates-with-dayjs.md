@@ -1,6 +1,6 @@
 ---
 title: Handle Dates With dayjs
-titleKo: 날짜는 `dayjs`로 다룹니다
+titleKo: `dayjs`를 사용한 날짜 처리
 impact: HIGH
 impactDescription: 날짜의 단위와 타임존을 드러내고 파싱과 표시 형식을 일관되게 유지합니다
 appliesWhen:
@@ -15,10 +15,10 @@ tags: values, dayjs
 
 **Impact: HIGH (날짜의 단위와 타임존을 드러내고 파싱과 표시 형식을 일관되게 유지합니다)**
 
-### 작업별 기준
-
 날짜는 `dayjs`로 다루고 `moment`는 새로 들이지 않습니다.
 계산 단위, 입력 형식, 표시 타임존을 계약에 맞게 구분합니다.
+
+### 판단 기준
 
 ```mermaid
 flowchart LR
@@ -46,6 +46,8 @@ flowchart LR
 | 타임존 기본값, 날짜 계산 | `dayjs.tz.setDefault()`는 일반 `dayjs(value)`를 바꾸지 않습니다. 서머타임 전후 현지 시각과 오프셋을 실제로 확인합니다 |
 | 서버가 표시 타임존, 형식까지 확정한 문자열 | 그대로 표시할 때는 파싱하지 않습니다. 문자열 자르기가 표시 규칙이면 유지합니다 |
 | UTC 시각을 사용자 타임존으로 표시 | 먼저 타임존을 변환합니다 |
+
+### 형식 문자열
 
 형식 문자열은 상수로 선언합니다.
 입력 형식과 화면 표시 형식은 별도 상수로 둡니다.
