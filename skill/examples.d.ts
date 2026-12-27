@@ -23,6 +23,7 @@ declare const useRef: typeof import("react").useRef;
 declare const useTransition: typeof import("react").useTransition;
 declare const useDeferredValue: typeof import("react").useDeferredValue;
 declare const useEffectEvent: typeof import("react").useEffectEvent;
+declare const useId: typeof import("react").useId;
 declare const useImperativeHandle: typeof import("react").useImperativeHandle;
 declare const startTransition: typeof import("react").startTransition;
 declare const memo: typeof import("react").memo;
@@ -64,6 +65,8 @@ type MuiTableRowProps = import("@mui/material").TableRowProps;
 type Ref<T> = import("react").Ref<T>;
 type MouseEventHandler<T = Element> = import("react").MouseEventHandler<T>;
 type ChangeEventHandler<T = Element> = import("react").ChangeEventHandler<T>;
+type SubmitEventHandler<T = Element> = import("react").SubmitEventHandler<T>;
+type RefObject<T> = import("react").RefObject<T>;
 type HTMLAttributes<T> = import("react").HTMLAttributes<T>;
 
 // ----------------------------------------------------------------------------------------
@@ -441,6 +444,11 @@ declare const OrderTableRow: (props: {row: OrderRow}) => ReactElement;
 declare const ProductBrowseActions: () => ReactElement;
 declare const ProductEditActions: () => ReactElement;
 declare const ProductSearchField: () => ReactElement;
+declare const ProductMemoForm: (props: {productId: string}) => ReactElement;
+interface ProductMemoDialogProps {
+	productId: string;
+	onClose: () => void;
+}
 interface ProductStatusBadgeProps {
 	children?: ReactNode;
 }
@@ -632,6 +640,7 @@ declare const handleListItemClick: (productId: string) => MouseEventHandler<HTML
 declare const handleChange: (value: string) => void;
 declare const handleFilterToggleClick: MouseEventHandler<HTMLButtonElement>;
 declare const setPage: Dispatch<number>;
+declare const setProductNameError: Dispatch<string>;
 declare const setSelectedCategoryId: Dispatch<string>;
 declare const setSelectedUserIds: Dispatch<string[]>;
 declare const setStatusFilter: Dispatch<ProductStatusFilter>;
@@ -646,16 +655,28 @@ declare const setVisibleRowCount: Dispatch<number>;
 interface FragmentProps {
 	columns: TableColumn[];
 	formValues: ProductFormValues;
+	isSaved: boolean;
 	isSelected: boolean;
 	keyword: string;
+	listTitleRef: RefObject<HTMLHeadingElement | null>;
 	onChange: (change: ProductChange) => void;
 	onKeywordChange: ChangeEventHandler<HTMLInputElement>;
+	onProductNameChange: ChangeEventHandler<HTMLInputElement>;
+	onProductNameSubmit: (productName: string) => void;
 	productId: string;
+	productName: string;
+	productNameError?: string;
 	products: Product[];
+	totalCount: number;
 	variant: "fill" | "outline" | "default";
 	view: "chart" | "table";
 }
 declare const props: FragmentProps;
+declare const dialogRef: RefObject<HTMLDialogElement | null>;
+declare const productNameInputRef: RefObject<HTMLInputElement | null>;
+declare const productNameInputId: string;
+declare const productNameErrorId: string;
+declare const productName: string;
 declare const amount: Amount;
 declare const points: ChartPoint[];
 declare const seriesItems: ChartSeries[];

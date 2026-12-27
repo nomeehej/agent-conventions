@@ -1,7 +1,7 @@
 # React 컨벤션 Rule Index
 
 - Skill: `react`
-- Routing digest: `sha256:a8d514f3bbbdaa74de836f5083c665af616e5e2a6653bdd538065cd2fd252919`
+- Routing digest: `sha256:16e4aa37006b6cb0bb278b0962babe1d02bac43abe8bbe8e7891fe44f1127937`
 
 ## Direct Companions
 
@@ -60,6 +60,9 @@
 - R10-02 | perf-use-lazy-state-initializers-for-expensive-defaults | \`useState\` 초기값에 \`JSON.parse\`, \`localStorage\` 읽기, 목록 전체 변환, 인덱스 생성 같은 비용이 큰 계산을 넣을 때. 제외: 숫자, 문자열 같은 단순 값이나 프롭을 그대로 초기값에 넣는 경우. | reviewWith: perf-avoid-defensive-memoization
 - R10-03 | perf-defer-heavy-renders-with-measured-evidence | \`startTransition\`, \`useTransition\`, \`useDeferredValue\`를 추가, 삭제할 때. 목록이나 표가 커져 입력 반응이 늦다는 보고를 받았을 때. \`Suspense\` 쿼리의 키가 되는 search 파라미터나 상태 갱신을 추가할 때. | reviewWith: perf-avoid-defensive-memoization
 - R11-01 | a11y-give-interactive-elements-an-accessible-name | 클릭이나 입력을 받는 요소를 추가, 변경할 때. 글자 없이 아이콘만 있는 버튼을 추가할 때.
+- R11-02 | a11y-connect-field-errors-to-their-inputs | 입력의 검증 오류나 도움말 문구를 추가, 변경할 때. 제출이 검증에 걸렸을 때의 처리를 추가, 변경할 때. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region
+- R11-03 | a11y-announce-status-changes-in-a-live-region | 저장 결과, 검색 건수, 진행 상태처럼 포커스를 옮기지 않고 바뀌는 글을 추가, 변경할 때. 제외: 포커스가 새 화면이나 모달로 옮겨 가는 경우. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-connect-field-errors-to-their-inputs
+- R11-04 | a11y-move-focus-into-modals-and-back | 뒤 화면의 조작을 막는 모달, 서랍을 추가하거나 여닫는 방식을 바꿀 때. 모달 안의 조작이 모달을 연 요소를 없앨 때. 제외: 라이브러리 모달의 내용만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region, events-run-user-actions-in-handlers-not-effects
 - R12-01 | docs-explain-the-data-block-not-each-hook | 컴포넌트 본문의 쿼리, 뮤테이션 바인딩을 추가, 변경할 때. 핸들러, 이펙트, 커스텀 훅, 합성 컴포넌트 부품을 추가, 변경하거나 그 위 주석을 고칠 때.
 - R12-02 | docs-describe-jsx-blocks-above-the-return | JSX 자식 자리에 주석을 쓰거나 기존 JSX 주석을 옮길 때. 화면을 구역으로 나누고 그 구역이 무엇을 담당하는지 적을 때. JSX에 여러 줄로 펼쳐진 형제 블록을 새로 만들거나 나눌 때. | reviewWith: typescript/docs-write-comments-about-purpose-and-constraints
 - R13-01 | tooling-enable-the-biome-react-domain | 프로젝트에 \`biome\` 설정을 처음 넣거나 lint 규칙을 바꿀 때. \`biome.json\`의 \`linter.domains\`, \`linter.rules\`, \`plugins\`에 항목을 추가, 삭제할 때.
