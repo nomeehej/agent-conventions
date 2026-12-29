@@ -1,7 +1,7 @@
 # 주석 컨벤션 Rule Index
 
 - Skill: `comment`
-- Routing digest: `sha256:d68c3b9f2a0c5a158503e57fd2c028c4fcd16a5b5d5b084024f45031197cc9ba`
+- Routing digest: `sha256:5c800ef0c3fb6e50ee672cec3aa8b693b36efc2b236c2ae92eec0147869a50e2`
 
 ## Local Rules
 

@@ -28,7 +28,7 @@ import {pathToFileURL} from "node:url";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const fail_code = 1;
 const box_width = 140;
-const inner_box_limit = 4;
+const inner_box_limit = 5;
 const default_indent_width = 2;
 const indent_width_setting = /"indentWidth":\s*(\d+)/;
 const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
@@ -395,9 +395,31 @@ const hideToolComments = (text) =>
 		.replace(/^-$/gm, "");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 패턴에 있는 이름의 조회
+//
+// @desc  `[value, setValue]`나 `{data: rows}`처럼 여러 이름을 선언하는 패턴에서 선언된 이름을 모두 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readPatternNames = (pattern) => {
+	if (!isNode(pattern)) return [];
+	if (pattern.type === "Identifier") return [pattern.name];
+
+	const {elements = [], properties = [], left, argument} = pattern;
+
+	return [...elements, ...properties.map((property) => property.value ?? property), left, argument].flatMap(readPatternNames);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 문장에서 선언한 이름의 조회
+//
+// @desc  변수와 함수의 선언에서 이름을 반환하며, 선언이 아닌 문장은 빈 목록을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listDeclaredNames = ({type, id, declarations = []}) =>
+	[type === "FunctionDeclaration" ? id : undefined, ...declarations.map((variable) => variable.id)].flatMap(readPatternNames);
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자가 설명하는 코드의 조회
 //
-// @desc        상자 바로 아래의 문장을 찾아 그 선언과 이름을 대조할 코드를 반환하며, 문장이 없는 경우 undefined를 반환합니다.
+// @desc        상자 바로 아래의 문장을 찾아 그 선언, 구획의 문장, 이름을 대조할 코드를 반환하며, 없는 경우 undefined를 반환합니다.
 // @constraint  상수의 상자는 이어진 상수까지, 컴포넌트 안의 상자는 다음 상자의 앞까지를 설명합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const findTarget = (box, {holders, boxes, source}) => {
@@ -418,7 +440,7 @@ const findTarget = (box, {holders, boxes, source}) => {
 		const constants = apart < 0 ? rest : rest.slice(0, apart);
 		const last = holder.isInner ? rest.at(-1) : (constants.at(-1) ?? statement);
 
-		return {holder, statement, declaration, code: source.slice(statement.start, last.end)};
+		return {holder, statement, declaration, section: rest, code: source.slice(statement.start, last.end)};
 	}
 
 	return undefined;
@@ -526,9 +548,14 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 		const target = findTarget(run, {holders, boxes, source});
 		if (target === undefined) return ["상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다"];
 
-		const {holder, statement, declaration, code} = target;
+		const {holder, statement, declaration, section, code} = target;
 		const hasDesc = box.tags.some((tag) => tag.name === "@desc");
 		const count = (innerCounts.get(holder) ?? 0) + 1;
+		const declaredHere = section.flatMap(listDeclaredNames);
+		const declaredElsewhere = holder.isInner
+			? holder.statements.flatMap(listDeclaredNames).filter((name) => !declaredHere.includes(name))
+			: [];
+		const strayRows = box.rows.filter(({name}) => declaredElsewhere.includes(name));
 
 		if (holder.isInner) innerCounts.set(holder, count);
 		else described.set(statement, run);
@@ -537,7 +564,11 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 			...(test_call.test(code) ? ["테스트와 describe의 위에는 상자를 두지 않습니다"] : []),
 			...(holder.isInner && count > inner_box_limit ? [`컴포넌트와 훅 안의 상자는 ${inner_box_limit}개까지입니다`] : []),
 			...(!holder.isInner && declaration.kind === "callable" && !hasDesc ? [`함수의 상자에는 @desc를 적습니다(${declaration.name})`] : []),
-			...findNameFaults(box.rows, code),
+			...strayRows.map(({name}) => `상자의 이름이 이 구획의 선언이 아닙니다(${name})`),
+			...findNameFaults(
+				box.rows.filter((row) => !strayRows.includes(row)),
+				code,
+			),
 		];
 	};
 

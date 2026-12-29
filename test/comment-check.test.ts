@@ -185,7 +185,7 @@ test("tool comments, license notices and generated files stay as they are, and a
 	);
 });
 
-test("a component holds four boxes at most", () => {
+test("a component holds five boxes at most, and each names only what its section declares", () => {
 	const fill = (count: number) => [
 		"const Row = () => {",
 		...Array.from({length: count}, (_, index) => ["", ...innerBox(`value${index}  재고입니다.`), `\tconst value${index} = 5;`]).flat(),
@@ -193,8 +193,29 @@ test("a component holds four boxes at most", () => {
 		"};",
 	];
 
-	assert.deepEqual(readFaults(fill(4)), []);
-	assert.deepEqual(readFaults(fill(5)), ["컴포넌트와 훅 안의 상자는 4개까지입니다"]);
+	const elsewhere = (name: string) => [`상자의 이름이 이 구획의 선언이 아닙니다(${name})`];
+	const sections = (first: string, second: string) => [
+		"const Row = () => {",
+		...innerBox(`${first}  재고입니다.`),
+		"\tconst [onHand, setOnHand] = useState(5);",
+		"\tconst {data: available = 0, ...rest} = useStock(onHand);",
+		"",
+		...innerBox(`${second}  재고입니다.`),
+		"\tconst handleClick = () => setOnHand(available);",
+		"\tuseEffect(function showStock() {",
+		"\t\thandleClick();",
+		"\t}, []);",
+		"\treturn <Stock rest={rest} />;",
+		"};",
+	];
+
+	assert.deepEqual(readFaults(fill(5)), []);
+	assert.deepEqual(readFaults(fill(6)), ["컴포넌트와 훅 안의 상자는 5개까지입니다"]);
+	assert.deepEqual(readFaults(sections("available", "handleClick")), []);
+	assert.deepEqual(readFaults(sections("rest", "showStock")), []);
+	assert.deepEqual(readFaults(sections("onHand", "Stock")), []);
+	assert.deepEqual(readFaults(sections("handleClick", "handleClick")), elsewhere("handleClick"));
+	assert.deepEqual(readFaults(sections("onHand", "setOnHand")), elsewhere("setOnHand"));
 });
 
 test("a row holds one name of the code in its order", () => {
