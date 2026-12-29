@@ -4,12 +4,12 @@
 
 ## 파일과 읽는 순서
 
-1. [project.txt](docs/design/project.txt). 프로젝트 설계서. 화면 목록, 역할, 용어, 상태 전이, 공통 동작, 기준 자료표
-2. [coupon-list.txt](docs/design/coupon-list.txt). 쿠폰 목록 화면 설계서
-3. [coupon-form.txt](docs/design/coupon-form.txt). 쿠폰 등록 화면 설계서
+1. [project.md](docs/design/project.md). 프로젝트 설계서. 화면 목록, 역할, 용어, 상태 전이, 공통 동작, 기준 자료표
+2. [coupon-list.md](docs/design/coupon-list.md). 쿠폰 목록 화면 설계서
+3. [coupon-form.md](docs/design/coupon-form.md). 쿠폰 등록 화면 설계서
 
-설계서는 렌더링하지 않고 글 그대로 읽는 txt 파일입니다.
-한글이 영문 두 칸 폭인 고정폭 글꼴(예: D2Coding)로 열어야 표와 제목 상자의 칸이 맞습니다.
+설계서는 Markdown 파일입니다.
+GitHub나 편집기의 미리 보기로 열면 표, 링크, 흐름, 그림이 함께 보입니다.
 그림은 `docs/design/img/<화면>/`에 있습니다.
 
 ## 검사

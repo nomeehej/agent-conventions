@@ -35,7 +35,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [Server](https://agent-conventions.nomeehej.dev/convention/server/) | Modules before layers, four layers with downward imports, HTTP handlers, request and response schemas, access, services, transactions and locks, queries, constraints, migrations, app assembly, logs and the lint that enforces the layers |
 | [Figma](https://agent-conventions.nomeehej.dev/convention/figma/) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
 | [Storybook](https://agent-conventions.nomeehej.dev/convention/storybook/) | For projects that use Storybook: setup, one story file per component, stories named after Figma property values, Figma design links, docs, story tests and verification |
-| [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Plain-text design documents, `project.txt` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
+| [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Markdown design documents, `project.md` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
 
 The skills declare their dependencies explicitly.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.

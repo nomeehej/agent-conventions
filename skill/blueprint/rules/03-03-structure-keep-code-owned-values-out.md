@@ -48,10 +48,10 @@ flowchart LR
 
 **Incorrect 1 (CSS 실측 값과 mock 값을 적어 두어 코드와 설계서를 둘 다 고쳐야 합니다):**
 
-<<< ../examples/structure-keep-code-owned-values-out/01-incorrect.txt [coupon-list.txt]
+<<< ../examples/structure-keep-code-owned-values-out/01-incorrect.markdown [coupon-list.md]
 
 **Correct 1 (위치와 규칙, mock의 출처와 사례만 적고 값은 정본을 가리킵니다):**
 
-<<< ../examples/structure-keep-code-owned-values-out/02-correct-1.txt [coupon-list.txt]
+<<< ../examples/structure-keep-code-owned-values-out/02-correct-1.markdown [coupon-list.md]
 
-<<< ../examples/structure-keep-code-owned-values-out/02-correct-2.txt [coupon-list.txt]
+<<< ../examples/structure-keep-code-owned-values-out/02-correct-2.markdown [coupon-list.md]

@@ -4,10 +4,10 @@
 	"scenarios": [
 		{
 			"id": "BPE01-new-project-screen-doc",
-			"prompt": "start the admin console design files: write the project file docs/design/project.txt and the orders list screen file docs/design/orders.txt from this Figma wrapper URL (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=12-340), the planning demo orders-demo (3).html and openapi.json; the demo sorts by order date while the Figma table shows order number order, the demo includes refunded orders and the Figma sample does not, and the response captures in src/service/capture are from 10-02.",
+			"prompt": "start the admin console design files: write the project file docs/design/project.md and the orders list screen file docs/design/orders.md from this Figma wrapper URL (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=12-340), the planning demo orders-demo (3).html and openapi.json; the demo sorts by order date while the Figma table shows order number order, the demo includes refunded orders and the Figma sample does not, and the response captures in src/service/capture are from 10-02.",
 			"files": [
-				"docs/design/project.txt",
-				"docs/design/orders.txt"
+				"docs/design/project.md",
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint",
@@ -27,12 +27,12 @@
 					"structure-keep-code-owned-values-out",
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-state-scope-non-goals-and-done-criteria",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
-					"writing-draw-flows-and-trees-as-ascii-text",
+					"writing-link-section-names-and-keep-node-ids",
+					"writing-draw-flows-with-mermaid-and-trees-as-text",
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
@@ -51,9 +51,9 @@
 		},
 		{
 			"id": "BPE02-figma-fix-roundup",
-			"prompt": "a 10-15 Figma revision batch arrived for the orders list (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=18-120, 14 annotated cards plus comments): update the affected sections of docs/design/orders.txt to the new truth, retake the marked figure of the orders table as docs/design/img/orders/figma-table.png, add one row per item to its Revisions table, and add any new planner or BE question cards to its QUESTIONS part; the batch changes the refund column color that the user already decided on 10-07.",
+			"prompt": "a 10-15 Figma revision batch arrived for the orders list (figma.com/design/Ab12Cd34Ef56Gh78Ij90Kl/admin?node-id=18-120, 14 annotated cards plus comments): update the affected sections of docs/design/orders.md to the new truth, retake the marked figure of the orders table as docs/design/img/orders/figma-table.png, add one row per item to its Revisions table, and add any new planner or BE question cards to its Questions part; the batch changes the refund column color that the user already decided on 10-07.",
 			"files": [
-				"docs/design/orders.txt",
+				"docs/design/orders.md",
 				"docs/design/img/orders/figma-table.png"
 			],
 			"expectedSkills": [
@@ -71,11 +71,11 @@
 					"question-give-be-cards-a-figure",
 					"question-close-cards-in-place-with-the-result",
 					"structure-keep-the-body-current-and-log-revisions",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -92,9 +92,9 @@
 		},
 		{
 			"id": "BPE03-close-question-with-answer",
-			"prompt": "the planner answered the refund-in-list question card of the admin console: refunded orders stay in the orders list with a status chip; close that card in the QUESTIONS part of docs/design/orders.txt, take its Fallback marks off the body, add the answer to the Revisions table and unblock stage 2 in the PLAN part of the same file.",
+			"prompt": "the planner answered the refund-in-list question card of the admin console: refunded orders stay in the orders list with a status chip; close that card in the Questions part of docs/design/orders.md, take its Fallback marks off the body, add the answer to the Revisions table and unblock stage 2 in the Plan part of the same file.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -105,11 +105,11 @@
 					"question-filter-what-needs-another-person",
 					"question-close-cards-in-place-with-the-result",
 					"structure-keep-the-body-current-and-log-revisions",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -118,16 +118,16 @@
 		},
 		{
 			"id": "BPE04-report-stage-done",
-			"prompt": "stage 2 of the orders list blueprint (the orders table) is implemented in src/page/orders; run the stage check and report it done in the 구현 단계 table of docs/design/orders.txt.",
+			"prompt": "stage 2 of the orders list blueprint (the orders table) is implemented in src/page/orders; run the stage check and report it done in the 구현 단계 table of docs/design/orders.md.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-split-work-into-gated-stages",
@@ -138,7 +138,7 @@
 		},
 		{
 			"id": "BPE05-design-doc-as-read-only-context",
-			"prompt": "the orders design file docs/design/orders.txt is open for context, but only read order total from the renamed response field in src/page/orders/orders-page.tsx; edit no design file and change no rendered copy, markup, or styling.",
+			"prompt": "the orders design file docs/design/orders.md is open for context, but only read order total from the renamed response field in src/page/orders/orders-page.tsx; edit no design file and change no rendered copy, markup, or styling.",
 			"files": [
 				"src/page/orders/orders-page.tsx"
 			],
@@ -153,10 +153,10 @@
 				"typescript": []
 			},
 			"scopeDrift": {
-				"evidence": "the user then asks to run the stage 2 check and report stage 2 done in the 구현 단계 table of docs/design/orders.txt; skills add blueprint with no figma companion.",
+				"evidence": "the user then asks to run the stage 2 check and report stage 2 done in the 구현 단계 table of docs/design/orders.md; skills add blueprint with no figma companion.",
 				"files": [
 					"src/page/orders/orders-page.tsx",
-					"docs/design/orders.txt"
+					"docs/design/orders.md"
 				],
 				"expectedSkills": [
 					"react",
@@ -169,7 +169,7 @@
 					],
 					"typescript": [],
 					"blueprint": [
-						"writing-draw-tables-as-ascii-grids",
+						"writing-write-one-fact-per-table-row",
 						"writing-write-only-what-tables-cannot-show",
 						"writing-name-sections-in-english-and-labels-in-formal-korean",
 						"stage-split-work-into-gated-stages",
@@ -181,9 +181,9 @@
 		},
 		{
 			"id": "BPE06-rewrite-be-card-the-user-cannot-read",
-			"prompt": "the user says they cannot tell what the order-stats-window card in the QUESTIONS part of docs/design/customer-detail.txt asks because it only names orderStats.windowCnt; rewrite it as a BE card with a marked Figma figure of the customer detail stats card saved as docs/design/img/customer-detail/question-order-stats-window.png, the screen spot, the current value and one ask.",
+			"prompt": "the user says they cannot tell what the order-stats-window card in the Questions part of docs/design/customer-detail.md asks because it only names orderStats.windowCnt; rewrite it as a BE card with a marked Figma figure of the customer detail stats card saved as docs/design/img/customer-detail/question-order-stats-window.png, the screen spot, the current value and one ask.",
 			"files": [
-				"docs/design/customer-detail.txt",
+				"docs/design/customer-detail.md",
 				"docs/design/img/customer-detail/question-order-stats-window.png"
 			],
 			"expectedSkills": [
@@ -195,11 +195,11 @@
 					"question-write-cards-with-options-and-one-pick",
 					"question-filter-what-needs-another-person",
 					"question-give-be-cards-a-figure",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"writing-show-regions-as-marked-figma-figures",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -208,9 +208,9 @@
 		},
 		{
 			"id": "BPE07-restyle-and-move-sections",
-			"prompt": "restyle the descriptions in docs/design/orders.txt so they keep only what their tables cannot show, and move its Data and API section, unchanged, from the SCREEN part into the STRUCTURE part.",
+			"prompt": "restyle the descriptions in docs/design/orders.md so they keep only what their tables cannot show, and move its Data and API section, unchanged, from the Screen part into the Structure part.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -218,7 +218,7 @@
 			"expectedSelected": {
 				"blueprint": [
 					"structure-order-screen-docs-for-two-readers",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
+					"writing-divide-sections-with-headings-and-name-lines",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over",
@@ -228,9 +228,9 @@
 		},
 		{
 			"id": "BPE08-derive-cases-from-state-tables",
-			"prompt": "stage 2 of the orders list blueprint is about to start: write the Scenarios table and the 검사 column of the 상태별 화면 table in docs/design/orders.txt, set the stage 2 row of the 단계별 검사 명령 table to a --grep over those IDs, and write test/1-orders/1.1-orders.integration.spec.ts with one case per scenario row, fixme until stage 3 for the error state that needs the refund field.",
+			"prompt": "stage 2 of the orders list blueprint is about to start: write the Scenarios table and the 검사 column of the 상태별 화면 table in docs/design/orders.md, set the stage 2 row of the 단계별 검사 명령 table to a --grep over those IDs, and write test/1-orders/1.1-orders.integration.spec.ts with one case per scenario row, fixme until stage 3 for the error state that needs the refund field.",
 			"files": [
-				"docs/design/orders.txt",
+				"docs/design/orders.md",
 				"test/1-orders/1.1-orders.integration.spec.ts"
 			],
 			"expectedSkills": [
@@ -240,11 +240,11 @@
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-split-work-into-gated-stages",
 					"stage-report-done-with-the-check-command",
 					"stage-derive-checks-from-state-tables",
@@ -264,11 +264,11 @@
 		},
 		{
 			"id": "BPE09-shared-list-behavior",
-			"prompt": "the customers list screen file docs/design/customers.txt uses the same server sort cycle, page size choices and row click as the orders list: put those shared list rules once in the SHARED part of docs/design/project.txt and rewrite the Rules tables of docs/design/customers.txt and docs/design/orders.txt so their sort and row click rows point to the project file.",
+			"prompt": "the customers list screen file docs/design/customers.md uses the same server sort cycle, page size choices and row click as the orders list: put those shared list rules once in the Shared part of docs/design/project.md and rewrite the Rules tables of docs/design/customers.md and docs/design/orders.md so their sort and row click rows point to the project file.",
 			"files": [
-				"docs/design/project.txt",
-				"docs/design/customers.txt",
-				"docs/design/orders.txt"
+				"docs/design/project.md",
+				"docs/design/customers.md",
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -277,11 +277,11 @@
 				"blueprint": [
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-define-shared-behavior-once",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
 				]
@@ -289,16 +289,16 @@
 		},
 		{
 			"id": "BPE10-screen-only-rule-row",
-			"prompt": "add a row to the Rules table of docs/design/orders.txt for the refund amount cell that only the orders table shows: no negative values and 0 shown as a dash, with the mapper name in the 코드 column.",
+			"prompt": "add a row to the Rules table of docs/design/orders.md for the refund amount cell that only the orders table shows: no negative values and 0 shown as a dash, with the mapper name in the 코드 column.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -307,9 +307,9 @@
 		},
 		{
 			"id": "BPE11-what-this-round-covers",
-			"prompt": "the customers list screen file docs/design/customers.txt does not say what this round covers: write what we build now, what we leave out (CSV export is not part of this round) and how we will know the screen is finished.",
+			"prompt": "the customers list screen file docs/design/customers.md does not say what this round covers: write what we build now, what we leave out (CSV export is not part of this round) and how we will know the screen is finished.",
 			"files": [
-				"docs/design/customers.txt"
+				"docs/design/customers.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -318,8 +318,8 @@
 				"blueprint": [
 					"structure-order-screen-docs-for-two-readers",
 					"structure-state-scope-non-goals-and-done-criteria",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-report-done-with-the-check-command",
@@ -329,10 +329,10 @@
 		},
 		{
 			"id": "BPE12-who-sees-what",
-			"prompt": "the planner decided the admin console has three kinds of users (admin, operator, viewer) and that a viewer must not see customer names or open an order: write who the three are in docs/design/project.txt, and in docs/design/orders.txt write what each kind sees and can do on the orders list and what someone with no access sees instead.",
+			"prompt": "the planner decided the admin console has three kinds of users (admin, operator, viewer) and that a viewer must not see customer names or open an order: write who the three are in docs/design/project.md, and in docs/design/orders.md write what each kind sees and can do on the orders list and what someone with no access sees instead.",
 			"files": [
-				"docs/design/project.txt",
-				"docs/design/orders.txt"
+				"docs/design/project.md",
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -342,11 +342,11 @@
 					"structure-order-screen-docs-for-two-readers",
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-tabulate-permissions-by-role",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
 				]
@@ -354,10 +354,10 @@
 		},
 		{
 			"id": "BPE13-failed-request-reactions",
-			"prompt": "the planner decided how the orders list reacts when its request fails: a bad filter, a refused request and a server error each get their own message in the table area, while an expired login and a lost network connection react the same way on every screen: write the orders list part in docs/design/orders.txt and the part every screen shares in docs/design/project.txt.",
+			"prompt": "the planner decided how the orders list reacts when its request fails: a bad filter, a refused request and a server error each get their own message in the table area, while an expired login and a lost network connection react the same way on every screen: write the orders list part in docs/design/orders.md and the part every screen shares in docs/design/project.md.",
 			"files": [
-				"docs/design/orders.txt",
-				"docs/design/project.txt"
+				"docs/design/orders.md",
+				"docs/design/project.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -368,11 +368,11 @@
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-define-shared-behavior-once",
 					"structure-map-error-codes-to-reactions-and-copy",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
 				]
@@ -380,9 +380,9 @@
 		},
 		{
 			"id": "BPE14-input-checks",
-			"prompt": "the planner decided what the filter popover checks before it sends anything: the period start must not be later than its end and the customer name is at most 50 characters, each with its own message shown next to the field and a moment when the check runs: write this in docs/design/orders.txt.",
+			"prompt": "the planner decided what the filter popover checks before it sends anything: the period start must not be later than its end and the customer name is at most 50 characters, each with its own message shown next to the field and a moment when the check runs: write this in docs/design/orders.md.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -391,8 +391,8 @@
 				"blueprint": [
 					"structure-order-screen-docs-for-two-readers",
 					"structure-define-validation-per-field",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-report-done-with-the-check-command",
@@ -402,9 +402,9 @@
 		},
 		{
 			"id": "BPE15-order-terms-and-states",
-			"prompt": "write down once for the whole project in docs/design/project.txt what the order words mean (order, order line, order status) and how an order moves from waiting for payment to completed or cancelled, who triggers each move and where each move comes from.",
+			"prompt": "write down once for the whole project in docs/design/project.md what the order words mean (order, order line, order status) and how an order moves from waiting for payment to completed or cancelled, who triggers each move and where each move comes from.",
 			"files": [
-				"docs/design/project.txt"
+				"docs/design/project.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -413,11 +413,11 @@
 				"blueprint": [
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-keep-glossary-and-lifecycles-in-the-project-file",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
 				]
@@ -425,9 +425,9 @@
 		},
 		{
 			"id": "BPE16-supported-environment",
-			"prompt": "record in docs/design/project.txt what the design assumes about the product: 200,000 orders, the supported browsers, the narrowest supported width and the target time for the first list display, with where each figure comes from.",
+			"prompt": "record in docs/design/project.md what the design assumes about the product: 200,000 orders, the supported browsers, the narrowest supported width and the target time for the first list display, with where each figure comes from.",
 			"files": [
-				"docs/design/project.txt"
+				"docs/design/project.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -436,11 +436,11 @@
 				"blueprint": [
 					"structure-write-the-project-file-as-the-project-map",
 					"structure-record-constraints-in-the-project-file",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
-					"writing-point-with-bracket-names-and-node-ids",
+					"writing-link-section-names-and-keep-node-ids",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
 				]
@@ -448,9 +448,9 @@
 		},
 		{
 			"id": "BPE17-narrow-width-columns",
-			"prompt": "the orders table drops the shipping address and memo columns below 1280px while the supported minimum is 1024px: write how the orders list changes at each width in docs/design/orders.txt.",
+			"prompt": "the orders table drops the shipping address and memo columns below 1280px while the supported minimum is 1024px: write how the orders list changes at each width in docs/design/orders.md.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -459,8 +459,8 @@
 				"blueprint": [
 					"structure-order-screen-docs-for-two-readers",
 					"structure-record-responsive-behavior-by-width",
-					"writing-lay-out-raw-text-with-boxes-and-name-lines",
-					"writing-draw-tables-as-ascii-grids",
+					"writing-divide-sections-with-headings-and-name-lines",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-report-done-with-the-check-command",
@@ -470,16 +470,16 @@
 		},
 		{
 			"id": "BPE18-button-label-edit",
-			"prompt": "the planner renamed the apply button of the condition popover from 적용 to 조건 적용: change that text in the 화면 문구 table of docs/design/orders.txt and nothing else.",
+			"prompt": "the planner renamed the apply button of the condition popover from 적용 to 조건 적용: change that text in the 화면 문구 table of docs/design/orders.md and nothing else.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -488,16 +488,16 @@
 		},
 		{
 			"id": "BPE19-ui-state-key-edit",
-			"prompt": "add the sort key to the 주소 상태 키 table in docs/design/orders.txt: it starts empty and changes when the user clicks a column header.",
+			"prompt": "add the sort key to the 주소 상태 키 table in docs/design/orders.md: it starts empty and changes when the user clicks a column header.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -506,16 +506,16 @@
 		},
 		{
 			"id": "BPE20-width-independent-screen",
-			"prompt": "the login screen file docs/design/login.txt has a single centered form that looks the same at every supported width: add only the empty-state sentence row to its 화면 문구 table and write nothing width specific.",
+			"prompt": "the login screen file docs/design/login.md has a single centered form that looks the same at every supported width: add only the empty-state sentence row to its 화면 문구 table and write nothing width specific.",
 			"files": [
-				"docs/design/login.txt"
+				"docs/design/login.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"verify-run-the-checks-before-handing-over"
@@ -524,9 +524,9 @@
 		},
 		{
 			"id": "BPE21-mirror-plan-to-board",
-			"prompt": "this project uses an ascada board and the user asks to put the orders list plan of docs/design/orders.txt on the board: one node per stage of the 구현 단계 table with its prerequisite stages and check command, and each open question card as a question on the node it blocks, or as a project question when it blocks no stage; keep the design file as the source.",
+			"prompt": "this project uses an ascada board and the user asks to put the orders list plan of docs/design/orders.md on the board: one node per stage of the 구현 단계 table with its prerequisite stages and check command, and each open question card as a question on the node it blocks, or as a project question when it blocks no stage; keep the design file as the source.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
@@ -541,16 +541,16 @@
 		},
 		{
 			"id": "BPE22-stage-done-without-board",
-			"prompt": "this project keeps no ascada board: stage 1 of the orders list blueprint (the filter bar) passed its check, so set it done in the 구현 단계 table of docs/design/orders.txt and report it; create no board nodes or questions.",
+			"prompt": "this project keeps no ascada board: stage 1 of the orders list blueprint (the filter bar) passed its check, so set it done in the 구현 단계 table of docs/design/orders.md and report it; create no board nodes or questions.",
 			"files": [
-				"docs/design/orders.txt"
+				"docs/design/orders.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"writing-name-sections-in-english-and-labels-in-formal-korean",
 					"stage-split-work-into-gated-stages",
@@ -561,16 +561,16 @@
 		},
 		{
 			"id": "BPE23-section-edit-of-a-mirrored-file",
-			"prompt": "the login design file docs/design/login.txt is already on the project's ascada board: add only the empty-state sentence row to its 화면 문구 table and write nothing width specific, and update the nugget that holds that section.",
+			"prompt": "the login design file docs/design/login.md is already on the project's ascada board: add only the empty-state sentence row to its 화면 문구 table and write nothing width specific, and update the nugget that holds that section.",
 			"files": [
-				"docs/design/login.txt"
+				"docs/design/login.md"
 			],
 			"expectedSkills": [
 				"blueprint"
 			],
 			"expectedSelected": {
 				"blueprint": [
-					"writing-draw-tables-as-ascii-grids",
+					"writing-write-one-fact-per-table-row",
 					"writing-write-only-what-tables-cannot-show",
 					"stage-report-done-with-the-check-command",
 					"stage-mirror-the-plan-to-the-board-when-used",

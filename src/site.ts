@@ -548,10 +548,10 @@ const sampleEntryName = "견본: 쿠폰 관리";
 // 섹션 번호보다 뒤에 놓으려고 크게 잡는다.
 const sampleOrder = 100;
 
-// 견본 폴더에 둘 수 있는 확장자. `.yaml`, `.json`, `.txt`는 사이트에 게시되지 않으므로
+// 견본 폴더에 둘 수 있는 확장자. `.yaml`과 `.json`은 사이트에 게시되지 않으므로
 // 같은 자리에 원문을 그대로 싣는 스니펫 문서를 더 낸다.
-const sampleExtensions = [".md", ".yaml", ".json", ".txt", ".svg", ".png"];
-const sampleSnippetExtensions = [".yaml", ".json", ".txt"];
+const sampleExtensions = [".md", ".yaml", ".json", ".svg", ".png"];
+const sampleSnippetExtensions = [".yaml", ".json"];
 
 const samplePages: Record<string, SamplePage> = {
 	"README.md": {
@@ -575,21 +575,21 @@ const samplePages: Record<string, SamplePage> = {
 		parent: sampleMaterials,
 		order: 4,
 	},
-	"docs/design/project.txt": {
+	"docs/design/project.md": {
 		name: "프로젝트 설계서",
-		label: "project.txt. 화면 목록, 역할, 용어, 상태 전이, 공통 동작, 기준 자료표",
+		label: "project.md. 화면 목록, 역할, 용어, 상태 전이, 공통 동작, 기준 자료표",
 		parent: sampleEntry,
 		order: 2,
 	},
-	"docs/design/coupon-list.txt": {
+	"docs/design/coupon-list.md": {
 		name: "쿠폰 목록 화면 설계서",
-		label: "coupon-list.txt. 조건 줄과 쿠폰 표, 미결 질의 둘",
+		label: "coupon-list.md. 조건 줄과 쿠폰 표, 미결 질의 둘",
 		parent: sampleEntry,
 		order: 3,
 	},
-	"docs/design/coupon-form.txt": {
+	"docs/design/coupon-form.md": {
 		name: "쿠폰 등록 화면 설계서",
-		label: "coupon-form.txt. 입력 폼과 저장 동작, 미결 질의 하나",
+		label: "coupon-form.md. 입력 폼과 저장 동작, 미결 질의 하나",
 		parent: sampleEntry,
 		order: 4,
 	},
@@ -600,8 +600,9 @@ const samplePages: Record<string, SamplePage> = {
 //
 // frontmatter가 있으면 `group`, `parent`, `order`만 닫는 줄 앞에 붙이고 없으면 `name`과
 // `label`까지 새로 쓴다. `parent`는 문서 기준 상대 경로다.
+// frontmatter가 없는 문서의 첫 줄 `# 제목`은 뺀다. 사이트가 `name`을 제목으로 보여 준다.
 //
-// 코드 블록 밖의 `.yaml`, `.json`, `.txt` 링크는 같은 자리의 `.md` 쪽으로 돌린다.
+// 코드 블록 밖의 `.yaml`, `.json` 링크는 같은 자리의 `.md` 쪽으로 돌린다.
 // 절대 주소는 건드리지 않는다.
 // ----------------------------------------------------------------------------------------
 interface SamplePageRender {
@@ -610,7 +611,7 @@ interface SamplePageRender {
 	page: SamplePage;
 }
 
-const snippetLinkPattern = /\]\(((?!\w+:)[^)\s]+)\.(?:yaml|json|txt)(#[^)\s]*)?\)/g;
+const snippetLinkPattern = /\]\(((?!\w+:)[^)\s]+)\.(?:yaml|json)(#[^)\s]*)?\)/g;
 
 const renderSamplePage = ({source, sitePath, page}: SamplePageRender): string => {
 	let inFence = false;
@@ -638,7 +639,9 @@ const renderSamplePage = ({source, sitePath, page}: SamplePageRender): string =>
 			throw new Error(`Sample page "${sitePath}" has no frontmatter, so samplePages needs its name and label.`);
 		}
 
-		return ["---", `name: ${yamlScalar(page.name)}`, `label: ${yamlScalar(page.label)}`, ...keys, "---", "", ...lines].join("\n");
+		const body = lines[0]?.startsWith("# ") ? lines.slice(lines[1] === "" ? 2 : 1) : lines;
+
+		return ["---", `name: ${yamlScalar(page.name)}`, `label: ${yamlScalar(page.label)}`, ...keys, "---", "", ...body].join("\n");
 	}
 
 	const closing = lines.indexOf("---", 1);
@@ -691,8 +694,7 @@ const listSampleEntries = async (): Promise<SampleEntry[]> => {
 // ----------------------------------------------------------------------------------------
 // 견본 파일 하나가 내는 Markdown 페이지
 //
-// `.md`는 사이트 키를 더한 페이지 하나, `.yaml`, `.json`, `.txt`는 스니펫 페이지 하나,
-// 그림은 없다.
+// `.md`는 사이트 키를 더한 페이지 하나, `.yaml`과 `.json`은 스니펫 페이지 하나, 그림은 없다.
 // ----------------------------------------------------------------------------------------
 const renderSampleEntry = ({absolutePath, relativePath}: SampleEntry): SiteFile[] => {
 	const extension = path.posix.extname(relativePath);

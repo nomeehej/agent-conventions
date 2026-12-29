@@ -12,7 +12,7 @@ const sampleDir = path.join(repoDir, "skill", "blueprint", "sample");
 const designDir = path.join(sampleDir, "docs", "design");
 const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
 const checkTimeoutMs = 30_000;
-const designFiles = ["coupon-form.txt", "coupon-list.txt", "project.txt"];
+const designFiles = ["coupon-form.md", "coupon-list.md", "project.md"];
 
 // ----------------------------------------------------------------------------------------
 // 코드 블록 밖의 줄
@@ -40,7 +40,7 @@ const listDesignFiles = (): string[] =>
 		.filter((entry) => entry.isFile() && !entry.name.startsWith("."))
 		.map((entry) => path.relative(designDir, path.join(entry.parentPath, entry.name)).split(path.sep).join("/"));
 
-test("the sample design folder holds the three plain-text documents and their figures only", () => {
+test("the sample design folder holds the three Markdown documents and their figures only", () => {
 	const docs = readdirSync(path.join(sampleDir, "docs")).filter((name) => !name.startsWith("."));
 
 	assert.deepEqual(docs, ["design"]);
@@ -62,7 +62,7 @@ test("the sample design documents pass the blueprint check script", () => {
 test("every figure the documents name exists, and every figure is named", () => {
 	const named = new Set(
 		designFiles.flatMap((name) =>
-			[...readFileSync(path.join(designDir, name), "utf8").matchAll(/`(img\/[^`]+)`/g)].map((match) => match[1] ?? ""),
+			[...readFileSync(path.join(designDir, name), "utf8").matchAll(/!\[[^\]]+\]\((img\/[^)]+)\)/g)].map((match) => match[1] ?? ""),
 		),
 	);
 	const figures = listDesignFiles().filter((name) => name.startsWith("img/"));
@@ -91,7 +91,8 @@ test("the site publishes the sample under Blueprint with its README as the entry
 	}
 
 	assert.match(byPath.get("blueprint/sample/materials/openapi-coupons.md") ?? "", /^<<< \.\/openapi-coupons\.yaml$/m);
-	assert.match(byPath.get("blueprint/sample/docs/design/coupon-list.md") ?? "", /^<<< \.\/coupon-list\.txt$/m);
+	assert.match(byPath.get("blueprint/sample/docs/design/coupon-list.md") ?? "", /^### Filter bar$/m);
+	assert.doesNotMatch(byPath.get("blueprint/sample/docs/design/coupon-list.md") ?? "", /^# /m, "the site shows the name as the title");
 	assert.match(entry, /\]\(docs\/design\/project\.md\)/);
 });
 
@@ -107,7 +108,6 @@ test("the site copies sample figures and spec files byte for byte", async () => 
 		"blueprint/sample/materials/10-01 쿠폰 목록.svg",
 		"blueprint/sample/materials/openapi-coupons.yaml",
 		"blueprint/sample/materials/capture-coupons.json",
-		...designFiles.map((name) => `blueprint/sample/docs/design/${name}`),
 	]) {
 		assert.ok(byPath.has(sitePath), `${sitePath} is not copied`);
 	}
@@ -119,13 +119,13 @@ test("the site copies sample figures and spec files byte for byte", async () => 
 	);
 });
 
-test("no sample page links to an unpublished spec, capture or design file, and the materials README links the spec page", async () => {
+test("no sample page links to an unpublished spec or capture file, and the materials README links the spec page", async () => {
 	const pages = (await generateSiteFiles()).filter(isSamplePage);
 
 	for (const page of pages) {
 		for (const line of linesOutsideFences(page.content)) {
 			assert.equal(
-				/\]\((?!\w+:)[^)\s]+\.(?:yaml|json|txt)(?:#[^)\s]*)?\)/.test(line),
+				/\]\((?!\w+:)[^)\s]+\.(?:yaml|json)(?:#[^)\s]*)?\)/.test(line),
 				false,
 				`${page.path}: link to an unpublished file: ${line}`,
 			);

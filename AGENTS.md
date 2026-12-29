@@ -82,7 +82,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `RULES_INDEX.md` | Generated compact index. |
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
-| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖이다. 설계서 txt 파일 셋과 근거 자료를 담는다. build가 사이트에 복사한다. |
+| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖이다. Markdown 설계서 셋과 근거 자료를 담는다. build가 사이트에 복사한다. |
 | `check.mjs` | Editable design-document checker. `blueprint`만 두며 로드 경로 밖이다. 의존 패키지 없이 설계서 폴더를 검사한다. |
 
 사람이 직접 수정하는 정본은

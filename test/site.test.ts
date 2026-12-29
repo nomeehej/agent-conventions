@@ -137,7 +137,10 @@ test("every relative link resolves to a generated page and an existing heading a
 				continue;
 			}
 
-			for (const [, target] of line.matchAll(/\]\(([^)\s]+)\)/g)) {
+			// 규칙이 백틱 안에 보기로 적은 링크 꼴은 링크가 아니다.
+			const prose = line.replace(/(`+)(?!`).+?(?<!`)\1(?!`)/g, "");
+
+			for (const [, target] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
 				if (/^[a-z]+:/.test(target ?? "")) {
 					continue;
 				}

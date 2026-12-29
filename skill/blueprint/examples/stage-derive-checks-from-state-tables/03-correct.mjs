@@ -5,7 +5,7 @@
 //      `node script/blueprint/check-scenarios.mjs <설계서>`를 프로젝트 루트에서 실행한다.
 //
 //   표 찾기
-//      이름 줄 `[ `<테스트 파일>` 시나리오 ]` 아래 격자 표를 그 테스트 파일과 대조한다.
+//      이름 줄 **`<테스트 파일>` 시나리오** 아래 표를 그 테스트 파일과 대조한다.
 //      행은 `| ID | 구역 | 태그 | 시나리오 |` 꼴이고 태그는 쉼표로 잇는다.
 //
 //   불일치
@@ -20,14 +20,14 @@ const testRows = new Map();
 let testFile = null;
 
 for (const line of doc.split("\n")) {
-	if (line.startsWith("[ ")) {
-		const name = /^\[ `(.+\.spec\.ts)` 시나리오 \]$/.exec(line);
+	if (line.startsWith("**")) {
+		const name = /^\*\*`(.+\.spec\.ts)` 시나리오\*\*$/.exec(line);
 
 		testFile = name === null ? null : name[1];
 		continue;
 	}
 
-	const cells = line.split("|").slice(1, -1).map((cell) => cell.trim());
+	const cells = line.split(/(?<!\\)\|/).slice(1, -1).map((cell) => cell.trim());
 
 	if (testFile !== null && cells.length === 4 && /^[A-Z]+-\d{3}$/.test(cells[0])) {
 		docRows.set(cells[0], {file: testFile, tags: cells[2], title: cells[3]});

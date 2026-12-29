@@ -29,8 +29,8 @@ flowchart LR
 
 | 후보 | 처리 |
 | --- | --- |
-| FE 코드가 0줄인 항목. 서버 정렬 기본값, 서버가 거르는 규칙 | 질의 없음. [Follow-up]의 `[ 구현 후 확인 사항 ]` 표 |
-| BE가 아직 안 준 endpoint나 필드 | 지금 spec 위 mock으로 먼저 구현. `[ 구현 단계 ]`의 연동 단계는 `Waiting on BE`. 형식은 [Expected from BE]에 제안 |
+| FE 코드가 0줄인 항목. 서버 정렬 기본값, 서버가 거르는 규칙 | 질의 없음. `Follow-up`의 `구현 후 확인 사항` 표 |
+| BE가 아직 안 준 endpoint나 필드 | 지금 spec 위 mock으로 먼저 구현. `구현 단계`의 연동 단계는 `Waiting on BE`. 형식은 `Expected from BE`에 제안 |
 | 넣을지 정해지지 않은 기능. 새 endpoint가 필요한 기능도 같음 | 기획에 묻는 질의. 넣기로 정해진 뒤 endpoint가 없으면 위 행대로 mock |
 | FE만으로 정할 수 있고 근거 자료가 정하지 않았고 다른 선택지가 실제로 있던 갈림길 | 상태가 `Dev decision`인 닫힌 카드 |
 | 근거 자료대로 따른 항목 | 질의가 아니라 구성 요소 표나 규칙 표의 한 행 |
@@ -52,8 +52,8 @@ BE 대기는 `Blocked`가 아니라 `Waiting on BE`입니다.
 
 **Incorrect 1 (BE 대기와 FE 코드 없는 항목까지 질의로 세어 모든 단계를 막으면 구현을 시작할 수 없는 설계서로 보입니다):**
 
-<<< ../examples/question-filter-what-needs-another-person/01-incorrect.txt [coupon-list.txt]
+<<< ../examples/question-filter-what-needs-another-person/01-incorrect.markdown [coupon-list.md]
 
 **Correct 1 (BE 대기는 연동 단계와 FE 제안으로, FE 코드 없는 항목은 구현 후 확인 사항으로 뺍니다):**
 
-<<< ../examples/question-filter-what-needs-another-person/02-correct.txt [coupon-list.txt]
+<<< ../examples/question-filter-what-needs-another-person/02-correct.markdown [coupon-list.md]

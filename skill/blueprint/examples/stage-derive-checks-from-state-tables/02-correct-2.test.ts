@@ -13,7 +13,7 @@ test("[CPL-012] 쿠폰이 없으면 안내와 초기화 버튼이 표시된다",
 	// WHEN 쿠폰 목록 화면 진입
 	await page.goto("/coupons");
 
-	// THEN [Loading, empty and errors]의 빈 값 행과 [Copy]의 빈 목록 문구 그대로
+	// THEN Loading, empty and errors의 빈 값 행과 Copy의 빈 목록 문구 그대로
 	await expect(page.getByRole("status")).toHaveText("조건에 맞는 쿠폰이 없습니다.");
 	await expect(page.getByRole("button", { name: "초기화" })).toBeVisible();
 });

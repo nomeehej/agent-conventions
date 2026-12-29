@@ -1,9 +1,9 @@
 ---
 name: convention-blueprint
-description: Use when writing or revising a plain-text design document for a project or a screen (`project.txt`, `<screen>.txt`), when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
+description: Use when writing or revising a Markdown design document for a project or a screen (`project.md`, `<screen>.md`), when turning requirements, a demo, Figma or an API spec into decisions and questions, or when reporting a blueprint stage as done.
 metadata:
   author: agent-conventions
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Blueprint Convention Router
@@ -14,7 +14,7 @@ metadata:
 
 **범위에 드는 것**
 
-- 프로젝트 설계서 `project.txt`와 화면 설계서 `<화면>.txt`를 새로 쓰거나 고치는 것
+- 프로젝트 설계서 `project.md`와 화면 설계서 `<화면>.md`를 새로 쓰거나 고치는 것
 - 전달문, 기획 데모, Figma, API spec을 읽어 결정과 질의로 옮기는 분석
 - 설계서의 단계를 구현하고 완료로 보고하는 것
 - 사용자가 요청해 설계서의 단계와 질의를 ascada 보드로 옮기는 것
@@ -47,7 +47,7 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 
 설계서를 쓰기 전에 `material` 섹션 규칙부터 읽는다.
 무엇이 기준인지 거기서 정해진다.
-설계서를 쓰거나 고칠 때는 `writing` 섹션의 배치 규칙과 격자 표 규칙이 늘 걸린다.
+설계서를 쓰거나 고칠 때는 `writing` 섹션의 제목과 이름 줄 규칙, 표 규칙이 늘 걸린다.
 
 ## 3. 규칙 읽고 구현
 
@@ -62,10 +62,10 @@ Figma 파일이나 노드를 근거 자료로 읽을 때만 `convention-figma`�
 | `MEDIUM` | contract에 실린 규범과 첫 `Incorrect`, `Correct` 짝을 읽는다. 판단이 모호하면 원문을 읽는다 |
 
 정확한 원문 경로는 contract의 full rule 링크가 가리킨다.
-`Correct` 예제의 txt 조각은 그대로 복사해 시작한다.
+`Correct` 예제의 Markdown 조각은 그대로 복사해 시작한다.
 완성된 설계서 한 벌이 필요하면 [sample/](./sample/README.md)를 선택해 훑는다.
 로드 경로에는 들지 않는다.
-설계서는 렌더링하지 않는 txt다. Markdown 문법으로 쓰지 않는다.
+설계서는 GitHub Flavored Markdown이다. HTML 태그와 글자로 그린 상자, 격자 표는 쓰지 않는다.
 
 - `requiresSelected` 대상은 함께 적용한다.
   다른 skill의 규칙이면 그 companion도 활성화한다.
@@ -92,6 +92,6 @@ conditional companion도 다시 판정한다.
 위반이 있으면 파일과 줄, 수정안으로 보고한다.
 `completionGate` 규칙의 검사 결과와 보고 항목을 마무리 보고에 싣는다.
 검사 스크립트 [check.mjs](./check.mjs)를 쓸 수 있으면 설계 폴더에 돌려 그 결과를 싣는다.
-검사가 통과했다는 것은 참조와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
+검사가 통과했다는 것은 링크와 꼴이 멀쩡하다는 뜻이지 사실이 맞다는 근거가 아니다.
 
 전체 검토를 명시적으로 요청받거나 index, contract가 손상됐을 때만 `rules/*.md`를 번호 순서로 읽는다.

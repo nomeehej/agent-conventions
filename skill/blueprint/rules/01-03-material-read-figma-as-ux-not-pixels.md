@@ -38,7 +38,7 @@ tags: material, figma, ux, capture
 
 ### 유의 사항
 
-- 설계서에 남기는 내용은 표 `Figma` 칸의 노드 id, `[ 그림 ]`의 구역 캡처, 메모와 댓글의 요지입니다.
+- 설계서에 남기는 내용은 표 `Figma` 칸의 노드 id, 구역 그림의 캡처, 메모와 댓글의 요지입니다.
 - 수천 노드짜리 래퍼는 메타데이터를 파일로 받아 스크립트로만 파싱합니다.
   그 래퍼는 화면 프레임 아래 구역 프레임만 캡처합니다.
 - 댓글은 REST `GET /v1/files/{key}/comments`로 받습니다. MCP에 없기 때문입니다.
@@ -53,8 +53,8 @@ tags: material, figma, ux, capture
 
 **Incorrect 1 (Figma 프레임의 치수를 그대로 설계서의 계약으로 적습니다):**
 
-<<< ../examples/material-read-figma-as-ux-not-pixels/01-incorrect.txt [coupon-list.txt]
+<<< ../examples/material-read-figma-as-ux-not-pixels/01-incorrect.markdown [coupon-list.md]
 
 **Correct 1 (폭 급과 정렬, 문구만 적고 안쪽 치수는 프로젝트 부품 기본값으로 둡니다):**
 
-<<< ../examples/material-read-figma-as-ux-not-pixels/02-correct.txt [coupon-list.txt]
+<<< ../examples/material-read-figma-as-ux-not-pixels/02-correct.markdown [coupon-list.md]

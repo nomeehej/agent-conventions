@@ -13,13 +13,13 @@ tags: structure, constraints, domain
 
 **Impact: MEDIUM (구현하는 사람마다 데이터 규모와 지원 환경을 다르게 가정하는 일을 막습니다)**
 
-설계가 전제하는 비기능 제약은 `project.txt` `DOMAIN`의 `Constraints`에 한 번만 적습니다.
-화면 설계서는 `` `project.txt` [Constraints] ``를 가리키기만 하고 수치를 다시 적지 않습니다.
+설계가 전제하는 비기능 제약은 `project.md` `Domain`의 `Constraints`에 한 번만 적습니다.
+화면 설계서는 `[project.md Constraints](project.md#constraints)`를 가리키기만 하고 수치를 다시 적지 않습니다.
 제약을 적지 않으면 구현하는 사람마다 다른 데이터 규모와 지원 환경을 가정하기 때문입니다.
 
 ### 구성
 
-`[ 제약 ]` 표의 칸입니다.
+`제약` 표의 칸입니다.
 
 | 칸 | 쓰는 법 |
 | --- | --- |
@@ -36,7 +36,7 @@ tags: structure, constraints, domain
 | 한 화면에만 해당하는 규모나 성능 | 그 화면 설계서의 구역 중분류 |
 | 역할에 따라 달라지는 화면 표시. 열람자에게 작업 열을 숨김 | `Constraints`에 적지 않고 화면 설계서의 `Permissions` |
 | 역할과 무관한 보안 조건. 고객 연락처를 모든 화면에서 제외 | `Constraints`의 보안 행 |
-| 세션, 토큰처럼 앱 전체 약속 | `project.txt`의 `Routes`. 보안 행에 되풀이하지 않음 |
+| 세션, 토큰처럼 앱 전체 약속 | `project.md`의 `Routes`. 보안 행에 되풀이하지 않음 |
 
 ### 유의 사항
 
@@ -57,8 +57,8 @@ tags: structure, constraints, domain
 
 **Incorrect 1 (구역 중분류에 `빠르게`, `최신 브라우저`처럼 잴 수 없는 말을 적어 규모와 지원 환경을 구현하는 쪽이 가정합니다):**
 
-<<< ../examples/structure-record-constraints-in-the-project-file/01-incorrect.txt [coupon-list.txt]
+<<< ../examples/structure-record-constraints-in-the-project-file/01-incorrect.markdown [coupon-list.md]
 
 **Correct 1 (프로젝트 설계서에 수치와 출처로 제약을 적고 적용 범위에 화면 이름을 적습니다):**
 
-<<< ../examples/structure-record-constraints-in-the-project-file/02-correct.txt [project.txt]
+<<< ../examples/structure-record-constraints-in-the-project-file/02-correct.markdown [project.md]

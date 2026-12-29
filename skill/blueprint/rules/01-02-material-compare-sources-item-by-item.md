@@ -13,7 +13,7 @@ tags: material, compare, demo, figma, revisions
 
 **Impact: CRITICAL (한쪽을 통째로 채택하다 다른 쪽에만 있는 변화와 어긋남을 놓치지 않게 합니다)**
 
-근거 자료가 둘 이상이면 항목마다 화면 설계서 [Sources]의 `[ 근거 자료 대조 ]` 표로 대조합니다.
+근거 자료가 둘 이상이면 항목마다 화면 설계서 `Sources`의 `근거 자료 대조` 표로 대조합니다.
 "데모 기준으로 전부"처럼 한쪽을 통째로 채택하지 않습니다.
 
 ### 구성
@@ -21,9 +21,9 @@ tags: material, compare, demo, figma, revisions
 | 항목 | 내용 |
 | --- | --- |
 | 표 머리 | 항목, 자료, 값, 채택 |
-| 한 항목의 행 | 자료마다 한 줄. 첫 칸을 비운 줄로 이어 씀 |
-| 채택 칸 | 채택한 자료와 그 종류. 예: `Figma (배치)`, `프로젝트 기본값 (안쪽 치수)`, `질의 = [id]` |
-| 새 판에서 바뀐 항목 | [Revisions]의 `[ 개정 이력 ]` 표에 한 행. 본문은 현행 값으로 고침 |
+| 한 항목의 행 | 자료마다 한 행. 둘째 자료부터 첫 칸을 비움 |
+| 채택 칸 | 채택한 자료와 그 종류. 예: `Figma (배치)`, `프로젝트 기본값 (안쪽 치수)`, `질의 = [id](#id)` |
+| 새 판에서 바뀐 항목 | `Revisions`의 `개정 이력` 표에 한 행. 본문은 현행 값으로 고침 |
 
 ### 판단 기준
 
@@ -55,7 +55,7 @@ flowchart LR
   새 endpoint, 필드, 요청 값이 필요한 조작도 같습니다.
 - 넣기로 정해진 기능의 endpoint가 spec에 없으면 묻지 않고 mock으로 구현합니다.
   처리는 `question-filter-what-needs-another-person`이 정합니다.
-- 전달문에 없고 데모에서만 바뀐 항목도 [Revisions]에 한 행으로 적고 근거 칸에 `전달문 외`를 붙입니다.
+- 전달문에 없고 데모에서만 바뀐 항목도 `Revisions`에 한 행으로 적고 근거 칸에 `전달문 외`를 붙입니다.
   그 행은 전부 질의 후보입니다.
 - 데모는 브라우저로 열어 목록 화면의 머리, 툴팁, 조건, 행을 직접 잽니다.
 - Figma는 구역 프레임 캡처로 봅니다.
@@ -63,10 +63,10 @@ flowchart LR
 
 **Incorrect 1 (전달문을 통째로 채택해 Figma에만 있는 조작과 데모에만 있는 변화를 놓칩니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/01-incorrect.txt [coupon-list.txt]
+<<< ../examples/material-compare-sources-item-by-item/01-incorrect.markdown [coupon-list.md]
 
 **Correct 1 (항목마다 자료별 값과 채택을 적고 전달문 밖의 변화는 개정 이력에 질의로 등록합니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/02-correct-1.txt [coupon-list.txt]
+<<< ../examples/material-compare-sources-item-by-item/02-correct-1.markdown [coupon-list.md]
 
-<<< ../examples/material-compare-sources-item-by-item/02-correct-2.txt [coupon-list.txt]
+<<< ../examples/material-compare-sources-item-by-item/02-correct-2.markdown [coupon-list.md]

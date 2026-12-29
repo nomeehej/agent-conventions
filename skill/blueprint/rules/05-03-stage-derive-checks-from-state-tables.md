@@ -23,21 +23,21 @@ tags: stage, check, testing, story, scenario
 
 | 설계서 항목 | 내용 | 테스트 |
 | --- | --- | --- |
-| `Loading, empty and errors`의 `[ 상태별 화면 ]` | 구역마다 대기, 빈 값, 실패와 `검사` 칸의 ID | 그 상태를 덮는 케이스 |
-| `Data and API`의 `[ mock 사례 ]` | `사례`, `API`, `변경 값`, `검사` | 케이스가 덮어쓰는 handler |
-| `Errors`의 응답별 오류 표 | 코드마다 `반응`, `화면 문구`, `검사` 행 | 그 응답을 mock으로 덮어쓰는 케이스 |
-| `Validation` | 입력 규칙마다 `검사` 항목의 ID | 그 규칙을 어기는 입력의 케이스 |
+| `Loading, empty and errors`의 `상태별 화면` | 구역마다 대기, 빈 값, 실패와 `검사` 칸의 ID | 그 상태를 덮는 케이스 |
+| `Data and API`의 `mock 사례` | `사례`, `API`, `변경 값`, `검사` | 케이스가 덮어쓰는 handler |
+| `Errors`의 응답별 오류 표 | 코드마다 `반응`, `화면 문구`, `검사` 칸 | 그 응답을 mock으로 덮어쓰는 케이스 |
+| `Validation` | 입력 규칙마다 `검사` 칸의 ID | 그 규칙을 어기는 입력의 케이스 |
 | `Permissions` | 역할별 화면과 권한 미보유 시 화면 | 역할마다 다른 화면과 권한 없는 화면을 덮는 케이스 |
 | `Responsive` | 폭 범위 행 | 그 폭에서 달라지는 구역을 덮는 케이스 |
 | 구역 절의 흐름 갈래 | 조작 하나 | 케이스의 WHEN 한 줄 |
-| `Scenarios` 표 한 줄 | `ID`, `구역`, `태그`, `시나리오` | 케이스 하나. 제목 `[ID] 문장` |
-| `[ 단계별 검사 명령 ]` | 그 단계의 케이스를 선택하는 명령 | `--grep 'CPL-01'` |
+| `Scenarios` 표 한 행 | `ID`, `구역`, `태그`, `시나리오` | 케이스 하나. 제목 `[ID] 문장` |
+| `단계별 검사 명령` | 그 단계의 케이스를 선택하는 명령 | `--grep 'CPL-01'` |
 
 ### 시나리오
 
-`Scenarios`는 `VII. CHECK` 아래 테스트 파일마다 표 하나입니다.
+`Scenarios`는 `Check` 아래 테스트 파일마다 표 하나입니다.
 표의 이름 줄에 테스트 파일 경로를 적습니다.
-예: ``[ `test/1-coupon-list/1.1-coupon-list.integration.spec.ts` 시나리오 ]``
+예: `` **`test/1-coupon-list/1.1-coupon-list.integration.spec.ts` 시나리오** ``
 화면 하나를 열고 API를 mock으로 덮는 시나리오는 `integration` 파일에 둡니다.
 앱으로 진입하거나 화면 사이를 오가는 시나리오는 `e2e` 파일에 둡니다.
 층은 파일 이름에 드러나므로 표에 층 칸을 두지 않습니다.
@@ -46,7 +46,7 @@ tags: stage, check, testing, story, scenario
 | 칸 | 쓰는 법 |
 | --- | --- |
 | `ID` | 화면 약어와 세 자리 번호 `CPL-016`. 십의 자리가 `Plan`의 단계 순서. 1단계는 `CPL-00x`, 2단계는 `CPL-01x`. 정한 ID는 바꾸지 않음 |
-| `구역` | 그 규칙을 적은 절. 대기와 오류 경계는 `[Loading, empty and errors]`나 그 상태를 보이는 구역, 빈 값은 보이는 구역, 응답 코드는 `[Errors]`, 입력 검사는 `[Validation]`, 역할은 `[Permissions]`, 조회 인자는 `[Data and API]`, 폭은 `[Responsive]`가 있으면 그 절이고 없으면 구역 |
+| `구역` | 그 규칙을 적은 절. 대기와 오류 경계는 `[Loading, empty and errors](#loading-empty-and-errors)`나 그 상태를 보이는 구역, 빈 값은 보이는 구역, 응답 코드는 `[Errors](#errors)`, 입력 검사는 `[Validation](#validation)`, 역할은 `[Permissions](#permissions)`, 조회 인자는 `[Data and API](#data-and-api)`, 폭은 `[Responsive](#responsive)`가 있으면 그 절이고 없으면 구역 |
 | `태그` | 우선순위 `high`, `mid`, `low` 하나. 빈 값과 실패는 `negative`, 그림 비교는 `visual`을 쉼표로 덧붙임 |
 | `시나리오` | 테스트 제목의 문장 그대로. `-다`로 끝나는 한 문장 |
 
@@ -70,11 +70,11 @@ tags: stage, check, testing, story, scenario
 
 **Incorrect 1 (상태 표에 검사 칸이 없고 검사 명령이 눈으로 하는 확인이라 테스트가 설계서와 따로 늘어납니다):**
 
-<<< ../examples/stage-derive-checks-from-state-tables/01-incorrect.txt
+<<< ../examples/stage-derive-checks-from-state-tables/01-incorrect.markdown
 
 **Correct 1 (상태 표와 mock 사례에 시나리오 ID를 적고 테스트 파일 이름의 시나리오 표에 테스트 제목과 같은 문장을 씁니다):**
 
-<<< ../examples/stage-derive-checks-from-state-tables/02-correct-1.txt [docs/design/coupon-list.txt]
+<<< ../examples/stage-derive-checks-from-state-tables/02-correct-1.markdown [docs/design/coupon-list.md]
 
 <<< ../examples/stage-derive-checks-from-state-tables/02-correct-2.test.ts [test/1-coupon-list/1.1-coupon-list.integration.spec.ts]
 

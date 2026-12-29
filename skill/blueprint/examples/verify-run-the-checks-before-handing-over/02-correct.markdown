@@ -1,0 +1,7 @@
+- 스크립트 검사: `node skill/blueprint/check.mjs docs/design` 종료 코드 0
+- 요약: `coupon-list.md` 미결 질의 2, Fallback 표시 3, 단계 Ready 2, Waiting on BE 1, Blocked 1
+- 사실 대조: `Sources`의 7항목을 Figma 12-08, spec 12-01, 응답 캡처 12-03과 대조. 불일치 없음
+- 추천: 미결 질의 2개 모두 `(추천)` 1개
+- 그림과 흐름: 미리 보기에서 그림 3개와 흐름 2개 확인
+- 문체: 표를 되풀이하는 문장과 형식 풀이 문장 없음
+- 시나리오: `test/1-coupon-list/`의 테스트 제목 19개와 `Scenarios` 일치

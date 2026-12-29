@@ -1,7 +1,7 @@
 # Blueprint 설계서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:d2ce93115e3ae79c81471abd1586d96d30b14e22d401aa8d89449e21d951f939`
+- Routing digest: `sha256:83b25f6714422c4031461d939437f41b9cf5ef7a4c4a1f907e4eb1fca562f50c`
 
 ## Direct Companions
 
@@ -23,8 +23,8 @@
 - B03-02 | structure-order-screen-docs-for-two-readers | 화면 설계서를 쓰거나 절을 옮길 때. 화면 설계서에 새 중분류를 더할 때.
 - B03-03 | structure-keep-code-owned-values-out | 화면 설계서에 구현용 정보를 넣을 때. 구현이 끝난 화면 설계서를 정리할 때.
 - B03-04 | structure-keep-the-body-current-and-log-revisions | 전달문, Figma 새 판, spec 새 커밋, 질의 답변을 받아 설계서를 고칠 때. 설계서 본문에 날짜가 붙은 절이나 이름 줄을 더하려 할 때.
-- B03-05 | structure-write-the-project-file-as-the-project-map | 프로젝트 설계서 \`project.txt\`를 쓰거나 고칠 때. 화면 설계서에 프로젝트 전체의 라우트, 계층, 규약을 적으려 할 때.
-- B03-06 | structure-define-shared-behavior-once | 두 화면 이상이 쓰는 규칙, 문구, 부품을 설계서에 적을 때. 화면 설계서의 Rules, Reuse, Copy, Errors 표에 다른 화면과 같은 행을 적으려 할 때. \`project.txt\`의 SHARED를 쓰거나 고칠 때.
+- B03-05 | structure-write-the-project-file-as-the-project-map | 프로젝트 설계서 \`project.md\`를 쓰거나 고칠 때. 화면 설계서에 프로젝트 전체의 라우트, 계층, 규약을 적으려 할 때.
+- B03-06 | structure-define-shared-behavior-once | 두 화면 이상이 쓰는 규칙, 문구, 부품을 설계서에 적을 때. 화면 설계서의 Rules, Reuse, Copy, Errors 표에 다른 화면과 같은 행을 적으려 할 때. \`project.md\`의 Shared를 쓰거나 고칠 때.
 - B03-07 | structure-state-scope-non-goals-and-done-criteria | 화면 설계서를 새로 쓸 때. 화면 설계서의 구현 범위, 제외 범위, 완료 기준을 적거나 고칠 때. | reviewWith: stage-derive-checks-from-state-tables
 - B03-08 | structure-tabulate-permissions-by-role | 설계서에 역할이나 권한에 따라 달라지는 화면 동작을 적을 때. 권한이 없는 사용자에게 보일 화면을 정할 때. | reviewWith: structure-map-error-codes-to-reactions-and-copy
 - B03-09 | structure-map-error-codes-to-reactions-and-copy | 화면 설계서에 API 오류 코드, 상태 코드, 응답 오류 문구를 적을 때. 요청이 실패했을 때 화면이 보일 반응을 정할 때. 제외: 구역 위치에 보이는 실패 모양만 적는 경우. | reviewWith: structure-define-shared-behavior-once, structure-define-validation-per-field, structure-tabulate-permissions-by-role
@@ -32,14 +32,14 @@
 - B03-11 | structure-keep-glossary-and-lifecycles-in-the-project-file | 프로젝트 설계서에 도메인 용어나 엔티티의 상태 전이를 적을 때. 화면 설계서에 도메인 용어의 뜻이나 상태가 바뀌는 조건을 적으려 할 때.
 - B03-12 | structure-record-constraints-in-the-project-file | 프로젝트 설계서에 데이터 규모, 지원 브라우저와 폭, 성능 목표, 보안 조건을 적을 때. 제외: 한 화면에만 해당하는 규모나 성능을 적는 경우.
 - B03-13 | structure-record-responsive-behavior-by-width | 폭에 따라 구역의 열, 배치, 동작이 달라지는 요구를 화면 설계서에 적을 때. 제외: 지원하는 모든 폭에서 구역이 같은 경우.
-- B04-01 | writing-lay-out-raw-text-with-boxes-and-name-lines | 설계서에 문서 제목, 대분류, 중분류, 이름 줄을 쓸 때. 설계서의 빈 줄, 폭, 들여쓰기, 기호를 고칠 때. 제외: 격자 표의 칸만 고치는 경우.
-- B04-02 | writing-draw-tables-as-ascii-grids | 설계서에 표를 그리거나 표의 칸과 행을 고칠 때. 설계서 표의 줄이 120칸을 넘을 때.
+- B04-01 | writing-divide-sections-with-headings-and-name-lines | 설계서에 문서 제목, 대분류, 중분류, 이름 줄을 쓸 때. 설계서의 빈 줄, 목록, 코드 블록, 기호를 고칠 때. 제외: 표의 칸과 행만 고치는 경우.
+- B04-02 | writing-write-one-fact-per-table-row | 설계서에 표를 만들거나 표의 칸과 행을 고칠 때. 설계서의 표 한 칸에 사실을 둘 이상 적으려 할 때.
 - B04-03 | writing-write-only-what-tables-cannot-show | 설계서에 설명 문단이나 목록을 쓸 때. 설계서 표의 칸에 글을 쓸 때. 설계서의 문장을 고칠 때.
 - B04-04 | writing-name-sections-in-english-and-labels-in-formal-korean | 설계서의 대분류, 중분류, 이름 줄, 표 머리, 항목 이름을 정할 때. 설계서에 단계, 질의, 문서의 상태 낱말을 쓸 때.
-- B04-05 | writing-point-with-bracket-names-and-node-ids | 설계서에서 다른 절, 다른 파일의 절, 질의 카드를 가리킬 때. 설계서에 Figma 노드, 근거 자료, 파일 경로를 적을 때.
-- B04-06 | writing-draw-flows-and-trees-as-ascii-text | 설계서에 조작 흐름이나 요청 순서를 그릴 때. 설계서에 폴더나 라우트 트리를 그릴 때. 제외: 화면의 모양을 보여 주는 경우.
+- B04-05 | writing-link-section-names-and-keep-node-ids | 설계서에서 다른 절, 다른 파일의 절, 질의 카드를 가리킬 때. 설계서에 Figma 노드, 근거 자료, 파일 경로를 적을 때.
+- B04-06 | writing-draw-flows-with-mermaid-and-trees-as-text | 설계서에 조작 흐름이나 요청 순서를 그릴 때. 설계서에 폴더나 라우트 트리, 명령을 적을 때. 제외: 화면의 모양을 보여 주는 경우.
 - B04-07 | writing-show-regions-as-marked-figma-figures | 설계서에서 화면 모양이나 질의 위치를 그림으로 보여 줄 때. 화면 모양을 글자나 표로 손수 그리려 할 때. Figma 판이 바뀌어 설계서의 그림을 다시 뜰 때.
-- B05-01 | stage-split-work-into-gated-stages | 화면 설계서의 \`PLAN\`을 쓸 때. 구현 순서를 정하거나 바꿀 때. 제외: 설계서의 단계 표가 없는 작업 계획인 경우.
+- B05-01 | stage-split-work-into-gated-stages | 화면 설계서의 \`Plan\`을 쓸 때. 구현 순서를 정하거나 바꿀 때. 제외: 설계서의 단계 표가 없는 작업 계획인 경우.
 - B05-02 | stage-report-done-with-the-check-command | 설계서의 구현 단계를 끝내고 보고할 때. 구현 단계 표의 상태를 \`Done\`으로 바꿀 때. | completionGate
 - B05-03 | stage-derive-checks-from-state-tables | 설계서의 상태 표나 흐름에서 테스트 케이스나 story를 뽑을 때. 화면 설계서의 \`Scenarios\` 표를 쓰거나 고칠 때. 단계별 검사 명령을 시나리오 ID로 정할 때.
 - B05-04 | stage-mirror-the-plan-to-the-board-when-used | ascada 보드를 쓰는 프로젝트에서 사용자가 설계서의 구현 계획을 보드에 올리라고 할 때. 보드에서 받은 단계 상태나 질의 답변을 설계서에 옮길 때. 보드에 올린 설계서의 절을 고칠 때. 제외: 보드를 쓰지 않거나 사용자가 올리라고 하지 않은 경우.
