@@ -2,6 +2,7 @@
 import {createRoute} from "@hono/zod-openapi";
 
 import {requireAccess} from "@/http/require-access";
+import {requireBodyType} from "@/http/require-body-type";
 
 import type {RouteConfig} from "@hono/zod-openapi";
 import type {Access} from "@/http/_type/access";
@@ -18,4 +19,4 @@ interface ApiRouteConfig extends Omit<RouteConfig, "path" | "middleware"> {
 
 // [!code ++]
 export const createApiRoute = <Path extends string, Config extends ApiRouteConfig & {path: Path}>({access, ...config}: Config) =>
-	createRoute({...config, "x-access": access, middleware: [requireAccess(access)] as const});
+	createRoute({...config, "x-access": access, middleware: [requireAccess(access), requireBodyType(config.request)] as const});

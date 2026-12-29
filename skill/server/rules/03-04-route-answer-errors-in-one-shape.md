@@ -27,7 +27,7 @@ tags: route, error, hono
 | 역할이 모자람, 남의 대상 | 403. 있는지도 숨기기로 한 프로젝트면 404 | `access` 검사, service |
 | 대상이 없음, 주소가 없음 | 404 | service, `notFound` |
 | 지금 상태와 맞지 않음(이미 취소함, 중복, 재고 부족) | 409 | service |
-| 본문의 `content-type`이 계약과 다름 | 415 | 프레임워크 |
+| 본문의 `content-type`이 없거나 계약과 다름 | 415 | 프레임워크, `http`의 middleware |
 | 너무 잦은 요청 | 429 | `http`의 middleware |
 | 처리하지 못한 오류 | 500 | `onError` |
 | 서버가 지금 일할 수 없음(`/health`) | 503 | service |

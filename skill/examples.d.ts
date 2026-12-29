@@ -1015,6 +1015,7 @@ declare module "@/constant/http-status" {
 		readonly forbidden: 403;
 		readonly not_found: 404;
 		readonly conflict: 409;
+		readonly unsupported_media_type: 415;
 		readonly internal_server_error: 500;
 	};
 }
@@ -1043,6 +1044,9 @@ declare module "@/http/create-api-route" {
 }
 declare module "@/http/require-access" {
 	export const requireAccess: typeof import("./server/examples/route-declare-access-on-every-operation/02-correct-3").requireAccess;
+}
+declare module "@/http/require-body-type" {
+	export const requireBodyType: typeof import("./server/examples/route-validate-requests-with-schemas/06-correct-2").requireBodyType;
 }
 declare module "@/module/session/_type/actor" {
 	export interface Actor {

@@ -36,6 +36,18 @@ tags: route, schema, hono
 | 한도의 값 | 이름 붙인 상수를 씁니다. 둘 이상의 파일이 쓰면 모듈의 `_constant`에 둡니다 |
 | 모르는 필드 | 버립니다. 스키마에 적은 필드만 핸들러에 닿습니다 |
 
+### 필수 필드가 없는 스키마
+
+`required: true`를 적으면 본문과 `content-type`이 모두 없는 요청은 빈 객체로 검사됩니다.
+필드가 모두 선택인 스키마에서는 빈 객체가 맞는 값이므로, 이 요청이 핸들러까지 갑니다.
+라이브러리의 문서에 적힌 400은 빈 객체가 스키마에 맞지 않는 경우에만 해당합니다.
+본문이 필수인 계약에는 `createApiRoute`에서 `content-type`을 확인하는 middleware를 붙이고, 없는 요청을 415로 거절합니다.
+
+| 다른 방법 | 쓰지 않는 이유 |
+| --- | --- |
+| 필드가 하나 이상인지 `refine`으로 확인함 | 빈 객체를 보내는 정상 요청까지 거절합니다 |
+| 핸들러에서 확인함 | 새 주소에서 확인이 빠질 수 있습니다 |
+
 ### 유의 사항
 
 - 스키마가 거른 조건을 service에서 다시 검사하지 않습니다(`typescript/absence-check-once-at-the-boundary`).
@@ -58,6 +70,16 @@ tags: route, schema, hono
 
 <<< ../examples/route-validate-requests-with-schemas/03-incorrect.ts
 
-**Correct 2 (`required: true`를 적어 본문 없는 요청을 400으로 답합니다):**
+**Correct 2 (`required: true`를 적어 본문 없는 요청을 거절합니다):**
 
 <<< ../examples/route-validate-requests-with-schemas/04-correct.ts
+
+**Incorrect 3 (필드가 모두 선택인 계약에 본문 없는 요청이 통과합니다):**
+
+<<< ../examples/route-validate-requests-with-schemas/05-incorrect.ts
+
+**Correct 3 (본문이 필수인 계약은 `content-type`이 없는 요청을 415로 거절합니다):**
+
+<<< ../examples/route-validate-requests-with-schemas/06-correct-1.ts
+
+<<< ../examples/route-validate-requests-with-schemas/06-correct-2.ts
