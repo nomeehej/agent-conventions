@@ -6,13 +6,8 @@ import type {ButtonHTMLAttributes} from "react";
 // ----------------------------------------------------------------------------------------
 // 버튼 래퍼 계약
 //
-// DOM 속성은 열고 스타일 주입 지점은 닫는다.
-//
-//   개방
-//      `type`, `id`, `aria-*`, 이벤트를 받는다.
-//
-//   닫음
-//      sx, classes, component는 받지 않는다.
+// `type`, `id`, `aria-*`, 이벤트 같은 DOM 속성은 모두 받습니다.
+// 스타일 주입 지점인 sx, classes, component는 받지 않습니다.
 // ----------------------------------------------------------------------------------------
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	color?: MuiButtonProps["color"];

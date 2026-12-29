@@ -21,7 +21,7 @@ test("[CPL-012] 쿠폰이 없으면 안내와 초기화 버튼이 표시됩니�
 
 // [!code ++]
 test.fixme("[CPL-022] 상태 변경이 409면 목록을 다시 불러오고 그 행이 만료로 표시됩니다", { tag: ["@mid", "@negative"] }, async ({ page }) => {
-	// Plan 3단계 연동 뒤 fixme를 푼다. 409 응답은 BE가 확정한 spec으로 만든다.
+	// Plan 3단계 연동 뒤 fixme를 풉니다. 409 응답은 BE가 확정한 spec으로 만듭니다.
 	Given("쿠폰 목록을 열었습니다");
 	await page.goto("/coupons");
 });

@@ -13,17 +13,17 @@
 		{
 			"skill": "react",
 			"mode": "conditional",
-			"appliesWhen": "데코레이터, `render` 함수, preview처럼 story가 렌더하는 JSX를 추가하거나 수정한다."
+			"appliesWhen": "데코레이터, `render` 함수, preview처럼 story가 렌더하는 JSX를 추가하거나 수정합니다."
 		},
 		{
 			"skill": "css",
 			"mode": "conditional",
-			"appliesWhen": "story 문맥 CSS, 전역 스타일시트, 클래스 계약을 추가하거나 수정한다."
+			"appliesWhen": "story 문맥 CSS, 전역 스타일시트, 클래스 계약을 추가하거나 수정합니다."
 		},
 		{
 			"skill": "testing",
 			"mode": "conditional",
-			"appliesWhen": "`play` 단언, 접근성 검사 설정, story `tags`의 `!test`, Vitest의 `storybook` project를 추가하거나 수정한다."
+			"appliesWhen": "`play` 단언, 접근성 검사 설정, story `tags`의 `!test`, Vitest의 `storybook` project를 추가하거나 수정합니다."
 		}
 	],
 	"references": [

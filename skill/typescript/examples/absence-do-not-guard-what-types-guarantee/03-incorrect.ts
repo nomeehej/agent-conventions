@@ -1,4 +1,4 @@
-// 이 내부 표시 계약은 stockCount의 undefined 대입을 허용한다. 키 존재 여부는 읽지 않는다.
+// 이 내부 표시 계약은 stockCount에 undefined를 허용합니다. 키가 있는지는 보지 않습니다.
 return {
 	metrics,
 // [!code error]

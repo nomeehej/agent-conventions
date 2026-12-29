@@ -9,17 +9,17 @@
 		{
 			"skill": "react",
 			"mode": "conditional",
-			"appliesWhen": "TSX 화면이나 컴포넌트를 추가하거나 수정한다."
+			"appliesWhen": "TSX 화면이나 컴포넌트를 추가하거나 수정합니다."
 		},
 		{
 			"skill": "css",
 			"mode": "conditional",
-			"appliesWhen": "스타일시트, `className`, 토큰 값을 추가하거나 수정한다."
+			"appliesWhen": "스타일시트, `className`, 토큰 값을 추가하거나 수정합니다."
 		},
 		{
 			"skill": "storybook",
 			"mode": "conditional",
-			"appliesWhen": "story 파일이나 story의 design 링크를 추가하거나 수정한다."
+			"appliesWhen": "story 파일이나 story의 design 링크를 추가하거나 수정합니다."
 		}
 	],
 	"references": [

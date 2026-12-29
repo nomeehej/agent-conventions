@@ -12,10 +12,10 @@ const lastLabelByTest = new WeakMap<TestInfo, StageLabel>();
 // ----------------------------------------------------------------------------------------
 // 시나리오 단계
 //
-// 한 테스트에서 GIVEN, WHEN, THEN을 이 순서로 한 번씩만 받는다.
+// 한 테스트에서 GIVEN, WHEN, THEN을 이 순서로 한 번씩만 받습니다.
 //
-// 늘 통과하는 expect의 메시지로 문장을 리포트에 남긴다. test.step은 한 박자 늦게
-// 시작하므로 await 없이 부르면 리포트에서 그 단계의 첫 동작보다 뒤에 나온다.
+// 늘 통과하는 expect의 메시지로 문장을 리포트에 남깁니다. test.step은 한 박자 늦게
+// 시작하므로 await 없이 부르면 리포트에서 그 단계의 첫 동작보다 뒤에 나옵니다.
 // ----------------------------------------------------------------------------------------
 const createStage = (label: StageLabel) => (sentence: string): void => {
 	const testInfo = test.info();

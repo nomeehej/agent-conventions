@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 // ----------------------------------------------------------------------------------------
 // 배포 HTML 마무리
 //
-// 파비콘 캐시를 갱신하고 영어 홈의 언어 표기를 적용한다.
+// 파비콘 캐시를 갱신하고 영어 홈의 언어 표기를 적용합니다.
 // ----------------------------------------------------------------------------------------
 const faviconVersion = createHash("sha256")
 	.update(await readFile(new URL("../content/asset/favicon.svg", import.meta.url)))

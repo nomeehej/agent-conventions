@@ -13,17 +13,17 @@
 		{
 			"skill": "react",
 			"mode": "conditional",
-			"appliesWhen": "부품이나 화면 테스트의 React 렌더 구성, 상태, provider를 실제로 변경한다."
+			"appliesWhen": "부품이나 화면 테스트의 React 렌더 구성, 상태, provider를 실제로 변경합니다."
 		},
 		{
 			"skill": "css",
 			"mode": "conditional",
-			"appliesWhen": "테스트 대상의 스타일시트, 클래스 계약, 토큰을 실제로 변경한다."
+			"appliesWhen": "테스트 대상의 스타일시트, 클래스 계약, 토큰을 실제로 변경합니다."
 		},
 		{
 			"skill": "server",
 			"mode": "conditional",
-			"appliesWhen": "테스트 대상인 서버의 핸들러, service, 쿼리, 표 정의를 실제로 변경한다."
+			"appliesWhen": "테스트 대상인 서버의 핸들러, service, 쿼리, 표 정의를 실제로 변경합니다."
 		}
 	],
 	"references": [

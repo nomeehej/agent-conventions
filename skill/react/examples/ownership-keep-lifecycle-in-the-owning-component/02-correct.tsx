@@ -6,7 +6,7 @@ export const ChartCard = (props: ChartCardProps) => {
 	useEffect(() => {
 		if (!containerRef.current) return;
 
-		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리한다.
+		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리합니다.
 		const instance = mountChart(containerRef.current);
 		const handleWindowResize = (_event: UIEvent) => {
 			instance.resize();

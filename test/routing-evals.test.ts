@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------------------------------
 // routing-evals.json 매니페스트 읽기와 검증기의 단위 테스트
 //
-// 실제 skill 내용은 핀하지 않고 fixture로만 검사한다.
+// 실제 skill 내용은 핀하지 않고 fixture로만 검사합니다.
 // ----------------------------------------------------------------------------------------
 import assert from "node:assert/strict";
 import {mkdtemp, mkdir, rm, writeFile} from "node:fs/promises";
@@ -18,13 +18,13 @@ const fixtureRuleIds = ["fixture-first", "fixture-second"] as const;
 // ----------------------------------------------------------------------------------------
 // skill fixture 구성 옵션
 //
-// ruleRouting과 ruleTitles는 stable ID가 키다.
+// ruleRouting과 ruleTitles는 stable ID가 키입니다.
 //
 //   companions
-//      fixture metadata에 선언할 direct companion이다.
+//      fixture metadata에 선언할 direct companion입니다.
 //
 //   ruleIds
-//      fixture에 만들 local rule의 stable ID다.
+//      fixture에 만들 local rule의 stable ID입니다.
 // ----------------------------------------------------------------------------------------
 interface SkillFixtureOptions {
 	companions?: SkillCompanion[];
@@ -37,7 +37,7 @@ interface SkillFixtureOptions {
 // skill fixture 파일 생성 인자
 //
 //   skillRootDir
-//      격리된 fixture skill root 절대 경로다.
+//      격리된 fixture skill root 절대 경로입니다.
 // ----------------------------------------------------------------------------------------
 interface WriteFixtureSkillArgs {
 	skillRootDir: string;
@@ -49,13 +49,13 @@ interface WriteFixtureSkillArgs {
 // routing-evals.json fixture 생성 인자
 //
 //   skillRootDir
-//      격리된 fixture skill root 절대 경로다.
+//      격리된 fixture skill root 절대 경로입니다.
 //
 //   skillName
-//      manifest를 소유하는 skill 디렉터리 이름이다.
+//      manifest를 소유하는 skill 디렉터리 이름입니다.
 //
 //   manifest
-//      JSON으로 직렬화할 후보 값이다.
+//      JSON으로 직렬화할 후보 값입니다.
 // ----------------------------------------------------------------------------------------
 interface WriteManifestArgs {
 	skillRootDir: string;
@@ -129,7 +129,7 @@ const writeFixtureSkill = async (args: WriteFixtureSkillArgs): Promise<void> => 
 // ----------------------------------------------------------------------------------------
 // 첫 시나리오의 `scopeDrift`
 //
-// 없으면 fixture가 깨진 것이라 바로 던진다.
+// 없으면 fixture가 깨진 것이라 바로 던집니다.
 // ----------------------------------------------------------------------------------------
 const getFirstScopeDrift = (candidate: RoutingEvalManifest): RoutingScopeDrift => {
 	const drift = candidate.scenarios[0]?.scopeDrift;

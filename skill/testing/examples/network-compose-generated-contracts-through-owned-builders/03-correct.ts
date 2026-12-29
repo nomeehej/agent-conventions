@@ -6,7 +6,7 @@ import { mockOrders } from "@/service/mock/mock-orders";
 // ----------------------------------------------------------------------------------------
 // 주문 조회의 성공 응답
 //
-// 본문 계산은 도메인 builder가 맡는다.
+// 본문 계산은 도메인 builder가 맡습니다.
 // ----------------------------------------------------------------------------------------
 // [!code ++]
 export const getOrdersMockHandler = getOrdersHandler(() => getOrdersHandlerResponse200(createGetOrdersStatus200(mockOrders())));

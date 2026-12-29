@@ -54,7 +54,7 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 		throw new Error(`${skillPaths.skillName}: stale generated RULES_INDEX.md at ${skillPaths.rulesIndexPath}. Run the skill build.`);
 	}
 
-	// contract 파일명은 번호 접두사 없는 stable ID 기준이다.
+	// contract 파일명은 번호 접두사 없는 stable ID 기준입니다.
 	const expectedContracts = new Map<string, string>(
 		localDocument.rules.map((rule) => [`${toRuleId(rule)}.md`, generateRuleContractMarkdown(rule)]),
 	);

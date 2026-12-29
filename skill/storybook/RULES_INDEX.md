@@ -1,13 +1,13 @@
 # Storybook 컨벤션 Rule Index
 
 - Skill: `storybook`
-- Routing digest: `sha256:31fdf762589d9ddf6615884b1221283edaa301037d46264f3502093840a7a990`
+- Routing digest: `sha256:85c238fbba70d5351654f87a693ce75c3986ebe3d8f8c48d2ba1c8c71c8ebc01`
 
 ## Direct Companions
 
-- `css` (`conditional`) · Applies when: story 문맥 CSS, 전역 스타일시트, 클래스 계약을 추가하거나 수정한다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
-- `react` (`conditional`) · Applies when: 데코레이터, \`render\` 함수, preview처럼 story가 렌더하는 JSX를 추가하거나 수정한다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
-- `testing` (`conditional`) · Applies when: \`play\` 단언, 접근성 검사 설정, story \`tags\`의 \`\!test\`, Vitest의 \`storybook\` project를 추가하거나 수정한다. · [SKILL.md](../testing/SKILL.md) · [RULES_INDEX.md](../testing/RULES_INDEX.md)
+- `css` (`conditional`) · Applies when: story 문맥 CSS, 전역 스타일시트, 클래스 계약을 추가하거나 수정합니다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
+- `react` (`conditional`) · Applies when: 데코레이터, \`render\` 함수, preview처럼 story가 렌더하는 JSX를 추가하거나 수정합니다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
+- `testing` (`conditional`) · Applies when: \`play\` 단언, 접근성 검사 설정, story \`tags\`의 \`\!test\`, Vitest의 \`storybook\` project를 추가하거나 수정합니다. · [SKILL.md](../testing/SKILL.md) · [RULES_INDEX.md](../testing/RULES_INDEX.md)
 - `typescript` (`required`) · [SKILL.md](../typescript/SKILL.md) · [RULES_INDEX.md](../typescript/RULES_INDEX.md)
 
 ## Local Rules

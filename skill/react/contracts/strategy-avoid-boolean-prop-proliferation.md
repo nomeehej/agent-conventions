@@ -14,7 +14,7 @@
 불리언 개수가 아니라 서로 배타적인 모드를 조합으로 표현하는지 확인합니다.
 공개 부품을 `.Root`처럼 묶는 형태는 `strategy-choose-single-composition-compound-and-variants`를 따릅니다.
 
-참고: [Kyle Shevlin: 여러 불리언 프롭은 코드 냄새다](https://kyleshevlin.com/multiple-boolean-props-are-a-code-smell/).
+참고: [Kyle Shevlin: 여러 불리언 프롭은 코드 냄새](https://kyleshevlin.com/multiple-boolean-props-are-a-code-smell/).
 
 **Incorrect 1 (불리언 프롭 조합으로 공용 컴포넌트가 커지고 복잡해집니다):**
 
@@ -46,7 +46,7 @@ export const ProductToolbar = (props: ProductToolbarProps) => {
 // component/widget/product-browse-toolbar/product-browse-toolbar.tsx
 import {ProductToolbar} from "@/component/widget/product-toolbar/product-toolbar";
 
-// 변형은 조합으로 고정하므로 isCompact, isEditing, showSearch 프롭이 없다.
+// 변형은 조합으로 고정하므로 isCompact, isEditing, showSearch 프롭이 없습니다.
 export const ProductBrowseToolbar = () => (
 		<ProductToolbar>
 			<ProductSearchField />

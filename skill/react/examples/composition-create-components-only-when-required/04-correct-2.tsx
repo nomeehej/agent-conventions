@@ -1,4 +1,4 @@
-// page/products/delete-product-button.tsx: 초안 행에만 그리고 삭제 뮤테이션을 소유한다.
+// page/products/delete-product-button.tsx: 초안 행에만 그리고 삭제 뮤테이션을 소유합니다.
 export interface DeleteProductButtonProps {
 	productId: string;
 }
@@ -10,9 +10,7 @@ export const DeleteProductButton = (props: DeleteProductButtonProps) => {
 	// ----------------------------------------------------------------------------------------
 	// 상품 삭제 요청
 	//
-	// 초안 행이 아니면 이 훅도 호출되지 않는다.
-	//
-	// 삭제가 목록과 요약 집계를 함께 바꾸므로 둘 다 무효화한다.
+	// 삭제가 목록과 요약 집계를 함께 바꾸므로 둘 다 무효화합니다.
 	// ----------------------------------------------------------------------------------------
 	// [!code ++]
 	const mutationProductRemove = useProductRemove({

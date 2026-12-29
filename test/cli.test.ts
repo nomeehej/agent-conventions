@@ -10,7 +10,7 @@ import {fileURLToPath} from "node:url";
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const repoDir = path.resolve(currentDir, "..");
 
-// package.json이 저장소 루트에 있다.
+// package.json이 저장소 루트에 있습니다.
 const packageDir = repoDir;
 const _repositoryAgentsPath = path.join(repoDir, "AGENTS.md");
 const _repositoryReadmePath = path.join(repoDir, "README.md");
@@ -19,7 +19,7 @@ const reactIndexPath = path.join(repoDir, "skill/react/RULES_INDEX.md");
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageBinDir = path.join(packageDir, "node_modules/.bin");
 const nodeBinDir = path.dirname(process.execPath);
-// biome-ignore lint/style/useNamingConvention: PATH는 OS가 정한 환경변수 이름이다.
+// biome-ignore lint/style/useNamingConvention: PATH는 OS가 정한 환경변수 이름입니다.
 const commandEnv = {...process.env, PATH: [packageBinDir, nodeBinDir, process.env.PATH ?? ""].join(path.delimiter)};
 const tsxCliPath = path.join(packageDir, "node_modules", "tsx", "dist", "cli.mjs");
 const buildModulePath = path.join(packageDir, "script", "build.ts");
@@ -31,7 +31,7 @@ const _expectedProgressiveSkillNames = ["blueprint", "css", "figma", "react", "t
 // exact Markdown section 조회 조건
 //
 //   heading
-//      `#` prefix를 제외한 exact heading이다.
+//      `#` prefix를 제외한 exact heading입니다.
 // ----------------------------------------------------------------------------------------
 interface MarkdownSectionQuery {
 	source: string;
@@ -43,7 +43,7 @@ interface MarkdownSectionQuery {
 // exact Markdown table 조회 조건
 //
 //   section
-//      table을 포함해야 하는 section body다.
+//      table을 포함해야 하는 section body입니다.
 // ----------------------------------------------------------------------------------------
 interface MarkdownTableQuery {
 	section: string;
@@ -95,7 +95,7 @@ const _listMarkdownFiles = async (dirPath: string): Promise<string[]> => {
 // ----------------------------------------------------------------------------------------
 // Markdown 렌더링 line 목록
 //
-// fenced/indented code와 HTML 주석은 제외한다.
+// fenced/indented code와 HTML 주석은 제외합니다.
 // ----------------------------------------------------------------------------------------
 const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[] => {
 	const renderableLines: string[] = [];
@@ -194,7 +194,7 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 // ----------------------------------------------------------------------------------------
 // 원본 Markdown section body 추출
 //
-// 렌더링 가능한 exact heading으로 찾는다.
+// 렌더링 가능한 exact heading으로 찾습니다.
 // ----------------------------------------------------------------------------------------
 const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 	const {source, heading, level} = query;
@@ -242,7 +242,7 @@ const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 // ----------------------------------------------------------------------------------------
 // Markdown table 검증
 //
-// unfenced contiguous table을 exact header와 column shape로 검증한다.
+// unfenced contiguous table을 exact header와 column shape로 검증합니다.
 // ----------------------------------------------------------------------------------------
 const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 	const {section, expectedHeader} = query;
@@ -352,7 +352,7 @@ test("build script regenerates RULES_INDEX.md for the react skill", async () => 
 	assert.match(indexSource, /^- `typescript` \(`required`\) · \[SKILL\.md\]\(\.\.\/typescript\/SKILL\.md\)/m);
 	assert.match(
 		indexSource,
-		/^- `css` \(`conditional`\) · Applies when: 클래스 계약, 스타일시트, 스타일 표면을 변경한다\. · \[SKILL\.md\]/m,
+		/^- `css` \(`conditional`\) · Applies when: 클래스 계약, 스타일시트, 스타일 표면을 변경합니다\. · \[SKILL\.md\]/m,
 	);
 	assert.match(indexSource, /^## Local Rules$/m);
 	assert.match(indexSource, /^- R01-01 \| ownership-layer-component-boundaries \| /m);

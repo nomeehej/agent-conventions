@@ -45,16 +45,16 @@ import {Button} from "@/component/ui/button/button";
 // ----------------------------------------------------------------------------------------
 // 버튼 story
 //
-// Figma 속성과 이름이 다른 프롭의 대응을 적는다.
+// Figma 속성과 이름이 다른 프롭의 대응을 적습니다.
 //
 //   Variant=Fill
-//      variant="primary"로 대응한다.
+//      variant="primary"로 대응합니다.
 //
 //   Variant=Outline
-//      variant="secondary"로 대응한다.
+//      variant="secondary"로 대응합니다.
 //
 //   State=Disabled
-//      disabled로 대응한다.
+//      disabled로 대응합니다.
 // ----------------------------------------------------------------------------------------
 const meta = {
 	title: "component/ui/button",

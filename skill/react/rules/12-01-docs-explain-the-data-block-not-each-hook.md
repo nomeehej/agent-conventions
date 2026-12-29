@@ -25,7 +25,7 @@ tags: docs, comments, hooks, handlers, effects
 | --- | --- |
 | 데이터 블록 | 적을 이유가 있을 때만 블록 첫 바인딩 바로 위 상자 하나. 바인딩마다 상자를 두지 않습니다 |
 | 핸들러, 이펙트, 커스텀 훅, 합성 컴포넌트 부품 | 의무가 없습니다. 이름과 코드에 없는 사실이 있을 때만 상자를 둡니다 |
-| 그 줄에만 해당하는 이유 | 그 줄 바로 위 `//` 한 줄. JSX 요소의 이유는 `docs-describe-jsx-blocks-above-the-return`이 정합니다 |
+| 그 줄에만 해당하는 이유 | 그 줄 바로 위 `//` 한 줄. JSX 요소의 이유는 `docs-keep-comments-out-of-jsx-children`이 정합니다 |
 | 부르는 API 경로 | 적지 않습니다. 생성 훅 정의로 이동하면 보입니다 |
 
 상자 자리의 공통 기준은 `typescript/docs-put-boxes-on-groups-and-blocks`가 정합니다.

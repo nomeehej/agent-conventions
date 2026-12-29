@@ -6,8 +6,8 @@ interface StoryProvidersProps {
 	children: ReactNode;
 }
 
-// 앱의 query client는 실패한 읽기를 두 번 다시 시도해서 오류 상태의 story가 늦게 그려진다.
-// 그래서 다시 시도하지 않는 client를 story마다 새로 만든다.
+// 앱의 query client는 실패한 읽기를 두 번 다시 시도해서 오류 story가 늦게 그려집니다.
+// 그래서 다시 시도하지 않는 client를 story마다 새로 만듭니다.
 export const StoryProviders = (props: StoryProvidersProps) => {
 	// [!code ++]
 	const [queryClient] = useState(() => new QueryClient({defaultOptions: {queries: {retry: false}}}));

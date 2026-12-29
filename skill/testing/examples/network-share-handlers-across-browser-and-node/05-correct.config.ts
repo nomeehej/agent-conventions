@@ -16,7 +16,7 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		// mock 모드의 앱을 테스트 빌드로 띄우는 명령이다.
+		// mock 모드의 앱을 테스트 빌드로 띄우는 명령입니다.
 		command: "npm run preview:test",
 		url: "http://localhost:5175",
 	},

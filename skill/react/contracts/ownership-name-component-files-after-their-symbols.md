@@ -47,7 +47,7 @@
 - `ownership-place-owner-files-in-role-folders`: 진입 파일의 기준
 
 참고: [Angular 스타일 가이드: 파일 이름은 안의 식별자를
-따른다](https://angular.dev/style-guide#match-file-names-to-the-typescript-identifier-within).
+따릅니다](https://angular.dev/style-guide#match-file-names-to-the-typescript-identifier-within).
 
 **Incorrect 1 (심볼이 파일 이름과 다릅니다):**
 

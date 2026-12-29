@@ -27,7 +27,7 @@ tags: ownership, hooks
 
 참고: [React 문서: 이펙트로 React 밖 위젯
 제어하기](https://react.dev/learn/synchronizing-with-effects#controlling-non-react-widgets),
-[React 문서: 커스텀 훅 재사용, 생명주기 훅을 만들지 않는다](https://react.dev/learn/reusing-logic-with-custom-hooks).
+[React 문서: 커스텀 훅 재사용, 생명주기 훅을 만들지 않습니다](https://react.dev/learn/reusing-logic-with-custom-hooks).
 
 **Incorrect 1 (파일 분량을 줄이려고 생명주기를 훅으로 옮깁니다):**
 

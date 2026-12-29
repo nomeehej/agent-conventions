@@ -39,7 +39,7 @@ test("Testing renders under Coding with section links and real example assets", 
 // ----------------------------------------------------------------------------------------
 // 단계 표기의 Incorrect 예제
 //
-// 주석으로 나눈 단계와 되풀이한 단계를 일부러 보여 주는 파일이다.
+// 주석으로 나눈 단계와 되풀이한 단계를 일부러 보여 주는 파일입니다.
 // ----------------------------------------------------------------------------------------
 const commentStageExample = "case-describe-one-observable-behavior/05-incorrect.test.ts";
 const repeatedStageExample = "case-describe-one-observable-behavior/07-incorrect.test.ts";
@@ -98,7 +98,7 @@ test("Korean test titles in every skill example end in 합쇼체", async () => {
 
 	for (const path of paths) {
 		const source = await readFile(new URL(path, skillsUrl), "utf8");
-		// describe의 제목은 준비 조건의 이름이라 명사구다.
+		// describe의 제목은 준비 조건의 이름이라 명사구입니다.
 		const titles = [...source.matchAll(/(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm)].map((match) => match[2]);
 
 		for (const title of titles) {

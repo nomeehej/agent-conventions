@@ -40,7 +40,7 @@ flowchart LR
 **Incorrect 1 (확인할 수 없는 말로 예외를 정당화합니다):**
 
 ```ts
-// 예외: 성능을 위해 메모이제이션
+// 예외: 성능을 위해 메모이제이션합니다.
 const columns = useMemo(() => {
 	return buildTableColumns(responseTableColumnsSuspense.data.columns);
 }, [responseTableColumnsSuspense.data.columns]);
@@ -49,7 +49,7 @@ const columns = useMemo(() => {
 **Correct 1 (외부 패키지의 제약을 가리킵니다):**
 
 ```ts
-// 예외: MUI Data Grid는 columns 참조가 바뀌면 열 너비와 순서를 잃을 수 있다.
+// 예외: MUI Data Grid는 columns 참조가 바뀌면 열 너비와 순서를 잃을 수 있습니다.
 const columns = useMemo(() => buildTableColumns(responseTableColumnsSuspense.data.columns), [responseTableColumnsSuspense.data.columns]);
 ```
 

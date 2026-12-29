@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Claude Code 세션 기록에서 컨벤션 스킬을 어떻게 읽었는지 센다.
+"""Claude Code 세션 기록에서 컨벤션 스킬을 어떻게 읽었는지 셉니다.
 
 사용법
   python3 measure-skill-reads.py                # ~/.claude/projects 의 agent-conventions* 세션 전부
@@ -7,9 +7,9 @@
   python3 measure-skill-reads.py --probe run.jsonl   # `claude -p --output-format stream-json --verbose` 출력 한 건
   python3 measure-skill-reads.py --since 2026-09-07  # 그 날짜 이후 시작한 세션만
 
-세션 기록은 Read 도구뿐 아니라 Bash 의 cat·sed 로도 규칙을 읽으므로 두 도구의 입력 문자열을 다 본다.
-`~/.claude/skills/convention-*` 경로로 읽은 것만 소비 행동으로 센다. 저장소 경로 `skill/<name>/` 읽기는 규칙을 편집하는 접근이라 뺀다.
-읽기 방식은 원문 줄 수와 비교해 판정한다. `sed -n 1,200p` 라도 파일이 200줄 아래면 전체 읽기다.
+세션 기록은 Read 도구뿐 아니라 Bash 의 cat·sed 로도 규칙을 읽으므로 두 도구의 입력 문자열을 다 봅니다.
+`~/.claude/skills/convention-*` 경로로 읽은 것만 소비 행동으로 셉니다. 저장소 경로 `skill/<name>/` 읽기는 규칙을 편집하는 접근이라 뺍니다.
+읽기 방식은 원문 줄 수와 비교해 판정합니다. `sed -n 1,200p` 라도 파일이 200줄 아래면 전체 읽기입니다.
 """
 import collections
 import glob
@@ -65,7 +65,7 @@ def style(tool, inp, command, skill, rule):
 
 
 def iter_tool_uses(path):
-    """(tool, input, skill-path hits, result chars) 를 낸다. 결과 글자 수는 같은 tool_use_id 의 tool_result 에서 잇는다."""
+    """(tool, input, skill-path hits, result chars) 를 냅니다. 결과 글자 수는 같은 tool_use_id 의 tool_result 에서 잇습니다."""
     pending = {}
     for line in open(path, encoding="utf-8"):
         try:

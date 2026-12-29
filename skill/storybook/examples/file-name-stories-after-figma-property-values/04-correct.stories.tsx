@@ -14,7 +14,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// isBusy를 주지 않은 값에는 낱말이 없어 Busy의 반대 낱말로 부른다.
+// isBusy를 주지 않은 값에는 낱말이 없어 Busy의 반대 낱말로 부릅니다.
 // [!code ++]
 export const Idle: Story = {};
 

@@ -24,8 +24,8 @@ CSS 파일마다 고유한 블록 이름을 하나씩 씁니다.
 | 부모 블록 이름을 계속 씀 | 스타일도 부모 CSS 파일에 둡니다 |
 | 컴포넌트를 합침 | 합친 컴포넌트의 블록 이름 하나로 다시 짓고 옛 블록은 그 블록의 요소로 바꿉니다 |
 
-참고: [BEM 문서: 엔티티 이름은 유일하다](https://bem.info/en/methodology/naming-convention/#naming-convention),
-[BEM 문서: 블록마다 CSS 파일을 나눈다](https://bem.info/en/methodology/css/#dividing-code-into-parts).
+참고: [BEM 문서: 엔티티 이름은 유일합니다](https://bem.info/en/methodology/naming-convention/#naming-convention),
+[BEM 문서: 블록마다 CSS 파일을 나눕니다](https://bem.info/en/methodology/css/#dividing-code-into-parts).
 
 **Incorrect 1 (이미 다른 소유자가 쓰는 블록 이름을 재사용합니다):**
 

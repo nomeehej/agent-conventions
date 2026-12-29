@@ -3,17 +3,13 @@ export const ProductsPage = () => {
 	return (
 		<section className={clsx("productsPage__root")}>
 			{/* [!code error] */}
-			{/**
-			 * 검색어 입력과 목록 보기 동작
-			 */}
+			{/* 검색어 입력과 목록 보기 동작 */}
 			<div className={clsx("productsPage__filter")}>
 				<ProductSearchField />
 				<ProductBrowseActions />
 			</div>
 			{/* [!code error] */}
-			{/**
-			 * 목록 표와 쪽 이동, 쪽 번호는 URL 기준
-			 */}
+			{/* 상품 목록. 실패는 라우트 프레임의 화면 경계가 처리합니다. */}
 			<Suspense fallback={<ScreenSkeleton />}>
 				<ProductListSection />
 			</Suspense>

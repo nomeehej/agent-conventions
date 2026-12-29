@@ -22,9 +22,9 @@ JSX 조각은 쓰는 자리에 그대로 적고 두 곳에서 쓰면 두 자리�
 컴포넌트로 만들지는 `composition-create-components-only-when-required`가 정합니다.
 
 참고: [React 문서: 컴포넌트 정의를 중첩하지
-않는다](https://react.dev/learn/your-first-component#nesting-and-organizing-components),
+않습니다](https://react.dev/learn/your-first-component#nesting-and-organizing-components),
 [React 문서: 같은 자리의 다른 컴포넌트는 상태를
-잃는다](https://react.dev/learn/preserving-and-resetting-state#different-components-at-the-same-position-reset-state).
+잃습니다](https://react.dev/learn/preserving-and-resetting-state#different-components-at-the-same-position-reset-state).
 
 **Incorrect 1 (렌더마다 새 컴포넌트 타입을 만듭니다):**
 

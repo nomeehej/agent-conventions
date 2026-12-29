@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# 작업 트리 변경을 컨벤션 스킬 기준으로 검토하는 헤드리스 세션. 위반 수 출력
+# 작업 트리 변경을 컨벤션 스킬 기준으로 검토하는 헤드리스 세션을 돌리고 위반 수를 출력합니다.
 # 사용: review-diff.sh <저장소 경로> [기준 ref=HEAD] [출력 jsonl]
-# 코드는 고치지 않음(plan 모드). 마지막 줄 `VIOLATIONS confirmed=<n> ambiguous=<m>`을 파싱해 준수율 측정
-# 검토할 변경을 이미 커밋했으면 기준 ref를 그 전 커밋(HEAD~1)으로
-# 세션이 `git diff <기준>`을 직접 다시 읽어 도중에 HEAD를 움직이면 빈 diff를 봄
-# 모델은 REVIEW_MODEL(기본 opus). fable 금지
+# 코드는 고치지 않습니다(plan 모드). 마지막 줄 `VIOLATIONS confirmed=<n> ambiguous=<m>`을 파싱해 준수율을 잽니다.
+# 검토할 변경을 이미 커밋했으면 기준 ref를 그 전 커밋(HEAD~1)으로 줍니다.
+# 세션이 `git diff <기준>`을 직접 다시 읽으므로 도중에 HEAD를 움직이면 빈 diff를 봅니다.
+# 모델은 REVIEW_MODEL이 정합니다(기본 opus). fable은 쓰지 않습니다.
 set -u
 repo="${1:?repo dir}"
 base="${2:-HEAD}"
@@ -14,11 +14,11 @@ files=$( { git diff --name-only "$base" -- . ; git ls-files --others --exclude-s
 if [ -z "$files" ]; then
 	echo "변경 파일 없음"; exit 0
 fi
-prompt="다음 파일들의 변경(\`git diff $base\` 와 새 파일)을 convention-typescript·convention-react·convention-css 스킬을 따라 검토하라. 규칙 원문을 읽고 판단하고 코드는 수정하지 마라.
-변경된 줄과 그 줄이 속한 선언만 본다. 위반마다 한 줄씩 다음 형식으로 적는다.
+prompt="다음 파일들의 변경(\`git diff $base\` 와 새 파일)을 convention-typescript·convention-react·convention-css 스킬을 따라 검토해 주세요. 규칙 원문을 읽고 판단하고 코드는 수정하지 않습니다.
+변경된 줄과 그 줄이 속한 선언만 봅니다. 위반마다 한 줄씩 다음 형식으로 적습니다.
 [확정|해석여지] <skill/NN-MM> <파일:줄> <무엇이 어긋나는지 한 문장>
-확정은 규칙 문면과 예제가 그 경우를 직접 다루는 것, 해석여지는 규칙이 직접 다루지 않아 사용자 판단이 필요한 것이다. 통과한 규칙은 적지 않는다.
-마지막 줄은 정확히 이 형식이어야 한다: VIOLATIONS confirmed=<n> ambiguous=<m>
+확정은 규칙 문면과 예제가 그 경우를 직접 다루는 것, 해석여지는 규칙이 직접 다루지 않아 사용자 판단이 필요한 것입니다. 통과한 규칙은 적지 않습니다.
+마지막 줄은 정확히 이 형식이어야 합니다: VIOLATIONS confirmed=<n> ambiguous=<m>
 검토할 파일:
 $files"
 claude -p "$prompt" --model "${REVIEW_MODEL:-opus}" --permission-mode plan --output-format stream-json --verbose --max-turns 60 \

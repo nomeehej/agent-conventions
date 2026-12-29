@@ -1,12 +1,12 @@
 # Blueprint 설계서 컨벤션 Rule Index
 
 - Skill: `blueprint`
-- Routing digest: `sha256:d83929c3856b7deda209b5429021053febef19c4f71b9090e449d2cc819d41c5`
+- Routing digest: `sha256:be09f8b79f066133a8a3d209eec80e59eebe1fd55db4834474deab19540527fc`
 
 ## Direct Companions
 
-- `figma` (`conditional`) · Applies when: Figma 파일이나 노드를 설계서의 근거 자료로 읽는다. · [SKILL.md](../figma/SKILL.md) · [RULES_INDEX.md](../figma/RULES_INDEX.md)
-- `testing` (`conditional`) · Applies when: 설계서의 상태 표나 Scenarios 표에서 테스트 케이스나 story를 뽑거나 Scenarios 표를 쓰거나 고치거나 단계별 검사 명령을 케이스 ID로 채운다. · [SKILL.md](../testing/SKILL.md) · [RULES_INDEX.md](../testing/RULES_INDEX.md)
+- `figma` (`conditional`) · Applies when: Figma 파일이나 노드를 설계서의 근거 자료로 읽습니다. · [SKILL.md](../figma/SKILL.md) · [RULES_INDEX.md](../figma/RULES_INDEX.md)
+- `testing` (`conditional`) · Applies when: 설계서의 상태 표나 Scenarios 표에서 테스트 케이스나 story를 뽑거나 Scenarios 표를 쓰거나 고치거나 단계별 검사 명령을 케이스 ID로 채웁니다. · [SKILL.md](../testing/SKILL.md) · [RULES_INDEX.md](../testing/RULES_INDEX.md)
 
 ## Local Rules
 

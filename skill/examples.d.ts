@@ -1,9 +1,9 @@
 // ----------------------------------------------------------------------------------------
 // 예제가 import 없이 쓰는 이름
 //
-// 실제 스택의 이름은 설치된 패키지의 타입을 그대로 가리킴
-// 예제 세계관의 이름은 여기서 선언
-// tsc 가 Cannot find name 이나 Cannot find module 을 내면 그 이름을 알맞은 절에 추가
+// 실제 스택의 이름은 설치된 패키지의 타입을 그대로 가리킵니다.
+// 예제 세계관의 이름은 여기서 선언합니다.
+// tsc가 Cannot find name이나 Cannot find module을 내면 그 이름을 알맞은 절에 더합니다.
 // ----------------------------------------------------------------------------------------
 
 declare module "*.css";
@@ -648,9 +648,10 @@ declare const setSubmitErrorMessage: Dispatch<string | null>;
 declare const setVisibleRowCount: Dispatch<number>;
 
 // ----------------------------------------------------------------------------------------
-// 조각 예제가 바깥에서 받는 변수, 이름만 선언
+// 조각 예제가 바깥에서 받는 변수
 //
-// 조각은 컴포넌트 본문이나 함수 본문만 보여 줌 → 바깥에서 받는 값은 선언으로 대신
+// 조각은 컴포넌트 본문이나 함수 본문만 보여 줍니다.
+// 그래서 바깥에서 받는 값은 이름만 선언합니다.
 // ----------------------------------------------------------------------------------------
 interface FragmentProps {
 	columns: TableColumn[];
@@ -750,9 +751,10 @@ type ExampleQueryOptions<T> = {queryKey: readonly unknown[]; queryFn: () => Prom
 declare const products: Product[];
 
 // ----------------------------------------------------------------------------------------
-// 예제 세계관: `@/` 모듈, 예제가 import 하는 것만 선언
+// 예제 세계관: `@/` 모듈
 //
-// 모듈 안에서 같은 이름을 다시 내보내려고 Shape, Component 별칭을 거침
+// 예제가 import 하는 것만 선언합니다.
+// 모듈 안에서 같은 이름을 다시 내보내려고 Shape, Component 별칭을 거칩니다.
 // ----------------------------------------------------------------------------------------
 type ButtonPropsShape = ButtonProps;
 type ChartSeriesShape = ChartSeries;
@@ -862,7 +864,9 @@ declare module "@/util/date/format-display-date" {
 }
 
 // ----------------------------------------------------------------------------------------
-// 테스트 예제가 쓰는 앱 계약, 러너 API는 설치된 패키지의 실제 타입
+// 테스트 예제가 쓰는 앱 계약
+//
+// 러너 API는 설치된 패키지의 실제 타입을 씁니다.
 // ----------------------------------------------------------------------------------------
 declare module "@/util/number/format-quantity" {
 	export const formatQuantity: (value: number | null) => string;
@@ -875,7 +879,9 @@ declare module "@/util/request/retry-request" {
 }
 declare module "@/util/date/normalize-date-range" {
 	// ----------------------------------------------------------------------------------------
-	// 기간 보정의 입력과 출력, 입력에서는 두 날짜 모두 빈 문자열 허용
+	// 기간 보정의 입력과 출력
+	//
+	// 입력에서는 두 날짜 모두 빈 문자열을 허용합니다.
 	// ----------------------------------------------------------------------------------------
 	export interface DateRange {
 		startDate: string;
@@ -900,7 +906,9 @@ declare module "@/page/orders/_function/to-order-rows" {
 }
 
 // ----------------------------------------------------------------------------------------
-// 생성 API 예제 계약, 실제 프로젝트에서는 Kubb 산출물의 이름과 signature 확인
+// 생성 API 예제 계약
+//
+// 실제 프로젝트에서는 Kubb 산출물의 이름과 signature를 확인합니다.
 // ----------------------------------------------------------------------------------------
 declare module "@/service/__kubb/type/order-dto" {
 	export type OrderDto = import("@/service/orders").OrderDto;
@@ -909,9 +917,14 @@ declare module "@/service/__kubb/type/orders/get-orders" {
 	// ----------------------------------------------------------------------------------------
 	// 주문 목록 API의 성공 본문
 	//
-	// items: 조회한 페이지의 주문만
-	// total: 모든 페이지를 합친 주문 수
-	// updatedAt: 목록 기준 시각
+	//   items
+	//      조회한 페이지의 주문만 담습니다.
+	//
+	//   total
+	//      모든 페이지를 합친 주문 수입니다.
+	//
+	//   updatedAt
+	//      목록의 기준 시각입니다.
 	// ----------------------------------------------------------------------------------------
 	export interface GetOrdersStatus200 {
 		items: import("@/service/__kubb/type/order-dto").OrderDto[];
@@ -921,7 +934,10 @@ declare module "@/service/__kubb/type/orders/get-orders" {
 	}
 
 	// ----------------------------------------------------------------------------------------
-	// 주문 조회의 서버 오류 본문, message 는 사용자에게 전달할 오류 메시지
+	// 주문 조회의 서버 오류 본문
+	//
+	//   message
+	//      사용자에게 전달할 오류 메시지입니다.
 	// ----------------------------------------------------------------------------------------
 	export interface GetOrdersStatus500 {
 		message: string;
@@ -984,15 +1000,28 @@ declare module "@/app-providers" {
 }
 
 // ----------------------------------------------------------------------------------------
-// 서버 예제의 앱과 DB. 서버 규칙과 테스트 규칙이 함께 씀
+// 서버 예제의 앱과 DB
 //
-// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 그대로 가리킴
-// Database: 연결과 트랜잭션을 모두 받는 타입
-// createTestDatabase: migration 을 마친 상태에서 테스트마다 새 DB 를 열고 테스트가 끝나면 닫음
-// saveTestOrder: 적지 않은 필드를 기본값으로 채워 주문을 저장함
-// saveTestCoupon: 기한이 남고 아직 쓰지 않은 쿠폰을 저장함
-// signIn: 실제 로그인 요청의 상태 코드를 단언하고 cookie 헤더 값을 돌려줌
-// mailServer: 앱이 보낸 메일을 받는 가짜 서버, 테스트마다 비움
+// 서버 규칙과 테스트 규칙이 함께 씁니다.
+// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 그대로 가리킵니다.
+//
+//   Database
+//      연결과 트랜잭션을 모두 받는 타입입니다.
+//
+//   createTestDatabase
+//      migration을 마친 상태에서 테스트마다 새 DB를 열고 테스트가 끝나면 닫습니다.
+//
+//   saveTestOrder
+//      적지 않은 필드를 기본값으로 채워 주문을 저장합니다.
+//
+//   saveTestCoupon
+//      기한이 남고 아직 쓰지 않은 쿠폰을 저장합니다.
+//
+//   signIn
+//      실제 로그인 요청의 상태 코드를 단언하고 cookie 헤더 값을 돌려줍니다.
+//
+//   mailServer
+//      앱이 보낸 메일을 받는 가짜 서버이고 테스트마다 비웁니다.
 // ----------------------------------------------------------------------------------------
 declare module "@/database/database" {
 	export type Database = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Database;
@@ -1353,10 +1382,18 @@ declare const placeOrderSchema: typeof import("@/module/order/order.schema").pla
 // ----------------------------------------------------------------------------------------
 // 컴포넌트 테스트 예제가 렌더하는 부품
 //
-// DatePicker: 달력은 팝업이라 play 가 canvas 바깥 screen 에서 찾음, 오늘 버튼은 getToday 를 읽음
-// getToday: 오늘 날짜를 `YYYY-MM-DD` 로 돌려주는 모듈, story 는 sb.mock 으로 바꿈
-// BarcodeScanner: 카메라가 있어야 스캔 화면이 열림
-// Fold: 제목 버튼을 누르면 같은 이름의 region 으로 내용이 펼쳐짐
+//   DatePicker
+//      달력은 팝업이라 play가 canvas 바깥 screen에서 찾습니다.
+//      오늘 버튼은 getToday를 읽습니다.
+//
+//   getToday
+//      오늘 날짜를 `YYYY-MM-DD`로 돌려주는 모듈입니다. story는 sb.mock으로 바꿉니다.
+//
+//   BarcodeScanner
+//      카메라가 있어야 스캔 화면이 열립니다.
+//
+//   Fold
+//      제목 버튼을 누르면 같은 이름의 region으로 내용이 펼쳐집니다.
 // ----------------------------------------------------------------------------------------
 interface DatePickerProps {
 	label: string;
@@ -1407,12 +1444,20 @@ declare module "@/component/ui/select/select" {
 // ----------------------------------------------------------------------------------------
 // Storybook 예제가 렌더하는 부품
 //
-// 서버 데이터는 화면이 조회해 프롭으로 전달 → story는 args로 수신
-// DatePicker, getToday 는 위 컴포넌트 테스트 절의 선언을 함께 씀
-// OrderSummary: 프로젝트 계약이 정한 예외, 주문을 직접 조회해 프롭이 없음
-// Divider: 프롭이 없어 story가 하나
-// SaveButton: isBusy를 주지 않은 값에 낱말이 없어 첫 story를 반대 낱말로 부름
-// mockApi: story 하나의 응답만 덮음, 정상 응답은 공유 handler 가 답함
+// 서버 데이터는 화면이 조회해 프롭으로 전달하므로 story는 args로 받습니다.
+// DatePicker, getToday는 위 컴포넌트 테스트 절의 선언을 함께 씁니다.
+//
+//   OrderSummary
+//      프로젝트 계약이 정한 예외입니다. 주문을 직접 조회해 프롭이 없습니다.
+//
+//   Divider
+//      프롭이 없어 story가 하나입니다.
+//
+//   SaveButton
+//      isBusy를 주지 않은 값에 낱말이 없어 첫 story를 반대 낱말로 부릅니다.
+//
+//   mockApi
+//      story 하나의 응답만 덮습니다. 정상 응답은 공유 handler가 답합니다.
 // ----------------------------------------------------------------------------------------
 declare module "@story/mock-api" {
 	export const mockApi: {use: (...handlers: import("msw").RequestHandler[]) => void};

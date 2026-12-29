@@ -1,5 +1,5 @@
 // page/products/product-list-section.tsx
-// 초안 행에만 그리는 삭제 버튼의 뮤테이션을 목록이 부른다.
+// 초안 행에만 그리는 삭제 버튼의 뮤테이션을 목록이 부릅니다.
 export const ProductListSection = () => {
 	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 	const queryClient = useQueryClient();

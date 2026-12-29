@@ -55,7 +55,7 @@ tags: structure, shared, reuse, reference
 - `writing-link-section-names-and-keep-node-ids`: 다른 파일의 절을 가리키는 꼴
 
 참고: [Write the Docs 원칙: 고유성](https://www.writethedocs.org/guide/writing/docs-principles/#unique),
-[Google 문서 가이드: 중복은 악이다](https://google.github.io/styleguide/docguide/best_practices.html).
+[Google 문서 가이드: 중복은 악입니다](https://google.github.io/styleguide/docguide/best_practices.html).
 
 **Incorrect 1 (공용 나열 줄과 꼬리표만 있어 화면 설계서에서 무슨 규칙인지 알 수 없습니다):**
 

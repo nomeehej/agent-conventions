@@ -45,7 +45,7 @@ stylelint `comment-empty-line-before`의 `ignore`에 `"after-comment"`를 더해
 
 참고: [stylelint comment-empty-line-before](https://stylelint.io/user-guide/rules/comment-empty-line-before/),
 [stylelint comment-no-empty](https://stylelint.io/user-guide/rules/comment-no-empty/),
-[Black 문서: 줄 길이 90 안팎이 알맞다](https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html).
+[Black 문서: 알맞은 줄 길이 90 안팎](https://black.readthedocs.io/en/stable/the_black_code_style/current_style.html).
 
 **Incorrect 1 (여러 줄에 걸친 블록 주석으로 구역을 설명합니다):**
 

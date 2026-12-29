@@ -1,13 +1,13 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:ce578c76357f8c3c87cef7936d5bce106d76f7588c2acc9c252d0570db4190d9`
+- Routing digest: `sha256:9493008ad07f5d7d7e5e4ecb84dc26fece45438bdd45fcf51c64bcf556246e23`
 
 ## Direct Companions
 
-- `css` (`conditional`) · Applies when: 테스트 대상의 스타일시트, 클래스 계약, 토큰을 실제로 변경한다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
-- `react` (`conditional`) · Applies when: 부품이나 화면 테스트의 React 렌더 구성, 상태, provider를 실제로 변경한다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
-- `server` (`conditional`) · Applies when: 테스트 대상인 서버의 핸들러, service, 쿼리, 표 정의를 실제로 변경한다. · [SKILL.md](../server/SKILL.md) · [RULES_INDEX.md](../server/RULES_INDEX.md)
+- `css` (`conditional`) · Applies when: 테스트 대상의 스타일시트, 클래스 계약, 토큰을 실제로 변경합니다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
+- `react` (`conditional`) · Applies when: 부품이나 화면 테스트의 React 렌더 구성, 상태, provider를 실제로 변경합니다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
+- `server` (`conditional`) · Applies when: 테스트 대상인 서버의 핸들러, service, 쿼리, 표 정의를 실제로 변경합니다. · [SKILL.md](../server/SKILL.md) · [RULES_INDEX.md](../server/RULES_INDEX.md)
 - `typescript` (`required`) · [SKILL.md](../typescript/SKILL.md) · [RULES_INDEX.md](../typescript/RULES_INDEX.md)
 
 ## Local Rules

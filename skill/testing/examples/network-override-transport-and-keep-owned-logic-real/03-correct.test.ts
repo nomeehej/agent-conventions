@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 import { Given, Then, When } from "@test/_fixture/scenario";
 
-// service worker가 처리한 요청은 page.route가 가로채지 못하므로 차단한다.
+// service worker가 처리한 요청은 page.route가 가로채지 못하므로 차단합니다.
 test.use({ serviceWorkers: "block" });
 
 test("빈 주문 목록에 안내가 표시됩니다", async ({ page }) => {

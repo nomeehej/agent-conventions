@@ -20,7 +20,7 @@ export const Filled: Story = {};
 // [!code ++]
 export const Placeholder: Story = {args: {value: ""}};
 
-// 지역 이름만 바꾼다. 전역 Error와 이름이 겹치기 때문이다.
+// 전역 Error와 이름이 겹치지 않게 지역 이름만 바꿉니다.
 const ErrorStory: Story = {args: {error: true, helperText: "상품명을 입력하세요"}};
 // [!code ++]
 export {ErrorStory as Error};

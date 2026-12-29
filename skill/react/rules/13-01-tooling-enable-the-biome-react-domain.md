@@ -28,7 +28,7 @@ tags: tooling
 | `plugins`의 GritQL 파일 | `react/ownership-keep-component-imports-flowing-downward`의 폴더 경계, `react/composition-create-components-only-when-required`의 파일 하나에 컴포넌트 하나 | 아래 두 파일을 등록합니다 |
 | `style/useFilenamingConvention`의 `match` | `react/ownership-place-owner-files-in-role-folders`의 파일 이름 앞 `_` 금지 | 폴더 이름은 검사 대상이 아니라 역할 폴더는 통과합니다 |
 | `a11y/*`. `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents`, `useSemanticElements`, `noStaticElementInteractions`, `useFocusableInteractive`를 포함 | `react/a11y-give-interactive-elements-an-accessible-name`의 일부 | 도메인이 아닌 `preset: "recommended"`에서 켭니다. 실제 접근 가능한 이름은 리뷰에서 확인합니다 |
-| `suspicious/noCommentText` | `react/docs-describe-jsx-blocks-above-the-return`의 JSX 자식 자리에 글자로 적은 `//` | `preset: "recommended"`에 있습니다. `{/* */}` 주석과 `화면 구성` 상자는 대응 검사가 없어 리뷰에서 확인합니다 |
+| `suspicious/noCommentText` | `react/docs-keep-comments-out-of-jsx-children`의 JSX 자식 자리에 글자로 적은 `//` | `preset: "recommended"`에 있습니다. `{/* */}` 주석은 대응 검사가 없어 리뷰에서 확인합니다 |
 
 ### 가져오기 경로 제한
 

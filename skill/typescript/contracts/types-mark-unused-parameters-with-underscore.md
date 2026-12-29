@@ -18,7 +18,7 @@ TanStack Query의 `onSuccess`는 `() =>` 대신 `(_data, _variables, _onMutateRe
 type LogSink = (message: string, level: "info" | "error") => void;
 
 const noopLog: LogSink = () => {
-	// 아무 일도 하지 않는 싱크다.
+	// 아무 일도 하지 않는 싱크입니다.
 };
 ```
 
@@ -30,7 +30,7 @@ type LogSink = (message: string, level: "info" | "error") => void;
 // ----------------------------------------------------------------------------------------
 // 아무것도 남기지 않는 로그 싱크
 //
-// 테스트의 출력을 끄는 데 쓴다.
+// 테스트의 출력을 끄는 데 씁니다.
 // ----------------------------------------------------------------------------------------
 const noopLog: LogSink = (_message, _level) => {};
 ```

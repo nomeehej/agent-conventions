@@ -4,7 +4,7 @@ import { afterEach, expect, test, vi } from "vitest";
 
 import { normalizeDateRange } from "@/util/date/normalize-date-range";
 
-// Node 시간대는 러너 시작 전에 TZ=Asia/Seoul로 지정한다.
+// Node 시간대는 러너 시작 전에 TZ=Asia/Seoul로 지정합니다.
 afterEach(() => {
 	vi.useRealTimers();
 });

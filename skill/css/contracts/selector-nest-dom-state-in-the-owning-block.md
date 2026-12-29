@@ -31,7 +31,7 @@ DOM 상태 가상 클래스는 해당 요소의 **조건 없는 기본 클래스
 | `property-disallowed-list` | 지역 변수 선언 |
 
 참고: [stylelint no-descending-specificity](https://stylelint.io/user-guide/rules/no-descending-specificity/),
-[BEM 문서: 블록 상태에 따라 요소를 바꿀 때만 중첩한다](https://bem.info/en/methodology/css/#nested-selectors).
+[BEM 문서: 블록 상태에 따라 요소를 바꿀 때만 중첩합니다](https://bem.info/en/methodology/css/#nested-selectors).
 
 **Incorrect 1 (가상 클래스를 최상위 선택자로 다시 엽니다):**
 

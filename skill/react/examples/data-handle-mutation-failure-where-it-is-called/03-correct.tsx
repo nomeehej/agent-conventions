@@ -1,5 +1,5 @@
 const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
-	// 버튼 disabled와 별개로 겹쳐 들어온 저장을 한 번 더 차단한다.
+	// 버튼 disabled와 별개로 겹쳐 들어온 저장을 한 번 더 차단합니다.
 	if (mutationProductSave.isPending) return;
 
 	mutationProductSave.mutate({data: buildProductSaveRequest(props.formValues)});

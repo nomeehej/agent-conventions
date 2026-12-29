@@ -6,7 +6,7 @@ import type {LoadedSkillDocument, SkillCompanion, SkillRule, SkillSection} from 
 // ----------------------------------------------------------------------------------------
 // 섹션 하나에 둘 수 있는 규칙 수의 상한
 //
-// 섹션 순서를 앞자리로 밀어 정렬 키를 만든다.
+// 섹션 순서를 앞자리로 밀어 정렬 키를 만듭니다.
 // ----------------------------------------------------------------------------------------
 const sectionOrdinalStride = 1_000;
 
@@ -25,9 +25,9 @@ export const escapeMarkdownText = (value: string): string => value.replace(/[\r\
 // ----------------------------------------------------------------------------------------
 // 표가 아닌 단독 줄에 넣을 scalar 정리
 //
-// 스팬 밖의 링크와 강조 구문만 무력화한다.
+// 스팬 밖의 링크와 강조 구문만 무력화합니다.
 //
-// 코드 스팬 안은 그대로 두므로 `React.*` 같은 표기가 유지된다.
+// 코드 스팬 안은 그대로 두므로 `React.*` 같은 표기가 유지됩니다.
 //
 // escapeMarkdownProse("`React.*` *굵게*") → "`React.*` \*굵게\*"
 // ----------------------------------------------------------------------------------------
@@ -54,10 +54,10 @@ const encodePathSegment = (value: string): string => encodeURIComponent(value);
 // 기준 라우팅 원본 조립 입력
 //
 //   sections
-//      sortSections로 정렬된 local section 목록이다.
+//      sortSections로 정렬된 local section 목록입니다.
 //
 //   companions
-//      sortCompanions로 정렬된 직접 companion 목록이다.
+//      sortCompanions로 정렬된 직접 companion 목록입니다.
 // ----------------------------------------------------------------------------------------
 interface CanonicalRoutingSourceArgs {
 	document: LoadedSkillDocument;
@@ -70,7 +70,7 @@ export const toRuleId = (rule: SkillRule): string => toRuleStableId(rule.fileNam
 // ----------------------------------------------------------------------------------------
 // section 안 정렬 키
 //
-// 파일명 번호 접두사에서 계산하고 번호가 없으면 제목으로 정렬한다.
+// 파일명 번호 접두사에서 계산하고 번호가 없으면 제목으로 정렬합니다.
 // ----------------------------------------------------------------------------------------
 const calculateRuleFileOrder = (rule: SkillRule): number => {
 	const numbered = /^(\d+)-(\d+)-/.exec(rule.fileName);
@@ -81,14 +81,14 @@ const calculateRuleFileOrder = (rule: SkillRule): number => {
 // ----------------------------------------------------------------------------------------
 // 라우팅 간선 대상 정렬
 //
-// 생성물과 검증기가 공유하는 코드 포인트 순서로 정렬한다.
+// 생성물과 검증기가 공유하는 코드 포인트 순서로 정렬합니다.
 // ----------------------------------------------------------------------------------------
 export const sortRoutingTargets = (targets: string[]): string[] => [...targets].sort(compareRoutingText);
 
 // ----------------------------------------------------------------------------------------
 // 섹션 접두사가 같은 local 규칙 목록
 //
-// 제목과 ID는 en-US 로캘 순서로 비교한다.
+// 제목과 ID는 en-US 로캘 순서로 비교합니다.
 // ----------------------------------------------------------------------------------------
 export const filterRulesForSection = (section: SkillSection, rules: SkillRule[]): SkillRule[] =>
 	rules
@@ -103,7 +103,7 @@ export const filterRulesForSection = (section: SkillSection, rules: SkillRule[])
 // ----------------------------------------------------------------------------------------
 // compact index 전용 정렬
 //
-// 제목과 ID는 로캘이 아닌 코드 포인트 순서로 비교한다.
+// 제목과 ID는 로캘이 아닌 코드 포인트 순서로 비교합니다.
 // ----------------------------------------------------------------------------------------
 const filterRoutingRulesForSection = (section: SkillSection, rules: SkillRule[]): SkillRule[] =>
 	rules
@@ -120,7 +120,7 @@ const exampleMarkerPattern = /^ {0,3}\*\*(Incorrect|Correct)(?:\s+\d+)?(?:\s+\(.
 // ----------------------------------------------------------------------------------------
 // 규범 산문 안에 둘 수 있는 유일한 펜스 언어
 //
-// 흐름도는 예시가 아니라 산문의 일부이므로 Incorrect 경계 앞에 올 수 있다.
+// 흐름도는 예시가 아니라 산문의 일부이므로 Incorrect 경계 앞에 올 수 있습니다.
 // ----------------------------------------------------------------------------------------
 const proseFenceLanguage = "mermaid";
 const fencePattern = /^ {0,3}(`{3,}|~{3,})(.*)$/;
@@ -128,7 +128,7 @@ const fencePattern = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 // ----------------------------------------------------------------------------------------
 // 생성 contract의 줄 끝 공백 제거
 //
-// Markdown 강제 줄바꿈 의미는 백슬래시로 보존한다.
+// Markdown 강제 줄바꿈 의미는 백슬래시로 보존합니다.
 // ----------------------------------------------------------------------------------------
 const normalizeContractLine = (line: string): string => {
 	const hasMarkdownHardBreak = / {2,}$/.test(line);
@@ -142,8 +142,8 @@ const normalizeContractLine = (line: string): string => {
 // ----------------------------------------------------------------------------------------
 // 여러 줄로 접어 쓴 `**Impact: ...**` 선언의 복원
 //
-// 한 줄로 이어 붙인다. 긴 선언은 소스에서 접어 쓰고 여기서 이어 붙이므로 계약 비교는 한 줄
-// 기준으로 유지된다.
+// 한 줄로 이어 붙입니다. 긴 선언은 소스에서 접어 쓰고 여기서 이어 붙이므로 계약 비교는 한
+// 줄 기준으로 유지됩니다.
 // ----------------------------------------------------------------------------------------
 const joinFoldedImpactDeclaration = (lines: readonly string[]): string[] => {
 	const joined: string[] = [];
@@ -167,10 +167,10 @@ const joinFoldedImpactDeclaration = (lines: readonly string[]): string[] => {
 // 전체 규칙 본문에서 뽑은 compact contract 조각
 //
 //   normativeBody
-//      첫 예시 라벨 앞 규범 산문이고 헤딩은 `#` 한 단계 올린다.
+//      첫 예시 라벨 앞 규범 산문이고 헤딩은 `#` 한 단계 올립니다.
 //
 //   firstExamplePair
-//      첫 예시 라벨부터 첫 Correct 펜스 끝까지이고 MEDIUM contract에 그대로 실린다.
+//      첫 예시 라벨부터 첫 Correct 펜스 끝까지이고 MEDIUM contract에 그대로 실립니다.
 // ----------------------------------------------------------------------------------------
 interface NormativeRuleContract {
 	normativeBody: string;
@@ -180,7 +180,7 @@ interface NormativeRuleContract {
 // ----------------------------------------------------------------------------------------
 // 규범 앞부분과 첫 Incorrect 경계 검증
 //
-// 전체 규칙 본문에서 펜스 예시 밖의 경계를 찾는다.
+// 전체 규칙 본문에서 펜스 예시 밖의 경계를 찾습니다.
 // ----------------------------------------------------------------------------------------
 const readNormativeRuleContract = (rule: SkillRule): NormativeRuleContract => {
 	const normalizedBody = rule.body.replace(/\r\n?/g, "\n");
@@ -250,7 +250,7 @@ const readNormativeRuleContract = (rule: SkillRule): NormativeRuleContract => {
 				}
 
 				// 첫 예시 라벨이 규범과 예시의 경계이고, 도구 설정처럼 대비가 뜻이 없는 규칙은 Correct만
-				// 가능하다.
+				// 가능합니다.
 				if (incorrectBoundaryOffset === undefined) {
 					incorrectBoundaryOffset = currentOffset;
 				}
@@ -317,7 +317,7 @@ const readNormativeRuleContract = (rule: SkillRule): NormativeRuleContract => {
 // ----------------------------------------------------------------------------------------
 // 기본 로드할 compact contract 생성
 //
-// Selected, Unknown 규칙이 대상이다.
+// Selected, Unknown 규칙이 대상입니다.
 // ----------------------------------------------------------------------------------------
 export const generateRuleContractMarkdown = (rule: SkillRule): string => {
 	if (!supportedImpactLevels.has(rule.impact)) {
@@ -353,7 +353,7 @@ const sortSections = (sections: SkillSection[]): SkillSection[] =>
 // ----------------------------------------------------------------------------------------
 // local 규칙 stable ID 목록 계산
 //
-// compact index와 같은 순서로 계산한다.
+// compact index와 같은 순서로 계산합니다.
 // ----------------------------------------------------------------------------------------
 export const toCanonicalRoutingRuleIds = (document: LoadedSkillDocument): string[] =>
 	sortSections(document.sections).flatMap((section) => filterRoutingRulesForSection(section, document.rules).map(toRuleId));
@@ -428,7 +428,7 @@ const assertDirectCompanions = (skillName: string, companions: SkillCompanion[])
 // ----------------------------------------------------------------------------------------
 // 라우팅에 영향을 주는 값만 정규 JSON으로 직렬화
 //
-// 결과의 sha256이 `RULES_INDEX.md`의 Routing digest다.
+// 결과의 sha256이 `RULES_INDEX.md`의 Routing digest입니다.
 // ----------------------------------------------------------------------------------------
 const createCanonicalRoutingSource = (args: CanonicalRoutingSourceArgs): string => {
 	const {document, sections, companions} = args;
@@ -473,8 +473,8 @@ export const toRoutingOrdinalPrefix = (skillName: string): string => {
 // ----------------------------------------------------------------------------------------
 // 규칙 파일명의 `NN-MM-` 번호로 계산한 local 순번
 //
-// 사이트 번호와 `rules/` 파일명 번호가 같아야 사람이 규칙을 바로 찾는다. 파일명 번호는
-// validate에서 선택이라 번호가 없으면 파일 순번을 쓴다.
+// 사이트 번호와 `rules/` 파일명 번호가 같아야 사람이 규칙을 바로 찾습니다. 파일명 번호는
+// validate에서 선택이라 번호가 없으면 파일 순번을 씁니다.
 //
 // formatRoutingOrdinal("react", "03-02-foo.md", 5) → "R03-02"
 // formatRoutingOrdinal("react", "foo.md", 5) → "R05"
@@ -493,7 +493,7 @@ export const formatRoutingOrdinal = (skillName: string, fileName: string, localO
 // ----------------------------------------------------------------------------------------
 // compact `RULES_INDEX.md` 생성
 //
-// 같은 입력은 항상 같은 결과를 낸다.
+// 같은 입력은 항상 같은 결과를 냅니다.
 // ----------------------------------------------------------------------------------------
 export const generateRulesIndexMarkdown = (document: LoadedSkillDocument, directCompanions: SkillCompanion[]): string => {
 	const orderedSections = sortSections(document.sections);

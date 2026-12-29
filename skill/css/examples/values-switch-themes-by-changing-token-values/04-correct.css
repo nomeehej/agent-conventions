@@ -19,7 +19,7 @@
 	}
 }
 
-/* [data-theme]는 위 @media 블록보다 우선한다. 뒤에 오고 명시도도 높기 때문이다. */
+/* [data-theme]는 위 @media 블록보다 우선합니다. 뒤에 오고 명시도도 높기 때문입니다. */
 :root[data-theme="light"] {
 	color-scheme: light;
 

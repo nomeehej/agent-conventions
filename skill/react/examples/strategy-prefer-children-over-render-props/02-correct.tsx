@@ -8,6 +8,6 @@ export interface PanelRootProps {
 // ----------------------------------------------------------------------------------------
 // 패널 틀
 //
-// 나머지 부품은 이 안에서만 렌더한다.
+// 나머지 부품은 이 안에서만 렌더합니다.
 // ----------------------------------------------------------------------------------------
 export const PanelRoot = (props: PanelRootProps) => <section className={clsx("panel__root")}>{props.children}</section>;

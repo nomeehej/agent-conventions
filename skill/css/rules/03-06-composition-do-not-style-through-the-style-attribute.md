@@ -31,9 +31,9 @@ tags: values, inline-style
 `style`을 쓰는지는 리뷰에서 확인합니다.
 래퍼가 `HTMLAttributes`를 `extends`하면 `style`도 열리기 때문입니다.
 
-참고: [React 문서: style은 동적 스타일에만 쓴다](https://react.dev/reference/react-dom/components/common),
-[MDN: 인라인 스타일은 항상 우선한다](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity),
-[MUI 문서: 동적 값은 CSS 변수로 넘긴다](https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides).
+참고: [React 문서: style은 동적 스타일에만 씁니다](https://react.dev/reference/react-dom/components/common),
+[MDN: 인라인 스타일은 항상 우선합니다](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity),
+[MUI 문서: 동적 값의 CSS 변수 전달](https://mui.com/material-ui/customization/how-to-customize/#dynamic-overrides).
 
 **Incorrect 1 (인라인으로 꾸밉니다):**
 

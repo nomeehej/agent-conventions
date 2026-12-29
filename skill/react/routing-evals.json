@@ -243,7 +243,7 @@
 		},
 		{
 			"id": "RTE09-route-runtime-section",
-			"prompt": "extract only the tree content that renders under its own Suspense boundary, together with its local search, expanded state, and tree adapter, into a file in the route folder, implement a named selection handler from TreeProps[\"onSelectedItemsChange\"], list the remaining page sections in a screen-layout comment box above the return, and keep boundary placement and route navigation decisions visible at the route entry while the content component owns its data and interaction.",
+			"prompt": "extract only the tree content that renders under its own Suspense boundary, together with its local search, expanded state, and tree adapter, into a file in the route folder, implement a named selection handler from TreeProps[\"onSelectedItemsChange\"], move the note between the JSX blocks that says why the tree has its own boundary onto that boundary element, and keep boundary placement and route navigation decisions visible at the route entry while the content component owns its data and interaction.",
 			"files": [
 				"src/page/products/products-page.tsx",
 				"src/page/products/product-tree-section.tsx"
@@ -265,7 +265,7 @@
 					"runtime-avoid-ad-hoc-loading-branches",
 					"events-name-handlers-predictably",
 					"docs-explain-the-data-block-not-each-hook",
-					"docs-describe-jsx-blocks-above-the-return"
+					"docs-keep-comments-out-of-jsx-children"
 				],
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
@@ -650,7 +650,7 @@
 		},
 		{
 			"id": "react-widget-part-split-and-part-naming",
-			"prompt": "In the chatbot widget, move the `chatbot-content.tsx` component that only reads context and picks a branch back into `chatbot.tsx`, rename the header file `header.tsx`/`Header` to `chatbot-header.tsx`/`ChatbotHeader` so the owner name is carried, and list each multi-line JSX block of the entry file in a screen-layout comment box above its return. Keep behavior, props, and hooks unchanged.",
+			"prompt": "In the chatbot widget, move the `chatbot-content.tsx` component that only reads context and picks a branch back into `chatbot.tsx`, rename the header file `header.tsx`/`Header` to `chatbot-header.tsx`/`ChatbotHeader` so the owner name is carried, and move the `{/* */}` notes between the JSX blocks of the entry file into the opening tag of the element each one explains. Keep behavior, props, and hooks unchanged.",
 			"files": [
 				"src/component/widget/chatbot/chatbot.tsx",
 				"src/component/widget/chatbot/chatbot-content.tsx",
@@ -665,7 +665,7 @@
 					"ownership-name-component-files-after-their-symbols",
 					"ownership-place-owner-files-in-role-folders",
 					"composition-create-components-only-when-required",
-					"docs-describe-jsx-blocks-above-the-return"
+					"docs-keep-comments-out-of-jsx-children"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming"
@@ -786,8 +786,7 @@
 					"ownership-place-owner-files-in-role-folders",
 					"composition-create-components-only-when-required",
 					"screen-avoid-premature-abstraction",
-					"docs-explain-the-data-block-not-each-hook",
-					"docs-describe-jsx-blocks-above-the-return"
+					"docs-explain-the-data-block-not-each-hook"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",

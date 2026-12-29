@@ -25,7 +25,7 @@ const validateModulePath = path.join(packageDir, "script", "validate.ts");
 // ----------------------------------------------------------------------------------------
 // 계약 생성이 반드시 실패하는 본문
 //
-// build 트랜잭션이 기존 생성물을 덮지 않는지 확인하는 용도다.
+// build 트랜잭션이 기존 생성물을 덮지 않는지 확인하는 용도입니다.
 // ----------------------------------------------------------------------------------------
 const EmptyExampleBody = [
 	"---",
@@ -104,7 +104,7 @@ const buildFrontmatter = (rule: RuleFixture): string => {
 		`impact: ${rule.impact ?? "HIGH"}`,
 		`impactDescription: ${rule.impactDescription ?? "Fixture impact description."}`,
 
-		// null은 키 자체를 뺀 fixture이고 기본값은 유효한 조건이다.
+		// null은 키 자체를 뺀 fixture이고 기본값은 유효한 조건입니다.
 		rule.appliesWhen === null ? undefined : `appliesWhen: ${rule.appliesWhen ?? "Editing fixture code."}`,
 		rule.requiresSelected === undefined ? undefined : `requiresSelected: ${rule.requiresSelected.join(", ")}`,
 		rule.requiredOnCompletion === undefined ? undefined : `requiredOnCompletion: ${String(rule.requiredOnCompletion)}`,
@@ -219,7 +219,7 @@ const readFileTreeSnapshot = async (rootDir: string, currentDir: string = rootDi
 // ----------------------------------------------------------------------------------------
 // progressive skill 문서 생성
 //
-// renderer 단위 테스트에 쓴다.
+// renderer 단위 테스트에 씁니다.
 // ----------------------------------------------------------------------------------------
 const createRoutingDocument = (): LoadedSkillDocument => ({
 	skillName: "react",
@@ -299,7 +299,7 @@ const readRoutingDigest = (source: string): string => {
 
 const readRealSkillGitStatus = (): string => {
 	const result = spawnSync("git", ["status", "--short", "--untracked-files=all", "--", "skill"], {
-		// package.json이 저장소 루트에 있어 git 루트와 같다.
+		// package.json이 저장소 루트에 있어 git 루트와 같습니다.
 		cwd: packageDir,
 		encoding: "utf8",
 	});
@@ -391,7 +391,7 @@ test("generated MEDIUM contract preserves the normative prefix and carries only 
 });
 
 test("long Impact and Description declarations may fold across source lines", () => {
-	// 규칙 본문을 접어 써도 계약에는 한 줄로 들어간다.
+	// 규칙 본문을 접어 써도 계약에는 한 줄로 들어갑니다.
 	const foldedRule = createRoutingDocument().rules[0];
 	foldedRule.impact = "MEDIUM";
 	foldedRule.body = [
@@ -417,14 +417,14 @@ test("long Impact and Description declarations may fold across source lines", ()
 
 	assert.match(generateRuleContractMarkdown(foldedRule), /^\*\*Impact: MEDIUM \(State impact\.\)\*\*$/m);
 
-	// 접었다고 frontmatter와 어긋나도 되는 것은 아니다.
+	// 접었다고 frontmatter와 어긋나도 되는 것은 아닙니다.
 	const driftedRule = createRoutingDocument().rules[0];
 	driftedRule.impact = "MEDIUM";
 	driftedRule.body = foldedRule.body.replace("impact.)**", "impact drift.)**");
 
 	assert.throws(() => generateRuleContractMarkdown(driftedRule), /state-observe.*Impact declaration matching frontmatter/i);
 
-	// _sections.md의 Description도 마찬가지다.
+	// _sections.md의 Description도 마찬가지입니다.
 	const sections = parseSections(
 		[
 			"# 섹션",
@@ -454,7 +454,7 @@ test("generated rule contract rejects missing boundaries and oversized normative
 	assert.throws(() => generateRuleContractMarkdown(unfencedExamplesRule), /state-observe.*Incorrect.*fenced example/i);
 
 	// 도구 설정처럼 대비가 뜻이 없는 규칙은 Correct만 가능하고, MEDIUM 계약은 그 첫 Correct를
-	// 싣는다.
+	// 싣습니다.
 	const correctOnlyRule = createRoutingDocument().rules[0];
 	correctOnlyRule.impact = "MEDIUM";
 	correctOnlyRule.body =
@@ -1338,7 +1338,7 @@ test("progressive rules require a short, non-empty, one-line appliesWhen", async
 	const invalidConditions = [
 		{appliesWhen: null, expected: /appliesWhen.*one-line.*160/i},
 
-		// 값 없는 키는 block list 시작으로 읽혀 항목 없음 오류가 난다.
+		// 값 없는 키는 block list 시작으로 읽혀 항목 없음 오류가 납니다.
 		{appliesWhen: "", expected: /appliesWhen.*no "- " items/i},
 		{appliesWhen: `line one\nline two`, expected: /Invalid frontmatter line.*one line/i},
 		{appliesWhen: "x".repeat(161), expected: /appliesWhen.*one-line.*160/i},
@@ -1506,7 +1506,7 @@ test("diamond companion graphs validate and resolve each skill once", async () =
 		});
 
 		// validate는 매니페스트까지 보므로 네 skill을 모두 켜고 owner 규칙 하나를 선택하는
-		// 시나리오를 하나 둔다.
+		// 시나리오를 하나 둡니다.
 		await writeFile(
 			path.join(skillRootDir, "owner", "routing-evals.json"),
 			`${JSON.stringify({

@@ -1,11 +1,11 @@
 # CSS 컨벤션 Rule Index
 
 - Skill: `css`
-- Routing digest: `sha256:ea790ff0cb5ac33a07264f922c53df4105a07be635faed5cf42f182d17809723`
+- Routing digest: `sha256:a1cbc9b3c4026f5203e2fc030fa66d82f040e441df8ca4e9057012145dfe3d7b`
 
 ## Direct Companions
 
-- `typescript` (`conditional`) · Applies when: TSX 컴포넌트의 클래스 계약\(\`className\`, \`style\`\), 래퍼 프롭스, 스타일시트 가져오기를 함께 변경한다. · [SKILL.md](../typescript/SKILL.md) · [RULES_INDEX.md](../typescript/RULES_INDEX.md)
+- `typescript` (`conditional`) · Applies when: TSX 컴포넌트의 클래스 계약\(\`className\`, \`style\`\), 래퍼 프롭스, 스타일시트 가져오기를 함께 변경합니다. · [SKILL.md](../typescript/SKILL.md) · [RULES_INDEX.md](../typescript/RULES_INDEX.md)
 
 ## Local Rules
 

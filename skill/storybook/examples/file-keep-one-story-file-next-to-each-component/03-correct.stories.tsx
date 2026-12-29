@@ -14,7 +14,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Figma examples 칸 HeaderAndBody에 대응한다. Header와 Body를 조립한 모습이다.
+// Figma examples 칸 HeaderAndBody에 대응합니다. Header와 Body를 조립한 모습입니다.
 export const HeaderAndBody: Story = {
 	args: {
 		// [!code ++]

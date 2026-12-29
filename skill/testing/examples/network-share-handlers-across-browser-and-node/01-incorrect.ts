@@ -15,7 +15,7 @@ const browserHandlers = [http.get("*/api/orders", () => {
 // ----------------------------------------------------------------------------------------
 // MSW worker 시작
 //
-// mock 모드 진입에서만 호출한다.
+// mock 모드 진입에서만 호출합니다.
 // ----------------------------------------------------------------------------------------
 export const startMockWorker = async () => {
 	return setupWorker(...browserHandlers).start({

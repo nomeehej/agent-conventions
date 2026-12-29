@@ -14,13 +14,13 @@
 
 참고: [React 문서: 이펙트로 React 밖 위젯
 제어하기](https://react.dev/learn/synchronizing-with-effects#controlling-non-react-widgets),
-[React 문서: 커스텀 훅 재사용, 생명주기 훅을 만들지 않는다](https://react.dev/learn/reusing-logic-with-custom-hooks).
+[React 문서: 커스텀 훅 재사용, 생명주기 훅을 만들지 않습니다](https://react.dev/learn/reusing-logic-with-custom-hooks).
 
 **Incorrect 1 (파일 분량을 줄이려고 생명주기를 훅으로 옮깁니다):**
 
 ```tsx
 // component/widget/chart-card/chart-card.tsx
-// 생성, resize, 정리가 _hook/use-chart-instance.ts로 빠져 이 파일에서 흐름이 안 보인다.
+// 생성, resize, 정리가 _hook/use-chart-instance.ts로 빠져 이 파일에서 흐름이 안 보입니다.
 export const ChartCard = (props: ChartCardProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const chart = useChartInstance(containerRef);
@@ -44,7 +44,7 @@ export const ChartCard = (props: ChartCardProps) => {
 	useEffect(() => {
 		if (!containerRef.current) return;
 
-		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리한다.
+		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리합니다.
 		const instance = mountChart(containerRef.current);
 		const handleWindowResize = (_event: UIEvent) => {
 			instance.resize();

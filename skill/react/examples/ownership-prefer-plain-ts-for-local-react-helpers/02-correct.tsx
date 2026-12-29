@@ -10,7 +10,7 @@ export const MediaUploadPanel = (props: MediaUploadPanelProps) => {
 		},
 	});
 
-	// 렌더 중 계산 없이 업로드를 확정할 때만 저장 요청 본문을 조립한다.
+	// 요청 본문은 업로드를 확정할 때만 조립하므로 렌더 중에는 계산하지 않습니다.
 	const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
 		if (mutationMediaSave.isPending) return;
 

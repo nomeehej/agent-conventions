@@ -68,7 +68,7 @@ tags: structure, project, map
 - `writing-draw-flows-with-mermaid-and-trees-as-text`: 라우트 트리와 테스트 폴더 트리를 그리는 법
 - `writing-link-section-names-and-keep-node-ids`: 다른 파일의 절을 가리키는 꼴
 
-참고: [Google 문서 가이드: 중복은 악이다](https://google.github.io/styleguide/docguide/best_practices.html),
+참고: [Google 문서 가이드: 중복은 악입니다](https://google.github.io/styleguide/docguide/best_practices.html),
 [Write the Docs 원칙: 고유성](https://www.writethedocs.org/guide/writing/docs-principles/#unique).
 
 **Incorrect 1 (skill 규약 본문을 프로젝트 설계서에 베끼면 규약이 두 곳에서 따로 바뀝니다):**

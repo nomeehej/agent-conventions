@@ -1,13 +1,13 @@
 # Figma 컨벤션 Rule Index
 
 - Skill: `figma`
-- Routing digest: `sha256:0f34a82dd5dead078c0a83c11819028022cd1362bc20d09cd84a71b9ecf3bf80`
+- Routing digest: `sha256:d10cb52b7cfa2116c54de57e43208c703fac68b8c457157e452ad994fc79e04e`
 
 ## Direct Companions
 
-- `css` (`conditional`) · Applies when: 스타일시트, \`className\`, 토큰 값을 추가하거나 수정한다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
-- `react` (`conditional`) · Applies when: TSX 화면이나 컴포넌트를 추가하거나 수정한다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
-- `storybook` (`conditional`) · Applies when: story 파일이나 story의 design 링크를 추가하거나 수정한다. · [SKILL.md](../storybook/SKILL.md) · [RULES_INDEX.md](../storybook/RULES_INDEX.md)
+- `css` (`conditional`) · Applies when: 스타일시트, \`className\`, 토큰 값을 추가하거나 수정합니다. · [SKILL.md](../css/SKILL.md) · [RULES_INDEX.md](../css/RULES_INDEX.md)
+- `react` (`conditional`) · Applies when: TSX 화면이나 컴포넌트를 추가하거나 수정합니다. · [SKILL.md](../react/SKILL.md) · [RULES_INDEX.md](../react/RULES_INDEX.md)
+- `storybook` (`conditional`) · Applies when: story 파일이나 story의 design 링크를 추가하거나 수정합니다. · [SKILL.md](../storybook/SKILL.md) · [RULES_INDEX.md](../storybook/RULES_INDEX.md)
 
 ## Local Rules
 

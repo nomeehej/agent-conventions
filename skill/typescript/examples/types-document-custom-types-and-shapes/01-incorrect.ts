@@ -4,9 +4,9 @@
 interface PublishResult {
 	documentId: string;
 	// [!code error]
-	// 예약 게시 대기 중이면 false
+	// 예약 게시를 기다리는 중이면 false입니다.
 	published: boolean;
 	// [!code error]
-	// 서버 시간대 기준 예약 게시 시각, 즉시 게시면 없음
+	// 서버 시간대 기준 예약 게시 시각입니다. 즉시 게시면 없습니다.
 	scheduledAt?: string;
 }
