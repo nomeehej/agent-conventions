@@ -24,7 +24,7 @@ It covers how components own their state and data, where modules begin and end, 
 The repository keeps those decisions in two forms: structured skills that agents can apply to a task, and a documentation site for reading the explanations, examples and related rules.
 The conventions grow from actual project work, with changes to the rules and the reasoning behind them kept together.
 
-## Seven connected areas
+## Eight connected areas
 
 | Skill | What it covers |
 | --- | --- |
