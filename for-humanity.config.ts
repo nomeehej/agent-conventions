@@ -5,7 +5,7 @@ export default {
 	content: {root: "content", public: "public", private: "private"},
 	title: "agent conventions",
 	description:
-		"Personal coding conventions for AI-assisted development, with structured skills, examples and research for React, TypeScript, CSS, Testing, Figma, Storybook and Blueprint.",
+		"Personal coding conventions for AI-assisted development, with structured skills, examples and research for React, TypeScript, CSS, Testing, Server, Figma, Storybook and Blueprint.",
 	lang: "ko",
 	statusImage: "asset/status.svg",
 	cursorFace: true,

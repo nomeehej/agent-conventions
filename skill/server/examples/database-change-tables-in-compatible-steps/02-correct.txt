@@ -1,0 +1,18 @@
+배포 1: 새 열을 더하고 두 열에 함께 씁니다
+  # [!code ++]
+  0007_add_customer_id.sql      ALTER TABLE "order" ADD COLUMN "customer_id" text REFERENCES "user" ("id");
+  save-order.ts                 owner와 customer_id에 씁니다
+
+배포 2: 지난 행을 채우고 새 열을 읽습니다
+  0008_fill_customer_id.sql     UPDATE "order" SET "customer_id" = "owner" WHERE "customer_id" IS NULL;
+  find-order.ts, load-orders.ts customer_id로 찾습니다. save-order.ts는 아직 두 열에 씁니다
+
+배포 3: 옛 열을 코드에서 뺍니다
+  0009_require_customer_id.sql  ALTER TABLE "order" ALTER COLUMN "customer_id" SET NOT NULL;
+  0010_relax_owner.sql          ALTER TABLE "order" ALTER COLUMN "owner" DROP NOT NULL;
+                                도구가 적은 DROP COLUMN을 이 문장으로 바꾸고 스냅샷은 그대로 둡니다
+  order.table.ts, save-order.ts 표 정의와 쓰는 곳에서 owner를 뺍니다
+
+배포 4: 어느 코드에도 없는 열을 지웁니다
+  # [!code ++]
+  0011_drop_owner.sql           ALTER TABLE "order" DROP COLUMN "owner";

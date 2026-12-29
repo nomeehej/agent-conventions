@@ -1,0 +1,27 @@
+// src/http/require-access.ts
+import {createMiddleware} from "hono/factory";
+
+import {http_status} from "@/constant/http-status";
+import {toApiError} from "@/http/to-api-error";
+
+import type {Access} from "@/http/_type/access";
+import type {ApiEnv} from "@/http/_type/api-env";
+import type {Actor} from "@/module/session/_type/actor";
+
+// 접근 범위마다 지나갈 수 있는 역할. undefined는 로그인하지 않은 사람
+const access_roles: Record<Access, readonly (Actor["role"] | undefined)[]> = {
+	public: [undefined, "member", "admin"],
+	member: ["member", "admin"],
+	admin: ["admin"],
+};
+
+// [!code ++]
+export const requireAccess = (access: Access) =>
+	createMiddleware<ApiEnv>(async (context, next) => {
+		const role = context.get("actor")?.role;
+
+		if (access_roles[access].includes(role)) return next();
+		if (role === undefined) return context.json(toApiError("no-session"), http_status.unauthorized);
+
+		return context.json(toApiError("no-permission"), http_status.forbidden);
+	});

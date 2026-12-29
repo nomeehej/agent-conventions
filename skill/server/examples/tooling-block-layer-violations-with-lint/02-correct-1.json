@@ -1,0 +1,10 @@
+{
+	"plugins": [
+		{"path": "./lint/no-route-without-contract.grit", "includes": ["**/src/module/*/*.route.ts"]},
+		{"path": "./lint/no-judgment-in-query.grit", "includes": ["**/src/module/*/_query/**", "!**/*.test.ts"]},
+		{"path": "./lint/no-outer-database-in-transaction.grit", "includes": ["**/src/module/*/_service/**", "!**/*.test.ts"]},
+		{"path": "./lint/no-clock.grit", "includes": ["**/src/module/*/_*/**", "**/src/database/_sql/**", "**/src/util/**", "!**/*.test.ts"]},
+		{"path": "./lint/no-await-in-sql.grit", "includes": ["**/src/database/_sql/**", "!**/*.test.ts"]},
+		{"path": "./lint/no-raw-sql.grit", "includes": ["**/src/**", "!**/*.test.ts"]}
+	]
+}

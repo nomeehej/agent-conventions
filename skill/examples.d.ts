@@ -817,6 +817,9 @@ declare module "@/component/widget/profile-dialog/profile-dialog-root" {
 }
 declare module "@/config/env" {
 	export const env_api_base_url: string;
+	export const env_database_url: string;
+	export const env_mail_url: string;
+	export const env_port: number;
 }
 declare module "@/constant/pagination" {
 	export const pagination_default_page_size: number;
@@ -976,24 +979,267 @@ declare module "@/app-providers" {
 }
 
 // ----------------------------------------------------------------------------------------
-// 서버 테스트 예제가 올리는 앱과 DB
+// 서버 예제의 앱과 DB. 서버 규칙과 테스트 규칙이 함께 씀
 //
-// createApp: 의존을 인자로 받아 앱을 조립함, request 는 포트 없이 프로세스 안에서 요청을 처리함
+// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 그대로 가리킴
+// Database: 연결과 트랜잭션을 모두 받는 타입
 // createTestDatabase: migration 을 마친 상태에서 테스트마다 새 DB 를 열고 테스트가 끝나면 닫음
+// saveTestOrder: 적지 않은 필드를 기본값으로 채워 주문을 저장함
+// saveTestCoupon: 기한이 남고 아직 쓰지 않은 쿠폰을 저장함
 // signIn: 실제 로그인 요청의 상태 코드를 단언하고 cookie 헤더 값을 돌려줌
 // mailServer: 앱이 보낸 메일을 받는 가짜 서버, 테스트마다 비움
 // ----------------------------------------------------------------------------------------
-declare module "@test/_fixture/create-test-database" {
-	export interface TestDatabase {
-		databaseName: string;
+declare module "@/database/database" {
+	export type Database = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Database;
+	export type Transaction = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Transaction;
+}
+declare module "@/database/create-database" {
+	export const createDatabase: (url: string) => import("@/database/database").Database;
+}
+declare module "@/database/table/stock.table" {
+	export const stockTable: typeof import("./server/examples/database-guard-invariants-with-constraints/03-correct-1").stockTable;
+}
+declare module "@/database/table/order.table" {
+	export const orderTable: typeof import("./server/examples/database-guard-invariants-with-constraints/03-correct-2").orderTable;
+}
+declare module "@/database/table/user.table" {
+	export interface UserRow {
+		id: string;
 	}
-	export const createTestDatabase: () => Promise<TestDatabase>;
+	export const userTable: {id: import("drizzle-orm/pg-core").AnyPgColumn};
+}
+declare module "@/database/table/restock-alert.table" {
+	export const restockAlertTable: typeof import("./server/examples/database-guard-invariants-with-constraints/02-correct-3").restockAlertTable;
+}
+declare module "@/database/_sql/build-sale-condition" {
+	export const buildSaleCondition: typeof import("./server/examples/database-collect-sql-fragments-in-one-folder/02-correct-1").buildSaleCondition;
+}
+declare module "@/constant/http-status" {
+	export const http_status: {
+		readonly ok: 200;
+		readonly created: 201;
+		readonly no_content: 204;
+		readonly bad_request: 400;
+		readonly unauthorized: 401;
+		readonly forbidden: 403;
+		readonly not_found: 404;
+		readonly conflict: 409;
+		readonly internal_server_error: 500;
+	};
+}
+declare module "@/http/_type/access" {
+	export type Access = "public" | "member" | "admin";
+}
+declare module "@/http/_type/api-env" {
+	export interface ApiEnv {
+		Variables: {actor: import("@/module/session/_type/actor").Actor | undefined};
+	}
+}
+declare module "@/http/to-api-error" {
+	export const toApiError: (code: string) => {code: string};
+}
+declare module "@/http/get-actor" {
+	export const getActor: (context: import("hono").Context<import("@/http/_type/api-env").ApiEnv>) => import("@/module/session/_type/actor").Actor;
+}
+declare module "@/http/read-session" {
+	export const readSession: (database: import("@/database/database").Database) => import("hono").MiddlewareHandler<import("@/http/_type/api-env").ApiEnv>;
+}
+declare module "@/http/create-api-router" {
+	export const createApiRouter: typeof import("./server/examples/route-answer-errors-in-one-shape/02-correct-1").createApiRouter;
+}
+declare module "@/http/create-api-route" {
+	export const createApiRoute: typeof import("./server/examples/route-declare-access-on-every-operation/02-correct-2").createApiRoute;
+}
+declare module "@/http/require-access" {
+	export const requireAccess: typeof import("./server/examples/route-declare-access-on-every-operation/02-correct-3").requireAccess;
+}
+declare module "@/module/session/_type/actor" {
+	export interface Actor {
+		id: string;
+		email: string;
+		role: "member" | "admin";
+	}
+}
+declare module "@/module/session/session.route" {
+	export const createSessionRoute: (database: import("@/database/database").Database) => ReturnType<typeof import("@/http/create-api-router").createApiRouter>;
+}
+declare module "@/module/session/_service/expire-idle-sessions" {
+	export const expireIdleSessions: (database: import("@/database/database").Database, params: {now: Date}) => Promise<void>;
+}
+declare module "@/module/mail/_type/mail-sender" {
+	export type Mail = import("./server/examples/layer-create-long-lived-objects-at-the-entry/02-correct-2").Mail;
+	export type MailSender = import("./server/examples/layer-create-long-lived-objects-at-the-entry/02-correct-2").MailSender;
+}
+declare module "@/module/mail/_service/create-mail-sender" {
+	export const createMailSender: typeof import("./server/examples/layer-create-long-lived-objects-at-the-entry/02-correct-1").createMailSender;
+}
+declare module "@/module/log/_service/log-error" {
+	export const logError: typeof import("./server/examples/entry-log-failures-once-at-the-edge/02-correct-2").logError;
+}
+declare module "@/module/file/_type/file-store" {
+	export interface FileStore {
+		save: (file: Blob) => Promise<string>;
+	}
+}
+declare module "@/module/user/_type/user" {
+	export interface User {
+		id: string;
+		name: string;
+		role: "member" | "admin";
+		passwordHash: string;
+	}
+}
+declare module "@/module/user/user.schema" {
+	export type UserResponse = Omit<import("@/module/user/_type/user").User, "passwordHash">;
+}
+declare module "@/module/coupon/_type/coupon" {
+	export interface Coupon {
+		code: string;
+		discount: number;
+		minimumTotal: number;
+		expiresAt: Date;
+		redeemedAt: Date | null;
+	}
+}
+declare module "@/module/coupon/_query/lock-coupon" {
+	export const lockCoupon: (transaction: import("@/database/database").Transaction, code: string) => Promise<import("@/module/coupon/_type/coupon").Coupon | undefined>;
+}
+declare module "@/module/coupon/_query/save-coupon-redemption" {
+	export const saveCouponRedemption: (database: import("@/database/database").Database, params: {code: string; redeemedAt: Date}) => Promise<void>;
+}
+declare module "@/module/coupon/_query/save-coupon-expiry" {
+	export const saveCouponExpiry: (database: import("@/database/database").Database, params: {code: string; expiresAt: Date}) => Promise<import("@/module/coupon/_type/coupon").Coupon | undefined>;
+}
+declare module "@/module/coupon/_function/validate-coupon-redemption" {
+	export const validateCouponRedemption: typeof import("./server/examples/layer-keep-judgments-in-pure-functions/02-correct-2").validateCouponRedemption;
+}
+declare module "@/module/coupon/_service/redeem-coupon" {
+	export const redeemCoupon: typeof import("./server/examples/layer-keep-judgments-in-pure-functions/02-correct-1").redeemCoupon;
+}
+declare module "@/module/coupon/_service/end-coupon" {
+	export const endCoupon: typeof import("./server/examples/service-take-the-database-first-and-now-in-params/02-correct").endCoupon;
+}
+declare module "@/module/coupon/coupon.route" {
+	export const createCouponRoute: typeof import("./server/examples/route-declare-access-on-every-operation/02-correct-1").createCouponRoute;
+}
+declare module "@/module/stock/_query/save-stock-change" {
+	export const saveStockChange: typeof import("./server/examples/database-write-tables-from-the-owner-module/02-correct-2").saveStockChange;
+}
+declare module "@/module/stock/_constant/stock" {
+	export const product_id_length_max: number;
+}
+declare module "@/module/stock/_query/find-stock" {
+	export const findStock: (database: import("@/database/database").Database, productId: string) => Promise<typeof import("@/database/table/stock.table").stockTable.$inferSelect | undefined>;
+}
+declare module "@/module/stock/_query/lock-stocks" {
+	export const lockStocks: typeof import("./server/examples/service-open-transactions-only-in-services/06-correct-2").lockStocks;
+}
+declare module "@/module/stock/_function/validate-gift-set-packing" {
+	export const validateGiftSetPacking: (params: {
+		giftSetId: string;
+		productIds: string[];
+		count: number;
+		stocks: (typeof import("@/database/table/stock.table").stockTable.$inferSelect)[];
+	}) => {readonly status: "accepted"} | {readonly status: "no-product"} | {readonly status: "not-enough-stock"};
+}
+declare module "@/module/payment/_type/payment-client" {
+	export interface PaymentClient {
+		refund: (refund: {orderId: string; amount: number}) => Promise<void>;
+	}
+}
+declare module "@/module/refund/_query/save-refund" {
+	export const saveRefund: (database: import("@/database/database").Database, refund: {orderId: string; amount: number; requestedAt: Date}) => Promise<void>;
+}
+declare module "@/module/refund/_query/load-unsent-refunds" {
+	export const loadUnsentRefunds: (database: import("@/database/database").Database) => Promise<{orderId: string; amount: number}[]>;
+}
+declare module "@/module/refund/_query/save-refund-sent" {
+	export const saveRefundSent: (database: import("@/database/database").Database, params: {orderId: string; sentAt: Date}) => Promise<void>;
+}
+declare module "@/module/stock/_query/save-restock-alert" {
+	export const saveRestockAlert: typeof import("./server/examples/database-guard-invariants-with-constraints/02-correct-2").saveRestockAlert;
+}
+declare module "@/module/order/_constant/order" {
+	export const order_quantity_max: number;
+}
+declare module "@/module/order/_type/order" {
+	export type Order = import("./server/examples/layer-import-downward-only/02-correct-1").Order;
+}
+declare module "@/module/order/order.schema" {
+	export interface OrderResponse {
+		id: string;
+		productId: string;
+		quantity: number;
+		status: "placed" | "paid" | "canceled";
+	}
+	export const placeOrderSchema: typeof import("./server/examples/route-validate-requests-with-schemas/02-correct").placeOrderSchema;
+	export const orderSchema: import("@hono/zod-openapi").z.ZodType<OrderResponse>;
+	export const orderListSchema: import("@hono/zod-openapi").z.ZodType<{orders: Pick<OrderResponse, "id" | "status">[]}>;
+}
+declare module "@/module/order/_function/validate-order-cancellation" {
+	export const validateOrderCancellation: typeof import("./server/examples/layer-divide-by-what-code-depends-on/02-correct-3").validateOrderCancellation;
+}
+declare module "@/module/order/_function/can-view-order" {
+	export const canViewOrder: typeof import("./server/examples/layer-import-downward-only/02-correct-2").canViewOrder;
+}
+declare module "@/module/order/_function/build-new-order" {
+	export const buildNewOrder: (params: {id: string; productId: string; quantity: number; price: number; actor: import("@/module/session/_type/actor").Actor; now: Date}) => import("@/module/order/_type/order").Order;
+}
+declare module "@/module/order/_query/lock-order" {
+	export const lockOrder: typeof import("./server/examples/layer-divide-by-what-code-depends-on/02-correct-4").lockOrder;
+}
+declare module "@/module/order/_function/validate-order-quantity-change" {
+	export const validateOrderQuantityChange: typeof import("./server/examples/service-return-refusals-and-throw-failures/02-correct-2").validateOrderQuantityChange;
+}
+declare module "@/module/order/_function/validate-order-receipt" {
+	export const validateOrderReceipt: (
+		order: import("@/module/order/_type/order").Order,
+		actor: import("@/module/session/_type/actor").Actor,
+	) => {readonly status: "accepted"} | {readonly status: "not-owner"} | {readonly status: "already-canceled"};
+}
+declare module "@/module/order/_query/find-order" {
+	export const findOrder: (database: import("@/database/database").Database, id: string) => Promise<import("@/module/order/_type/order").Order | undefined>;
+}
+declare module "@/module/order/_query/load-orders" {
+	export const loadOrders: (database: import("@/database/database").Database, params: {status?: import("@/module/order/_type/order").Order["status"]; owner: string | undefined}) => Promise<import("@/module/order/_type/order").Order[]>;
+}
+declare module "@/module/order/_query/save-order" {
+	export const saveOrder: typeof import("./server/examples/database-write-tables-from-the-owner-module/02-correct-1").saveOrder;
+}
+declare module "@/module/order/_query/save-order-cancellation" {
+	export const saveOrderCancellation: typeof import("./server/examples/database-keep-queries-free-of-judgment/02-correct").saveOrderCancellation;
+}
+declare module "@/module/order/_query/save-order-quantity" {
+	export const saveOrderQuantity: (database: import("@/database/database").Database, params: {id: string; quantity: number; total: number}) => Promise<void>;
+}
+declare module "@/module/order/_query/save-order-receipt" {
+	export const saveOrderReceipt: (database: import("@/database/database").Database, params: {id: string; receiptKey: string}) => Promise<void>;
+}
+declare module "@/module/order/_service/send-order-mail" {
+	export const sendOrderMail: typeof import("./server/examples/service-keep-outside-calls-out-of-transactions/03-correct").sendOrderMail;
+}
+declare module "@/module/order/_service/cancel-order" {
+	export const cancelOrder: typeof import("./server/examples/layer-divide-by-what-code-depends-on/02-correct-2").cancelOrder;
+}
+declare module "@/module/order/_service/place-order" {
+	export const placeOrder: typeof import("./server/examples/service-finish-one-action-in-one-service/02-correct-1").placeOrder;
+}
+declare module "@/module/order/order.route" {
+	export const createOrderRoute: (database: import("@/database/database").Database, mailSender: import("@/module/mail/_type/mail-sender").MailSender) => ReturnType<typeof import("@/http/create-api-router").createApiRouter>;
 }
 declare module "@/app" {
-	export interface App {
-		request: (path: string, init?: RequestInit) => Promise<Response>;
-	}
-	export const createApp: (database: import("@test/_fixture/create-test-database").TestDatabase) => App;
+	export const createApp: typeof import("./server/examples/entry-assemble-in-app-and-start-in-main/02-correct-1").createApp;
+	export type App = ReturnType<typeof createApp>;
+}
+declare module "@test/_fixture/create-test-database" {
+	export type TestDatabase = import("@/database/database").Database;
+	export const createTestDatabase: () => Promise<TestDatabase>;
+}
+declare module "@test/_fixture/save-test-order" {
+	export const saveTestOrder: (database: import("@/database/database").Database, order: Pick<import("@/module/order/_type/order").Order, "id" | "status"> & Partial<import("@/module/order/_type/order").Order>) => Promise<void>;
+}
+declare module "@test/_fixture/save-test-coupon" {
+	export const saveTestCoupon: (database: import("@/database/database").Database, code: string) => Promise<void>;
 }
 declare module "@test/_fixture/sign-in" {
 	export const signIn: (app: import("@/app").App, userName: string) => Promise<string>;
@@ -1001,32 +1247,103 @@ declare module "@test/_fixture/sign-in" {
 declare module "@test/_fixture/mail-server" {
 	export const mailServer: {sent: {to: string; template: string}[]};
 }
-declare module "@/database/order/save-order" {
-	export const saveOrder: (database: import("@test/_fixture/create-test-database").TestDatabase, order: {id: string; owner?: string; status: "placed" | "paid" | "canceled"}) => Promise<void>;
-}
-declare module "@/route/order/order-schema" {
-	export interface Order {
-		id: string;
-		productId: string;
-		quantity: number;
-		status: "placed" | "paid" | "canceled";
-	}
-	export const orderSchema: {parse: (body: unknown) => Order};
-	export const orderListSchema: {parse: (body: unknown) => {orders: Pick<Order, "id" | "status">[]}};
-}
-declare module "@/util/order/is-valid-quantity" {
-	export const isValidQuantity: (quantity: number) => boolean;
+declare module "@test/_fixture/start-postgres" {
+	export const hasDocker: boolean;
+	export const startPostgres: () => Promise<{database: import("@/database/database").Database; stop: () => Promise<void>}>;
 }
 declare module "@/util/date/is-month" {
 	export const isMonth: (text: string) => boolean;
 }
-declare module "@test/_fixture/start-postgres" {
-	export const hasDocker: boolean;
-	export const startPostgres: () => Promise<{database: import("@test/_fixture/create-test-database").TestDatabase; stop: () => Promise<void>}>;
+
+// ----------------------------------------------------------------------------------------
+// 서버 예제가 import 없이 쓰는 이름
+// ----------------------------------------------------------------------------------------
+type Database = import("@/database/database").Database;
+type MailSender = import("@/module/mail/_type/mail-sender").MailSender;
+type EndCouponParams = Parameters<typeof import("@/module/coupon/_service/end-coupon").endCoupon>[1];
+interface ChangeOrderQuantityParams {
+	id: string;
+	quantity: number;
+	actor: import("@/module/session/_type/actor").Actor;
 }
-declare module "@/database/order/lock-order" {
-	export const lockOrder: (database: import("@test/_fixture/create-test-database").TestDatabase, id: string) => Promise<boolean>;
-}
+type PlaceOrderParams = Parameters<typeof import("@/module/order/_service/place-order").placeOrder>[2];
+type ApiOperation<Path extends string, Config extends {path: Path; access: "public" | "member" | "admin"} & Omit<import("@hono/zod-openapi").RouteConfig, "path" | "middleware">> =
+	ReturnType<typeof import("@/http/create-api-route").createApiRoute<Path, Config>>;
+type JsonContent<Body> = {description: string; content: {"application/json": {schema: import("@hono/zod-openapi").z.ZodType<Body>}}};
+declare const placeOrderOperation: ApiOperation<
+	"/orders",
+	{
+		method: "post";
+		path: "/orders";
+		access: "member";
+		request: {body: {required: true; content: {"application/json": {schema: typeof import("@/module/order/order.schema").placeOrderSchema}}}};
+		responses: {201: JsonContent<import("@/module/order/order.schema").OrderResponse>; 404: JsonContent<{code: string}>; 409: JsonContent<{code: string}>};
+	}
+>;
+declare const cancelOrderOperation: ApiOperation<
+	"/orders/{id}",
+	{
+		method: "delete";
+		path: "/orders/{id}";
+		access: "member";
+		request: {params: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>};
+		responses: {204: {description: string}; 403: JsonContent<{code: string}>; 404: JsonContent<{code: string}>; 409: JsonContent<{code: string}>};
+	}
+>;
+declare const endCouponOperation: ApiOperation<
+	"/coupons/{code}",
+	{
+		method: "delete";
+		path: "/coupons/{code}";
+		access: "admin";
+		request: {params: typeof couponParamSchema};
+		responses: {204: {description: string}; 404: JsonContent<{code: string}>};
+	}
+>;
+declare const readUserOperation: ApiOperation<
+	"/users/{id}",
+	{
+		method: "get";
+		path: "/users/{id}";
+		access: "member";
+		request: {params: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>};
+		responses: {200: JsonContent<import("@/module/user/user.schema").UserResponse>; 404: JsonContent<{code: string}>};
+	}
+>;
+declare const couponParamSchema: import("@hono/zod-openapi").z.ZodObject<{code: import("@hono/zod-openapi").z.ZodString}>;
+declare const apiErrorSchema: import("@hono/zod-openapi").z.ZodType<{code: string}>;
+declare const readUser: (
+	database: Database,
+	params: {id: string; actor: import("@/module/session/_type/actor").Actor},
+) => Promise<{status: "no-user"} | {status: "found"; user: import("@/module/user/_type/user").User}>;
+declare const toUserResponse: typeof import("./server/examples/route-declare-response-fields-one-by-one/02-correct-2").toUserResponse;
+declare const toOrderResponse: (order: import("@/module/order/_type/order").Order) => import("@/module/order/order.schema").OrderResponse;
+declare const sendOrderMail: typeof import("@/module/order/_service/send-order-mail").sendOrderMail;
+declare const http_status: typeof import("@/constant/http-status").http_status;
+declare const HTTPException: typeof import("hono/http-exception").HTTPException;
+declare const routePath: typeof import("hono/route").routePath;
+declare const env_mail_url: typeof import("@/config/env").env_mail_url;
+declare const createMailSender: typeof import("@/module/mail/_service/create-mail-sender").createMailSender;
+declare const logError: typeof import("@/module/log/_service/log-error").logError;
+declare const createApiRouter: typeof import("@/http/create-api-router").createApiRouter;
+declare const createApiRoute: typeof import("@/http/create-api-route").createApiRoute;
+declare const getActor: typeof import("@/http/get-actor").getActor;
+declare const toApiError: typeof import("@/http/to-api-error").toApiError;
+declare const createOrderRoute: typeof import("@/module/order/order.route").createOrderRoute;
+declare const createCouponRoute: typeof import("@/module/coupon/coupon.route").createCouponRoute;
+declare const cancelOrder: typeof import("@/module/order/_service/cancel-order").cancelOrder;
+declare const placeOrder: typeof import("@/module/order/_service/place-order").placeOrder;
+declare const endCoupon: typeof import("@/module/coupon/_service/end-coupon").endCoupon;
+declare const saveCouponExpiry: typeof import("@/module/coupon/_query/save-coupon-expiry").saveCouponExpiry;
+declare const lockOrder: typeof import("@/module/order/_query/lock-order").lockOrder;
+declare const findStock: typeof import("@/module/stock/_query/find-stock").findStock;
+declare const saveStockChange: typeof import("@/module/stock/_query/save-stock-change").saveStockChange;
+declare const saveOrderQuantity: typeof import("@/module/order/_query/save-order-quantity").saveOrderQuantity;
+declare const saveOrder: typeof import("@/module/order/_query/save-order").saveOrder;
+declare const validateOrderQuantityChange: typeof import("@/module/order/_function/validate-order-quantity-change").validateOrderQuantityChange;
+declare const buildNewOrder: typeof import("@/module/order/_function/build-new-order").buildNewOrder;
+declare const orderSchema: typeof import("@/module/order/order.schema").orderSchema;
+declare const placeOrderSchema: typeof import("@/module/order/order.schema").placeOrderSchema;
 
 // ----------------------------------------------------------------------------------------
 // 컴포넌트 테스트 예제가 렌더하는 부품

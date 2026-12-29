@@ -7,6 +7,9 @@
 #   typescript/05-01  ??, || 오른쪽의 리터럴 폴백
 #   typescript/02-05  ../ 상대경로와 같은 폴더 심볼 가져오기(./ 는 심볼 없는 css 같은 파일만 허용)
 #   react/01-04       레이어 역방향 가져오기(ui→widget, page. widget→page. 루트 레이어→component, page)
+#   server/02-02      서버의 층을 거스르는 가져오기(route→query. service→HTTP, SQL. query→service. function, util→위층)
+#   server/03-05      createApiRoute를 거치지 않고 createRoute로 만든 HTTP 계약
+#   server/04-03      service가 아닌 route와 query에서 여는 트랜잭션
 #   css/02-01         한 블록 이름을 두 파일 이상이 쓰는 것. 트리 전체 검사, 추적하지 않는 새 CSS 파일 포함
 #   css/07-02         블록__동작 형식이 아닌 @keyframes 이름
 # 응답 필드 이름 바꿔치기(react/02-04)나 래퍼 프롭 공개 범위(react/03-02)는 grep으로 못 잡아 문장으로만 남음
@@ -46,6 +49,14 @@ out=$(
 	report "react/01-04 ui 가 위 레이어를 가져옴" '^src/component/ui/' "from[[:space:]]+['\"]@/(component/widget|page)/"
 	report "react/01-04 widget 이 page 를 가져옴" '^src/component/widget/' "from[[:space:]]+['\"]@/page/"
 	report "react/01-04 루트 레이어가 컴포넌트를 가져옴" '^src/(util|constant|type|hook|store|service|config|asset)/' "from[[:space:]]+['\"]@/(component|page)/"
+	# 테스트 파일은 어느 층이든 가져오므로 이름에 점이 하나뿐인 파일만 봄
+	# 앱이 여럿인 저장소에서는 서버가 app/server/src처럼 안쪽에 있어서 src 앞의 폴더를 막지 않음
+	report "server/02-02 route 가 query 나 SQL 을 가져옴" '(^|/)src/module/[^/]+/[^/.]+[.]route[.]ts$' "from[[:space:]]+['\"](drizzle-orm|@/database/(table|_sql)/|@/module/[^/]+/_query/)"
+	report "server/02-02 service 가 HTTP 나 SQL 을 가져옴" '(^|/)src/module/[^/]+/_service/[^/.]+[.]ts$' "from[[:space:]]+['\"](hono|@/http/|drizzle-orm|@/database/(table|_sql)/|@/module/[^/]+/[^/]+[.]route)"
+	report "server/02-02 query 가 위층을 가져옴" '(^|/)src/module/[^/]+/_query/[^/.]+[.]ts$' "from[[:space:]]+['\"](hono|@/http/|@/module/[^/]+/_service/)"
+	report "server/02-02 function 이 위층을 가져옴" '(^|/)src/(module/[^/]+/_function|util(/[^/]+)?)/[^/.]+[.]ts$' "from[[:space:]]+['\"](hono|@/http/|drizzle-orm|@/database/(table|_sql)/|@/module/[^/]+/(_service|_query)/)"
+	report "server/03-05 access 없는 계약" '(^|/)src/module/[^/]+/[^/.]+[.]route[.]ts$' "import.*[{ ,]createRoute[ ,}].*from[[:space:]]+['\"]@hono/zod-openapi"
+	report "server/04-03 service 밖의 트랜잭션" '(^|/)src/module/[^/]+/(_query/[^/.]+|[^/.]+[.]route)[.]ts$' "[.]transaction[(]"
 	# 새로 만들거나 옮긴 컴포넌트 파일 이름이 낱말 하나인데 폴더 이름(진입 파일)과 다르면 무엇의 컴포넌트인지 모름
 	{ git diff --name-status HEAD -- . 2>/dev/null | awk '$1 ~ /^(A|R)/ { print $NF }'; git ls-files --others --exclude-standard 2>/dev/null; } |
 		grep -E '^src/(page|component)/.*/[a-z0-9]+\.(tsx|css)$' |

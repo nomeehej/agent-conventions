@@ -1,4 +1,4 @@
-// src/route/order/order.integration.test.ts
+// src/module/order/order.route.integration.test.ts
 import { beforeEach, expect, test } from "vitest";
 
 import { createTestDatabase } from "@test/_fixture/create-test-database";

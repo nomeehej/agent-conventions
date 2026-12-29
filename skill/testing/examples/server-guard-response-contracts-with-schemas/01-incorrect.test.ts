@@ -1,4 +1,4 @@
-// src/route/order/order.integration.test.ts
+// src/module/order/order.route.integration.test.ts
 import { beforeEach, expect, test } from "vitest";
 
 import { createTestDatabase } from "@test/_fixture/create-test-database";
@@ -6,7 +6,7 @@ import { signIn } from "@test/_fixture/sign-in";
 
 import { createApp } from "@/app";
 
-import type { Order } from "@/route/order/order-schema";
+import type { Order } from "@/module/order/order.schema";
 
 let app: ReturnType<typeof createApp>;
 

@@ -10,7 +10,7 @@
 
 **Coding conventions for AI-assisted development.**
 
-Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Testing, Figma, Storybook and Blueprint.
+Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Testing, Server, Figma, Storybook and Blueprint.
 
 [![MIT](https://img.shields.io/badge/license-MIT-1111aa?style=flat-square)](https://github.com/nomeehej/agent-conventions/blob/main/LICENSE)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/nomeehej/agent-conventions/docs.yml?branch=main&label=docs&style=flat-square)](https://github.com/nomeehej/agent-conventions/actions/workflows/docs.yml)
@@ -34,6 +34,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [TypeScript](public/convention/typescript.md) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
 | [CSS](public/convention/css.md) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
 | [Testing](public/convention/testing.md) | Test levels by what each case starts, which cases to keep, merge, move or delete, suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests, server and API tests, and verification |
+| [Server](public/convention/server.md) | Modules before layers, four layers with downward imports, HTTP handlers, request and response schemas, access, services, transactions and locks, queries, constraints, migrations, app assembly, logs and the lint that enforces the layers |
 | [Figma](public/convention/figma.md) | Building the design-system library (pages, layers, properties, variables, notes, releases) and implementing designs: reading, intent, values and copy, comparison |
 | [Storybook](public/convention/storybook.md) | For projects that use Storybook: setup, one story file per component, stories named after Figma property values, Figma design links, docs, story tests and verification |
 | [Blueprint](public/convention/blueprint.md) | Plain-text design documents, `project.txt` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
@@ -42,7 +43,8 @@ The skills declare their dependencies explicitly.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.
 Figma activates React and CSS according to the implementation work involved, and Storybook when stories or design links change.
 Storybook activates TypeScript and adds React, CSS or Testing when story JSX, story styles, or play assertions and story test settings change.
-Testing activates TypeScript and adds React or CSS when a test render or the implementation changes those areas.
+Testing activates TypeScript and adds React, CSS or Server when a test render or the implementation changes those areas.
+Server always activates the shared TypeScript conventions.
 Blueprint activates Figma only when a Figma file is read as design material, and Testing only when test cases are derived from the design document.
 This keeps common rules in one place while each area owns its specific decisions.
 

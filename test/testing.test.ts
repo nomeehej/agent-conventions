@@ -20,6 +20,7 @@ test("Testing is discoverable with conditional framework companions and the shar
 	assert.equal(document.metadata.companions?.find((companion) => companion.skill === "typescript")?.mode, "required");
 	assert.equal(document.metadata.companions?.find((companion) => companion.skill === "react")?.mode, "conditional");
 	assert.equal(document.metadata.companions?.find((companion) => companion.skill === "css")?.mode, "conditional");
+	assert.equal(document.metadata.companions?.find((companion) => companion.skill === "server")?.mode, "conditional");
 });
 
 test("Testing renders under Coding with section links and real example assets", async () => {

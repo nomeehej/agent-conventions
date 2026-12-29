@@ -1,0 +1,9 @@
+src/module/
+# [!code error]
+├── common/send-mail.ts
+├── sales/
+# [!code error]
+│   ├── order/
+│   └── coupon/
+# [!code error]
+└── order-cancel/cancel-order.ts

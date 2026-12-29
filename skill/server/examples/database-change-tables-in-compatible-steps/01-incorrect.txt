@@ -1,0 +1,8 @@
+배포 하나에 함께 나가는 것
+
+0007_rename_owner.sql
+  # [!code error]
+  ALTER TABLE "order" RENAME COLUMN "owner" TO "customer_id";
+
+order.table.ts
+  owner → customerId

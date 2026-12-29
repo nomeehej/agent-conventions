@@ -53,7 +53,7 @@ skill/react/
 직접 고치면 `check:generated`가 실패한다.
 고친 내용은 다음 build에서 사라진다.
 
-`react`, `typescript`, `css`, `testing`, `figma`, `storybook`, `blueprint` 일곱 가지를 지원한다.
+`react`, `typescript`, `css`, `server`, `testing`, `figma`, `storybook`, `blueprint` 여덟 가지를 지원한다.
 
 ---
 
@@ -441,10 +441,12 @@ API 이름과 코드 식별자도 그대로 둔다.
 ## 4. 배치 기준
 
 언어, 타입, 모듈 공통 규칙은 `typescript`, 스타일 공통 규칙은 `css`에 둔다.
+서버의 모듈과 층, HTTP 경계, 업무 동작, 쿼리와 표, 조립과 로그 규칙은 `server`에 둔다.
+프레임워크나 ORM의 이름은 그 도구에만 있는 동작을 적을 때 쓴다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둔다.
 Figma 파일의 구성과 읽기, 코드로 옮기는 규칙은 `figma`, Storybook 설정과 story 파일, design 링크 규칙은 `storybook`에 둔다.
 설계서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증 규칙은 `blueprint`에 둔다.
-`testing`은 사이트의 Coding에 속한다.
+`server`와 `testing`은 사이트의 Coding에 속한다.
 Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽는다.
 generic TypeScript 규칙은 `skill/typescript`가 정본이다.
 테스트 전용 예외도 그 규칙에서 정한다.

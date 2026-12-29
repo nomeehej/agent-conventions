@@ -40,6 +40,7 @@ tags: naming, constants
 | 상수 | 주제 접두사와 `snake_case`로 종류를 드러냅니다. 한 단어 상수는 만들지 않습니다 |
 | 함수 파일, 컴포넌트 파일 | 내보낸 이름. `format-usd.ts` → `formatUsd`, `chart-card.tsx` → `ChartCard` |
 | 상수 파일 | 공유하는 주제. `api.ts` → `api_*` |
+| 소유자마다 한두 개뿐인 역할의 파일 | 활성화된 프레임워크 규칙이 정하면 `<소유자>.<역할>.ts`로 씁니다. `order.route.ts`가 그 예입니다 |
 
 ### 외부 계약이 정한 이름
 

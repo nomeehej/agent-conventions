@@ -34,6 +34,17 @@ tags: testing, server, http
 권한 사례에는 막히는 쪽을 꼭 둡니다.
 막히는 쪽이 없으면 권한 확인을 지워도 테스트가 통과합니다.
 
+### 직접 부르는 service
+
+| 대상 | 시작하는 것 |
+| --- | --- |
+| 엔드포인트가 부르는 service와 query | 엔드포인트. 따로 테스트하지 않습니다 |
+| 타이머와 스크립트만 부르는 service | service. 실제 DB를 넘겨 직접 부릅니다 |
+| 동시에 온 요청의 잠금과 중복 | service. 같은 호출 둘을 동시에 보냅니다. 엔진은 `server-run-the-owned-database-for-real`이 정합니다 |
+| 순수한 판정 함수 | 함수. unit입니다 |
+
+### 사례의 수
+
 사례의 수는 분기의 수를 따릅니다.
 엔드포인트마다 정한 수는 없습니다(`case-count-cases-by-rule-and-skip-useless-ones`).
 
@@ -46,7 +57,7 @@ tags: testing, server, http
 
 <<< ../examples/server-follow-handler-branches/01-incorrect.test.ts
 
-**Correct 1 (수량의 조합은 함수의 테스트가 보고 엔드포인트는 판정의 연결 하나와 권한을 봅니다):**
+**Correct 1 (수량의 조합은 스키마의 테스트가 보고 엔드포인트는 판정의 연결 하나와 권한을 봅니다):**
 
 <<< ../examples/server-follow-handler-branches/02-correct-1.test.ts
 <<< ../examples/server-follow-handler-branches/02-correct-2.test.ts

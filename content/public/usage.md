@@ -33,6 +33,7 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 - React와 TSX 작업은 `convention-react`를 사용한다.
 - TypeScript 작업은 `convention-typescript`를 사용한다.
 - CSS 작업은 `convention-css`를 사용한다.
+- 서버의 주소, 업무 동작, 쿼리, 표 작업은 `convention-server`를 사용한다.
 - 테스트 설계, 작성, 검토는 `convention-testing`을 사용한다.
 - Figma 라이브러리 구성과 디자인 구현은 `convention-figma`를 사용한다.
 - Storybook을 쓰는 프로젝트의 story와 설정은 `convention-storybook`을 사용한다.
@@ -64,7 +65,8 @@ npm run dev
 - Figma 작업은 바뀌는 범위에 따라 React와 CSS를, story나 design 링크를 바꾸면 Storybook을 함께 활성화한다.
 - Storybook은 TypeScript를 함께 읽고 story가 렌더하는 JSX를 바꾸면 React, 문맥 CSS를 바꾸면 CSS, `play` 단언이나 접근성 설정, story 테스트 project를 바꾸면 Testing을 켠다.
 - 순수 CSS 작업에서는 TypeScript를 자동으로 켜지 않는다.
-- Testing은 TypeScript를 함께 읽고 React 렌더나 실제 스타일을 바꿀 때만 해당 companion을 켠다.
+- Server는 TypeScript를 항상 함께 읽는다.
+- Testing은 TypeScript를 함께 읽고 React 렌더, 실제 스타일, 서버 코드를 바꿀 때만 해당 companion을 켠다.
 - 테스트에서 CSS를 단언하거나 locator를 쓴 것만으로는 React, CSS를 활성화하지 않는다.
 - Blueprint는 Figma를 근거 자료로 읽을 때 Figma를, 설계서에서 테스트 케이스를 뽑을 때 Testing을 함께 활성화한다.
 

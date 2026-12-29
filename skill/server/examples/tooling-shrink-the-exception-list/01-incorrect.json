@@ -1,0 +1,16 @@
+{
+	"overrides": [
+		{
+			"includes": ["src/module/*/_service/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "warn", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route"], "message": "route 파일을 가져오는 곳은 app.ts 하나입니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		}
+	]
+}

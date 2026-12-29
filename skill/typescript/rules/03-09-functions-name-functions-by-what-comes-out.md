@@ -47,6 +47,8 @@ tags: functions, naming
 | 검사 결과 또는 오류 | `validate` | `validateProductForm` |
 | 도메인 동작 | 실제 업무 동사 | `submitOrder`, `cancelBooking` |
 
+활성화된 프레임워크 규칙이 층마다 쓰는 동사를 더 정할 수 있습니다.
+
 ### 헷갈리는 짝
 
 | 헷갈리는 짝 | 가르는 기준 |

@@ -1,7 +1,7 @@
-// src/util/order/is-valid-quantity.test.ts
+// src/module/order/order.schema.test.ts
 import { expect, test } from "vitest";
 
-import { isValidQuantity } from "@/util/order/is-valid-quantity";
+import { placeOrderSchema } from "@/module/order/order.schema";
 
 // [!code ++]
 test.each([
@@ -10,6 +10,8 @@ test.each([
 	{ quantity: 1.5, valid: false },
 	{ quantity: 1000, valid: true },
 	{ quantity: 1001, valid: false },
-])("수량 $quantity의 판정은 $valid이다", (input) => {
-	expect(isValidQuantity(input.quantity)).toBe(input.valid);
+])("수량 $quantity: $valid", (input) => {
+	const result = placeOrderSchema.safeParse({ productId: "product-1", quantity: input.quantity });
+
+	expect(result.success).toBe(input.valid);
 });

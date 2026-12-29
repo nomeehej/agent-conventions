@@ -1,0 +1,10 @@
+src/module/order/
+├── _service/
+# [!code ++]
+│   ├── place-order.ts              placeOrder             재고를 확인하고 주문을 받음
+# [!code ++]
+│   └── cancel-order.ts             cancelOrder            기한을 확인하고 주문을 취소함
+└── _query/
+    ├── save-order.ts               saveOrder              주문 행을 넣음
+# [!code ++]
+    └── save-order-cancellation.ts  saveOrderCancellation  주문 행의 상태를 바꿈

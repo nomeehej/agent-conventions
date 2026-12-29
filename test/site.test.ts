@@ -7,9 +7,9 @@ import Slugger from "github-slugger";
 import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
-const expectedRuleCount = 275;
-const expectedSectionCount = 64;
-const expectedSkillCount = 7;
+const expectedRuleCount = 302;
+const expectedSectionCount = 71;
+const expectedSkillCount = 8;
 
 // ----------------------------------------------------------------------------------------
 // frontmatter 키 하나의 값

@@ -232,7 +232,9 @@ const coreTokenFallback = /var\(--app-[a-z0-9-]+\s*,/;
 // 예제 스택 밖 라이브러리 이름
 //
 // Testing의 Kubb 생성 계약은 허용 스택이다.
+// Server의 `@hono/zod-openapi`도 허용 스택이라 그 이름을 뺀 본문에서 찾는다.
 // ----------------------------------------------------------------------------------------
+const serverSchemaPackage = "@hono/zod-openapi";
 const foreignStackTerms = ["ag-grid", "echarts", "EChartsType", "antd", "zod", "dataSource=", "treeData=", "UploadFile"];
 
 // ----------------------------------------------------------------------------------------
@@ -599,8 +601,10 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 		}
 	}
 
+	const bodyWithoutServerStack = rule.body.replaceAll(serverSchemaPackage, "");
+
 	for (const term of foreignStackTerms) {
-		if (rule.body.includes(term)) {
+		if (bodyWithoutServerStack.includes(term)) {
 			violations.push(`"${term}"은 예제 스택 밖 이름이다. @mui, react-query, es-toolkit 어휘로 바꾼다`);
 		}
 	}

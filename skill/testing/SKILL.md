@@ -32,7 +32,7 @@ metadata:
 
 `convention-typescript`는 항상 함께 활성화한다.
 테스트가 렌더하는 React 구성, 상태, provider를 바꿀 때만 `convention-react`를 켠다.
-스타일시트, 클래스 계약, 토큰을 실제로 바꿀 때만 `convention-css`를 켠다.
+스타일시트, 클래스 계약, 토큰이면 `convention-css`, 서버 코드면 `convention-server`도 같다.
 locator나 CSS 단언만 쓰는 spec에는 React, CSS를 자동으로 켜지 않는다.
 
 ## 2. 인덱스 훑기

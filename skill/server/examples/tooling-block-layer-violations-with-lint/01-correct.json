@@ -1,0 +1,135 @@
+{
+	"linter": {"rules": {"suspicious": {"noImportCycles": "error"}}},
+	"overrides": [
+		{
+			"includes": ["src/module/*/*.route.ts", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"paths": {
+					"@hono/zod-openapi": {"importNames": ["createRoute", "OpenAPIHono", "z"], "message": "createApiRoute와 createApiRouter를 쓰고 스키마는 스키마 파일에 둡니다."},
+					"hono": {"importNames": ["Hono"], "message": "createApiRouter를 씁니다."}
+				},
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["@/module/*/*.route"], "message": "route 파일을 가져오는 곳은 app.ts 하나입니다."},
+					{"group": ["@/module/*/_query/**"], "message": "query는 service와 query만 부릅니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/http/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["@/module/*/*.route"], "message": "route 파일을 가져오는 곳은 app.ts 하나입니다."},
+					{"group": ["@/module/*/_query/**"], "message": "query는 service와 query만 부릅니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/module/*/_service/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route"], "message": "route 파일을 가져오는 곳은 app.ts 하나입니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/module/*/_query/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**"], "message": "아래층은 위층을 가져오지 않습니다."},
+					{"group": ["@/database/create-database"], "message": "연결은 진입 파일만 만듭니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/database/_sql/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**", "@/module/*/_query/**"], "message": "아래층은 위층을 가져오지 않습니다."},
+					{"group": ["@/database/create-database"], "message": "연결은 진입 파일만 만듭니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/module/*/_function/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**", "@/module/*/_query/**"], "message": "아래층은 위층을 가져오지 않습니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."},
+					{"group": ["node:fs", "node:fs/**", "node:net", "node:http", "node:https", "node:child_process"], "message": "function은 받은 값만 씁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/util/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/**"], "message": "util은 도메인을 모릅니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."},
+					{"group": ["node:fs", "node:fs/**", "node:net", "node:http", "node:https", "node:child_process"], "message": "function은 받은 값만 씁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/module/*/*.schema.ts", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"paths": {
+					"@hono/zod-openapi": {"importNames": ["createRoute", "OpenAPIHono"], "message": "스키마 파일은 z만 씁니다."}
+				},
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "!@hono/zod-openapi", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**", "@/module/*/_query/**"], "message": "아래층은 위층을 가져오지 않습니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**", "@/database/**", "!@/database/database"], "message": "SQL과 표는 query만 씁니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/module/*/_constant/**", "src/module/*/_type/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**", "@/module/*/_query/**", "@/module/*/_function/**", "@/database/_sql/**"], "message": "바탕은 다른 층을 가져오지 않습니다."},
+					{"group": ["drizzle-orm", "drizzle-orm/**"], "message": "표의 모양은 표 정의에서 가져옵니다."},
+					{"group": ["@/database/create-database"], "message": "연결은 진입 파일만 만듭니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		},
+		{
+			"includes": ["src/database/table/**", "!**/*.test.ts"],
+			"linter": {"rules": {"style": {"noRestrictedImports": {"level": "error", "options": {
+				"patterns": [
+					{"group": ["../**", "./**"], "message": "절대경로로 가져옵니다."},
+					{"group": ["hono", "hono/**", "@hono/**", "@/http/**"], "message": "HTTP는 route 층만 압니다."},
+					{"group": ["@/module/*/*.route", "@/module/*/_service/**", "@/module/*/_query/**", "@/module/*/_function/**", "@/database/_sql/**"], "message": "바탕은 다른 층을 가져오지 않습니다."},
+					{"group": ["@/database/create-database"], "message": "연결은 진입 파일만 만듭니다."},
+					{"group": ["@/config/**"], "message": "환경 값은 진입 파일이 읽어 넘깁니다."}
+				]
+			}}}}}
+		}
+	]
+}

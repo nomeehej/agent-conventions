@@ -1,14 +1,14 @@
-// src/route/order/order.integration.test.ts
+// src/module/order/order.route.integration.test.ts
 import { beforeEach, expect, test } from "vitest";
 
 import { createTestDatabase } from "@test/_fixture/create-test-database";
+import { saveTestOrder } from "@test/_fixture/save-test-order";
 import { signIn } from "@test/_fixture/sign-in";
 
 import type { TestDatabase } from "@test/_fixture/create-test-database";
 
 import { createApp } from "@/app";
-import { saveOrder } from "@/database/order/save-order";
-import { orderListSchema, orderSchema } from "@/route/order/order-schema";
+import { orderListSchema, orderSchema } from "@/module/order/order.schema";
 
 let database: TestDatabase;
 let app: ReturnType<typeof createApp>;
@@ -39,7 +39,7 @@ test("수량이 범위를 벗어난 주문은 400이다", async () => {
 // [!code ++]
 test("남의 주문은 취소하지 못한다", async () => {
 	// GIVEN kim의 주문, kim과 lee의 로그인
-	await saveOrder(database, { id: "order-1", owner: "kim", status: "placed" });
+	await saveTestOrder(database, { id: "order-1", owner: "kim", status: "placed" });
 	const ownerCookie = await signIn(app, "kim");
 	const otherCookie = await signIn(app, "lee");
 

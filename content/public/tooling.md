@@ -113,20 +113,26 @@ CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니�
 | `typescript` | none |
 | `figma` | conditional `react`, `css`, `storybook` |
 | `storybook` | required `typescript`; conditional `react`, `css`, `testing` |
-| `testing` | required `typescript`; conditional `react`, `css` |
+| `server` | required `typescript` |
+| `testing` | required `typescript`; conditional `react`, `css`, `server` |
 | `blueprint` | conditional `figma`, `testing` |
 
 skill은 `SKILL.md` → activated `RULES_INDEX.md` 전체 scan과 completion gate → Selected/Unknown `contracts/*.md` → CRITICAL 또는 판정 근거가 필요한 `rules/*.md` full expansion → Unknown 해소 → final Selected의 `requiresSelected` closure 순서로 소비합니다.
 형태를 정하는 규칙은 원문의 `Correct` 예제도 읽습니다.
 새 selection이나 companion이 생기면 고정점까지 반복합니다.
-현재 제공하는 skill은 위 표의 일곱 가지입니다.
+현재 제공하는 skill은 위 표의 여덟 가지입니다.
+
+Server는 Coding에 배치합니다.
+모듈과 층의 자리, 층 사이의 가져오기, HTTP 경계, 업무 동작과 트랜잭션, 쿼리와 표, 앱 조립과 로그, 층을 검사하는 린트를 다룹니다.
+예제는 Hono, Drizzle, PostgreSQL로 적습니다.
+제품의 표와 상태 이름, 잠그는 순서의 예외는 소비 프로젝트에 남깁니다.
 
 Testing은 Coding에 배치합니다.
 테스트 층과 실행 환경, 층마다 남기는 사례, 기존 사례의 판정과 증거, 선별 목적, GWT, 데이터와 격리, 부품 테스트의 단언과 접근성을 다룹니다.
 층마다의 러너는 기본값만 두고 프로젝트 계약이 정합니다.
 Kubb 등의 생성 계약에서 소유 mock과 handler를 조립하고 브라우저와 Node가 공유하는 작성 흐름을 포함합니다.
 Vitest, Playwright, 기준값과 실행 결과도 같은 규칙 체계로 읽습니다.
-React 렌더와 실제 스타일 변경만 해당 companion을 활성화합니다.
+React 렌더, 실제 스타일, 서버 코드의 변경만 해당 companion을 활성화합니다.
 locator나 CSS 단언만으로는 활성화하지 않습니다.
 테스트 추가 정책, IA 번호, 케이스 ID, 결과서 형식은 소비 프로젝트에 남깁니다.
 
@@ -144,6 +150,7 @@ Blueprint는 Tool에 배치합니다.
 `skill/blueprint/check.mjs`가 설계서 폴더의 참조, 질의 카드, 표와 제목 상자의 폭을 검사합니다.
 Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때만 `testing`을 활성화합니다.
 
+Hono, Zod OpenAPI Hono, Drizzle은 서버 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
 
@@ -155,7 +162,7 @@ Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제
 ## CRITICAL Stop hook
 
 `CRITICAL` 규칙은 작업 마무리에 결과 코드와 다시 대조합니다.
-`hooks/check-critical-rules.sh`는 HEAD 대비 추가된 줄과 새 파일에서 기계로 검사할 수 있는 `CRITICAL` 다섯 항목과 `MEDIUM` 이름 규칙 하나, 모두 여섯 항목을 확인합니다.
+`hooks/check-critical-rules.sh`는 HEAD 대비 추가된 줄과 새 파일에서 기계로 검사할 수 있는 `CRITICAL` 여덟 항목과 `MEDIUM` 이름 규칙 하나, 모두 아홉 항목을 확인합니다.
 위반이 있으면 목록을 반환하고 마무리를 한 번 막습니다.
 
 | 항목 | 규칙 |
@@ -163,6 +170,9 @@ Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제
 | 리터럴 폴백 | TypeScript 05-01 |
 | `../`와 같은 폴더 심볼 가져오기 | TypeScript 02-05 |
 | 레이어 역방향 가져오기 | React 01-04 |
+| 서버의 층을 거스르는 가져오기 | Server 02-02 |
+| `access` 없이 만든 HTTP 계약 | Server 03-05 |
+| service 밖에서 여는 트랜잭션 | Server 04-03 |
 | 역할 낱말 하나인 새 컴포넌트 파일 이름 (`header.tsx`) | React 01-02 |
 | 한 블록 이름을 두 파일 이상이 씀 (트리 전체 검사, 추적하지 않는 새 CSS 파일 포함) | CSS 02-01 |
 | `블록__동작` 형식이 아닌 `@keyframes` | CSS 07-02 |

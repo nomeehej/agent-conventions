@@ -49,6 +49,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 - [skill/react](./skill/react/SKILL.md)
 - [skill/typescript](./skill/typescript/SKILL.md)
 - [skill/css](./skill/css/SKILL.md)
+- [skill/server](./skill/server/SKILL.md)
 - [skill/testing](./skill/testing/SKILL.md)
 - [skill/figma](./skill/figma/SKILL.md)
 - [skill/storybook](./skill/storybook/SKILL.md)
@@ -62,7 +63,8 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 `typescript`는 아무 skill도 켜지 않으므로 가장 아래다.
 `css`는 TSX 클래스 계약을 함께 바꾸면 `typescript`를 켠다.
 `react`는 `typescript`를 항상 켜고 클래스 계약이나 스타일시트를 바꾸면 `css`를 켜는 그 위 계층이다.
-`testing`은 변경 범위에 따라 `react`, `css`를 켠다.
+`server`는 `typescript`를 항상 켜는 그 위 계층이다.
+`testing`은 변경 범위에 따라 `react`, `css`, `server`를 켠다.
 `storybook`은 story가 렌더하는 JSX나 문맥 CSS를 고치면 `react`, `css`를, `play` 단언, 접근성 설정, story 테스트 project, `tags`의 `!test`를 고치면 `testing`을 켜는 그 위 계층이다.
 `figma`는 구현 범위에 따라 `react`, `css`를, story나 design 링크를 고치면 `storybook`을 켠다.
 `blueprint`는 Figma를 근거 자료로 읽을 때 `figma`를, 설계서에서 테스트 케이스를 뽑을 때 `testing`을 켜는 가장 위 계층이다.
@@ -107,7 +109,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [content/public/tooling.md](./content/public/tooling.md),
    [content/public/usage.md](./content/public/usage.md)도 갱신한다. 갱신 대상은 CONTRIBUTING 6절 표에 있다.
 
-새 skill은 이미 정리된 `react`, `typescript`, `css`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼는다.
+새 skill은 이미 정리된 `react`, `typescript`, `css`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼는다.
 
 ### 4.1 routing 키
 
@@ -139,7 +141,7 @@ npm run content:preview  # content/dist의 공개 사이트 미리보기
 `dev`와 `content:build`에서도 자동 실행하므로 홈은 직접 편집하지 않는다.
 `content/public/convention/`과 정적 출력 `content/dist/`는 생성 폴더라 커밋하지 않는다.
 
-buildable skill: `blueprint` `css` `figma` `react` `storybook` `testing` `typescript`
+buildable skill: `blueprint` `css` `figma` `react` `server` `storybook` `testing` `typescript`
 
 ---
 

@@ -1,0 +1,5 @@
+language js
+
+`sql.raw($text)` as $found where {
+	register_diagnostic(span = $found, message = "값은 sql 템플릿의 매개변수로 넣습니다.")
+}
