@@ -7,6 +7,14 @@
 이 규칙은 소유 파일 안에서 계산 위치만 정합니다.
 응답과 스토어의 출처는 `data-preserve-origin-chaining`이 정합니다.
 이름을 붙일지는 `typescript/functions-name-a-value-only-for-recompute-or-judgment`가 정합니다.
+이름을 붙인 값은 `composition-order-the-component-body-in-six-sections`의 구획에 둡니다.
+
+| 이름을 붙인 값 | 구획 |
+| --- | --- |
+| JSX만 읽음 | 화면. `return`의 바로 위입니다 |
+| 조회의 입력이 되고 조회 결과로 만들지 않음 | 상태 |
+| 조회 결과로 만들고 핸들러나 이펙트도 읽음 | 조회 결과 |
+| 조회 결과로 만들지 않고 핸들러나 이펙트가 읽음 | 핸들러 |
 
 참고: [Kent C. Dodds: 코로케이션](https://kentcdodds.com/blog/colocation),
 [React 문서: 중복 상태 피하기](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state).
@@ -21,9 +29,9 @@
 // @constraint  선택된 행은 URL에 저장하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductTableSection = () => {
-	const responseProductListSuspense = useProductListSuspense();
-
 	const [selectedRows, setSelectedRows] = useState<ProductRow[]>([]);
+
+	const responseProductListSuspense = useProductListSuspense();
 
 	const handleTableRowSelect: TableProps<ProductRow>["onRowSelect"] = (rows) => {
 		setSelectedRows(rows);
@@ -52,9 +60,9 @@ export const ProductTableSection = () => {
 // @constraint  선택된 행은 URL에 저장하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductTableSection = () => {
-	const responseProductListSuspense = useProductListSuspense();
-
 	const [selectedRows, setSelectedRows] = useState<ProductRow[]>([]);
+
+	const responseProductListSuspense = useProductListSuspense();
 
 	const handleTableRowSelect: TableProps<ProductRow>["onRowSelect"] = (rows) => {
 		setSelectedRows(rows);

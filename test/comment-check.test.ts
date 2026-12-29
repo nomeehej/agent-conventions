@@ -69,7 +69,8 @@ const readFaults = (source: string[], name = "body.tsx"): string[] => {
 
 const edge = (indent = 0): string => `// ${"-".repeat(boxWidth - 3 - indent * 2)}`;
 const box = (...rows: string[]): string[] => [edge(), "// 재고 행", "//", ...rows.map((row) => `// ${row}`.trimEnd()), edge()];
-const innerBox = (row: string): string[] => [edge(1), "// 재고 상태", "//", `// ${row}`, edge(1)].map((line) => `\t${line}`);
+const innerBox = (...rows: string[]): string[] =>
+	[edge(1), "// 재고 상태", "//", ...rows.map((row) => `// ${row}`), edge(1)].map((line) => `\t${line}`);
 const type = ["type Row = {", "\tonHand?: number;", "\tavailable?: number;", "};"];
 const desc = "@desc  재고를 반환합니다.";
 
@@ -209,6 +210,18 @@ test("a component holds five boxes at most, and each names only what its section
 		"};",
 	];
 
+	const screen = (...names: string[]) => [
+		"const Row = () => {",
+		...innerBox("form  재고입니다."),
+		"\tconst {Field, ...form} = useForm();",
+		"",
+		...innerBox(...names.map((name) => `${name.padEnd(Math.max(...names.map((other) => other.length)))}  재고입니다.`)),
+		"\tconst renderCell = () => <Cell />;",
+		"\tconst isEmpty = form.count === 0;",
+		"\treturn <Field isEmpty={isEmpty} renderCell={renderCell} />;",
+		"};",
+	];
+
 	assert.deepEqual(readFaults(fill(5)), []);
 	assert.deepEqual(readFaults(fill(6)), ["컴포넌트와 훅 안의 상자는 5개까지입니다"]);
 	assert.deepEqual(readFaults(sections("available", "handleClick")), []);
@@ -216,6 +229,8 @@ test("a component holds five boxes at most, and each names only what its section
 	assert.deepEqual(readFaults(sections("onHand", "Stock")), []);
 	assert.deepEqual(readFaults(sections("handleClick", "handleClick")), elsewhere("handleClick"));
 	assert.deepEqual(readFaults(sections("onHand", "setOnHand")), elsewhere("setOnHand"));
+	assert.deepEqual(readFaults(screen("renderCell", "isEmpty", "Cell", "Field")), []);
+	assert.deepEqual(readFaults(screen("Field", "isEmpty")), ["화면의 상자에는 값과 함수를 구역보다 먼저 적습니다(isEmpty)"]);
 });
 
 test("a row holds one name of the code in its order", () => {

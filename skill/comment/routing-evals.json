@@ -95,7 +95,7 @@
 			"expectedSelected": {
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -208,7 +208,7 @@
 				"expectedSelected": {
 					"comment": [
 						"place-write-comments-only-in-boxes",
-						"place-put-at-most-four-boxes-in-a-component",
+						"place-put-one-box-on-each-component-section",
 						"shape-lay-out-a-box-as-title-rows-and-tags",
 						"shape-write-one-name-on-one-row",
 						"sentence-describe-behavior-and-screen-state",

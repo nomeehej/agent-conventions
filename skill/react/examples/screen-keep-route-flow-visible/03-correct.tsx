@@ -7,6 +7,8 @@
 // @constraint  새로운 상품은 첫 페이지의 최상단에 표시되므로, 저장한 후 첫 페이지로 이동합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductListSection = () => {
+	const queryClient = useQueryClient();
+
 	const [urlParams, setUrlParams] = useQueryStates(urlParsers);
 	const [saveErrorMessage, setSaveErrorMessage] = useState<string | null>(null);
 
@@ -14,8 +16,6 @@ export const ProductListSection = () => {
 		{page: urlParams.page},
 		{query: {select: (response) => ({items: response.data.items})}},
 	);
-
-	const queryClient = useQueryClient();
 
 	const mutationProductSave = useProductSave({
 		mutation: {

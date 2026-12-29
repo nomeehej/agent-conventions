@@ -1,7 +1,8 @@
 // page/products/product-list-section.tsx
 export const ProductListSection = () => {
-	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 	const queryClient = useQueryClient();
+
+	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 
 	const responseProductListSuspense = useProductListSuspense();
 	// [!code error]

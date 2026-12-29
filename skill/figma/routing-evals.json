@@ -88,7 +88,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -205,7 +205,7 @@
 				"typescript": [],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -297,7 +297,7 @@
 				"typescript": [],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -330,7 +330,7 @@
 					],
 					"comment": [
 						"place-write-comments-only-in-boxes",
-						"place-put-at-most-four-boxes-in-a-component",
+						"place-put-one-box-on-each-component-section",
 						"shape-lay-out-a-box-as-title-rows-and-tags",
 						"shape-write-one-name-on-one-row",
 						"sentence-describe-behavior-and-screen-state",

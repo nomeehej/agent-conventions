@@ -6,7 +6,7 @@ impactDescription: 파생값의 출처를 유지하고 화면 상단의 별칭�
 appliesWhen:
   - 화면 진입 파일이나 내용물 최상단에 `const` 별칭, 플래그, 표시값을 추가, 이동, 제거할 때
   - 훅 인자, JSX 표시값, 이펙트 안 계산을 위쪽 `const`로 빼거나 되돌릴 때
-reviewWith: data-preserve-origin-chaining
+reviewWith: data-preserve-origin-chaining, composition-order-the-component-body-in-six-sections
 tags: screen, origin
 ---
 
@@ -19,6 +19,14 @@ tags: screen, origin
 이 규칙은 소유 파일 안에서 계산 위치만 정합니다.
 응답과 스토어의 출처는 `data-preserve-origin-chaining`이 정합니다.
 이름을 붙일지는 `typescript/functions-name-a-value-only-for-recompute-or-judgment`가 정합니다.
+이름을 붙인 값은 `composition-order-the-component-body-in-six-sections`의 구획에 둡니다.
+
+| 이름을 붙인 값 | 구획 |
+| --- | --- |
+| JSX만 읽음 | 화면. `return`의 바로 위입니다 |
+| 조회의 입력이 되고 조회 결과로 만들지 않음 | 상태 |
+| 조회 결과로 만들고 핸들러나 이펙트도 읽음 | 조회 결과 |
+| 조회 결과로 만들지 않고 핸들러나 이펙트가 읽음 | 핸들러 |
 
 참고: [Kent C. Dodds: 코로케이션](https://kentcdodds.com/blog/colocation),
 [React 문서: 중복 상태 피하기](https://react.dev/learn/choosing-the-state-structure#avoid-redundant-state).

@@ -417,6 +417,35 @@ const listDeclaredNames = ({type, id, declarations = []}) =>
 	[type === "FunctionDeclaration" ? id : undefined, ...declarations.map((variable) => variable.id)].flatMap(readPatternNames);
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 구획의 이름 검사
+//
+// @desc        컴포넌트 안의 상자에서 다른 구획의 선언을 적은 줄과 차례가 다른 줄을 찾아 위반 문장을 반환합니다.
+// @constraint  화면의 상자는 값의 줄을 먼저, 구역의 줄을 뒤에 적으므로 두 묶음의 차례를 따로 검사합니다.
+// @caution     JSX의 태그로 쓰인 이름은 다른 구획의 선언과 같아도 화면의 구역으로 봅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findSectionFaults = (rows, {holder, section, code}) => {
+	const declaredHere = section.flatMap(listDeclaredNames);
+	const declaredElsewhere = holder.statements.flatMap(listDeclaredNames).filter((name) => !declaredHere.includes(name));
+	const tags = [...code.matchAll(/<([\w$]+)/g)].map(([, name]) => name);
+	const strayRows = rows.filter(({name}) => declaredElsewhere.includes(name) && !tags.includes(name));
+	const ownRows = rows.filter((row) => !strayRows.includes(row));
+	const strayFaults = strayRows.map(({name}) => `상자의 이름이 이 구획의 선언이 아닙니다(${name})`);
+
+	if (!section.some(({type}) => type === "ReturnStatement")) return [...strayFaults, ...findNameFaults(ownRows, code)];
+
+	const valueRows = ownRows.filter(({name}) => declaredHere.includes(name));
+	const regionRows = ownRows.filter((row) => !valueRows.includes(row));
+	const lateRows = valueRows.filter((row) => ownRows.indexOf(row) >= valueRows.length);
+
+	return [
+		...strayFaults,
+		...lateRows.map(({name}) => `화면의 상자에는 값과 함수를 구역보다 먼저 적습니다(${name})`),
+		...findNameFaults(valueRows, code),
+		...findNameFaults(regionRows, code),
+	];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자가 설명하는 코드의 조회
 //
 // @desc        상자 바로 아래의 문장을 찾아 그 선언, 구획의 문장, 이름을 대조할 코드를 반환하며, 없는 경우 undefined를 반환합니다.
@@ -548,14 +577,9 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 		const target = findTarget(run, {holders, boxes, source});
 		if (target === undefined) return ["상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다"];
 
-		const {holder, statement, declaration, section, code} = target;
+		const {holder, statement, declaration, code} = target;
 		const hasDesc = box.tags.some((tag) => tag.name === "@desc");
 		const count = (innerCounts.get(holder) ?? 0) + 1;
-		const declaredHere = section.flatMap(listDeclaredNames);
-		const declaredElsewhere = holder.isInner
-			? holder.statements.flatMap(listDeclaredNames).filter((name) => !declaredHere.includes(name))
-			: [];
-		const strayRows = box.rows.filter(({name}) => declaredElsewhere.includes(name));
 
 		if (holder.isInner) innerCounts.set(holder, count);
 		else described.set(statement, run);
@@ -564,11 +588,7 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 			...(test_call.test(code) ? ["테스트와 describe의 위에는 상자를 두지 않습니다"] : []),
 			...(holder.isInner && count > inner_box_limit ? [`컴포넌트와 훅 안의 상자는 ${inner_box_limit}개까지입니다`] : []),
 			...(!holder.isInner && declaration.kind === "callable" && !hasDesc ? [`함수의 상자에는 @desc를 적습니다(${declaration.name})`] : []),
-			...strayRows.map(({name}) => `상자의 이름이 이 구획의 선언이 아닙니다(${name})`),
-			...findNameFaults(
-				box.rows.filter((row) => !strayRows.includes(row)),
-				code,
-			),
+			...(holder.isInner ? findSectionFaults(box.rows, target) : findNameFaults(box.rows, code)),
 		];
 	};
 

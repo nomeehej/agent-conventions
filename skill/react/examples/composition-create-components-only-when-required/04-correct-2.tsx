@@ -10,8 +10,9 @@ export interface DeleteProductButtonProps {
 // @caution  상품을 삭제하면 요약 집계도 변경되므로, 목록과 요약의 쿼리를 함께 무효화합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const DeleteProductButton = (props: DeleteProductButtonProps) => {
-	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 	const queryClient = useQueryClient();
+
+	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 
 	// [!code ++]
 	const mutationProductRemove = useProductRemove({

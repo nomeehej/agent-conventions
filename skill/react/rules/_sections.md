@@ -43,10 +43,10 @@
 
 ## 5. Component Structure and JSX (composition)
 **TitleKo:** 컴포넌트 구조와 JSX
-**Lead:** props 읽기, 이름 붙인 핸들러, ref와 Activity, 프롭스 interface 위치, JSX 분기, 본문 순서, 컴포넌트를 만드는 조건
+**Lead:** props 읽기, 이름 붙인 핸들러, ref와 Activity, 프롭스 interface 위치, JSX 분기, 본문의 여섯 구획, 컴포넌트를 만드는 조건
 **Impact:** HIGH
 **Description:** 프롭스 계약은 컴포넌트 바로 위에 선언하고 값은 `props.`로 읽어 출처를 남깁니다.
-본문은 훅, 핸들러, 이펙트, 반환 순으로 읽힙니다.
+본문은 외부 값, 상태, 조회, 조회 결과, 핸들러, 화면의 순서로 둡니다.
 JSX 안에는 동작을 숨기지 않습니다.
 컴포넌트를 컴포넌트 안에서 정의하지 않습니다.
 컴포넌트는 요구하는 표시가 있을 때만 만들고 파일 하나에 하나만 둡니다.

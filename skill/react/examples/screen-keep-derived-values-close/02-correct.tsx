@@ -5,9 +5,9 @@
 // @constraint  선택된 행은 URL에 저장하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductTableSection = () => {
-	const responseProductListSuspense = useProductListSuspense();
-
 	const [selectedRows, setSelectedRows] = useState<ProductRow[]>([]);
+
+	const responseProductListSuspense = useProductListSuspense();
 
 	const handleTableRowSelect: TableProps<ProductRow>["onRowSelect"] = (rows) => {
 		setSelectedRows(rows);

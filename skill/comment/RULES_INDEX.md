@@ -1,14 +1,14 @@
 # 주석 컨벤션 Rule Index
 
 - Skill: `comment`
-- Routing digest: `sha256:5c800ef0c3fb6e50ee672cec3aa8b693b36efc2b236c2ae92eec0147869a50e2`
+- Routing digest: `sha256:ff54e6d16d046f757faeacc05ef104c5787302a158ccd6aeb4edcc934ca9baac`
 
 ## Local Rules
 
 - C01-01 | place-write-comments-only-in-boxes | 코드에 주석을 추가하거나 옮길 때. 함수 본문, 객체의 속성, JSX 안의 주석을 고칠 때. 제외: 린트와 컴파일러의 지시만 쓰는 경우. | reviewWith: place-put-a-box-on-every-declaration
 - C01-02 | place-put-a-box-on-every-declaration | 함수, 컴포넌트, 훅, service, 쿼리를 추가하거나 이름이나 하는 일을 바꿀 때. 타입, 프롭스, 스키마를 추가하거나 이름이나 필드를 바꿀 때. 제외: 내보내지 않는 한 줄 함수인 경우.
 - C01-03 | place-gather-constants-under-one-box | 파일의 최상단에 상수를 추가하거나 옮길 때. 상수마다 상자를 따로 둔 파일을 고칠 때.
-- C01-04 | place-put-at-most-four-boxes-in-a-component | 컴포넌트나 훅 안의 상태, ref, 조회, 핸들러, 이펙트를 추가하거나 바꿀 때. \`return\`이 표시하는 화면의 구역을 추가하거나 바꿀 때.
+- C01-04 | place-put-one-box-on-each-component-section | 컴포넌트나 훅 안의 상태, ref, 조회, 핸들러, 이펙트를 추가하거나 바꿀 때. \`return\`이 표시하는 화면의 구역을 추가하거나 바꿀 때.
 - C02-01 | shape-lay-out-a-box-as-title-rows-and-tags | 상자를 만들거나 모양을 고칠 때. 상자의 제목, 이름 줄, 태그 줄을 추가, 변경, 삭제할 때.
 - C02-02 | shape-write-one-name-on-one-row | 상자에 이름 줄을 추가하거나 바꿀 때. 한 줄에 두 이름을 묶거나 설명을 다음 줄로 이으려 할 때.
 - C03-01 | tag-write-facts-on-tag-lines | 함수, 컴포넌트, 훅의 하는 일을 상자에 적을 때. 제약, 주의, 없어질 사실을 상자에 적을 때.

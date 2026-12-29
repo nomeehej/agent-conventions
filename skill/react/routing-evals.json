@@ -271,7 +271,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -314,7 +314,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -350,7 +350,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -383,7 +383,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -417,7 +417,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -448,7 +448,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -471,7 +471,7 @@
 			],
 			"expectedSelected": {
 				"react": [
-					"composition-order-hooks-handlers-effects-then-return",
+					"composition-order-the-component-body-in-six-sections",
 					"state-use-effectevent-for-non-reactive-effect-callbacks",
 					"state-name-effect-functions",
 					"events-name-handlers-predictably"
@@ -483,7 +483,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -517,7 +517,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -581,7 +581,7 @@
 				"typescript": [],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -739,7 +739,7 @@
 				"typescript": [],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -794,7 +794,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -851,7 +851,7 @@
 					"data-handle-mutation-failure-where-it-is-called",
 					"composition-read-props-without-destructuring",
 					"composition-declare-props-interface-above-the-component",
-					"composition-order-hooks-handlers-effects-then-return",
+					"composition-order-the-component-body-in-six-sections",
 					"composition-create-components-only-when-required"
 				],
 				"typescript": [
@@ -861,7 +861,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -910,7 +910,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -944,7 +944,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -1022,7 +1022,7 @@
 				"comment": [
 					"place-write-comments-only-in-boxes",
 					"place-put-a-box-on-every-declaration",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"tag-write-facts-on-tag-lines",
@@ -1087,7 +1087,7 @@
 			"expectedSelected": {
 				"react": [
 					"data-name-query-and-mutation-bindings-consistently",
-					"composition-order-hooks-handlers-effects-then-return",
+					"composition-order-the-component-body-in-six-sections",
 					"runtime-avoid-ad-hoc-loading-branches",
 					"state-choose-state-tools-by-source-of-truth",
 					"state-name-url-state-bindings-as-a-set",
@@ -1103,7 +1103,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",
@@ -1164,7 +1164,7 @@
 			],
 			"expectedSelected": {
 				"react": [
-					"composition-order-hooks-handlers-effects-then-return",
+					"composition-order-the-component-body-in-six-sections",
 					"a11y-move-focus-into-modals-and-back"
 				],
 				"typescript": [
@@ -1173,7 +1173,7 @@
 				],
 				"comment": [
 					"place-write-comments-only-in-boxes",
-					"place-put-at-most-four-boxes-in-a-component",
+					"place-put-one-box-on-each-component-section",
 					"shape-lay-out-a-box-as-title-rows-and-tags",
 					"shape-write-one-name-on-one-row",
 					"sentence-describe-behavior-and-screen-state",

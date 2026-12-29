@@ -1,12 +1,12 @@
 export const ProductMemoModal = (props: ProductMemoModalProps) => {
 	const titleId = useId();
 
-	const showModalOnMount = (dialog: HTMLDialogElement | null) => {
-		if (dialog !== null && !dialog.open) dialog.showModal();
-	};
-
 	const handleCloseButtonClick: MouseEventHandler<HTMLButtonElement> = (event) => {
 		event.currentTarget.closest("dialog")?.close();
+	};
+
+	const showModalOnMount = (dialog: HTMLDialogElement | null) => {
+		if (dialog !== null && !dialog.open) dialog.showModal();
 	};
 
 	return (
