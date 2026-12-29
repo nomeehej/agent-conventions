@@ -2,12 +2,6 @@ import path from "node:path";
 
 import type {SkillCompanion} from "./types.js";
 
-// ----------------------------------------------------------------------------------------
-// 검증을 마친 단일 skill 의존성 선언
-//
-//   skillNames
-//      직접 companion의 skill 이름만 모은 목록입니다.
-// ----------------------------------------------------------------------------------------
 export interface DependencyDeclaration {
 	skillNames: string[];
 	companions: SkillCompanion[];
@@ -16,15 +10,8 @@ export interface DependencyDeclaration {
 export const maximumConditionLength = 160;
 const safeStableNamePattern = /^[A-Za-z0-9][A-Za-z0-9._@-]*$/;
 
-// ----------------------------------------------------------------------------------------
-// 규칙 파일 이름에서 계산한 stable ID
-//
-// 사람이 번호로 찾도록 붙인 `NN-MM-` 접두사는 ID에서 제외하므로 번호가 바뀌어도 참조가
-// 유지됩니다.
-//
 // toRuleStableId("03-02-name-things.md") → "name-things"
 // toRuleStableId("name-things.md") → "name-things"
-// ----------------------------------------------------------------------------------------
 export const toRuleStableId = (fileName: string): string => fileName.replace(/\.md$/, "").replace(/^\d+-\d+-/, "");
 
 export const assertMetadataObject = (value: unknown, skillName: string): Record<string, unknown> => {
@@ -46,7 +33,6 @@ export const assertValidSkillName = (value: unknown, owner: string = "Skill"): s
 		!value.includes("\\") &&
 		!path.isAbsolute(value) &&
 		!path.win32.isAbsolute(value);
-
 	if (!valid) {
 		throw new Error(
 			`${owner}: invalid skill name "${String(value)}". Skill names must be non-empty, trimmed immediate-child names without path separators.`,
@@ -56,11 +42,7 @@ export const assertValidSkillName = (value: unknown, owner: string = "Skill"): s
 	return value as string;
 };
 
-// ----------------------------------------------------------------------------------------
-// stable ID 형식 검증
-//
-// Markdown 라우팅에서 코드 스팬과 경로 마디로 쓰이기 때문입니다.
-// ----------------------------------------------------------------------------------------
+// Markdown에서 코드 스팬과 경로 마디로 쓰므로 글자를 제한합니다.
 export const assertValidRoutingIdentifier = (value: unknown, owner: string): string => {
 	if (typeof value !== "string" || !safeStableNamePattern.test(value)) {
 		throw new Error(
@@ -72,15 +54,10 @@ export const assertValidRoutingIdentifier = (value: unknown, owner: string): str
 };
 
 export const assertValidRuleTarget = (value: unknown, owner: string, fieldName: "requiresSelected" | "reviewWith"): string => {
-	if (typeof value !== "string") {
-		throw new Error(`${owner}: invalid ${fieldName} routing identifier "${String(value)}".`);
-	}
+	if (typeof value !== "string") throw new Error(`${owner}: invalid ${fieldName} routing identifier "${String(value)}".`);
 
 	const segments = value.split("/");
-
-	if (segments.length < 1 || segments.length > 2) {
-		throw new Error(`${owner}: invalid ${fieldName} routing identifier "${value}".`);
-	}
+	if (segments.length < 1 || segments.length > 2) throw new Error(`${owner}: invalid ${fieldName} routing identifier "${value}".`);
 
 	for (const segment of segments) {
 		assertValidRoutingIdentifier(segment, owner);
@@ -108,7 +85,6 @@ const parseCompanions = (skillName: string, rawCompanions: unknown): SkillCompan
 		}
 
 		const {appliesWhen, mode, skill} = rawCompanion as Record<string, unknown>;
-
 		if (typeof skill !== "string" || skill.trim().length === 0) {
 			throw new Error(`${skillName}: companion at index ${index} must have a non-empty skill name (invalid skill name).`);
 		}
@@ -137,7 +113,6 @@ const parseCompanions = (skillName: string, rawCompanions: unknown): SkillCompan
 	});
 
 	const companionNames = companions.map((companion) => companion.skill);
-
 	if (new Set(companionNames).size !== companionNames.length) {
 		throw new Error(`${skillName}: metadata.json field "companions" must not contain duplicates.`);
 	}

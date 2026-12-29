@@ -15,7 +15,7 @@
 참고: [TS 핸드북: 객체와 enum 비교](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums),
 [tsconfig 문서: erasableSyntaxOnly](https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly).
 
-**Requires selected:** `naming-use-consistent-file-and-symbol-naming`, `types-document-custom-types-and-shapes` (함께 적용)
+**Requires selected:** `docs-put-boxes-on-types-and-constants`, `naming-use-consistent-file-and-symbol-naming` (함께 적용)
 
 **Incorrect 1 (`enum`을 직접 씁니다):**
 
@@ -39,4 +39,4 @@ const product_status = {
 type ProductStatus = (typeof product_status)[keyof typeof product_status];
 ```
 
-> 나머지 예시와 예외는 [full rule](../rules/01-07-types-replace-enum-with-as-const-objects.md)에 있습니다.
+> 나머지 예시와 예외는 [full rule](../rules/01-06-types-replace-enum-with-as-const-objects.md)에 있습니다.

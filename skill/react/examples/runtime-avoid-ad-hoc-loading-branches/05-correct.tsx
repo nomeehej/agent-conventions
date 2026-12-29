@@ -1,4 +1,15 @@
-// 결제 위젯은 금액을 마운트 때만 읽습니다. 재조회 중에 그리면 옛 금액으로 초기화됩니다.
-if (responseOrderAmountSuspense.isFetching) return <OrderAmountLoadingScreen />;
+// page/orders/order-list-section.tsx
+export const OrderListSection = () => {
+	const responseOrderListSuspense = useGetOrderListSuspense();
+	const responseUnpaidOrderCount = useGetUnpaidOrderCount();
 
-return <PaymentWidgetSection amount={responseOrderAmountSuspense.data.confirmedAmount} />;
+	return (
+		<section className={clsx("orderListSection__root")}>
+			<h2 className={clsx("orderListSection__title")}>
+				주문
+				{responseUnpaidOrderCount.data !== undefined && <span className={clsx("orderListSection__badge")}>{responseUnpaidOrderCount.data.count}</span>}
+			</h2>
+			<Table rows={responseOrderListSuspense.data.items} />
+		</section>
+	);
+};

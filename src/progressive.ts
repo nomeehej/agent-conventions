@@ -7,7 +7,6 @@ export const assertProgressiveSkillEntrypoint = async (skillPaths: SkillPaths, d
 		await readFile(skillPaths.skillEntrypointPath, "utf8");
 	} catch (error) {
 		const errorCode = (error as NodeJS.ErrnoException).code;
-
 		if (errorCode === "ENOENT") {
 			throw new Error(`${document.skillName}: skill is missing readable SKILL.md at ${skillPaths.skillEntrypointPath}.`);
 		}

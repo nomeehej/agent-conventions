@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:9493008ad07f5d7d7e5e4ecb84dc26fece45438bdd45fcf51c64bcf556246e23`
+- Routing digest: `sha256:52b84c947a66c3b1bf7c2ec8e3e08ee3dc23281d3370d367069460b06c7beae2`
 
 ## Direct Companions
 

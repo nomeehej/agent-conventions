@@ -2,7 +2,7 @@
 // [!code error]
 const permissionStore = usePermissionStore();
 
-useEffect(() => {
+useEffect(function shareEditPermission() {
 // [!code error]
 	permissionStore.setCanEditProduct(responseAccessBootstrapSuspense.data.capabilities.includes("product:edit"));
 // [!code error]

@@ -14,11 +14,6 @@ const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
 const checkTimeoutMs = 30_000;
 const designFiles = ["coupon-form.md", "coupon-list.md", "project.md"];
 
-// ----------------------------------------------------------------------------------------
-// 코드 블록 밖의 줄
-//
-// 링크 검사에서 코드 블록 안의 예시는 뺍니다.
-// ----------------------------------------------------------------------------------------
 const linesOutsideFences = (content: string): string[] => {
 	let inFence = false;
 

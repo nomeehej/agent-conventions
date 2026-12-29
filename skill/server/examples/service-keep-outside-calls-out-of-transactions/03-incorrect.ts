@@ -2,7 +2,6 @@
 export const refundOrder = async (database: Database, paymentClient: PaymentClient, params: RefundOrderParams) => {
 	const result = await database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-
 		if (order === undefined) return {status: "no-order"} as const;
 		if (order.status !== "paid") return {status: "not-paid"} as const;
 

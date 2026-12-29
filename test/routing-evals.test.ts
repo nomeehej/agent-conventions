@@ -1,8 +1,3 @@
-// ----------------------------------------------------------------------------------------
-// routing-evals.json 매니페스트 읽기와 검증기의 단위 테스트
-//
-// 실제 skill 내용은 핀하지 않고 fixture로만 검사합니다.
-// ----------------------------------------------------------------------------------------
 import assert from "node:assert/strict";
 import {mkdtemp, mkdir, rm, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
@@ -15,17 +10,7 @@ import type {RoutingEvalManifest, RoutingScopeDrift, SkillCompanion} from "../sr
 
 const fixtureRuleIds = ["fixture-first", "fixture-second"] as const;
 
-// ----------------------------------------------------------------------------------------
-// skill fixture 구성 옵션
-//
-// ruleRouting과 ruleTitles는 stable ID가 키입니다.
-//
-//   companions
-//      fixture metadata에 선언할 direct companion입니다.
-//
-//   ruleIds
-//      fixture에 만들 local rule의 stable ID입니다.
-// ----------------------------------------------------------------------------------------
+// ruleRouting과 ruleTitles의 키는 규칙의 stable ID입니다.
 interface SkillFixtureOptions {
 	companions?: SkillCompanion[];
 	ruleIds?: string[];
@@ -33,30 +18,13 @@ interface SkillFixtureOptions {
 	ruleTitles?: Record<string, string>;
 }
 
-// ----------------------------------------------------------------------------------------
-// skill fixture 파일 생성 인자
-//
-//   skillRootDir
-//      격리된 fixture skill root 절대 경로입니다.
-// ----------------------------------------------------------------------------------------
 interface WriteFixtureSkillArgs {
 	skillRootDir: string;
 	skillName: string;
 	options?: SkillFixtureOptions;
 }
 
-// ----------------------------------------------------------------------------------------
-// routing-evals.json fixture 생성 인자
-//
-//   skillRootDir
-//      격리된 fixture skill root 절대 경로입니다.
-//
-//   skillName
-//      manifest를 소유하는 skill 디렉터리 이름입니다.
-//
-//   manifest
-//      JSON으로 직렬화할 후보 값입니다.
-// ----------------------------------------------------------------------------------------
+// manifest에는 형식이 틀린 값도 넣습니다.
 interface WriteManifestArgs {
 	skillRootDir: string;
 	skillName: string;
@@ -126,17 +94,9 @@ const writeFixtureSkill = async (args: WriteFixtureSkillArgs): Promise<void> => 
 	}
 };
 
-// ----------------------------------------------------------------------------------------
-// 첫 시나리오의 `scopeDrift`
-//
-// 없으면 fixture가 깨진 것이라 바로 던집니다.
-// ----------------------------------------------------------------------------------------
 const getFirstScopeDrift = (candidate: RoutingEvalManifest): RoutingScopeDrift => {
 	const drift = candidate.scenarios[0]?.scopeDrift;
-
-	if (drift === undefined) {
-		throw new Error("fixture 의 첫 시나리오에 scopeDrift 가 없다");
-	}
+	if (drift === undefined) throw new Error("fixture 의 첫 시나리오에 scopeDrift 가 없다");
 
 	return drift;
 };

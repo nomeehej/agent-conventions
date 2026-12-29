@@ -10,10 +10,7 @@ import type {SkillPaths} from "./types.js";
 
 const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<string>, completed: Set<string>): Promise<void> => {
 	if (completed.has(skillPaths.skillName)) return;
-
-	if (visiting.has(skillPaths.skillName)) {
-		throw new Error(`Circular generated companion check detected at "${skillPaths.skillName}".`);
-	}
+	if (visiting.has(skillPaths.skillName)) throw new Error(`Circular generated companion check detected at "${skillPaths.skillName}".`);
 
 	visiting.add(skillPaths.skillName);
 	const localDocument = await readSkillDocument(skillPaths);
@@ -42,7 +39,6 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 		actualMarkdown = await readGeneratedRegularFile(skillPaths.rulesIndexPath);
 	} catch (error) {
 		const errorCode = (error as NodeJS.ErrnoException).code;
-
 		if (errorCode === "ENOENT") {
 			throw new Error(`${skillPaths.skillName}: missing generated RULES_INDEX.md at ${skillPaths.rulesIndexPath}. Run the skill build.`);
 		}
@@ -79,7 +75,6 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 	}
 
 	const unexpectedContractFileNames = actualContractFileNames.filter((fileName) => !expectedContracts.has(fileName));
-
 	if (unexpectedContractFileNames.length > 0) {
 		throw new Error(
 			`${skillPaths.skillName}: unexpected generated contract files: ${unexpectedContractFileNames.join(", ")}. Run the skill build.`,

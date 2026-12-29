@@ -1,17 +1,9 @@
 // ----------------------------------------------------------------------------------------
 // 클래스 이름 검사
 //
-// 새 라이브러리를 쓰면 접두사를 목록에 추가합니다.
-// 목록에 없는 라이브러리 클래스는 우리 문법 검사에 걸리기 때문입니다.
-//
-//   libraryClassPrefixes
-//      우리가 이름을 정하지 않는 라이브러리 클래스의 접두사입니다.
-//
-//   ownClassPattern
-//      라이브러리 클래스는 통과시키고 나머지는 우리 문법만 통과시킵니다.
-//
-//   ownMarkupPatterns
-//      우리가 마크업을 쓰는 자리에서 금지하는 형태입니다.
+// libraryClassPrefixes  새 라이브러리의 접두사를 더하지 않으면 우리 문법 검사에 걸립니다.
+// ownClassPattern       라이브러리 클래스는 통과시키고 나머지는 우리 문법만 통과시킵니다.
+// ownMarkupPatterns     우리가 마크업을 쓰는 자리에서 금지하는 형태입니다.
 // ----------------------------------------------------------------------------------------
 const libraryClassPrefixes = ["ant-", "rc-", "tippy-", "Mui"];
 const ownClassPattern = [
@@ -53,8 +45,7 @@ export default {
 		"property-disallowed-list": ["/^--/"],
 
 		// 우리 마크업의 상태는 수정자로 표현합니다.
-		// data-*는 이름으로 막지 않습니다.
-		// 라이브러리가 상태를 data-*로 내는 경우가 있기 때문입니다.
+		// 라이브러리가 상태를 data-*로 내기도 해서 data-*는 막지 않습니다.
 		"selector-attribute-name-disallowed-list": [/^aria-/],
 		"selector-class-pattern": ownClassPattern,
 
@@ -72,7 +63,7 @@ export default {
 		"selector-pseudo-class-disallowed-list": ["not"],
 
 		// 앞 주석 바로 뒤의 주석은 빈 줄 검사에서 제외합니다.
-		// 줄마다 닫은 주석 상자를 허용하기 때문입니다.
+		// 줄마다 닫은 두 줄 주석을 허용하기 때문입니다.
 		"comment-empty-line-before": ["always", {except: ["first-nested"], ignore: ["stylelint-commands", "after-comment"]}],
 	},
 	overrides: [

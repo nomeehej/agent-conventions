@@ -62,7 +62,6 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 `Suspense` 하나 안에 화면 구역이 여럿 보여도 경계 아래 내용물 컴포넌트는 하나입니다.
 `판단 기준` 표의 다른 줄이 요구하는 컴포넌트만 그 안에서 따로 둡니다.
 내용물이 길어져도 나누지 않습니다.
-데이터 흐름의 이유는 `docs-explain-the-data-block-not-each-hook`의 상자에 적습니다.
 화면 구역은 컴포넌트 이름과 BEM 클래스 이름으로 드러냅니다.
 
 ### 컴포넌트를 만들 이유가 되지 않는 경우
@@ -75,8 +74,8 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 | 같은 JSX가 두 번 이상 필요함 | 쓰는 자리마다 적습니다. 같은 JSX를 이미 적은 다른 화면이 있으면 컴포넌트로 뺍니다. 화면에 의존하는 값은 프롭으로 받게 합니다. `widget`과 `ui` 가운데 자리는 `ownership-layer-component-boundaries`가 정합니다 |
 | 감싸기만 하는 래퍼, 부모도 읽는 컨텍스트로 분기만 함 | 부모의 JSX로 둡니다. 진입 파일이 묶는 합성 부품은 `판단 기준` 표의 폴더 밖 줄을 따릅니다 |
 
-측정된 성능 문제처럼 목록 밖의 이유로 만들면 이유 주석을 답니다.
-주석 모양은 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따릅니다.
+측정된 성능 문제처럼 목록 밖의 이유로 만들면
+`typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
 
 ### 관련 규칙
 

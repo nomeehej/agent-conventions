@@ -13,7 +13,6 @@ interface ReadOrderParams {
 // [!code ++]
 export const readOrder = async (database: Database, params: ReadOrderParams) => {
 	const order = await findOrder(database, params.id);
-
 	if (order === undefined) return {status: "no-order"} as const;
 	if (!canViewOrder(order, params.actor)) return {status: "not-owner"} as const;
 

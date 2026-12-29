@@ -1,13 +1,12 @@
 /* src/page/products/products-page.css */
 
-/* ------------------------------------------------------------------------------------- */
-/* 툴바 */
-/* [!code error] */
-/* */
-/* 검색과 정렬 버튼을 담습니다. 목록을 내려도 표 위에 고정합니다. */
-/* ------------------------------------------------------------------------------------- */
-.productsPage__toolbar {
-	position: sticky;
-	top: 0;
-	z-index: var(--app-z-index-sticky);
+@media (width < 1024px) {
+	/* [!code error] */
+	/*
+	 * 상품 표는 780px보다 좁아지면 가로로 스크롤됩니다.
+	 * 분류 트리를 옆에 두면 표가 그보다 좁아져서 한 열로 쌓습니다.
+	 */
+	.productsPage__layout {
+		grid-template-columns: 1fr;
+	}
 }

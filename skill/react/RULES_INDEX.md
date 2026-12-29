@@ -1,7 +1,7 @@
 # React 컨벤션 Rule Index
 
 - Skill: `react`
-- Routing digest: `sha256:3a63c9c9959f20327199a92fbbf00661b180d9275cfc5c2ed590edaae5047dca`
+- Routing digest: `sha256:1e40c072347f73e379bf6a1294b7183ed9526a48619c40a24b100951bb9fed4d`
 
 ## Direct Companions
 
@@ -36,7 +36,7 @@
 - R05-03 | composition-named-handlers-over-inline | TSX 이벤트 프롭에 인라인 화살표 콜백을 추가, 수정할 때. 제외: 인자 없이 핸들러 참조만 넘기는 경우. | reviewWith: events-curry-extra-handler-arguments, events-run-user-actions-in-handlers-not-effects, typescript/functions-extract-helpers-only-when-the-boundary-is-real
 - R05-04 | composition-open-ref-props-only-for-imperative-contracts | 컴포넌트에 \`ref\` 프롭을 추가하거나 공개할 대상을 바꿀 때. \`useImperativeHandle\`로 노출하는 명령형 계약 타입을 만들거나 이름을 바꿀 때. 제외: DOM 요소를 그대로 가리키는 기존 \`ref\` 계약의 타입만 바꾸는 경우. | reviewWith: typescript/docs-justify-convention-exceptions-with-a-reason-comment, typing-narrow-library-wrapper-contracts
 - R05-05 | composition-use-activity-only-to-preserve-mounted-subtrees | 조건부 렌더링과 \`Activity\` 사이를 오갈 때. \`\<Activity\>\`를 추가, 삭제하거나 \`mode\`를 계산하는 표현식을 바꿀 때. | reviewWith: composition-do-not-define-components-inside-components
-- R05-06 | composition-declare-props-interface-above-the-component | 컴포넌트 프롭스 타입을 새로 선언할 때. 프롭스 타입의 위치나 공개 범위를 바꿀 때. | reviewWith: composition-read-props-without-destructuring, typescript/types-document-custom-types-and-shapes
+- R05-06 | composition-declare-props-interface-above-the-component | 컴포넌트 프롭스 타입을 새로 선언할 때. 프롭스 타입의 위치나 공개 범위를 바꿀 때. | reviewWith: composition-read-props-without-destructuring, typescript/docs-put-boxes-on-types-and-constants
 - R05-07 | composition-name-fragments-explicitly | JSX에서 여러 요소를 \`Fragment\`나 \`\<\>\`로 감싸는 문법을 추가, 변경할 때. \`Fragment\`에 \`key\`를 붙이거나 떼어 낼 때.
 - R05-08 | composition-render-one-branch-with-and | JSX 안에 조건부 렌더링을 추가하거나 조건식을 바꿀 때. 기존 JSX 삼항이나 \`조건 && …\`을 넣거나 뺄 때.
 - R05-09 | composition-order-hooks-handlers-effects-then-return | 컴포넌트 본문에 훅, 핸들러, 이펙트를 추가하거나 자리를 옮길 때. 본문 선언이 아래 선언을 참조해 순서를 다시 잡을 때. 컴포넌트 본문에 지역 함수나 이름 붙인 판정을 둘 때. | reviewWith: events-run-user-actions-in-handlers-not-effects, screen-keep-derived-values-close
@@ -44,15 +44,16 @@
 - R06-01 | screen-keep-route-flow-visible | 라우트 진입의 search 파라미터, 화면 이동, 쿼리, 뮤테이션, 화면 전체 이펙트를 옮기거나 나눌 때. 경계 배치나 경계 아래 내용물의 소유자를 바꿀 때. 제외: 같은 소유자 안에서 표현만 바꾸는 경우. | reviewWith: composition-create-components-only-when-required, ownership-place-owner-files-in-role-folders
 - R06-02 | screen-avoid-premature-abstraction | 화면 코드를 보조 함수, 훅, 컴포넌트, 모듈로 추출할 때. 한 곳에서만 쓰는 기존 추상화를 다시 접어 넣을 때. | reviewWith: composition-create-components-only-when-required, typescript/functions-extract-helpers-only-when-the-boundary-is-real
 - R06-03 | screen-keep-derived-values-close | 화면 진입 파일이나 내용물 최상단에 \`const\` 별칭, 플래그, 표시값을 추가, 이동, 제거할 때. 훅 인자, JSX 표시값, 이펙트 안 계산을 위쪽 \`const\`로 빼거나 되돌릴 때. | reviewWith: data-preserve-origin-chaining
-- R07-01 | runtime-place-suspense-boundaries-at-the-section-owner | \`Suspense\` 쿼리를 쓰는 화면에서 로딩 대체 화면의 위치를 정할 때. \`Suspense\` 경계를 추가하거나 옮길 때. | reviewWith: composition-create-components-only-when-required, css/layout-keep-layout-intent-explicit, runtime-place-error-boundaries-by-blast-radius
-- R07-02 | runtime-avoid-ad-hoc-loading-branches | \`Suspense\` 쿼리를 쓰는 화면 본문에 초기 로딩 반환을 추가, 변경할 때. \`isFetching\`이나 뮤테이션 \`isPending\`으로 화면을 가리는 분기를 넣을 때. | reviewWith: data-preserve-origin-chaining, screen-keep-derived-values-close, typescript/absence-expose-optional-values-instead-of-silent-fallbacks
+- R07-01 | runtime-place-suspense-boundaries-at-the-section-owner | \`Suspense\` 쿼리를 쓰는 화면에서 로딩 대체 화면의 위치를 정할 때. \`Suspense\` 경계를 추가하거나 옮길 때. 모달, 탭, 펼친 행, 옆 패널을 열 때 쿼리를 부르는 내용물을 추가할 때. | reviewWith: composition-create-components-only-when-required, css/layout-keep-layout-intent-explicit, runtime-place-error-boundaries-by-blast-radius
+- R07-02 | runtime-avoid-ad-hoc-loading-branches | 화면에 보일 데이터를 읽는 쿼리를 추가, 변경할 때. 화면 본문에 초기 로딩이나 실패 분기를 추가, 변경할 때. \`isFetching\`이나 뮤테이션 \`isPending\`으로 화면을 가리는 분기를 넣을 때. | reviewWith: data-preserve-origin-chaining, screen-keep-derived-values-close, typescript/absence-expose-optional-values-instead-of-silent-fallbacks
 - R07-03 | runtime-place-error-boundaries-by-blast-radius | 오류 경계를 추가하거나 옮길 때. 화면 본문에 \`isError\` 분기나 실패 대체 화면 반환을 넣을 때. 캐시가 있는 쿼리의 재조회 실패 처리나 오류 경계의 다시 시도 연결을 바꿀 때.
 - R08-01 | state-calculate-derived-values-during-render | 현재 프롭스, 상태, search 파라미터, 응답에서 계산 가능한 값을 별도 상태와 이펙트로 동기화할 때. 파생값 동기화 이펙트를 제거할 때. | reviewWith: screen-keep-derived-values-close, state-store-derived-authority
 - R08-02 | state-choose-state-tools-by-source-of-truth | 화면에 필터, 정렬, 페이지, 선택 같은 새 상태를 추가할 때. 로컬 UI, 전역 클라이언트, 서버 데이터를 새 상태 도구로 옮길 때. 합성 컴포넌트나 컴포넌트 묶음에 공유 상태를 넣을 때. 서로 다른 진짜 출처 사이에 값을 복제하거나 동기화할 때. | reviewWith: state-store-derived-authority, strategy-choose-single-composition-compound-and-variants
-- R08-03 | state-store-derived-authority | 여러 화면, 메뉴, 라우트 가드가 쓰는 접근 권한 같은 파생 판단을 스토어에 저장, 동기화할 때. 단일 화면에서만 쓰는 값까지 스토어로 올리려 할 때. | reviewWith: docs-explain-the-data-block-not-each-hook, state-calculate-derived-values-during-render
+- R08-03 | state-store-derived-authority | 여러 화면, 메뉴, 라우트 가드가 쓰는 접근 권한 같은 파생 판단을 스토어에 저장, 동기화할 때. 단일 화면에서만 쓰는 값까지 스토어로 올리려 할 때. | reviewWith: state-calculate-derived-values-during-render
 - R08-04 | state-use-functional-setstate-updates | 다음 상태가 현재 상태에 의존하는 갱신을 추가, 변경할 때. 핸들러, 비동기 콜백, 연속 호출에서 \`setState\` 방식을 바꿀 때.
-- R08-05 | state-use-effectevent-for-non-reactive-effect-callbacks | 구독 이펙트가 최신 프롭, 상태 콜백을 읽어야 할 때. ref 동기화 우회, 의존성 재설치, \`useEffectEvent\`를 추가, 변경할 때. | reviewWith: docs-explain-the-data-block-not-each-hook, events-curry-extra-handler-arguments, events-run-user-actions-in-handlers-not-effects
+- R08-05 | state-use-effectevent-for-non-reactive-effect-callbacks | 구독 이펙트가 최신 프롭, 상태 콜백을 읽어야 할 때. ref 동기화 우회, 의존성 재설치, \`useEffectEvent\`를 추가, 변경할 때. | reviewWith: events-curry-extra-handler-arguments, events-run-user-actions-in-handlers-not-effects, state-name-effect-functions
 - R08-06 | state-name-url-state-bindings-as-a-set | 라우트 search 파라미터를 읽거나 쓰는 바인딩을 추가, 변경할 때. search 파라미터 파서 묶음을 만들거나 옮길 때. 제외: 서버 요청 쿼리, 뮤테이션 바인딩만 바꾸는 경우. | reviewWith: state-choose-state-tools-by-source-of-truth
+- R08-07 | state-name-effect-functions | \`useEffect\`, \`useLayoutEffect\`, \`useInsertionEffect\`를 추가하거나 하는 일을 바꿀 때. 콜백 자리에 이름 있는 \`function\` 식을 쓰려 할 때. | reviewWith: state-use-effectevent-for-non-reactive-effect-callbacks, typescript/functions-declare-functions-as-arrow-consts
 - R09-01 | events-name-handlers-predictably | 이벤트 핸들러를 새로 만들 때. 핸들러 이름이나 대상, 이벤트 표기를 바꿀 때. | reviewWith: events-curry-extra-handler-arguments, typescript/naming-use-consistent-file-and-symbol-naming
 - R09-02 | events-curry-extra-handler-arguments | 콜백 프롭에 호출부의 값\(목록 항목, \`id\`\)을 함께 넘기는 핸들러를 추가, 변경할 때. 인라인 래퍼로 값을 넘기던 자리를 바꿀 때. | reviewWith: composition-named-handlers-over-inline
 - R09-03 | events-run-user-actions-in-handlers-not-effects | 제출, 저장, 삭제, 닫기 같은 한 번뿐인 사용자 액션을 핸들러와 상태 + 이펙트 사이에서 옮길 때. 이펙트 안에서 뮤테이션이나 화면 이동을 호출하는 코드를 넣을 때.
@@ -63,6 +64,5 @@
 - R11-02 | a11y-connect-field-errors-to-their-inputs | 입력의 검증 오류나 도움말 문구를 추가, 변경할 때. 제출이 검증에 걸렸을 때의 처리를 추가, 변경할 때. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region
 - R11-03 | a11y-announce-status-changes-in-a-live-region | 저장 결과, 검색 건수, 진행 상태처럼 포커스를 옮기지 않고 바뀌는 글을 추가, 변경할 때. 제외: 포커스가 새 화면이나 모달로 옮겨 가는 경우. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-connect-field-errors-to-their-inputs
 - R11-04 | a11y-move-focus-into-modals-and-back | 뒤 화면의 조작을 막는 모달, 서랍을 추가하거나 여닫는 방식을 바꿀 때. 모달 안의 조작이 모달을 연 요소를 없앨 때. 제외: 라이브러리 모달의 내용만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region, events-run-user-actions-in-handlers-not-effects
-- R12-01 | docs-explain-the-data-block-not-each-hook | 컴포넌트 본문의 쿼리, 뮤테이션 바인딩을 추가, 변경할 때. 핸들러, 이펙트, 커스텀 훅, 합성 컴포넌트 부품을 추가, 변경하거나 그 위 주석을 고칠 때.
-- R12-02 | docs-keep-comments-out-of-jsx-children | JSX 자식 자리에 주석을 쓰거나 기존 JSX 주석을 옮길 때. JSX 요소 하나에 이유나 예외를 적을 때. \`return\` 위에 화면 구역을 설명하는 주석을 쓰려 할 때. | reviewWith: typescript/docs-write-comments-about-purpose-and-constraints
+- R12-01 | docs-keep-comments-out-of-jsx-children | JSX 자식 자리에 주석을 쓰거나 기존 JSX 주석을 옮길 때. JSX 요소 하나에 이유나 예외를 적을 때. \`return\` 위에 화면 구역을 설명하는 주석을 쓰려 할 때. | reviewWith: typescript/docs-write-comments-about-purpose-and-constraints
 - R13-01 | tooling-enable-the-biome-react-domain | 프로젝트에 \`biome\` 설정을 처음 넣거나 lint 규칙을 바꿀 때. \`biome.json\`의 \`linter.domains\`, \`linter.rules\`, \`plugins\`에 항목을 추가, 삭제할 때.

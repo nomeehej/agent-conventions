@@ -17,9 +17,7 @@ export const MediaUploadPanel = (props: MediaUploadPanelProps) => {
 	const mediaUploadPayload = useMediaUploadPayload(props.files);
 
 	const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
-		if (mutationMediaSave.isPending) {
-			return;
-		}
+		if (mutationMediaSave.isPending) return;
 
 // [!code error]
 		mutationMediaSave.mutate({data: mediaUploadPayload});

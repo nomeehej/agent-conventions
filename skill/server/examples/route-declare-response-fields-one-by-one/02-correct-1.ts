@@ -2,7 +2,6 @@
 export const createUserRoute = (database: Database) =>
 	createApiRouter().openapi(readUserOperation, async (context) => {
 		const result = await readUser(database, {id: context.req.valid("param").id, actor: getActor(context)});
-
 		if (result.status === "no-user") return context.json(toApiError(result.status), http_status.not_found);
 
 		// [!code ++]

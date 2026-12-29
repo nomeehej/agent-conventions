@@ -12,11 +12,8 @@ const select_options = [
 // ----------------------------------------------------------------------------------------
 // select master의 Size × Value × State, DS 1.1.0
 //
-//   Hover, Focus
-//      CSS 의사 클래스라 story를 두지 않습니다.
-//
-//   Disabled
-//      코드에 없던 제안 상태라 이번에 disabled 프롭으로 구현합니다.
+// State=Hover, State=Focus  CSS 의사 클래스라 story를 두지 않습니다.
+// State=Disabled            코드에 없던 제안 상태라 이번에 disabled 프롭으로 구현합니다.
 // ----------------------------------------------------------------------------------------
 const meta = {
 	// [!code ++]

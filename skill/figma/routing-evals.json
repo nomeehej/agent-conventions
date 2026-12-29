@@ -67,14 +67,12 @@
 					"runtime-place-suspense-boundaries-at-the-section-owner",
 					"runtime-avoid-ad-hoc-loading-branches",
 					"runtime-place-error-boundaries-by-blast-radius",
-					"a11y-give-interactive-elements-an-accessible-name",
-					"docs-explain-the-data-block-not-each-hook"
+					"a11y-give-interactive-elements-an-accessible-name"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"css": [
@@ -508,9 +506,8 @@
 					"composition-read-props-without-destructuring"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"css": [
@@ -567,9 +564,8 @@
 					"composition-read-props-without-destructuring"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"css": [

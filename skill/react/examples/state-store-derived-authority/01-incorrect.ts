@@ -3,7 +3,7 @@ const setCanEditProduct = usePermissionStore((state) => state.setCanEditProduct)
 // [!code error]
 const canEditProduct = responseProductGetItemSuspense.data.ownerId === session.userId;
 
-useEffect(() => {
+useEffect(function shareEditPermission() {
 // [!code error]
 	setCanEditProduct(canEditProduct);
 }, [setCanEditProduct, canEditProduct]);

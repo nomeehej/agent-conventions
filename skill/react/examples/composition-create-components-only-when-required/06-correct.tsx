@@ -1,5 +1,4 @@
 // page/products/product-tree-section.tsx
-// 진입 파일의 `Suspense` 아래 내용물입니다. 사이드바 래퍼는 진입 파일의 JSX입니다.
 export const ProductTreeSection = () => {
 	const [urlParams, setUrlParams] = useQueryStates(urlParsers);
 	const [expandedItems, setExpandedItems] = useState<string[]>([]);

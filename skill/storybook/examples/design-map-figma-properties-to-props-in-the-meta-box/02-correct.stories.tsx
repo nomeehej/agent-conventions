@@ -5,22 +5,13 @@ import {fn} from "storybook/test";
 import {Button} from "@/component/ui/button/button";
 
 // ----------------------------------------------------------------------------------------
-// 버튼 story
-//
-// Figma 속성과 이름이 다른 프롭의 대응을 적습니다.
+// 이름이 다른 Figma 속성
 //
 // [!code ++]
-//   Variant=Fill
+// Variant=Fill     variant="primary"입니다.
 // [!code ++]
-//      variant="primary"로 대응합니다.
-//
-// [!code ++]
-//   Variant=Outline
-// [!code ++]
-//      variant="secondary"로 대응합니다.
-//
-//   State=Disabled
-//      disabled로 대응합니다.
+// Variant=Outline  variant="secondary"입니다.
+// State=Disabled   disabled입니다.
 // ----------------------------------------------------------------------------------------
 const meta = {
 	title: "component/ui/button",

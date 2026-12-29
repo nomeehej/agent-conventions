@@ -15,7 +15,6 @@ export const createMailSender = (baseUrl: string): MailSender => {
 				body: JSON.stringify(mail),
 				signal: AbortSignal.timeout(mail_timeout_ms),
 			});
-
 			if (!response.ok) throw new Error(`메일 서버가 ${response.status}로 답했습니다`);
 		},
 	};

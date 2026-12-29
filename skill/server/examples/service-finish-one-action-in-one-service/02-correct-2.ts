@@ -14,7 +14,6 @@ interface RepeatOrderParams {
 
 export const repeatOrder = async (database: Database, mailSender: MailSender, params: RepeatOrderParams) => {
 	const order = await findOrder(database, params.id);
-
 	if (order === undefined) return {status: "no-order"} as const;
 	if (order.owner !== params.actor.id) return {status: "not-owner"} as const;
 

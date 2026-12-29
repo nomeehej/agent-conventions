@@ -4,7 +4,6 @@ export const placeOrder = async (database: Database, mailSender: MailSender, par
 
 	const result = await database.transaction(async (transaction) => {
 		const product = await findStock(transaction, params.productId);
-
 		if (product === undefined) return {status: "no-product"} as const;
 
 		const order = buildNewOrder({...params, id, price: product.price});
@@ -12,7 +11,6 @@ export const placeOrder = async (database: Database, mailSender: MailSender, par
 		await saveOrder(transaction, order);
 
 		const stock = await saveStockChange(transaction, {productId: params.productId, change: -params.quantity});
-
 		// [!code error]
 		if (stock === undefined) return {status: "not-enough-stock"} as const;
 

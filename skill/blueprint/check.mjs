@@ -1,15 +1,13 @@
+// 설계서만 있는 곳에서도 돌도록 패키지 없이 Node의 모듈만 씁니다.
 import {existsSync, readdirSync, readFileSync, statSync} from "node:fs";
 import {join, normalize} from "node:path";
 
 // ----------------------------------------------------------------------------------------
-// 설계서 검사
+// 설계서를 읽는 기준
 //
-// 설계서는 GitHub Flavored Markdown입니다.
-// 이 스크립트는 설계서를 읽기만 하고 고치지 않습니다.
-// 폴더의 `*.md`에서 끊긴 링크, 어긋난 제목과 표, 남은 Fallback 표시를 찾습니다.
-// 미결 질의, Fallback 표시, 단계 상태도 찍습니다. 패키지 의존이 없습니다.
-//
-// node check.mjs <폴더> → 요약과 문제를 찍습니다. 문제가 있으면 종료 코드는 1입니다.
+// openWords      질의의 상태가 이 말로 시작하면 미결이고, 아니면 닫힌 질의입니다.
+// namePattern    표와 코드 블록 바로 앞에 이름을 적은 줄입니다.
+// strikePattern  GitHub처럼 양옆에 글이 붙은 물결표 둘 사이를 취소선으로 봅니다.
 // ----------------------------------------------------------------------------------------
 const failCode = 1;
 const middleLevel = 3;
@@ -29,17 +27,9 @@ const strikePattern = /(?<!~)~(?=[^\s~])[^~]*[^\s~]~(?!~)/;
 const scenarioIn = /\b([A-Z]{2,})-\d{3}\b/g;
 const scenarioWhole = /^[A-Z]{2,}-\d{3}$/;
 
-// ----------------------------------------------------------------------------------------
-// 글 다루기
-//
-// maskOf("`a[0]` [Filter bar](#filter-bar)") → "`````` [Filter bar](#filter-bar)"
-// cellsOf("| 번호 | 구역 |") → ["번호", "구역"]
-// anchorOf("Loading, empty and errors") → "loading-empty-and-errors"
-//
-// `maskOf`는 코드와 `\[` 같은 이스케이프를 같은 길이의 백틱으로 덮습니다.
-// 그래서 코드 안의 대괄호, 꺾쇠, 물결표를 문법으로 읽지 않습니다.
-// ----------------------------------------------------------------------------------------
 const cover = (text) => "`".repeat(text.length);
+
+// 코드 안의 대괄호, 꺾쇠, 물결표를 문법으로 읽지 않도록 같은 길이의 백틱으로 덮습니다.
 const maskOf = (line) => line.replace(/(?<!`)(`+)(?!`).+?(?<!`)\1(?!`)/g, cover).replace(/\\[!-/:-@[-`{-~]/g, cover);
 const cellsOf = (line) =>
 	line
@@ -49,6 +39,8 @@ const cellsOf = (line) =>
 		.map((cell) => cell.trim());
 const lower = (text) => text.toLowerCase();
 const plain = (text) => lower(text.replaceAll("`", ""));
+
+// GitHub가 제목으로 만드는 앵커와 같아야 합니다.
 const anchorOf = (name) =>
 	lower(name)
 		.replace(/[^\p{L}\p{M}\p{N}\p{Pc}\- ]/gu, "")
@@ -61,24 +53,17 @@ const decoded = (text) => {
 	}
 };
 
-// ----------------------------------------------------------------------------------------
-// 읽기
-//
-// 코드 블록 안의 줄은 `bare`에서 빈 줄이 됩니다. 제목, 표, 링크는 `bare`에서 찾습니다.
-// 표는 `|`로 시작하는 줄이 이어진 묶음입니다. 첫 줄이 표 머리, 둘째 줄이 구분 줄입니다.
-// 표와 코드 블록은 바로 앞의 글이 있는 줄이 이름 줄이면 그 이름을 `label`로 기억합니다.
-// 표는 앞의 마지막 제목도 `heading`으로 기억합니다.
-// 겹친 제목의 앵커에는 GitHub처럼 뒤에 `-1`, `-2`를 붙입니다.
-// 줄바꿈은 LF와 CRLF를 함께 읽고 BOM은 뗍니다.
-// ----------------------------------------------------------------------------------------
 const fencesOf = (lines) => {
 	const fences = [];
 	for (const [index, line] of lines.entries()) {
 		const [, mark, info] = line.match(fencePattern) ?? [];
 		const last = fences.at(-1);
+
 		if (last && last.end === undefined) {
 			if (mark?.startsWith(last.mark) && info === "") last.end = index;
-		} else if (mark) fences.push({start: index, mark, info});
+		} else if (mark) {
+			fences.push({start: index, mark, info});
+		}
 	}
 	return fences;
 };
@@ -88,7 +73,10 @@ const headingsOf = (bare) => {
 	return bare.flatMap((line, index) => {
 		const [, marks, name] = line.match(headingPattern) ?? [];
 		if (!marks) return [];
+
 		const anchor = anchorOf(name);
+
+		// GitHub는 겹친 제목의 앵커 뒤에 `-1`, `-2`를 붙입니다.
 		const count = seen.get(anchor) ?? 0;
 		seen.set(anchor, count + 1);
 		return [{start: index, level: marks.length, name, anchor: count === 0 ? anchor : `${anchor}-${count}`}];
@@ -104,7 +92,9 @@ const tablesOf = (lines, bare, headings) => {
 	const runs = [];
 	for (const [index, line] of bare.entries()) {
 		if (!line.startsWith("|")) continue;
+
 		const last = runs.at(-1);
+
 		if (last && last.start + last.lines.length === index) last.lines.push(line);
 		else runs.push({start: index, lines: [line]});
 	}
@@ -121,12 +111,16 @@ const readDoc = (dir, file) => {
 	const text = readFileSync(join(dir, file), "utf8").replace(/^\uFEFF/, "");
 	const lines = text.split(/\r?\n/);
 	const fences = fencesOf(lines);
+
+	// 코드 블록 안의 제목, 표, 링크를 읽지 않도록 그 줄을 비웁니다.
 	const bare = lines.map((line, index) =>
 		fences.some((fence) => fence.start <= index && index <= (fence.end ?? lines.length)) ? "" : line,
 	);
 	const headings = headingsOf(bare);
 	const tables = tablesOf(lines, bare, headings);
 	const crlf = text.split("\n").findIndex((line) => line.endsWith("\r"));
+
+	// 칸이 어긋난 표는 값의 자리를 믿을 수 없어 질의와 단계를 읽을 때 뺍니다.
 	const sound = tables.filter((table) => table.isRuled && !table.uneven);
 	return {
 		file,
@@ -141,15 +135,6 @@ const readDoc = (dir, file) => {
 	};
 };
 
-// ----------------------------------------------------------------------------------------
-// 질의 카드, Fallback 표시, 구현 단계
-//
-// 질의 카드는 이름 줄이 `질의 정보`인 표가 있는 제목입니다. 제목이 질의 id입니다.
-// 상태가 미결 낱말로 시작하면 미결이고 아니면 닫힌 질의입니다.
-// 구현 단계는 표 머리에 `단계`, `선행 단계`, `상태`가 있는 표의 행입니다.
-// 첫 칸이 빈 행은 윗행에 이어지는 행이라 건너뜁니다.
-// 구분 줄이 없거나 칸 수가 다른 표는 읽지 않습니다.
-// ----------------------------------------------------------------------------------------
 const valueOf = (table, key) => table.body.find((row) => row.cells[0] === key)?.cells[1];
 
 const cardsOf = (doc) =>
@@ -192,6 +177,8 @@ const stagesOf = (doc) =>
 	doc.sound.flatMap((table) => {
 		const [stage, deps, state] = ["단계", "선행 단계", "상태"].map((head) => table.head.indexOf(head));
 		if ([stage, deps, state].includes(-1)) return [];
+
+		// 첫 칸이 빈 행은 윗행에 이어지는 행입니다.
 		return table.body
 			.filter((row) => row.cells[0] !== "")
 			.map((row) => ({
@@ -202,20 +189,16 @@ const stagesOf = (doc) =>
 			}));
 	});
 
-// ----------------------------------------------------------------------------------------
-// 검사
-//
-// 함수마다 `[줄 번호, 문제]`의 목록을 돌려줍니다. `world`는 폴더의 설계서 전부입니다.
-// 링크를 뺀 줄에서 주소 없는 대괄호, HTML 태그, 물결표를 봅니다.
-// 체크 상자와 각주는 뺍니다.
-// 물결표는 GitHub처럼 양옆에 글이 붙은 둘 사이를 취소선으로 읽습니다. 표는 칸마다 봅니다.
-// ----------------------------------------------------------------------------------------
 const lineFaults = (doc) => [
 	...(doc.crlf >= 0 ? [[doc.crlf + 1, "줄바꿈이 CRLF. LF로 바꿈"]] : []),
 	...doc.lines.flatMap((line, index) => (/[ \t]$/.test(line) ? [[index + 1, "줄 끝에 공백"]] : [])),
 	...doc.masked.flatMap((line, index) => {
 		const text = line.replace(linkPattern, "");
+
+		// 체크 상자와 각주의 대괄호는 링크가 아닙니다.
 		const names = [...text.matchAll(bracketPattern)].map((match) => match[1]).filter((name) => !/^(?:[ xX]|\^.*)$/.test(name));
+
+		// 취소선은 표의 칸을 넘지 않습니다.
 		const parts = line.startsWith("|") ? text.split("|") : [text];
 		return [
 			...(rulePattern.test(line) ? [[index + 1, "가로줄이나 밑줄 제목. 지움"]] : []),
@@ -255,21 +238,15 @@ const headingFaults = (doc) => {
 	];
 };
 
-// ----------------------------------------------------------------------------------------
-// 목차와 표
-//
-// 목차는 이름 줄 `**목차**` 아래의 링크 목록입니다.
-// 대분류는 첫 칸, 중분류는 두 칸 들여 씁니다.
-// 이름과 단계가 같은 제목이 있는지 먼저 보고, 모두 있으면 순서를 봅니다.
-// 표의 빈 칸은 항목의 첫 행에서만 문제입니다. 첫 칸이 빈 행은 윗행에 이어지는 행입니다.
-// ----------------------------------------------------------------------------------------
 const tocOf = (doc) => {
 	const start = doc.lines.findIndex((line) => line.trimEnd() === "**목차**");
 	if (start < 0) return [];
+
 	const from = start + 1;
 	const next = doc.lines.slice(from).findIndex((line) => !/^\s*(?:-\s|$)/.test(line));
 	return doc.lines.slice(from, next < 0 ? undefined : from + next).flatMap((line, index) => {
 		if (line.trim() === "") return [];
+
 		const [, indent = "", name = line.trim(), anchor = ""] = line.match(tocPattern) ?? [];
 		return [{n: from + index + 1, level: indent === "" ? 2 : middleLevel, name, anchor}];
 	});
@@ -278,6 +255,7 @@ const tocOf = (doc) => {
 const tocFaults = (doc) => {
 	const toc = tocOf(doc);
 	if (toc.length === 0) return [];
+
 	const isPair = (row, heading) => row.level === heading.level && row.anchor === heading.anchor && lower(row.name) === lower(heading.name);
 	const sections = doc.headings.filter((heading) => heading.level === 2 || heading.level === middleLevel);
 	const lost = [
@@ -288,6 +266,8 @@ const tocFaults = (doc) => {
 			.filter((heading) => !toc.some((row) => isPair(row, heading)))
 			.map((heading) => [heading.start + 1, `제목 '${heading.name}': 목차에 없음`]),
 	];
+
+	// 빠진 제목이 있으면 순서도 함께 어긋나므로 이름이 모두 맞을 때만 순서를 봅니다.
 	const moved = toc.find((row, index) => !(sections[index] && isPair(row, sections[index])));
 	return lost.length === 0 && moved ? [[moved.n, `목차 '${moved.name}': 본문의 제목과 순서가 다름`]] : lost;
 };
@@ -307,36 +287,36 @@ const tableFaults = (doc) =>
 			...(first?.cells[0] === "" ? [[first.n, "첫 행의 첫 칸이 비어 이어질 항목이 없음"]] : []),
 			...table.body.flatMap((row) => {
 				if (row.cells.every((cell) => cell === "")) return [[row.n, "모든 칸이 빈 행"]];
+
+				// 첫 칸이 빈 행은 윗행에 이어지므로 나머지 빈 칸도 문제가 아닙니다.
 				return row.cells[0] !== "" && row.cells.includes("") ? [[row.n, "빈 칸. 값이 없으면 `-`를 적음"]] : [];
 			}),
 		];
 	});
 
-// ----------------------------------------------------------------------------------------
-// 링크
-//
-// 절 링크는 앵커가 가리키는 제목이 있고 글자가 그 이름과 같아야 합니다.
-// 다른 파일의 절은 글자에 파일 이름도 적습니다.
-// `[project.md Roles](project.md#roles)` 꼴입니다.
-// 폴더 밖의 파일은 있는지만 봅니다. `https:`처럼 다른 곳의 주소는 보지 않습니다.
-// 목차의 줄은 목차 검사가, 카드가 없는 `Fallback` 링크는 질의 카드 검사가 알립니다.
-// ----------------------------------------------------------------------------------------
 const linkFault = ({dir, world}, doc, link) => {
 	const raw = `[${link.text}](${link.target})`;
 	const path = link.path === "" ? doc.file : normalize(link.path);
 	const target = world.get(path);
+
 	if (link.isImage && link.text.trim() === "") return `${raw}: 그림의 대체 글이 없음`;
 	if (link.target === "") return `${raw}: 주소가 비어 있음`;
 	if (!(target || existsSync(join(dir, path)))) return `${raw}: 가리키는 파일이 없음`;
+
+	// 폴더 밖의 파일은 있는지만 봅니다.
 	if (!target || link.anchor === "") return "";
+
 	const heading = target.anchors.get(link.anchor);
 	if (!heading) return `${raw}: ${path}에 그 앵커의 제목이 없음`;
+
 	const name = target === doc ? heading.name : `${path} ${heading.name}`;
 	return plain(link.text) === plain(name) ? "" : `${raw}: 링크 글자가 절 이름과 다름 (${name})`;
 };
 
 const linkFaults = (context, doc) => {
 	const toc = new Set(tocOf(doc).map((row) => row.n));
+
+	// 목차의 줄과 카드가 없는 `Fallback` 링크는 다른 검사가 알립니다.
 	return linksOf(doc)
 		.filter((link) => !(toc.has(link.n) || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(link.path)))
 		.filter((link) => !(link.isFallback && context.cards.every((card) => anchorOf(card.id) !== link.anchor)))
@@ -346,23 +326,19 @@ const linkFaults = (context, doc) => {
 		});
 };
 
-// ----------------------------------------------------------------------------------------
-// 질의, 시나리오, 단계
-//
-// 질의 카드와 시나리오 ID는 폴더 전체에서 찾습니다.
-// 프로젝트 질의의 표시는 화면 파일에 있습니다.
-// 같은 파일 안에서 겹친 질의 id는 절 이름 검사가 알립니다.
-// ----------------------------------------------------------------------------------------
 const cardFaults = ({cards, marked}, doc) => [
 	...cards
 		.filter((card) => card.doc === doc)
 		.flatMap((card) => {
 			const first = cards.find((item) => item.id === card.id);
+
+			// 같은 파일 안에서 겹친 id는 제목 검사가 알립니다.
 			return first.doc === doc ? [] : [[card.n, `질의 id '${card.id}': ${first.doc.file}:${first.n}에 이미 있음`]];
 		}),
 	...marksOf(doc).flatMap((mark) => {
 		const card = cards.find((item) => anchorOf(item.id) === mark.id);
 		if (!card) return [[mark.n, `Fallback [${mark.id}]: 그 id의 질의 카드가 없음`]];
+
 		return card.isOpen ? [] : [[mark.n, `Fallback [${mark.id}]: 닫힌 질의 (${card.status}). 표시를 떼고 값을 답대로 고침`]];
 	}),
 	...cards
@@ -399,12 +375,6 @@ const stageFaults = (doc) => {
 		);
 };
 
-// ----------------------------------------------------------------------------------------
-// 요약
-//
-// 파일에 적지 않는 값만 찍습니다.
-// 미결 질의와 상태, 남은 Fallback 표시, 구현 단계의 상태입니다.
-// ----------------------------------------------------------------------------------------
 const briefOf = (cards, doc) => {
 	const open = cards.filter((card) => card.doc === doc && card.isOpen);
 	const marks = marksOf(doc);
@@ -423,6 +393,7 @@ const briefOf = (cards, doc) => {
 const args = process.argv.slice(2);
 const dir = args.find((arg) => !arg.startsWith("--"));
 const unknown = args.find((arg) => arg.startsWith("--"));
+
 if (unknown) {
 	console.error(`알 수 없는 옵션 ${unknown}. ${usage}`);
 	process.exit(failCode);
@@ -437,6 +408,7 @@ const files =
 				.filter((file) => file.endsWith(".md"))
 				.sort()
 		: [];
+
 if (files.length === 0) {
 	console.error(`${usage}\n폴더에 설계서 파일(*.md)이 있어야 합니다.`);
 	process.exit(failCode);

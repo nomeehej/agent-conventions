@@ -1,5 +1,3 @@
 let visibleTabs = ["overview"];
 
-if (canManageItems) {
-	visibleTabs.push("items");
-}
+if (canManageItems) visibleTabs.push("items");

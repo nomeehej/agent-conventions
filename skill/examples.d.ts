@@ -1,10 +1,4 @@
-// ----------------------------------------------------------------------------------------
-// 예제가 import 없이 쓰는 이름
-//
-// 실제 스택의 이름은 설치된 패키지의 타입을 그대로 가리킵니다.
-// 예제 세계관의 이름은 여기서 선언합니다.
-// tsc가 Cannot find name이나 Cannot find module을 내면 그 이름을 알맞은 절에 더합니다.
-// ----------------------------------------------------------------------------------------
+// 예제가 import 없이 쓰는 이름입니다. 실제 스택의 이름은 설치된 패키지의 타입을 가리킵니다.
 
 declare module "*.css";
 declare module "*.svg";
@@ -13,9 +7,6 @@ interface ImportMeta {
 	env: Record<string, string | undefined>;
 }
 
-// ----------------------------------------------------------------------------------------
-// 실제 스택
-// ----------------------------------------------------------------------------------------
 declare const useState: typeof import("react").useState;
 declare const useEffect: typeof import("react").useEffect;
 declare const useMemo: typeof import("react").useMemo;
@@ -69,9 +60,6 @@ type SubmitEventHandler<T = Element> = import("react").SubmitEventHandler<T>;
 type RefObject<T> = import("react").RefObject<T>;
 type HTMLAttributes<T> = import("react").HTMLAttributes<T>;
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: 작은 상점 관리자 콘솔의 도메인
-// ----------------------------------------------------------------------------------------
 type ProductStatus = "draft" | "active" | "hidden";
 declare const product_status: {readonly draft: "draft"; readonly active: "active"; readonly hidden: "hidden"};
 type ProductStatusFilter = ProductStatus | "all";
@@ -319,9 +307,6 @@ declare class MissingEnvironmentValueError extends Error {
 declare class NoActiveProductError extends Error {}
 declare class NotLoggedInError extends Error {}
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: constant/ 의 값
-// ----------------------------------------------------------------------------------------
 declare const api_base_url: string;
 declare const pagination_default_page: number;
 declare const pagination_default_page_size: number;
@@ -340,9 +325,6 @@ declare const orderCountByStatus: Map<OrderStatus, number>;
 declare const product_list: Product[];
 declare const productColumns: TableColumn[];
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: 컴포넌트와 프롭, 레이어 순서(ui, widget, page)
-// ----------------------------------------------------------------------------------------
 type Theme = "light" | "dark";
 interface ErrorFallbackProps {
 	error: Error;
@@ -395,6 +377,17 @@ interface LineChartProps {
 declare const LineChart: (props: LineChartProps) => ReactElement;
 declare const LineChartSkeleton: () => ReactElement;
 declare const List: (props: {rows: readonly Row[]}) => ReactElement;
+interface ModalProps {
+	title: string;
+	isOpen: boolean;
+	onClose: () => void;
+	children?: ReactNode;
+}
+declare const Modal: (props: ModalProps) => ReactElement;
+declare const NiceModal: {
+	create: <TProps>(component: (props: TProps) => ReactElement) => (props: TProps) => ReactElement;
+};
+declare const useModal: () => {visible: boolean; hide: () => Promise<unknown>};
 declare const Pagination: () => ReactElement;
 declare const RecommendationSkeleton: () => ReactElement;
 declare const ScreenErrorState: () => ReactElement;
@@ -482,6 +475,11 @@ interface MediaUploadPanelProps {
 }
 declare const OrderFilterFields: () => ReactElement;
 declare const OrderFilterPanel: () => ReactElement;
+declare const OrderListSection: () => ReactElement;
+interface OrderDetailModalProps {
+	orderId: string;
+}
+declare const OrderDetailSection: (props: OrderDetailModalProps) => ReactElement;
 declare const ProductBulkActionBar: (props: {selectedRows?: ProductRow[]; label?: string}) => ReactElement;
 declare const ProductCreateForm: () => ReactElement;
 declare const ProductDetailChartSection: () => ReactElement;
@@ -518,9 +516,6 @@ declare const ProductTableSection: (props: ProductTableSectionProps) => ReactEle
 declare const ProductTreeSection: () => ReactElement;
 declare const DeleteProductButton: (props: {productId: string}) => ReactElement;
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: API 클라이언트, 생성된 쿼리 훅, 뮤테이션, 스토어
-// ----------------------------------------------------------------------------------------
 type UseSuspenseQueryResult<TData> = import("@tanstack/react-query").UseSuspenseQueryResult<TData>;
 type UseQueryResult<TData> = import("@tanstack/react-query").UseQueryResult<TData>;
 type UseMutationResult<TData, TVariables> = import("@tanstack/react-query").UseMutationResult<TData, Error, TVariables>;
@@ -564,6 +559,8 @@ declare const useProductTreeSuspense: <TData = ProductTreeResponse>(
 	options?: ApiQueryOptions<ProductTreeResponse, TData>,
 ) => UseSuspenseQueryResult<TData>;
 declare const useUserGetItemSuspense: () => UseSuspenseQueryResult<User>;
+declare const useGetOrderListSuspense: () => UseSuspenseQueryResult<{items: OrderRow[]}>;
+declare const useGetUnpaidOrderCount: () => UseQueryResult<{count: number}>;
 declare const useProductQuery: (options: {client: ApiClient; pageSize: number}) => UseQueryResult<ProductListResponse>;
 declare const useOrderQuery: (options: {pageSize: number}) => UseQueryResult<OrderRow[]>;
 declare const useProductSave: (
@@ -597,9 +594,6 @@ interface FormHandle<T> {
 declare const useForm: <T>() => FormHandle<T>;
 declare const navigate: NavigateFunction;
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: 보조 함수
-// ----------------------------------------------------------------------------------------
 interface ProductFilter {
 	status: ProductStatusFilter;
 	keyword: string;
@@ -647,12 +641,7 @@ declare const setStatusFilter: Dispatch<ProductStatusFilter>;
 declare const setSubmitErrorMessage: Dispatch<string | null>;
 declare const setVisibleRowCount: Dispatch<number>;
 
-// ----------------------------------------------------------------------------------------
-// 조각 예제가 바깥에서 받는 변수
-//
-// 조각은 컴포넌트 본문이나 함수 본문만 보여 줍니다.
-// 그래서 바깥에서 받는 값은 이름만 선언합니다.
-// ----------------------------------------------------------------------------------------
+// 컴포넌트나 함수의 본문만 보여 주는 예제가 바깥에서 받는 값입니다.
 interface FragmentProps {
 	columns: TableColumn[];
 	formValues: ProductFormValues;
@@ -744,18 +733,10 @@ declare const mutationProductSave: UseMutationResult<Product, {data: ProductSave
 declare const mutationProductRemove: UseMutationResult<void, {params: {productId: string}}>;
 declare const mutationAttachmentUpload: UseMutationResult<{attachmentIds: string[]}, {files: File[]}>;
 
-// ----------------------------------------------------------------------------------------
-// 아직 남은 이름
-// ----------------------------------------------------------------------------------------
 type ExampleQueryOptions<T> = {queryKey: readonly unknown[]; queryFn: () => Promise<T>};
 declare const products: Product[];
 
-// ----------------------------------------------------------------------------------------
-// 예제 세계관: `@/` 모듈
-//
-// 예제가 import 하는 것만 선언합니다.
-// 모듈 안에서 같은 이름을 다시 내보내려고 Shape, Component 별칭을 거칩니다.
-// ----------------------------------------------------------------------------------------
+// 모듈 안에서는 전역의 같은 이름이 가려지므로 Shape, Component 별칭으로 다시 내보냅니다.
 type ButtonPropsShape = ButtonProps;
 type ChartSeriesShape = ChartSeries;
 type PanelPartComponent = (props: PanelPartProps) => ReactElement;
@@ -863,11 +844,6 @@ declare module "@/util/date/format-display-date" {
 	export const formatDisplayDate: (value: string) => string;
 }
 
-// ----------------------------------------------------------------------------------------
-// 테스트 예제가 쓰는 앱 계약
-//
-// 러너 API는 설치된 패키지의 실제 타입을 씁니다.
-// ----------------------------------------------------------------------------------------
 declare module "@/util/number/format-quantity" {
 	export const formatQuantity: (value: number | null) => string;
 }
@@ -878,11 +854,7 @@ declare module "@/util/request/retry-request" {
 	export const retryRequest: <T>(request: () => Promise<T>) => Promise<T>;
 }
 declare module "@/util/date/normalize-date-range" {
-	// ----------------------------------------------------------------------------------------
-	// 기간 보정의 입력과 출력
-	//
-	// 입력에서는 두 날짜 모두 빈 문자열을 허용합니다.
-	// ----------------------------------------------------------------------------------------
+	// 입력에서는 두 날짜 모두 빈 문자열일 수 있습니다.
 	export interface DateRange {
 		startDate: string;
 		endDate: string;
@@ -905,27 +877,12 @@ declare module "@/page/orders/_function/to-order-rows" {
 	export const toOrderRows: (orders: import("@/service/orders").OrderDto[]) => OrderRow[];
 }
 
-// ----------------------------------------------------------------------------------------
-// 생성 API 예제 계약
-//
-// 실제 프로젝트에서는 Kubb 산출물의 이름과 signature를 확인합니다.
-// ----------------------------------------------------------------------------------------
+// 생성 파일의 모양을 옮긴 선언입니다. 실제 프로젝트에서는 Kubb가 만든 이름과 시그니처를 씁니다.
 declare module "@/service/__kubb/type/order-dto" {
 	export type OrderDto = import("@/service/orders").OrderDto;
 }
 declare module "@/service/__kubb/type/orders/get-orders" {
-	// ----------------------------------------------------------------------------------------
-	// 주문 목록 API의 성공 본문
-	//
-	//   items
-	//      조회한 페이지의 주문만 담습니다.
-	//
-	//   total
-	//      모든 페이지를 합친 주문 수입니다.
-	//
-	//   updatedAt
-	//      목록의 기준 시각입니다.
-	// ----------------------------------------------------------------------------------------
+	// items는 조회한 페이지의 주문이고 total은 모든 페이지를 합친 수입니다.
 	export interface GetOrdersStatus200 {
 		items: import("@/service/__kubb/type/order-dto").OrderDto[];
 		total: number;
@@ -933,12 +890,6 @@ declare module "@/service/__kubb/type/orders/get-orders" {
 		updatedAt: string;
 	}
 
-	// ----------------------------------------------------------------------------------------
-	// 주문 조회의 서버 오류 본문
-	//
-	//   message
-	//      사용자에게 전달할 오류 메시지입니다.
-	// ----------------------------------------------------------------------------------------
 	export interface GetOrdersStatus500 {
 		message: string;
 	}
@@ -999,30 +950,7 @@ declare module "@/app-providers" {
 	export const AppProviders: (props: {children: ReactNode}) => ReactElement;
 }
 
-// ----------------------------------------------------------------------------------------
-// 서버 예제의 앱과 DB
-//
-// 서버 규칙과 테스트 규칙이 함께 씁니다.
-// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 그대로 가리킵니다.
-//
-//   Database
-//      연결과 트랜잭션을 모두 받는 타입입니다.
-//
-//   createTestDatabase
-//      migration을 마친 상태에서 테스트마다 새 DB를 열고 테스트가 끝나면 닫습니다.
-//
-//   saveTestOrder
-//      적지 않은 필드를 기본값으로 채워 주문을 저장합니다.
-//
-//   saveTestCoupon
-//      기한이 남고 아직 쓰지 않은 쿠폰을 저장합니다.
-//
-//   signIn
-//      실제 로그인 요청의 상태 코드를 단언하고 cookie 헤더 값을 돌려줍니다.
-//
-//   mailServer
-//      앱이 보낸 메일을 받는 가짜 서버이고 테스트마다 비웁니다.
-// ----------------------------------------------------------------------------------------
+// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 가리킵니다.
 declare module "@/database/database" {
 	export type Database = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Database;
 	export type Transaction = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Transaction;
@@ -1265,19 +1193,29 @@ declare module "@/app" {
 	export const createApp: typeof import("./server/examples/entry-assemble-in-app-and-start-in-main/02-correct-1").createApp;
 	export type App = ReturnType<typeof createApp>;
 }
+
+// 테스트마다 migration을 마친 새 DB를 열고, 테스트가 끝나면 닫습니다.
 declare module "@test/_fixture/create-test-database" {
 	export type TestDatabase = import("@/database/database").Database;
 	export const createTestDatabase: () => Promise<TestDatabase>;
 }
+
+// order에 적지 않은 필드는 기본값으로 채웁니다.
 declare module "@test/_fixture/save-test-order" {
 	export const saveTestOrder: (database: import("@/database/database").Database, order: Pick<import("@/module/order/_type/order").Order, "id" | "status"> & Partial<import("@/module/order/_type/order").Order>) => Promise<void>;
 }
+
+// 기한이 남고 아직 쓰지 않은 쿠폰을 저장합니다.
 declare module "@test/_fixture/save-test-coupon" {
 	export const saveTestCoupon: (database: import("@/database/database").Database, code: string) => Promise<void>;
 }
+
+// 실제 로그인을 요청하고 cookie 헤더의 값을 돌려줍니다.
 declare module "@test/_fixture/sign-in" {
 	export const signIn: (app: import("@/app").App, userName: string) => Promise<string>;
 }
+
+// sent는 앱이 보낸 메일입니다. 테스트마다 비웁니다.
 declare module "@test/_fixture/mail-server" {
 	export const mailServer: {sent: {to: string; template: string}[]};
 }
@@ -1289,9 +1227,6 @@ declare module "@/util/date/is-month" {
 	export const isMonth: (text: string) => boolean;
 }
 
-// ----------------------------------------------------------------------------------------
-// 서버 예제가 import 없이 쓰는 이름
-// ----------------------------------------------------------------------------------------
 type Database = import("@/database/database").Database;
 type MailSender = import("@/module/mail/_type/mail-sender").MailSender;
 type EndCouponParams = Parameters<typeof import("@/module/coupon/_service/end-coupon").endCoupon>[1];
@@ -1379,30 +1314,19 @@ declare const buildNewOrder: typeof import("@/module/order/_function/build-new-o
 declare const orderSchema: typeof import("@/module/order/order.schema").orderSchema;
 declare const placeOrderSchema: typeof import("@/module/order/order.schema").placeOrderSchema;
 
-// ----------------------------------------------------------------------------------------
-// 컴포넌트 테스트 예제가 렌더하는 부품
-//
-//   DatePicker
-//      달력은 팝업이라 play가 canvas 바깥 screen에서 찾습니다.
-//      오늘 버튼은 getToday를 읽습니다.
-//
-//   getToday
-//      오늘 날짜를 `YYYY-MM-DD`로 돌려주는 모듈입니다. story는 sb.mock으로 바꿉니다.
-//
-//   BarcodeScanner
-//      카메라가 있어야 스캔 화면이 열립니다.
-//
-//   Fold
-//      제목 버튼을 누르면 같은 이름의 region으로 내용이 펼쳐집니다.
-// ----------------------------------------------------------------------------------------
+// 달력은 팝업이라 play가 canvas 바깥의 screen에서 찾습니다.
 interface DatePickerProps {
 	label: string;
 	value: string;
 	onChange?: (value: string) => void;
 }
+
+// 카메라가 있어야 스캔 화면이 열립니다.
 interface BarcodeScannerProps {
 	onScan: (code: string) => void;
 }
+
+// title 버튼을 누르면 같은 이름의 region으로 내용이 펼쳐집니다.
 interface FoldProps {
 	title: string;
 	children: ReactNode;
@@ -1419,13 +1343,12 @@ declare module "@/component/ui/fold/fold" {
 declare module "vitest/browser" {
 	export const userEvent: {hover: (element: Element) => Promise<void>; unhover: (element: Element) => Promise<void>};
 }
+
+// `YYYY-MM-DD`를 돌려줍니다. story는 sb.mock으로 바꿉니다.
 declare module "@/util/date/get-today" {
 	export const getToday: () => string;
 }
 
-// ----------------------------------------------------------------------------------------
-// figma 예제: 라이브러리 master의 축을 프롭으로 옮긴 부품
-// ----------------------------------------------------------------------------------------
 declare module "@/component/ui/select/select" {
 	export interface SelectOption {
 		value: string;
@@ -1441,27 +1364,12 @@ declare module "@/component/ui/select/select" {
 	export const Select: (props: SelectProps) => ReactElement;
 }
 
-// ----------------------------------------------------------------------------------------
-// Storybook 예제가 렌더하는 부품
-//
-// 서버 데이터는 화면이 조회해 프롭으로 전달하므로 story는 args로 받습니다.
-// DatePicker, getToday는 위 컴포넌트 테스트 절의 선언을 함께 씁니다.
-//
-//   OrderSummary
-//      프로젝트 계약이 정한 예외입니다. 주문을 직접 조회해 프롭이 없습니다.
-//
-//   Divider
-//      프롭이 없어 story가 하나입니다.
-//
-//   SaveButton
-//      isBusy를 주지 않은 값에 낱말이 없어 첫 story를 반대 낱말로 부릅니다.
-//
-//   mockApi
-//      story 하나의 응답만 덮습니다. 정상 응답은 공유 handler가 답합니다.
-// ----------------------------------------------------------------------------------------
+// story 하나의 응답만 바꿉니다. 나머지는 공유 handler가 답합니다.
 declare module "@story/mock-api" {
 	export const mockApi: {use: (...handlers: import("msw").RequestHandler[]) => void};
 }
+
+// 예외: 주문을 직접 조회하는 컴포넌트라 프롭이 없습니다(예제 프로젝트의 AGENTS.md).
 declare module "@/component/widget/order-summary/order-summary" {
 	export const OrderSummary: () => ReactElement;
 }
@@ -1480,6 +1388,8 @@ declare module "@/component/ui/text-field/text-field" {
 declare module "@/component/ui/divider/divider" {
 	export const Divider: () => ReactElement;
 }
+
+// isBusy를 주지 않은 상태를 부르는 말이 없어 첫 story의 이름은 반대말로 짓습니다.
 interface SaveButtonProps {
 	isBusy?: boolean;
 	onClick: () => void;

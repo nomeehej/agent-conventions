@@ -34,15 +34,7 @@ interface ParseStringArrayArgs {
 	allowEmpty?: boolean;
 }
 
-// ----------------------------------------------------------------------------------------
-// fixture 루트 skill 문서 조회 인자
-//
-//   skillRootDir
-//      fixture 또는 저장소의 skill 루트이고 절대 경로입니다.
-//
-//   documents
-//      같은 매니페스트 검증 호출에서 공유하는 문서 캐시입니다.
-// ----------------------------------------------------------------------------------------
+// documents는 매니페스트 하나를 검증하는 동안 함께 쓰는 캐시입니다.
 interface ReadExpectedSkillDocumentArgs {
 	skillName: string;
 	skillRootDir: string;
@@ -55,15 +47,7 @@ interface ValidateRulePartitionArgs {
 	selected: string[];
 }
 
-// ----------------------------------------------------------------------------------------
-// 활성 skill 전체와 분할 검증 인자
-//
-//   skillRootDir
-//      fixture 또는 저장소의 skill 루트이고 절대 경로입니다.
-//
-//   documents
-//      같은 매니페스트 검증 호출에서 공유하는 문서 캐시입니다.
-// ----------------------------------------------------------------------------------------
+// documents는 매니페스트 하나를 검증하는 동안 함께 쓰는 캐시입니다.
 interface ValidateExpectedPartitionArgs {
 	label: string;
 	partition: RoutingExpectedPartition;
@@ -78,9 +62,7 @@ interface ValidateMonotonicDriftArgs {
 }
 
 const assertJsonObject = (value: unknown, label: string): JsonObject => {
-	if (typeof value !== "object" || value === null || Array.isArray(value)) {
-		throw new Error(`${label} must be an object.`);
-	}
+	if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error(`${label} must be an object.`);
 
 	return value as JsonObject;
 };
@@ -90,22 +72,16 @@ const assertExactKeys = (args: AssertExactKeysArgs): void => {
 	const allowedKeys = new Set([...requiredKeys, ...optionalKeys]);
 
 	for (const key of Object.keys(value)) {
-		if (!allowedKeys.has(key)) {
-			throw new Error(`${label} has unknown field "${key}".`);
-		}
+		if (!allowedKeys.has(key)) throw new Error(`${label} has unknown field "${key}".`);
 	}
 
 	for (const key of requiredKeys) {
-		if (!Object.hasOwn(value, key)) {
-			throw new Error(`${label} is missing required field "${key}".`);
-		}
+		if (!Object.hasOwn(value, key)) throw new Error(`${label} is missing required field "${key}".`);
 	}
 };
 
 const parseNonEmptyString = (value: unknown, label: string): string => {
-	if (typeof value !== "string" || value.trim().length === 0) {
-		throw new Error(`${label} must be a non-empty string.`);
-	}
+	if (typeof value !== "string" || value.trim().length === 0) throw new Error(`${label} must be a non-empty string.`);
 
 	return value;
 };
@@ -118,10 +94,7 @@ const parseStringArray = (args: ParseStringArrayArgs): string[] => {
 
 	const result = value.map((item, index) => parseNonEmptyString(item, `${label}[${index}]`));
 	const duplicate = result.find((item, index) => result.indexOf(item) !== index);
-
-	if (duplicate) {
-		throw new Error(`${label} contains duplicate value "${duplicate}".`);
-	}
+	if (duplicate) throw new Error(`${label} contains duplicate value "${duplicate}".`);
 
 	return result;
 };
@@ -179,14 +152,8 @@ export const readRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<R
 		parsed = JSON.parse(await readFile(skillPaths.routingEvalsPath, "utf8"));
 	} catch (error) {
 		const errorCode = (error as NodeJS.ErrnoException).code;
-
-		if (errorCode === "ENOENT") {
-			throw new Error(`${skillPaths.skillName}: progressive skill is missing routing-evals.json.`);
-		}
-
-		if (error instanceof SyntaxError) {
-			throw new Error(`${skillPaths.skillName}: routing-evals.json contains invalid JSON.`, {cause: error});
-		}
+		if (errorCode === "ENOENT") throw new Error(`${skillPaths.skillName}: progressive skill is missing routing-evals.json.`);
+		if (error instanceof SyntaxError) throw new Error(`${skillPaths.skillName}: routing-evals.json contains invalid JSON.`, {cause: error});
 
 		throw error;
 	}
@@ -199,25 +166,20 @@ export const readRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<R
 		label: `${skillPaths.skillName}: routing-evals.json`,
 	});
 
-	if (source.version !== 1) {
-		throw new Error(`${skillPaths.skillName}: routing-evals.json version must be 1.`);
-	}
+	if (source.version !== 1) throw new Error(`${skillPaths.skillName}: routing-evals.json version must be 1.`);
 
 	const ownerSkill = parseNonEmptyString(source.skill, `${skillPaths.skillName}: routing-evals.json skill`);
-
 	if (ownerSkill !== skillPaths.skillName) {
 		throw new Error(
 			`${skillPaths.skillName}: routing-evals.json owner skill must match "${skillPaths.skillName}", received "${ownerSkill}".`,
 		);
 	}
-
 	if (!Array.isArray(source.scenarios) || source.scenarios.length === 0) {
 		throw new Error(`${skillPaths.skillName}: routing-evals.json scenarios must be a non-empty array.`);
 	}
 
 	const scenarios = source.scenarios.map(parseScenario);
 	const duplicateScenarioId = scenarios.map((scenario) => scenario.id).find((id, index, ids) => ids.indexOf(id) !== index);
-
 	if (duplicateScenarioId) {
 		throw new Error(`${skillPaths.skillName}: routing-evals.json contains duplicate scenario id "${duplicateScenarioId}".`);
 	}
@@ -228,12 +190,8 @@ export const readRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<R
 const readExpectedSkillDocument = async (args: ReadExpectedSkillDocumentArgs): Promise<LoadedSkillDocument> => {
 	const {skillName, skillRootDir, documents} = args;
 	const cached = documents.get(skillName);
-
 	if (cached) return cached;
-
-	if (!(await isBuildableSkill(skillName, skillRootDir))) {
-		throw new Error(`Routing fixture references unknown skill "${skillName}".`);
-	}
+	if (!(await isBuildableSkill(skillName, skillRootDir))) throw new Error(`Routing fixture references unknown skill "${skillName}".`);
 
 	const resolvedDocuments = await readResolvedSkillDocuments(buildSkillPaths(skillName, skillRootDir));
 
@@ -242,10 +200,7 @@ const readExpectedSkillDocument = async (args: ReadExpectedSkillDocumentArgs): P
 	}
 
 	const document = documents.get(skillName);
-
-	if (!document) {
-		throw new Error(`Routing fixture failed to resolve activated skill "${skillName}".`);
-	}
+	if (!document) throw new Error(`Routing fixture failed to resolve activated skill "${skillName}".`);
 
 	return document;
 };
@@ -256,9 +211,7 @@ const validateRulePartition = (args: ValidateRulePartitionArgs): void => {
 	const universeSet = new Set(universe);
 
 	for (const ruleId of selected) {
-		if (!universeSet.has(ruleId)) {
-			throw new Error(`${label} has unknown rule "${ruleId}" for skill "${document.skillName}".`);
-		}
+		if (!universeSet.has(ruleId)) throw new Error(`${label} has unknown rule "${ruleId}" for skill "${document.skillName}".`);
 	}
 
 	if (new Set(selected).size !== selected.length) {
@@ -267,7 +220,6 @@ const validateRulePartition = (args: ValidateRulePartitionArgs): void => {
 
 	const selectedSet = new Set(selected);
 	const canonicalSubset = universe.filter((ruleId) => selectedSet.has(ruleId));
-
 	if (canonicalSubset.some((ruleId, index) => ruleId !== selected[index])) {
 		throw new Error(`${label}.expectedSelected.${document.skillName} must follow canonical RULES_INDEX order.`);
 	}
@@ -283,40 +235,29 @@ const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): P
 
 	for (const [recordName, record] of [["expectedSelected", partition.expectedSelected]] as const) {
 		for (const skillName of Object.keys(record)) {
-			if (!expectedSkillSet.has(skillName)) {
-				throw new Error(`${label}.${recordName} has unexpected partition skill "${skillName}".`);
-			}
+			if (!expectedSkillSet.has(skillName)) throw new Error(`${label}.${recordName} has unexpected partition skill "${skillName}".`);
 		}
 
 		for (const skillName of partition.expectedSkills) {
-			if (!Object.hasOwn(record, skillName)) {
-				throw new Error(`${label}.${recordName} must include activated skill "${skillName}".`);
-			}
+			if (!Object.hasOwn(record, skillName)) throw new Error(`${label}.${recordName} must include activated skill "${skillName}".`);
 		}
 	}
 
 	for (const skillName of partition.expectedSkills) {
 		const document = documents.get(skillName);
-
-		if (!document) {
-			throw new Error(`${label}: failed to cache activated skill "${skillName}".`);
-		}
+		if (!document) throw new Error(`${label}: failed to cache activated skill "${skillName}".`);
 
 		validateRulePartition({label, document, selected: partition.expectedSelected[skillName] ?? []});
 
 		const selectedRuleIds = new Set(partition.expectedSelected[skillName] ?? []);
 		const missingCompletionRule = document.rules.find((rule) => rule.requiredOnCompletion && !selectedRuleIds.has(toRuleId(rule)));
-
 		if (missingCompletionRule) {
 			throw new Error(`${label} must select requiredOnCompletion rule "${skillName}/${toRuleId(missingCompletionRule)}".`);
 		}
 
 		for (const selectedRuleId of selectedRuleIds) {
 			const selectedRule = document.rules.find((rule) => toRuleId(rule) === selectedRuleId);
-
-			if (!selectedRule) {
-				continue;
-			}
+			if (!selectedRule) continue;
 
 			for (const target of selectedRule.requiresSelected) {
 				const separatorIndex = target.indexOf("/");
@@ -328,7 +269,6 @@ const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): P
 						`${label} selected rule "${skillName}/${selectedRuleId}" requiresSelected target skill "${targetSkillName}" to be activated.`,
 					);
 				}
-
 				if (!(partition.expectedSelected[targetSkillName] ?? []).includes(targetRuleId)) {
 					throw new Error(
 						`${label} selected rule "${skillName}/${selectedRuleId}" requiresSelected target "${targetSkillName}/${targetRuleId}".`,
@@ -340,10 +280,7 @@ const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): P
 
 	for (const skillName of partition.expectedSkills) {
 		const document = documents.get(skillName);
-
-		if (!document) {
-			throw new Error(`${label}: failed to cache activated skill "${skillName}".`);
-		}
+		if (!document) throw new Error(`${label}: failed to cache activated skill "${skillName}".`);
 
 		const dependencyDeclaration = parseDependencyDeclaration(skillName, document.metadata);
 		const requiredDependencyNames = dependencyDeclaration.companions
@@ -351,9 +288,7 @@ const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): P
 			.map((companion) => companion.skill);
 
 		for (const dependencyName of requiredDependencyNames) {
-			if (expectedSkillSet.has(dependencyName)) {
-				continue;
-			}
+			if (expectedSkillSet.has(dependencyName)) continue;
 
 			throw new Error(`${label} is missing required companion skill "${dependencyName}" for "${skillName}".`);
 		}
@@ -364,25 +299,16 @@ const validateMonotonicDrift = (args: ValidateMonotonicDriftArgs): void => {
 	const {label, scenario, drift} = args;
 	const driftFiles = new Set(drift.files);
 	const missingFile = scenario.files.find((file) => !driftFiles.has(file));
-
-	if (missingFile) {
-		throw new Error(`${label}.scopeDrift file set must be monotonic; removed "${missingFile}".`);
-	}
+	if (missingFile) throw new Error(`${label}.scopeDrift file set must be monotonic; removed "${missingFile}".`);
 
 	const driftSkills = new Set(drift.expectedSkills);
 	const missingSkill = scenario.expectedSkills.find((skillName) => !driftSkills.has(skillName));
-
-	if (missingSkill) {
-		throw new Error(`${label}.scopeDrift skill set must be monotonic; removed "${missingSkill}".`);
-	}
+	if (missingSkill) throw new Error(`${label}.scopeDrift skill set must be monotonic; removed "${missingSkill}".`);
 
 	for (const [skillName, selectedRuleIds] of Object.entries(scenario.expectedSelected)) {
 		const driftSelected = new Set(drift.expectedSelected[skillName] ?? []);
 		const missingRule = selectedRuleIds.find((ruleId) => !driftSelected.has(ruleId));
-
-		if (missingRule) {
-			throw new Error(`${label}.scopeDrift selected rules must be monotonic; removed "${skillName}/${missingRule}".`);
-		}
+		if (missingRule) throw new Error(`${label}.scopeDrift selected rules must be monotonic; removed "${skillName}/${missingRule}".`);
 	}
 };
 
@@ -397,7 +323,6 @@ const validateManifest = async (skillPaths: SkillPaths): Promise<ManifestValidat
 		const label = `${skillPaths.skillName}: scenario "${scenario.id}"`;
 		const ownerActivatedInitially = scenario.expectedSkills.includes(skillPaths.skillName);
 		const ownerActivatedAfterDrift = scenario.scopeDrift?.expectedSkills.includes(skillPaths.skillName) === true;
-
 		if (!ownerActivatedInitially && !ownerActivatedAfterDrift) {
 			throw new Error(`${label} must activate its owner skill "${skillPaths.skillName}" in the initial stage or scopeDrift.`);
 		}
@@ -417,19 +342,11 @@ export const validateRoutingEvalManifest = async (skillPaths: SkillPaths): Promi
 	await validateManifest(skillPaths);
 };
 
-// ----------------------------------------------------------------------------------------
-// skill 루트의 모든 매니페스트와 매니페스트 간 적용 사례 커버리지 검증
-//
-// 시나리오 id는 매니페스트 사이에서도 유일해야 하고 모든 규칙이 어느 시나리오에서든
-// 선택돼야 합니다.
-// ----------------------------------------------------------------------------------------
 export const validateRoutingEvalManifests = async (skillRootDir: string = packagePaths.skillRootDir): Promise<void> => {
 	const skillDocuments = new Map<string, LoadedSkillDocument>();
 
 	for (const skillName of await listSkillNames(skillRootDir)) {
-		if (!(await isBuildableSkill(skillName, skillRootDir))) {
-			continue;
-		}
+		if (!(await isBuildableSkill(skillName, skillRootDir))) continue;
 
 		skillDocuments.set(skillName, await readSkillDocument(buildSkillPaths(skillName, skillRootDir)));
 	}
@@ -442,7 +359,6 @@ export const validateRoutingEvalManifests = async (skillRootDir: string = packag
 
 		for (const scenario of manifest.scenarios) {
 			const previousOwner = scenarioOwners.get(scenario.id);
-
 			if (previousOwner) {
 				throw new Error(`Cross-manifest duplicate scenario id "${scenario.id}" appears in "${previousOwner}" and "${skillName}".`);
 			}
@@ -450,9 +366,7 @@ export const validateRoutingEvalManifests = async (skillRootDir: string = packag
 			scenarioOwners.set(scenario.id, skillName);
 			const partitions: RoutingExpectedPartition[] = [scenario];
 
-			if (scenario.scopeDrift) {
-				partitions.push(scenario.scopeDrift);
-			}
+			if (scenario.scopeDrift) partitions.push(scenario.scopeDrift);
 
 			for (const partition of partitions) {
 				for (const [selectedSkillName, ruleIds] of Object.entries(partition.expectedSelected)) {
@@ -471,7 +385,6 @@ export const validateRoutingEvalManifests = async (skillRootDir: string = packag
 	for (const [skillName, document] of skillDocuments) {
 		const selected = selectedBySkill.get(skillName) ?? new Set<string>();
 		const missingRuleIds = document.rules.map((rule) => toRuleId(rule)).filter((ruleId) => !selected.has(ruleId));
-
 		if (missingRuleIds.length > 0) {
 			throw new Error(`Routing positive coverage for "${skillName}" is missing: ${missingRuleIds.join(", ")}.`);
 		}

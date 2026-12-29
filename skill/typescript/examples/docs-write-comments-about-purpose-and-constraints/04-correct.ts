@@ -1,11 +1,8 @@
-// app/query-client.ts
-
-// ----------------------------------------------------------------------------------------
-// [!code ++]
-// 공용 쿼리 클라이언트
-//
-// [!code ++]
-// 호스트 앱, 단독 실행, 테스트가 모두 이 클라이언트를 씁니다.
-// 재시도 횟수는 이곳에서만 정합니다.
-// ----------------------------------------------------------------------------------------
-export const queryClient = new QueryClient({defaultOptions: {queries: {retry: query_retry_count}}});
+export const buildOrderSaveRequest = (draft: OrderDraft): OrderSaveRequest => ({
+	// [!code ++]
+	// 제약: 서버가 수량을 정수로만 받습니다(백엔드 답변 2026-10-07).
+	quantity: Math.round(draft.quantity),
+	// [!code ++]
+	// 임시: 서버가 200자까지만 받아 여기서 자릅니다. 한도가 늘면 지웁니다(기획 2026-10-14).
+	memo: draft.memo.slice(0, order_memo_limit),
+});

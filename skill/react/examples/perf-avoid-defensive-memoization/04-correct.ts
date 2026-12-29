@@ -1,1 +1,3 @@
-useEffect(() => subscribeToProductChanges(props.products.map((product) => product.id)), [props.products]);
+useEffect(function watchProducts() {
+	return subscribeToProductChanges(props.products.map((product) => product.id));
+}, [props.products]);

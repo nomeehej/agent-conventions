@@ -43,4 +43,4 @@ type EditableCategoryNode = Omit<ProductCategoryNode, "children"> & {
 };
 ```
 
-> 나머지 예시와 예외는 [full rule](../rules/01-08-types-choose-interface-for-object-contracts-and-type-for-composition.md)에 있습니다.
+> 나머지 예시와 예외는 [full rule](../rules/01-07-types-choose-interface-for-object-contracts-and-type-for-composition.md)에 있습니다.

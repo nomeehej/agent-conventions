@@ -14,7 +14,6 @@ const endCouponOperation = createApiRoute({
 export const createCouponRoute = (database: Database) =>
 	createApiRouter().openapi(endCouponOperation, async (context) => {
 		const result = await endCoupon(database, {code: context.req.valid("param").code, now: dayjs().toDate()});
-
 		if (result.status === "no-coupon") return context.json(toApiError(result.status), http_status.not_found);
 
 		result.status satisfies "ended";

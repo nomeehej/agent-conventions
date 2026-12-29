@@ -14,7 +14,6 @@ interface RefundOrderParams {
 export const refundOrder = (database: Database, params: RefundOrderParams) =>
 	database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-
 		if (order === undefined) return {status: "no-order"} as const;
 		if (order.status !== "paid") return {status: "not-paid"} as const;
 

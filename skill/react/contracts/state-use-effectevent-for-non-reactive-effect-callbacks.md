@@ -28,11 +28,11 @@ Correct 예제가 훅 규칙 위반으로 표시됩니다.
 ```tsx
 const onChangeRef = useRef(props.onChange);
 
-useEffect(() => {
+useEffect(function keepLatestOnChange() {
 	onChangeRef.current = props.onChange;
 }, [props.onChange]);
 
-useEffect(() => {
+useEffect(function watchProduct() {
 	const unsubscribe = subscribeToProductChanges(props.productId, (change) => {
 		onChangeRef.current(change);
 	});
@@ -49,7 +49,7 @@ const handleProductChange = useEffectEvent((change: ProductChange) => {
 	props.onChange(change);
 });
 
-useEffect(() => {
+useEffect(function watchProduct() {
 	const unsubscribe = subscribeToProductChanges(props.productId, (change) => {
 		handleProductChange(change);
 	});

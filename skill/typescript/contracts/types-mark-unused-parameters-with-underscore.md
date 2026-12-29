@@ -27,12 +27,7 @@ const noopLog: LogSink = () => {
 ```ts
 type LogSink = (message: string, level: "info" | "error") => void;
 
-// ----------------------------------------------------------------------------------------
-// 아무것도 남기지 않는 로그 싱크
-//
-// 테스트의 출력을 끄는 데 씁니다.
-// ----------------------------------------------------------------------------------------
 const noopLog: LogSink = (_message, _level) => {};
 ```
 
-> 나머지 예시와 예외는 [full rule](../rules/01-05-types-mark-unused-parameters-with-underscore.md)에 있습니다.
+> 나머지 예시와 예외는 [full rule](../rules/01-04-types-mark-unused-parameters-with-underscore.md)에 있습니다.

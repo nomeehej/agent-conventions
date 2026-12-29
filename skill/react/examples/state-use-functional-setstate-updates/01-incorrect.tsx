@@ -1,4 +1,4 @@
-useEffect(() => {
+useEffect(function watchUserJoined() {
 // [!code error]
 	// 콜백이 등록 시점의 selectedUserIds를 계속 참조합니다.
 // [!code error]

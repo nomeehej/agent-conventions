@@ -224,9 +224,8 @@
 				],
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
-					"types-document-custom-types-and-shapes",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"css": [

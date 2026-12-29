@@ -6,7 +6,7 @@ export const ChartCard = (props: ChartCardProps) => {
 // [!code error]
 	const chart = useChartInstance(containerRef);
 
-	useEffect(() => {
+	useEffect(function applyChartOption() {
 // [!code error]
 		chart?.setOption(props.option);
 // [!code error]

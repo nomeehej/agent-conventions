@@ -5,12 +5,13 @@
 Storybook은 코드의 지금 모습만 보여 줍니다.
 사용 지침과 의도는 Figma 라이브러리의 안내 페이지와 master 설명에 둡니다.
 MDX 문서와 `autodocs` 태그는 두지 않습니다.
-story 파일의 주석은 코드에 없는 사실만 `//` 상자에 적습니다.
+story 파일의 주석에는 코드에 없는 사실만 적습니다.
 
 | 내용 | 위치 |
 | --- | --- |
 | 언제 쓰는지, 쓰지 않을 때, 문구 지침 | Figma 안내 페이지와 master 설명에 둡니다 |
-| 프롭 대응, `play`가 만드는 상태, 부모 문맥의 출처 | story 파일의 `//` 상자에 둡니다 |
+| 이름이 다른 프롭의 대응 | story 파일의 meta 위 상자에 둡니다 |
+| `play`가 만드는 상태의 이유, 부모 문맥의 출처 | 그 코드 바로 위 주석에 둡니다 |
 
 - 설명 페이지가 꼭 필요하면 `@storybook/addon-docs`를 다시 켤지 먼저 정합니다.
 - `parameters.docs.description`은 addon 없이는 어디에도 보이지 않습니다.
@@ -52,15 +53,10 @@ import {fn} from "storybook/test";
 import {Button} from "@/component/ui/button/button";
 
 // ----------------------------------------------------------------------------------------
-// 버튼 story
+// 이름이 다른 Figma 속성
 //
-// 사용 지침은 Figma 라이브러리의 button master 설명에 둡니다.
-//
-//   Variant=Fill
-//      variant="primary"로 대응합니다.
-//
-//   Variant=Outline
-//      variant="secondary"로 대응합니다.
+// Variant=Fill     variant="primary"입니다.
+// Variant=Outline  variant="secondary"입니다.
 // ----------------------------------------------------------------------------------------
 const meta = {
 	title: "component/ui/button",

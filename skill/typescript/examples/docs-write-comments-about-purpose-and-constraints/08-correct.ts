@@ -1,7 +1,5 @@
-// ----------------------------------------------------------------------------------------
-// [!code ++]
-// 상품 목록
-//
-// 조회 실패 처리는 호출부가 맡습니다.
-// ----------------------------------------------------------------------------------------
-export const fetchProductList = async (): Promise<Product[]> => await client.get("/products");
+export const saveProduct = async (product: Product): Promise<void> => {
+	// [!code ++]
+	// 서버가 본문 없이 답하므로 응답을 읽지 않습니다.
+	await client.post("/products", product);
+};

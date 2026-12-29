@@ -7,24 +7,15 @@ import {readResolvedSkillDocuments} from "./parser.js";
 import {generateRuleContractMarkdown, generateRulesIndexMarkdown, toRuleId} from "./routing.js";
 import type {SkillPaths} from "./types.js";
 
-// ----------------------------------------------------------------------------------------
-// `RULES_INDEX.md`와 규칙별 `contracts` 파일 생성
-//
-// companion 해석은 선언 오류를 build에서 잡으려고 그대로 돌립니다.
-// ----------------------------------------------------------------------------------------
 export const buildSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const documents = await readResolvedSkillDocuments(skillPaths);
 	const rootDocument = documents.find((document) => document.skillName === skillPaths.skillName);
-
-	if (!rootDocument) {
-		throw new Error(`Failed to resolve root skill document for "${skillPaths.skillName}".`);
-	}
+	if (!rootDocument) throw new Error(`Failed to resolve root skill document for "${skillPaths.skillName}".`);
 
 	const dependencies = parseDependencyDeclaration(rootDocument.skillName, rootDocument.metadata);
 	const rulesIndexMarkdown = generateRulesIndexMarkdown(rootDocument, dependencies.companions);
 
-	// contract 파일명은 번호 접두사 없는 stable ID 기준이라 규칙 파일 번호가 바뀌어도 참조가
-	// 유지됩니다.
+	// 파일명은 번호를 뺀 stable ID입니다. 규칙의 번호가 바뀌어도 참조가 끊기지 않습니다.
 	const contractMarkdownByFileName = new Map<string, string>(
 		rootDocument.rules.map((rule) => [`${toRuleId(rule)}.md`, generateRuleContractMarkdown(rule)]),
 	);

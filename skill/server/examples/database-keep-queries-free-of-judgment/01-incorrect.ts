@@ -3,7 +3,6 @@ export const cancelOrder = (database: Database, params: {id: string; canceledAt:
 	// [!code error]
 	database.transaction(async (transaction) => {
 		const orders = await transaction.select().from(orderTable).where(eq(orderTable.id, params.id)).for("no key update");
-
 		// [!code error]
 		if (orders.at(0)?.status === "canceled") return {status: "already-canceled"} as const;
 

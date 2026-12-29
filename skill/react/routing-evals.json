@@ -23,10 +23,9 @@
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-prefer-function-variable-types-over-parameter-annotations",
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -49,10 +48,9 @@
 					"ownership-place-owner-files-in-role-folders"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			},
@@ -75,10 +73,9 @@
 						"ownership-place-owner-files-in-role-folders"
 					],
 					"typescript": [
-						"types-document-custom-types-and-shapes",
 						"naming-use-consistent-file-and-symbol-naming",
 						"naming-use-direct-imports-and-public-entry-points",
-						"docs-put-boxes-on-groups-and-blocks",
+						"docs-put-boxes-on-types-and-constants",
 						"docs-write-comments-about-purpose-and-constraints"
 					],
 					"css": [
@@ -113,13 +110,12 @@
 					"screen-avoid-premature-abstraction"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
 					"functions-declare-functions-as-arrow-consts",
 					"functions-use-named-object-params-for-complex-signatures",
 					"functions-extract-helpers-only-when-the-boundary-is-real",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -140,12 +136,11 @@
 			"expectedSelected": {
 				"react": [],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"types-replace-enum-with-as-const-objects",
 					"naming-place-project-constants-in-the-root-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -168,14 +163,12 @@
 					"strategy-prefer-children-over-render-props",
 					"composition-read-props-without-destructuring",
 					"composition-declare-props-interface-above-the-component",
-					"a11y-give-interactive-elements-an-accessible-name",
-					"docs-explain-the-data-block-not-each-hook"
+					"a11y-give-interactive-elements-an-accessible-name"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -197,14 +190,12 @@
 					"typing-choose-wrapper-shape-and-forwarding",
 					"composition-read-props-without-destructuring",
 					"composition-do-not-define-components-inside-components",
-					"composition-open-ref-props-only-for-imperative-contracts",
-					"docs-explain-the-data-block-not-each-hook"
+					"composition-open-ref-props-only-for-imperative-contracts"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -227,17 +218,14 @@
 					"composition-named-handlers-over-inline",
 					"events-name-handlers-predictably",
 					"events-curry-extra-handler-arguments",
-					"events-run-user-actions-in-handlers-not-effects",
-					"docs-explain-the-data-block-not-each-hook"
+					"events-run-user-actions-in-handlers-not-effects"
 				],
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"types-mark-unused-parameters-with-underscore",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"functions-extract-helpers-only-when-the-boundary-is-real",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"functions-extract-helpers-only-when-the-boundary-is-real"
 				]
 			}
 		},
@@ -264,17 +252,15 @@
 					"runtime-place-suspense-boundaries-at-the-section-owner",
 					"runtime-avoid-ad-hoc-loading-branches",
 					"events-name-handlers-predictably",
-					"docs-explain-the-data-block-not-each-hook",
 					"docs-keep-comments-out-of-jsx-children"
 				],
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-prefer-function-variable-types-over-parameter-annotations",
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -296,15 +282,12 @@
 					"screen-keep-derived-values-close",
 					"state-calculate-derived-values-during-render",
 					"state-use-functional-setstate-updates",
-					"events-name-handlers-predictably",
-					"docs-explain-the-data-block-not-each-hook"
+					"events-name-handlers-predictably"
 				],
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				]
 			}
 		},
@@ -323,14 +306,12 @@
 				"react": [
 					"data-preserve-origin-chaining",
 					"state-choose-state-tools-by-source-of-truth",
-					"state-store-derived-authority",
-					"docs-explain-the-data-block-not-each-hook"
+					"state-store-derived-authority"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -352,12 +333,10 @@
 					"data-combine-multiple-queries-with-combine",
 					"data-preserve-origin-chaining",
 					"screen-keep-derived-values-close",
-					"docs-explain-the-data-block-not-each-hook"
+					"runtime-avoid-ad-hoc-loading-branches"
 				],
 				"typescript": [
-					"naming-use-consistent-file-and-symbol-naming",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-consistent-file-and-symbol-naming"
 				]
 			}
 		},
@@ -375,14 +354,12 @@
 				"react": [
 					"perf-avoid-defensive-memoization",
 					"perf-use-lazy-state-initializers-for-expensive-defaults",
-					"perf-defer-heavy-renders-with-measured-evidence",
-					"docs-explain-the-data-block-not-each-hook"
+					"perf-defer-heavy-renders-with-measured-evidence"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-keep-body-comments-for-intent-and-steps",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints",
 					"docs-justify-convention-exceptions-with-a-reason-comment"
 				]
@@ -390,7 +367,7 @@
 		},
 		{
 			"id": "RTE14-subscription-effectevent",
-			"prompt": "directly import useEffectEvent, replace only a socket subscription latest-callback ref-sync hack with a named handleMessage = useEffectEvent(...), and update the subscription effect header comment box; do not change click or submit actions.",
+			"prompt": "directly import useEffectEvent, replace only a socket subscription latest-callback ref-sync hack with a named handleMessage = useEffectEvent(...), name the anonymous function passed to the subscription effect, and turn the subscription effect header comment box into one reason line above the effect; do not change click or submit actions.",
 			"files": [
 				"src/page/products/product-socket.tsx"
 			],
@@ -402,14 +379,14 @@
 				"react": [
 					"composition-order-hooks-handlers-effects-then-return",
 					"state-use-effectevent-for-non-reactive-effect-callbacks",
-					"events-name-handlers-predictably",
-					"docs-explain-the-data-block-not-each-hook"
+					"state-name-effect-functions",
+					"events-name-handlers-predictably"
 				],
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -436,7 +413,6 @@
 				],
 				"typescript": [
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
-					"docs-keep-body-comments-for-intent-and-steps",
 					"docs-write-comments-about-purpose-and-constraints",
 					"docs-justify-convention-exceptions-with-a-reason-comment"
 				]
@@ -483,12 +459,9 @@
 					"ownership-place-owner-files-in-role-folders",
 					"ownership-prefer-plain-ts-for-local-react-helpers",
 					"ownership-keep-lifecycle-in-the-owning-component",
-					"docs-explain-the-data-block-not-each-hook"
+					"state-name-effect-functions"
 				],
-				"typescript": [
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
-				]
+				"typescript": []
 			}
 		},
 		{
@@ -507,11 +480,10 @@
 					"state-name-url-state-bindings-as-a-set"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-place-owner-constants-in-the-owner-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -608,7 +580,7 @@
 		},
 		{
 			"id": "react-suspense-dependent-query",
-			"prompt": "Change the existing query declarations so the second Suspense query waits for the first response ID, using the already imported useSuspenseQuery in order instead of enabled. Preserve binding names, render code, handlers, and boundaries; update the query header comment box to describe the dependency.",
+			"prompt": "Change the existing query declarations so the second Suspense query waits for the first response ID, using the already imported useSuspenseQuery in order instead of enabled. Preserve binding names, render code, handlers, and boundaries; replace the query header comment box with one reason line that says why the second query waits.",
 			"files": [
 				"src/page/products/product-detail-section.tsx"
 			],
@@ -620,10 +592,10 @@
 				"react": [
 					"data-combine-multiple-queries-with-combine",
 					"data-preserve-origin-chaining",
-					"docs-explain-the-data-block-not-each-hook"
+					"runtime-avoid-ad-hoc-loading-branches"
 				],
 				"typescript": [
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -718,14 +690,12 @@
 					"composition-read-props-without-destructuring",
 					"composition-declare-props-interface-above-the-component",
 					"composition-order-hooks-handlers-effects-then-return",
-					"composition-create-components-only-when-required",
-					"docs-explain-the-data-block-not-each-hook"
+					"composition-create-components-only-when-required"
 				],
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -753,14 +723,11 @@
 					"ownership-place-owner-files-in-role-folders",
 					"composition-create-components-only-when-required",
 					"screen-keep-route-flow-visible",
-					"screen-avoid-premature-abstraction",
-					"docs-explain-the-data-block-not-each-hook"
+					"screen-avoid-premature-abstraction"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				],
 				"css": [
 					"naming-use-block-element-modifier-syntax",
@@ -785,14 +752,11 @@
 				"react": [
 					"ownership-place-owner-files-in-role-folders",
 					"composition-create-components-only-when-required",
-					"screen-avoid-premature-abstraction",
-					"docs-explain-the-data-block-not-each-hook"
+					"screen-avoid-premature-abstraction"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				]
 			}
 		},
@@ -822,6 +786,56 @@
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
 				]
+			}
+		},
+		{
+			"id": "react-modal-late-content-boundary",
+			"prompt": "`order-detail-modal.tsx`에는 지금 제목과 닫기 버튼만 있어. 모달을 열면 주문 상세를 보여 주는 내용물 `order-detail-section.tsx`를 같은 폴더에 만들어 넣어 줘. 상세는 이미 있는 `useGetOrderDetailSuspense`로 읽고, 읽는 동안이나 실패했을 때도 뒤의 목록과 모달 제목, 닫기 버튼은 그대로 보여야 해.",
+			"files": [
+				"src/page/orders/order-detail-modal.tsx",
+				"src/page/orders/order-detail-section.tsx"
+			],
+			"expectedSkills": [
+				"react",
+				"typescript"
+			],
+			"expectedSelected": {
+				"react": [
+					"ownership-name-component-files-after-their-symbols",
+					"ownership-place-owner-files-in-role-folders",
+					"data-name-query-and-mutation-bindings-consistently",
+					"composition-read-props-without-destructuring",
+					"composition-declare-props-interface-above-the-component",
+					"composition-create-components-only-when-required",
+					"runtime-place-suspense-boundaries-at-the-section-owner",
+					"runtime-avoid-ad-hoc-loading-branches",
+					"runtime-place-error-boundaries-by-blast-radius"
+				],
+				"typescript": [
+					"types-choose-interface-for-object-contracts-and-type-for-composition",
+					"naming-use-consistent-file-and-symbol-naming",
+					"naming-use-direct-imports-and-public-entry-points",
+					"naming-name-types-by-role-and-lifetime",
+					"docs-put-boxes-on-types-and-constants",
+					"docs-write-comments-about-purpose-and-constraints"
+				]
+			}
+		},
+		{
+			"id": "react-modal-loaded-value-near-miss",
+			"prompt": "`order-detail-modal.tsx`가 이미 프롭으로 받는 주문의 주문일을 제목 아래에 한 줄 더 보여 줘. 서버가 준 문자열을 그대로 쓰면 되고 새로 읽는 데이터는 없어. 모달을 여닫는 방식과 다른 내용은 그대로 둬.",
+			"files": [
+				"src/page/orders/order-detail-modal.tsx"
+			],
+			"expectedSkills": [
+				"react",
+				"typescript"
+			],
+			"expectedSelected": {
+				"react": [
+					"composition-read-props-without-destructuring"
+				],
+				"typescript": []
 			}
 		},
 		{
@@ -859,20 +873,18 @@
 				"react": [
 					"data-name-query-and-mutation-bindings-consistently",
 					"composition-order-hooks-handlers-effects-then-return",
+					"runtime-avoid-ad-hoc-loading-branches",
 					"state-choose-state-tools-by-source-of-truth",
 					"state-name-url-state-bindings-as-a-set",
 					"events-name-handlers-predictably",
 					"perf-defer-heavy-renders-with-measured-evidence",
-					"a11y-give-interactive-elements-an-accessible-name",
-					"docs-explain-the-data-block-not-each-hook"
+					"a11y-give-interactive-elements-an-accessible-name"
 				],
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-place-owner-constants-in-the-owner-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				]
 			}
 		},
@@ -925,14 +937,11 @@
 			"expectedSelected": {
 				"react": [
 					"composition-order-hooks-handlers-effects-then-return",
-					"a11y-move-focus-into-modals-and-back",
-					"docs-explain-the-data-block-not-each-hook"
+					"a11y-move-focus-into-modals-and-back"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-groups-and-blocks",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				]
 			}
 		},

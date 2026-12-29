@@ -16,7 +16,6 @@ export const packGiftSet = (database: Database, params: PackGiftSetParams) =>
 		// [!code ++]
 		const stocks = await lockStocks(transaction, [params.giftSetId, ...params.productIds]);
 		const packing = validateGiftSetPacking({...params, stocks});
-
 		if (packing.status !== "accepted") return packing;
 
 		for (const productId of params.productIds) await saveStockChange(transaction, {productId, change: -params.count});

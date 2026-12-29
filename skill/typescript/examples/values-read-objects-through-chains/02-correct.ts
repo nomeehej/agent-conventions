@@ -9,6 +9,4 @@ const calculateOrderTotal = (lines: OrderLine[]): OrderTotal => ({
 		amount: sumBy(lines, (line) => line.amount),
 	});
 
-if (order.status === "cancelled") {
-	notify(order.ownerId);
-}
+if (order.status === "cancelled") notify(order.ownerId);

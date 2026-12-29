@@ -9,7 +9,7 @@ appliesWhen:
   - 제외: 맞는 후보가 없거나 소유자만 옮긴 경우
   - 제외: 그대로인 계약을 새 자리에서 쓰는 경우
   - 제외: 고칠 수 없는 형태를 그대로 쓰는 경우
-reviewWith: types-derive-subsets-with-indexed-access, types-document-custom-types-and-shapes
+reviewWith: types-derive-subsets-with-indexed-access, docs-put-boxes-on-types-and-constants
 tags: types
 ---
 

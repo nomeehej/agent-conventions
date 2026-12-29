@@ -13,11 +13,9 @@ interface RequestRestockAlertParams {
 
 export const requestRestockAlert = async (database: Database, params: RequestRestockAlertParams) => {
 	const stock = await findStock(database, params.productId);
-
 	if (stock === undefined) return {status: "no-product"} as const;
 
 	const alert = await saveRestockAlert(database, {productId: params.productId, userId: params.actor.id, requestedAt: params.now});
-
 	// [!code ++]
 	if (alert === undefined) return {status: "already-requested"} as const;
 

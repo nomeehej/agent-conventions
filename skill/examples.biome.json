@@ -5,7 +5,8 @@
 		"./typescript/examples/tooling-configure-biome-to-enforce-these-rules/01-correct.json"
 	],
 	"plugins": [
-		"./typescript/examples/tooling-configure-biome-to-enforce-these-rules/02-correct-2.grit"
+		"./typescript/examples/tooling-configure-biome-to-enforce-these-rules/02-correct-2.grit",
+		"./react/examples/tooling-enable-the-biome-react-domain/02-correct-4.grit"
 	],
 	"files": {
 		"includes": [
@@ -20,11 +21,9 @@
 			"!**/composition-use-activity-only-to-preserve-mounted-subtrees/04-correct-2.tsx",
 			"!**/perf-defer-heavy-renders-with-measured-evidence/04-correct.tsx",
 			"!**/perf-defer-heavy-renders-with-measured-evidence/05-correct.tsx",
-			"!**/runtime-avoid-ad-hoc-loading-branches/02-correct.tsx",
 			"!**/runtime-avoid-ad-hoc-loading-branches/04-correct.tsx",
-			"!**/runtime-avoid-ad-hoc-loading-branches/05-correct.tsx",
+			"!**/runtime-avoid-ad-hoc-loading-branches/06-correct.tsx",
 			"!**/runtime-place-error-boundaries-by-blast-radius/02-correct.tsx",
-			"!**/runtime-place-suspense-boundaries-at-the-section-owner/02-correct.tsx",
 			"!**/state-calculate-derived-values-during-render/02-correct.tsx",
 			"!**/absence-do-not-guard-what-types-guarantee/04-correct.ts",
 			"!**/absence-check-once-at-the-boundary/04-correct.tsx"

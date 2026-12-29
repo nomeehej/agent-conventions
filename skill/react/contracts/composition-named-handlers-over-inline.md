@@ -28,9 +28,7 @@ const mutationProductRemove = useProductRemove({
 <Button
 	disabled={mutationProductRemove.isPending}
 	onClick={(_event) => {
-		if (!selectedProduct || mutationProductRemove.isPending) {
-			return;
-		}
+		if (!selectedProduct || mutationProductRemove.isPending) return;
 
 		mutationProductRemove.mutate({params: {productId: selectedProduct.id}});
 	}}

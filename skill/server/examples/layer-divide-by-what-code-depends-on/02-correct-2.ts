@@ -18,12 +18,10 @@ interface CancelOrderParams {
 export const cancelOrder = async (database: Database, mailSender: MailSender, params: CancelOrderParams) => {
 	const result = await database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-
 		if (order === undefined) return {status: "no-order"} as const;
 
 		// [!code ++]
 		const cancellation = validateOrderCancellation({order, actor: params.actor, now: params.now});
-
 		if (cancellation.status !== "accepted") return cancellation;
 
 		await saveOrderCancellation(transaction, {id: order.id, canceledAt: params.now});

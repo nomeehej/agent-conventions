@@ -14,7 +14,7 @@
 | `correctness/useExhaustiveDependencies` | `react/state-use-effectevent-for-non-reactive-effect-callbacks`의 누락된 의존성 검사 | `useEffectEvent`로 분리할지는 리뷰에서 판단합니다 |
 | `correctness/useJsxKeyInIterable` | `react/composition-name-fragments-explicitly`의 `key` 유무 | `<>` 대신 `Fragment`를 썼는지는 리뷰에서 확인합니다 |
 | `style/noRestrictedImports` + `overrides` | `react/ownership-keep-component-imports-flowing-downward`의 레이어, 라우트 방향 | 아래 경로 설정을 추가합니다. 폴더 경계는 GritQL 플러그인이 검사합니다 |
-| `plugins`의 GritQL 파일 | `react/ownership-keep-component-imports-flowing-downward`의 폴더 경계, `react/composition-create-components-only-when-required`의 파일 하나에 컴포넌트 하나 | 아래 두 파일을 등록합니다 |
+| `plugins`의 GritQL 파일 | `react/ownership-keep-component-imports-flowing-downward`의 폴더 경계, `react/composition-create-components-only-when-required`의 파일 하나에 컴포넌트 하나, `react/state-name-effect-functions`의 이름 없는 이펙트 | 아래 세 파일을 등록합니다 |
 | `style/useFilenamingConvention`의 `match` | `react/ownership-place-owner-files-in-role-folders`의 파일 이름 앞 `_` 금지 | 폴더 이름은 검사 대상이 아니라 역할 폴더는 통과합니다 |
 | `a11y/*`. `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents`, `useSemanticElements`, `noStaticElementInteractions`, `useFocusableInteractive`를 포함 | `react/a11y-give-interactive-elements-an-accessible-name`의 일부 | 도메인이 아닌 `preset: "recommended"`에서 켭니다. 실제 접근 가능한 이름은 리뷰에서 확인합니다 |
 | `suspicious/noCommentText` | `react/docs-keep-comments-out-of-jsx-children`의 JSX 자식 자리에 글자로 적은 `//` | `preset: "recommended"`에 있습니다. `{/* */}` 주석은 대응 검사가 없어 리뷰에서 확인합니다 |
@@ -41,6 +41,7 @@ GritQL 플러그인이 폴더 경계를 맡습니다.
 | --- | --- | --- |
 | `no-outside-non-entry-import.grit` | 폴더 밖에서 `ui`, `widget`의 진입 파일이 아닌 파일, 화면 폴더의 `-page`, `-frame`이 아닌 파일을 가져옴 | 같은 폴더의 파일, 역할 폴더, `src` 밖의 테스트 |
 | `one-component-per-file.grit` | 대문자 이름의 화살표 함수나 `NiceModal.create(…)` 선언이 한 파일에 둘 이상 | story 파일 |
+| `named-effect-function.grit` | 이펙트 훅에 넘긴 화살표나 이름 없는 `function`, 본문에서 자기 이름을 부르는 이펙트 | 이름 있는 `function` 식, 따로 선언한 함수의 이름 |
 
 다른 라우트의 역할 폴더는 위 라우트 `overrides`가 막습니다.
 플러그인 `includes`는 `**/src/**`처럼 `**/`로 시작합니다.
@@ -48,6 +49,7 @@ Biome 2.5.15까지는 `src/**`로 적은 플러그인이 어느 파일에도 실
 
 `one-component-per-file.grit`는 화살표 함수와 `NiceModal.create`만 셉니다.
 `memo`로 감싼 컴포넌트, 타입을 붙인 `const X: FC = …`, `function` 선언은 리뷰에서 확인합니다.
+`named-effect-function.grit`는 이름이 하는 일을 말하는지 보지 못하므로 리뷰에서 확인합니다.
 
 ### 켜지 않는 규칙
 

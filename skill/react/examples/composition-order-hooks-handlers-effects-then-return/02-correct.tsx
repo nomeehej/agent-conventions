@@ -14,7 +14,7 @@ export const OrderToolbar = () => {
 	};
 
 // [!code ++]
-	useEffect(() => {
+	useEffect(function showSelectedCount() {
 // [!code ++]
 		document.title = `주문 ${selectedIds.length}건 선택`;
 // [!code ++]

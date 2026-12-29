@@ -15,20 +15,13 @@ const skillRootDir = path.join(repoDir, "skill");
 
 export const packagePaths: PackagePaths = {currentDir, packageDir, repoDir, skillRootDir};
 
-// ----------------------------------------------------------------------------------------
-// 공개 규칙 페이지 생성 경로
-//
-// 생성물은 커밋 대상에서 제외합니다.
-// ----------------------------------------------------------------------------------------
+// 커밋하지 않는 생성물입니다.
 export const siteOutputDir = path.join(repoDir, "content", "public", "convention");
 
 const assertRealSkillRootDirectory = async (targetSkillRootDir: string): Promise<void> => {
 	const resolvedSkillRootDir = path.resolve(targetSkillRootDir);
 	const rootStats = await lstat(resolvedSkillRootDir);
-
-	if (!rootStats.isDirectory()) {
-		throw new Error(`Skill root must be a real directory, not a symlink or file: ${resolvedSkillRootDir}`);
-	}
+	if (!rootStats.isDirectory()) throw new Error(`Skill root must be a real directory, not a symlink or file: ${resolvedSkillRootDir}`);
 };
 
 export const parseCliArgs = (args: string[]): CliArgs => {
@@ -36,13 +29,9 @@ export const parseCliArgs = (args: string[]): CliArgs => {
 	const skillArg = args.find((arg) => arg.startsWith("--skill="));
 	const skill = skillArg ? skillArg.slice("--skill=".length) : undefined;
 	const skillRootArgs = args.filter((arg) => arg.startsWith("--skill-root="));
-
-	if (skillRootArgs.length > 1) {
-		throw new Error("Use --skill-root=<absolute-path> at most once.");
-	}
+	if (skillRootArgs.length > 1) throw new Error("Use --skill-root=<absolute-path> at most once.");
 
 	const rawSkillRootDir = skillRootArgs[0]?.slice("--skill-root=".length);
-
 	if (rawSkillRootDir !== undefined && (!rawSkillRootDir || !path.isAbsolute(rawSkillRootDir))) {
 		throw new Error("--skill-root must be a non-empty absolute path.");
 	}
@@ -50,10 +39,7 @@ export const parseCliArgs = (args: string[]): CliArgs => {
 	const parsedSkillRoot = rawSkillRootDir ? {skillRootDir: path.resolve(rawSkillRootDir)} : {};
 
 	if (!all && !skill) return {all: true, skill: undefined, ...parsedSkillRoot};
-
-	if (all && skill) {
-		throw new Error("Use either --all or --skill=<name>, not both.");
-	}
+	if (all && skill) throw new Error("Use either --all or --skill=<name>, not both.");
 
 	return {all, skill, ...parsedSkillRoot};
 };
@@ -62,7 +48,6 @@ export const buildSkillPaths = (skillName: string, targetSkillRootDir: string = 
 	assertValidSkillName(skillName);
 	const resolvedSkillRootDir = path.resolve(targetSkillRootDir);
 	const skillDir = path.resolve(resolvedSkillRootDir, skillName);
-
 	if (path.dirname(skillDir) !== resolvedSkillRootDir) {
 		throw new Error(`Skill: invalid skill name "${skillName}". Resolved path must remain an immediate child of the skill root.`);
 	}
@@ -84,13 +69,9 @@ export const assertRealSkillDirectory = async (skillPaths: SkillPaths): Promise<
 	const configuredSkillRootDir = path.dirname(skillPaths.skillDir);
 	await assertRealSkillRootDirectory(configuredSkillRootDir);
 	const skillStats = await lstat(skillPaths.skillDir);
-
-	if (!skillStats.isDirectory()) {
-		throw new Error(`Skill must be a real directory, not a symlink or file: ${skillPaths.skillDir}`);
-	}
+	if (!skillStats.isDirectory()) throw new Error(`Skill must be a real directory, not a symlink or file: ${skillPaths.skillDir}`);
 
 	const [realSkillRootDir, realSkillDir] = await Promise.all([realpath(configuredSkillRootDir), realpath(skillPaths.skillDir)]);
-
 	if (path.dirname(realSkillDir) !== realSkillRootDir) {
 		throw new Error(`Skill directory must remain a real direct child of its configured root: ${skillPaths.skillDir}`);
 	}
@@ -106,25 +87,15 @@ export const listSkillNames = async (targetSkillRootDir: string = skillRootDir):
 		.sort();
 };
 
-// ----------------------------------------------------------------------------------------
-// CLI 인자가 가리키는 buildable skill 경로 목록
-//
-// 이름을 지정했는데 buildable이 아니면 오류입니다.
-// ----------------------------------------------------------------------------------------
 export const loadTargetSkillPaths = async (args: string[]): Promise<SkillPaths[]> => {
 	const {all, skill, skillRootDir: targetSkillRootDir = skillRootDir} = parseCliArgs(args);
 	const targetSkillNames = all ? await listSkillNames(targetSkillRootDir) : [skill];
 	const targets: SkillPaths[] = [];
 
 	for (const skillName of targetSkillNames) {
-		if (!skillName) {
-			continue;
-		}
-
+		if (!skillName) continue;
 		if (!(await isBuildableSkill(skillName, targetSkillRootDir))) {
-			if (all) {
-				continue;
-			}
+			if (all) continue;
 
 			throw new Error(`Skill "${skillName}" is not buildable yet. Expected rules/_sections.md and metadata.json under skill/${skillName}.`);
 		}

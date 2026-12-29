@@ -1,5 +1,3 @@
 const {status: orderStatus, ownerId: orderOwnerId} = order;
 
-if (orderStatus === "cancelled") {
-	notify(orderOwnerId);
-}
+if (orderStatus === "cancelled") notify(orderOwnerId);

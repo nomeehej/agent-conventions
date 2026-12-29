@@ -10,7 +10,7 @@ export const OrderToolbar = () => {
 		setIsPanelOpen(true);
 	};
 
-	useEffect(() => {
+	useEffect(function showSelectedCount() {
 		document.title = `주문 ${selectedIds.length}건 선택`;
 	}, [selectedIds]);
 

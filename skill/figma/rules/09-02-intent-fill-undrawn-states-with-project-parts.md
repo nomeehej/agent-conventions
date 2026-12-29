@@ -18,7 +18,7 @@ Figma 화면에는 대개 데이터가 가득 찬 한 순간만 그려져 있습
 
 | 상태 | 채우는 내용 |
 | --- | --- |
-| 로딩 | 프로젝트의 로딩 컴포넌트나 스켈레톤. 경계의 위치는 `react/runtime-place-suspense-boundaries-at-the-section-owner`가 정합니다 |
+| 로딩 | 프로젝트의 공용 로딩 컴포넌트. 스켈레톤을 쓰는 기준과 경계의 위치는 `react/runtime-place-suspense-boundaries-at-the-section-owner`가 정합니다 |
 | 빈 목록 | 프로젝트의 빈 상태 표시와 고정 문구 |
 | 오류 | 프로젝트의 오류 경계와 오류 표시 컴포넌트 |
 | 비활성, 진행 중 | 컴포넌트에 있는 `disabled`, 진행 표시 |

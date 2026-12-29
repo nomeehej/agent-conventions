@@ -39,12 +39,29 @@
 | 사용하지 않는 매개변수를 아예 생략 | 검사는 남겨 둔 매개변수만 봄 | 리뷰합니다 |
 | 매개변수가 넷이나 다섯인 직접 선언한 함수 | `useMaxParams`의 `max`가 라이브러리 콜백에 맞춰 5임 | 객체 매개변수로 묶었는지 리뷰합니다 |
 | `as`, `@ts-expect-error` | 의도를 구분하지 못함 | 위의 타입 좁히기 규칙에 따라 리뷰합니다 |
-| 블록 주석 `/* */`, `/** */`, 주석 상자 모양 | Biome에 주석 모양 규칙이 없음 | `typescript/docs-write-comments-about-purpose-and-constraints`에 따라 리뷰합니다 |
+| 상자를 두는 위치와 이름의 차례, `//`의 줄 수 | Biome에 주석 규칙이 없음 | 아래 `check.mjs`로 검사합니다 |
+| 블록 주석 `/* */`, `/** */`, 주석의 문장 | Biome에 주석 규칙이 없음 | `typescript/docs-write-comments-about-purpose-and-constraints`에 따라 리뷰합니다 |
+| `if`의 형식과 빈 줄 | `style/useBlockStatements`는 중괄호를 늘 요구하고, 빈 줄을 보는 규칙은 없음 | 아래 `check.mjs`로 검사합니다 |
 | `config/env.ts` 밖의 `import.meta.env`, `process.env` | 대응 검사가 없음 | `typescript/naming-read-environment-values-through-config-env`에 따라 리뷰합니다 |
 
 기본 매개변수, 삼항, 음수 리터럴(`?? -1`), 템플릿 리터럴, 문자열 연결의 대체값은 리뷰합니다.
 GritQL 검사 밖이기 때문입니다.
 빈 값이 없을 때도 사실인지와 이어진 `||`도 리뷰합니다.
+
+### `if`와 주석 검사
+
+이 스킬 폴더의 `check.mjs`가 두 규칙을 검사합니다.
+
+| 규칙 | 검사하는 것 |
+| --- | --- |
+| `typescript/functions-declare-functions-as-arrow-consts` | `if`의 분기 형식과 빈 줄 |
+| `typescript/docs-put-boxes-on-types-and-constants` | 상자가 타입이나 `const` 위에만 있는지, 상자의 이름이 아래 코드에 같은 차례로 있는지, `//`가 두 줄을 넘지 않는지 |
+
+명령은 프로젝트 루트에서 실행하는 `node <스킬 폴더>/check.mjs src` 하나입니다.
+`oxc-parser`를 개발 의존성으로 둡니다.
+문장이 끝나는 자리와 `if`가 보는 이름은 구문을 읽어야 알 수 있기 때문입니다.
+줄 너비는 `biome.json`의 `lineWidth`를 읽습니다.
+위반이 있으면 종료 코드가 1이라 커밋 훅이나 CI에 그대로 넣습니다.
 
 ### ESLint 병용 설정
 

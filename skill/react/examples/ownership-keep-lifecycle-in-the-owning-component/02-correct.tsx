@@ -3,7 +3,7 @@ export const ChartCard = (props: ChartCardProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const chartRef = useRef<ChartInstance | null>(null);
 
-	useEffect(() => {
+	useEffect(function attachChart() {
 		if (!containerRef.current) return;
 
 		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리합니다.
@@ -22,7 +22,7 @@ export const ChartCard = (props: ChartCardProps) => {
 		};
 	}, []);
 
-	useEffect(() => {
+	useEffect(function applyChartOption() {
 		chartRef.current?.setOption(props.option);
 	}, [props.option]);
 

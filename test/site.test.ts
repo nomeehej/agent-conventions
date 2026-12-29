@@ -7,18 +7,12 @@ import Slugger from "github-slugger";
 import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
-const expectedRuleCount = 303;
+const expectedRuleCount = 301;
 const expectedSectionCount = 71;
 const expectedSkillCount = 8;
 
-// ----------------------------------------------------------------------------------------
-// frontmatter 키 하나의 값
-//
-// 따옴표 scalar는 JSON으로 풀어 읽습니다.
-// ----------------------------------------------------------------------------------------
 const readFrontmatter = (file: SiteFile, key: string): string | undefined => {
 	const match = new RegExp(`^${key}: (.+)$`, "m").exec(file.content.split("\n---\n")[0] ?? "");
-
 	if (!match) return undefined;
 
 	const raw = match[1] ?? "";
@@ -26,11 +20,7 @@ const readFrontmatter = (file: SiteFile, key: string): string | undefined => {
 	return raw.startsWith('"') ? (JSON.parse(raw) as string) : raw;
 };
 
-// ----------------------------------------------------------------------------------------
-// 페이지의 헤딩 앵커 집합 계산
-//
-// for-humanity와 같은 규칙으로 계산하고 같은 글에는 -1, -2를 붙입니다.
-// ----------------------------------------------------------------------------------------
+// for-humanity가 겹친 제목의 앵커 뒤에 `-1`, `-2`를 붙이는 것과 같아야 합니다.
 const collectAnchors = (file: SiteFile): Set<string> => {
 	const slugger = new Slugger();
 	const anchors = new Set<string>();
@@ -44,16 +34,14 @@ const collectAnchors = (file: SiteFile): Set<string> => {
 
 		const heading = inFence ? null : /^#{1,6} (.+)$/.exec(line);
 
-		// 견본 문서가 쓰는 `<a id>`, `<details id>` 앵커
+		// 견본 문서는 앵커를 `<a id>`, `<details id>`로 적습니다.
 		if (!inFence) {
 			for (const [, id] of line.matchAll(/\s(?:id|name)="([^"]+)"/g)) {
 				anchors.add(id ?? "");
 			}
 		}
 
-		if (heading) {
-			anchors.add(slugger.slug((heading[1] ?? "").replace(/`/g, "")));
-		}
+		if (heading) anchors.add(slugger.slug((heading[1] ?? "").replace(/`/g, "")));
 	}
 
 	return anchors;
@@ -67,7 +55,7 @@ const isOverviewPage = (file: SiteFile): boolean => !file.path.includes("/") && 
 test("generateSiteFiles emits one overview per skill and one page per section, nothing else", async () => {
 	const files = await generateSiteFiles();
 
-	// 홈은 sync:readme가 맡고 루트 사이트 설정은 수동으로 관리합니다.
+	// 홈은 sync:readme가 만들고 사이트 설정은 손으로 고치므로 생성 목록에 없어야 합니다.
 	assert.equal(
 		files.some((file) => !file.path.endsWith(".md") && !isExampleCopy(file)),
 		false,
@@ -129,21 +117,15 @@ test("every relative link resolves to a generated page and an existing heading a
 		let inFence = false;
 
 		for (const line of file.content.split("\n")) {
-			if (line.startsWith("```")) {
-				inFence = !inFence;
-			}
+			if (line.startsWith("```")) inFence = !inFence;
 
-			if (inFence) {
-				continue;
-			}
+			if (inFence) continue;
 
 			// 규칙이 백틱 안에 보기로 적은 링크 꼴은 링크가 아닙니다.
 			const prose = line.replace(/(`+)(?!`).+?(?<!`)\1(?!`)/g, "");
 
 			for (const [, target] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
-				if (/^[a-z]+:/.test(target ?? "")) {
-					continue;
-				}
+				if (/^[a-z]+:/.test(target ?? "")) continue;
 
 				const [targetPath = "", anchor] = (target ?? "").split("#");
 				const resolvedPath = targetPath === "" ? file.path : path.posix.join(path.posix.dirname(file.path), targetPath);
@@ -151,7 +133,7 @@ test("every relative link resolves to a generated page and an existing heading a
 
 				linkCount += 1;
 
-				// 견본의 그림 링크는 앵커 없이 복사 파일 존재만 봅니다.
+				// 그림에는 앵커가 없어 파일이 있는지만 봅니다.
 				if (!anchors && isSampleFile(file)) {
 					assert.ok(copyPaths.has(resolvedPath), `${file.path}: link target ${target} is not a copied file`);
 					continue;
@@ -159,9 +141,7 @@ test("every relative link resolves to a generated page and an existing heading a
 
 				assert.ok(anchors, `${file.path}: link target ${target} is not a generated page`);
 
-				if (anchor !== undefined) {
-					assert.ok(anchors.has(anchor), `${file.path}: anchor #${anchor} does not exist in ${resolvedPath}`);
-				}
+				if (anchor !== undefined) assert.ok(anchors.has(anchor), `${file.path}: anchor #${anchor} does not exist in ${resolvedPath}`);
 			}
 		}
 	}
@@ -210,9 +190,7 @@ test("examples render as a sentence above a toned, numbered snippet whose copy e
 		const lines = file.content.split("\n");
 
 		lines.forEach((line, index) => {
-			if (line.startsWith("```")) {
-				assert.match(line, /^```(?:[a-z]+)?$/, `${file.path}: prose fences carry no meta: ${line}`);
-			}
+			if (line.startsWith("```")) assert.match(line, /^```(?:[a-z]+)?$/, `${file.path}: prose fences carry no meta: ${line}`);
 
 			if (!line.startsWith("<<< ")) return;
 

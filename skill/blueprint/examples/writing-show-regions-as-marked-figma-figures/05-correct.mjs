@@ -1,23 +1,5 @@
-// ----------------------------------------------------------------------------------------
-// Figma 프레임 그림과 구역 표시를 설계서 그림으로 저장
-//
-//   사용법
-//      `node script/blueprint/figma-capture.mjs <저장 경로> <프레임 node> <1번 node> ...
-//      [+자르기만 할 node]`로 실행합니다.
-//
-//   토큰
-//      `.ignore/figma-token`에서 읽고 출력에 찍지 않습니다.
-//
-//   자르는 범위
-//      넘긴 node 전부를 감싼 상자에 여백 40을 더합니다.
-//
-//   `+` 붙은 node
-//      구역 표시는 하지 않고 자르는 범위에만 포함합니다.
-//
-//   PNG
-//      구역 표시 상자와 번호를 그려 넣어 저장합니다.
-//      설계서의 그림 줄은 같은 경로를 가리키므로 다시 떠도 설계서는 그대로입니다.
-// ----------------------------------------------------------------------------------------
+// 프로젝트 루트에서 실행합니다: node script/blueprint/figma-capture.mjs <저장 경로> <프레임 node>
+// <1번 node> ... [+자르기만 할 node]
 import {readFileSync, writeFileSync} from "node:fs";
 import {chromium} from "playwright";
 
@@ -55,12 +37,7 @@ const top = Math.min(...boxes.map((box) => box.y)) - padding;
 const width = Math.max(...boxes.map((box) => box.x + box.width)) + padding - left;
 const height = Math.max(...boxes.map((box) => box.y + box.height)) + padding - top;
 
-// ----------------------------------------------------------------------------------------
-// 구역 표시 상자
-//
-// node보다 6 크게 잡아 node 테두리를 가리지 않습니다.
-// 번호는 상자 왼쪽 위 바깥에 붙입니다.
-// ----------------------------------------------------------------------------------------
+// node의 테두리를 가리지 않도록 6 크게 잡습니다.
 const marks = markIds
 	.map(boxOf)
 	.map((box, index) => `<i style="left:${box.x - 6}px;top:${box.y - 6}px;width:${box.width + 12}px;height:${box.height + 12}px"><b>${index + 1}</b></i>`)

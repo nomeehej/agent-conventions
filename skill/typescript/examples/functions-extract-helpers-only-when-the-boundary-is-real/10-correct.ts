@@ -1,13 +1,9 @@
 // page/orders/_function/to-order-status-metric.ts
 
-// ----------------------------------------------------------------------------------------
-// 주문 한 건의 상태 표시 행
-//
-// 취소가 임박보다 우선합니다.
-// ----------------------------------------------------------------------------------------
 export const toOrderStatusMetric = (row: OrderRow): SummaryMetric => {
 // [!code ++]
 	const toStatusLabel = (): StatusLabel => {
+		// 취소한 주문은 임박해도 취소로 보입니다.
 		if (row.isCancelled) return "취소";
 		if (row.isDueSoon) return "임박";
 

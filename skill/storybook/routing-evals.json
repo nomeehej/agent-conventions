@@ -34,7 +34,7 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"react": [],
@@ -91,7 +91,7 @@
 				],
 				"typescript": [
 					"values-read-objects-through-chains",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"testing": [
@@ -160,7 +160,7 @@
 				],
 				"typescript": [
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"react": [],
@@ -237,7 +237,7 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				],
 				"react": [
@@ -272,7 +272,7 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -299,7 +299,7 @@
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}

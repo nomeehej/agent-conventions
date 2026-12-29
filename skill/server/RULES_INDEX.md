@@ -1,7 +1,7 @@
 # Server 컨벤션 Rule Index
 
 - Skill: `server`
-- Routing digest: `sha256:bc57b7ff1e5d47269f2cb668d5712784f83c0118757a41d0c1c4f9f241daa5ab`
+- Routing digest: `sha256:f7e28fa09fe12c3c1244597db2e4b766d13634c35cf6d0fa46c4b5826d9b2a48`
 
 ## Direct Companions
 

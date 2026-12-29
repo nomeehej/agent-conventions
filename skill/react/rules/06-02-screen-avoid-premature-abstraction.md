@@ -23,7 +23,7 @@ tags: screen
 
 | 먼저 시도할 방법 | 유지할 위치 |
 | --- | --- |
-| 단계 주석, 내부 블록으로 정리 | 한 함수 안 |
+| 빈 줄로 단계를 나눠 정리 | 한 함수 안 |
 | 화면 흐름이 보이도록 JSX 정리 | 화면 지역 JSX |
 | 작은 변환, `href` 조립 | 사용처 |
 
@@ -63,6 +63,6 @@ tags: screen
 
 <<< ../examples/screen-avoid-premature-abstraction/05-correct.ts
 
-**Correct (여러 보조 함수 대신 한 함수 안에서 주석으로 구분해 정리합니다):**
+**Correct (여러 보조 함수로 나누지 않고 한 함수 안에 둡니다):**
 
 <<< ../examples/screen-avoid-premature-abstraction/06-correct.ts

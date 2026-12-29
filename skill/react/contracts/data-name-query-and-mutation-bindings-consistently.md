@@ -15,7 +15,7 @@ TanStack Query 문서의 `query`, `mutation` 같은 이름으로는 생성된 �
 훅 하나를 받는 바인딩은 훅 이름의 나머지 낱말을 모두 유지합니다.
 이름 중간의 `Get`도 그대로 둡니다.
 
-**Requires selected:** `docs-explain-the-data-block-not-each-hook`, `typescript/naming-use-consistent-file-and-symbol-naming` (함께 적용)
+**Requires selected:** `typescript/naming-use-consistent-file-and-symbol-naming` (함께 적용)
 
 **Incorrect 1 (쿼리와 뮤테이션 바인딩 이름이 제각각입니다):**
 
@@ -27,12 +27,6 @@ const removeApi = useProductRemove();
 **Correct 1 (지역 바인딩 접두사를 통일합니다):**
 
 ```ts
-// ----------------------------------------------------------------------------------------
-// 상품 목록 조회와 삭제 요청
-//
-// 조회가 멈추는 동안은 진입 파일의 경계가 처리합니다.
-// 삭제 뒤 무효화는 부르는 화면이 맡습니다.
-// ----------------------------------------------------------------------------------------
 const responseProductListSuspense = useGetProductListSuspense();
 const mutationProductRemove = useProductRemove();
 ```

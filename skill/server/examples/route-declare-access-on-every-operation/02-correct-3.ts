@@ -19,7 +19,6 @@ const access_roles: Record<Access, readonly (Actor["role"] | undefined)[]> = {
 export const requireAccess = (access: Access) =>
 	createMiddleware<ApiEnv>(async (context, next) => {
 		const role = context.get("actor")?.role;
-
 		if (access_roles[access].includes(role)) return next();
 		if (role === undefined) return context.json(toApiError("no-session"), http_status.unauthorized);
 

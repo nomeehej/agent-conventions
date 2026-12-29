@@ -1,18 +1,14 @@
 /* src/page/products/products-page.css */
 
-/* [!code ++] */
-/* ------------------------------------------------------------------------------------- */
-/* 목록 레이아웃 */
-/* 왼쪽에 분류 트리, 오른쪽에 상품 표를 둡니다. */
-/* 1024px 아래에서는 한 열로 쌓습니다. */
-/* ------------------------------------------------------------------------------------- */
 .productsPage__layout {
 	display: grid;
 	grid-template-columns: 220px 1fr;
 }
 
-@media (width < 1024px) {
-	.productsPage__layout {
-		grid-template-columns: 1fr;
-	}
+/* [!code ++] */
+/* 표의 머리글도 위에 붙으므로 툴바의 층이 더 높아야 가려지지 않습니다. */
+.productsPage__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: var(--app-z-index-sticky);
 }

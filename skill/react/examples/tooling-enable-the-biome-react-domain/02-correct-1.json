@@ -1,7 +1,8 @@
 {
 	"plugins": [
 		{"path": "./biome/no-outside-non-entry-import.grit", "includes": ["**/src/**"]},
-		{"path": "./biome/one-component-per-file.grit", "includes": ["**/src/**/*.tsx", "!**/*.stories.tsx"]}
+		{"path": "./biome/one-component-per-file.grit", "includes": ["**/src/**/*.tsx", "!**/*.stories.tsx"]},
+		{"path": "./biome/named-effect-function.grit", "includes": ["**/src/**"]}
 	],
 	"linter": {
 		"rules": {

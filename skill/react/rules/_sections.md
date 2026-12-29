@@ -71,13 +71,14 @@ JSX 안에는 동작을 숨기지 않습니다.
 
 ## 8. State Ownership and Updates (state)
 **TitleKo:** 상태 소유와 갱신
-**Lead:** 렌더 중 파생값 계산, 상태 도구 선택, 스토어로 올릴 판단, 함수형 setState, useEffectEvent, URL 파싱 이름
+**Lead:** 렌더 중 파생값 계산, 상태 도구 선택, 스토어로 올릴 판단, 함수형 setState, useEffectEvent, 이펙트의 이름, URL 파싱 이름
 **Impact:** HIGH
 **Description:** 상태는 값의 수명과 소유자에 맞는 도구로 선택합니다.
 파생값은 저장하지 않고 렌더에서 계산해야 합니다.
 여러 화면이 공유하는 판단만 전역 스토어에 둡니다.
 이전 상태에 의존하는 갱신은 함수형으로 씁니다.
 이펙트의 반응형 값은 의존성에 남깁니다.
+이펙트에 넘기는 함수에는 하는 일을 말하는 이름을 붙입니다.
 최신 값을 읽기만 하는 콜백은 `useEffectEvent`로 분리합니다.
 URL 상태의 바인딩 이름을 통일해 서버 응답과 구분합니다.
 
@@ -105,10 +106,10 @@ URL 상태의 바인딩 이름을 통일해 서버 응답과 구분합니다.
 
 ## 12. Documentation and Comments (docs)
 **TitleKo:** 문서화와 주석
-**Lead:** 데이터 블록 상자, JSX 요소의 이유 주석 위치
+**Lead:** JSX 요소의 이유 주석 위치
 **Impact:** MEDIUM
-**Description:** 주석의 모양과 낱말, 상자를 둘 공통 자리는 동반 스킬인 `convention-typescript`가 정합니다.
-이 섹션에서는 컴포넌트 본문의 데이터 블록 상자와 JSX 요소의 이유를 적는 자리를 정합니다.
+**Description:** 주석을 둘 위치와 모양, 문장은 동반 스킬인 `convention-typescript`가 정합니다.
+이 섹션에서는 JSX 요소의 이유를 적는 위치만 정합니다.
 
 ## 13. Tooling (tooling)
 **TitleKo:** 도구 설정

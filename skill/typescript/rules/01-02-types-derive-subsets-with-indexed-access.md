@@ -7,7 +7,7 @@ appliesWhen:
   - 기존 타입의 일부 필드만 담는 형태를 선언, 변경할 때
   - `Pick`, `Omit`, `Partial`, `Required`, `Extract`, `NonNullable`을 쓸 때
   - 제외: 필드 이름, 타입, 선택 여부가 모두 같아 기존 타입을 그대로 참조하는 경우
-reviewWith: types-reuse-existing-contracts-before-new-types, types-document-custom-types-and-shapes
+reviewWith: types-reuse-existing-contracts-before-new-types, docs-put-boxes-on-types-and-constants
 tags: types
 ---
 

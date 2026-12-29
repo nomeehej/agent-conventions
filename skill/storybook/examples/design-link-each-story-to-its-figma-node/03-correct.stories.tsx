@@ -4,17 +4,8 @@ import {fn} from "storybook/test";
 
 import {SearchInput} from "@/component/ui/search-input/search-input";
 
-// ----------------------------------------------------------------------------------------
-// 검색 입력 story
-//
-// Figma master가 없는 `코드에만 있음` 부품입니다.
-//
 // [!code ++]
-//   예외
-// [!code ++]
-//      design 링크를 두지 않습니다.
-//      근거는 Figma 라이브러리 목차의 `코드에만 있음` 카드입니다.
-// ----------------------------------------------------------------------------------------
+// 예외: Figma 라이브러리 목차에 `코드에만 있음`으로 적힌 부품이라 design 링크가 없습니다.
 const meta = {
 	title: "component/ui/search-input",
 	component: SearchInput,

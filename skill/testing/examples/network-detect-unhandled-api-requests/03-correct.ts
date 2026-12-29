@@ -1,7 +1,5 @@
 // src/service/msw/_constant/mock.ts
 
-// ----------------------------------------------------------------------------------------
-// MSW worker와 실행 fixture가 함께 읽는 미처리 API 표식
-// ----------------------------------------------------------------------------------------
+// 브라우저의 worker와 실행 fixture가 같은 값을 읽습니다.
 // [!code ++]
 export const mock_unhandled_api_prefix = "[mock-api-unhandled]";

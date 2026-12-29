@@ -7,7 +7,6 @@ export const createOrderRoute = (database: Database, mailSender: MailSender) =>
 			actor: getActor(context),
 			now: dayjs().toDate(),
 		});
-
 		if (result.status === "no-product") return context.json(toApiError(result.status), http_status.not_found);
 		if (result.status === "not-enough-stock") return context.json(toApiError(result.status), http_status.conflict);
 

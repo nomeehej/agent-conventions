@@ -60,10 +60,10 @@
 
 ## 8. Comments (docs)
 **TitleKo:** 주석
-**Lead:** 줄마다 닫는 주석, 상자 모양
+**Lead:** 줄마다 닫는 이유 주석
 **Impact:** MEDIUM
-**Description:** CSS 주석은 줄마다 `/* */`로 닫고 여러 줄 블록 주석을 쓰지 않습니다.
-설명이 두 줄 이상이면 TypeScript 주석과 폭이 같은 상자로 씁니다.
+**Description:** CSS 주석에는 지우면 스타일을 잘못 고치게 될 이유만 두 줄까지 적습니다.
+줄마다 `/* */`로 닫고, 구역을 나누는 주석은 쓰지 않습니다.
 
 ## 9. Tooling (tooling)
 **TitleKo:** 도구 설정

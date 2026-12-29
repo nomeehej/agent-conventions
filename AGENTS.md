@@ -83,11 +83,11 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. build가 사이트에 복사합니다. |
-| `check.mjs` | Editable design-document checker. `blueprint`만 두며 로드 경로 밖입니다. 의존 패키지 없이 설계서 폴더를 검사합니다. |
+| `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `typescript`는 `oxc-parser`로 `if`의 형식과 빈 줄, 주석의 위치를 검사합니다. |
 
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`, `sample/`, `check.mjs`(둘 다 `blueprint`만)입니다.
+`routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `typescript`)입니다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물입니다.
 사람용 전체 보기는 `content/` 사이트입니다.
@@ -161,7 +161,7 @@ buildable skill: `blueprint` `css` `figma` `react` `server` `storybook` `testing
    이 저장소 구조에 맞게 다시 씁니다.
 7. 루트 문서 갱신 시 현재 지원 skill 목록을 실제 상태로 기록합니다.
 8. 이 저장소의 TypeScript 코드(`src/`, `script/`, `test/`)도 skill 규칙을 따릅니다.
-   주석은 `//` 상자이고 자리와 내용은 typescript `docs-put-boxes-on-groups-and-blocks`가 정합니다.
+   주석은 `//`로 쓰고 자리와 상자의 모양은 typescript `docs-put-boxes-on-types-and-constants`가 정합니다.
 9. 규칙에 근거 링크를 달 때는 열어서 확인한 문서만 `참고:` 줄로 답니다.
    공식 문서와 다르게 정한 규칙은 우리 선택으로 두고 맞는 부분만 링크로 받칩니다.
 10. 커밋 메시지는 영어 제목 한 줄 뒤에 ` | aa`를 붙입니다.

@@ -41,7 +41,6 @@
 export const endCoupon = async (database: Database, params: EndCouponParams) => {
 	try {
 		const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
-
 		if (coupon === undefined) return {status: "no-coupon"} as const;
 
 		return {status: "ended"} as const;
@@ -58,7 +57,6 @@ export const endCoupon = async (database: Database, params: EndCouponParams) => 
 // src/module/coupon/_service/end-coupon.ts
 export const endCoupon = async (database: Database, params: EndCouponParams) => {
 	const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
-
 	if (coupon === undefined) return {status: "no-coupon"} as const;
 
 	return {status: "ended"} as const;

@@ -1,2 +1,12 @@
-// page/products/products-page.tsx: ProductTreeSection의 Suspense 쿼리에 경계가 없습니다.
-return <ProductTreeSection />;
+// page/orders/orders-page.tsx
+export const OrdersPage = () => {
+	// [!code error]
+	const responseOrderListSuspense = useGetOrderListSuspense();
+
+	return (
+		<Fragment>
+			<OrderFilterPanel />
+			<Table rows={responseOrderListSuspense.data.items} />
+		</Fragment>
+	);
+};

@@ -40,13 +40,13 @@ skill/react/
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
   sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖이고 build가 사이트에 복사합니다
-  check.mjs           설계서 폴더 검사 스크립트. blueprint만 둡니다. 로드 경로 밖입니다
+  check.mjs           검사 스크립트. blueprint는 설계서 폴더, typescript는 if의 형식과 빈 줄, 주석의 위치를 봅니다. 로드 경로 밖입니다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가 더해집니다.
+`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `typescript`에는 `check.mjs`가 더해집니다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘입니다.
 사람이 읽는 전체 보기는 `content/` 사이트입니다.
@@ -141,7 +141,9 @@ skill/react/
 - `Correct`는 저장소 전체 규칙을 지킵니다.
   다른 스킬 규칙도 포함합니다.
   `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 상자 모양, 스택 밖 이름 등)은 `validate`가 막습니다.
-  상자 모양 검사는 대시 줄 짝, 안쪽 91칸, 제목으로 시작, 위 빈 줄과 바로 아래 코드를 봅니다.
+  상자 모양 검사는 대시 줄 짝, 안쪽 91칸, 제목과 빈 `//` 줄, 설명이 시작하는 칸, 위 빈 줄과 바로 아래 코드를 봅니다.
+  `if`의 형식과 빈 줄, 상자를 두는 위치와 이름, `//`의 줄 수는 `skill/typescript/check.mjs`가 봅니다.
+  `test/typescript-check.test.ts`가 `Correct` 예제 전부와 저장소 코드에 돌립니다.
   `Correct` 예제 파일은 `npm run lint:examples`가 규칙이 보여 주는 biome, stylelint 설정 그대로 검사합니다.
   규칙이 lint 설정으로 표현된다는 증명입니다.
   `Incorrect` 예제는 규칙 없이 문법만 검사합니다.
@@ -238,10 +240,8 @@ titleKo: JSX 안 로직의 이름 붙인 핸들러 분리
 `~한다`, `~이다`로 끝나는 문장은 `test/tone.test.ts`가 막습니다.
 루트 `README.md`와 여기서 생성하는 사이트 홈은 영어로 프로젝트 목적과 구성을 설명합니다.
 설치와 적용 절차는 [Usage](./content/public/usage.md)에 둡니다.
-코드 주석을 둘 자리는 typescript `docs-put-boxes-on-groups-and-blocks`를 따릅니다.
+코드 주석을 둘 자리와 상자의 모양은 typescript `docs-put-boxes-on-types-and-constants`를 따릅니다.
 문장은 `docs-write-comments-about-purpose-and-constraints`를 따릅니다.
-상자는 선언마다 달지 않고 묶음과 블록 위에 둡니다.
-안은 제목, 문장 본문, 이름 줄 항목 차례로 씁니다.
 `appliesWhen`의 `~할 때`, `~경우`만 예외입니다.
 이는 문체가 아니라 라우팅 문장을 만드는 규칙이라
 `validate`가 강제합니다.
@@ -520,6 +520,7 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장입니다.
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
 | `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계서가 바뀌면 `test/sample.test.ts`가 `check.mjs`를 돌립니다 |
+| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01, 06-01의 기준 표와 07-01의 검사 설명, `test/typescript-check.test.ts` |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).

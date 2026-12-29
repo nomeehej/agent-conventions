@@ -1,0 +1,50 @@
+---
+title: Justify Convention Exceptions With a Checkable Reason Comment
+titleKo: 컨벤션 예외의 확인 가능한 이유 주석
+impact: MEDIUM
+impactDescription: 예외가 취향인지 근거가 있는지 코드에서 바로 드러납니다
+appliesWhen:
+  - 규칙이 허용한 예외를 코드에 남길 때
+  - 이미 있는 예외 주석의 내용을 바꿀 때
+  - 제외: 규칙이 요구하지 않은 일반 설명 주석인 경우
+reviewWith: docs-write-comments-about-purpose-and-constraints
+tags: docs, comments
+---
+
+## Justify Convention Exceptions With a Checkable Reason Comment
+
+**Impact: MEDIUM (예외가 취향인지 근거가 있는지 코드에서 바로 드러납니다)**
+
+규칙이 허용한 예외에는 다른 사람이 확인할 수 있는 근거를 `// 예외: …`로 적습니다.
+주석 언어가 영어면 `Exception`입니다.
+“성능을 위해”, “안전하게”, “필요해서”처럼 확인할 수 없는 말은 근거가 되지 않습니다.
+
+| 근거 | 적을 내용 |
+| --- | --- |
+| 외부 패키지, API 제약 | 어떤 API가 무엇을 요구하는지 |
+| 측정 결과 | 측정 대상과 수치 |
+| 제품 명세, 티켓 | 결정이 기록된 위치 |
+| 상수 | 파일 위쪽이나 `constant`, `_constant` 폴더에 선언된 이름 |
+
+예외가 걸린 줄 바로 위에 두 줄까지 적습니다.
+그 선언 위에 이미 상자가 있으면 상자의 끝에 `예외` 이름 줄로 적습니다.
+JSX 요소의 예외는 프레임워크 규칙이 정한 자리에 적습니다.
+
+참고: [Biome 문서: 억제 주석 형식 `biome-ignore 규칙: 설명`](https://biomejs.dev/analyzer/suppressions/),
+[typescript-eslint 문서: ban-ts-comment(지시 주석에 설명 요구)](https://typescript-eslint.io/rules/ban-ts-comment/).
+
+**Incorrect 1 (확인할 수 없는 말로 예외를 정당화합니다):**
+
+<<< ../examples/docs-justify-convention-exceptions-with-a-reason-comment/01-incorrect.ts
+
+**Correct 1 (외부 패키지의 제약을 가리킵니다):**
+
+<<< ../examples/docs-justify-convention-exceptions-with-a-reason-comment/02-correct.ts
+
+**Incorrect 2 (막연한 말이라 무엇을 재서 넣었는지 알 수 없습니다):**
+
+<<< ../examples/docs-justify-convention-exceptions-with-a-reason-comment/03-incorrect.ts
+
+**Correct 2 (측정 결과를 가리킵니다):**
+
+<<< ../examples/docs-justify-convention-exceptions-with-a-reason-comment/04-correct.ts

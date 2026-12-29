@@ -4,21 +4,7 @@ import {test} from "node:test";
 
 const rootUrl = new URL("../", import.meta.url);
 
-// ----------------------------------------------------------------------------------------
-// 말투를 검사하는 파일
-//
-//   문서
-//      모든 줄을 봅니다.
-//
-//   metadata.json
-//      모든 문자열 값을 봅니다.
-//
-//   코드
-//      주석만 봅니다. 오류 문구와 테스트에 쓰는 문자열은 문서가 아닙니다.
-//
-//   생성물
-//      content/public/convention과 content/dist는 규칙에서 만들어지므로 보지 않습니다.
-// ----------------------------------------------------------------------------------------
+// 오류 문구와 테스트의 문자열은 문서가 아니라서 코드에서는 주석만 봅니다.
 const directories = ["skill", "content", "src", "script", "test", "hooks", ".githooks"];
 const documentFile = /\.(?:md|markdown|txt)$/;
 const codeFile = /\.(?:[cm]?[jt]sx?|css|sh|py|grit)$|^(?:hooks|\.githooks)\/[^.]+$/;
@@ -68,6 +54,7 @@ const readComment = (line: string) => line.match(blockComment)?.[1] ?? line.matc
 
 const readTexts = (path: string, source: string) => {
 	const lines = source.split("\n");
+
 	if (metadataFile.test(path)) return lines.map((line) => line.replaceAll('"', " "));
 
 	return documentFile.test(path) ? lines : lines.map(readComment);
@@ -96,9 +83,8 @@ test("Korean documents and code comments end their sentences in 합쇼체", asyn
 
 		for (const [index, text] of texts.entries()) {
 			const endings = findPlainEndings(text);
-			if (endings.length > 0) {
-				offenders.push(`${path}:${index + 1}: ${endings.join(", ")}`);
-			}
+
+			if (endings.length > 0) offenders.push(`${path}:${index + 1}: ${endings.join(", ")}`);
 		}
 	}
 

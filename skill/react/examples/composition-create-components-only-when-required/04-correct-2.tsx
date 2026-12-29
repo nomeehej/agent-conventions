@@ -1,4 +1,4 @@
-// page/products/delete-product-button.tsx: 초안 행에만 그리고 삭제 뮤테이션을 소유합니다.
+// page/products/delete-product-button.tsx
 export interface DeleteProductButtonProps {
 	productId: string;
 }
@@ -7,15 +7,11 @@ export const DeleteProductButton = (props: DeleteProductButtonProps) => {
 	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 	const queryClient = useQueryClient();
 
-	// ----------------------------------------------------------------------------------------
-	// 상품 삭제 요청
-	//
-	// 삭제가 목록과 요약 집계를 함께 바꾸므로 둘 다 무효화합니다.
-	// ----------------------------------------------------------------------------------------
 	// [!code ++]
 	const mutationProductRemove = useProductRemove({
 		mutation: {
 			onSuccess: (_data, _variables, _onMutateResult, _context) => {
+				// 삭제가 요약 집계도 바꾸므로 목록과 함께 무효화합니다.
 				void queryClient.invalidateQueries({queryKey: productListQueryKey()});
 				void queryClient.invalidateQueries({queryKey: productSummaryQueryKey()});
 			},

@@ -36,11 +36,7 @@ test("Testing renders under Coding with section links and real example assets", 
 	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.test.ts")));
 });
 
-// ----------------------------------------------------------------------------------------
-// 단계 표기의 Incorrect 예제
-//
-// 주석으로 나눈 단계와 되풀이한 단계를 일부러 보여 주는 파일입니다.
-// ----------------------------------------------------------------------------------------
+// 주석으로 단계를 나눈 것을 일부러 보여 주는 Incorrect 예제입니다.
 const commentStageExample = "case-describe-one-observable-behavior/05-incorrect.test.ts";
 const repeatedStageExample = "case-describe-one-observable-behavior/07-incorrect.test.ts";
 
@@ -61,10 +57,12 @@ test("integration and E2E examples mark each stage once with Given, When and The
 		assert.ok(caseSources.length > 0, `${path} has no executable case`);
 
 		const commentStages = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)];
+
 		if (path === commentStageExample) {
 			assert.equal(commentStages.length, 3);
 			continue;
 		}
+
 		assert.equal(commentStages.length, 0, `${path} must not mark stages with comments`);
 		assert.ok(!source.includes("test.step("), `${path} must not divide a case with test.step`);
 
@@ -77,6 +75,7 @@ test("integration and E2E examples mark each stage once with Given, When and The
 				assert.deepEqual(stages, [], `${path} is not an integration or E2E case and keeps no stages`);
 				continue;
 			}
+
 			assert.equal(stages.at(-1)?.[1], "Then", `${path} must end every case with Then`);
 			assert.ok(
 				stages.every((stage) => stage[3]?.endsWith("니다")),
@@ -98,7 +97,8 @@ test("Korean test titles in every skill example end in 합쇼체", async () => {
 
 	for (const path of paths) {
 		const source = await readFile(new URL(path, skillsUrl), "utf8");
-		// describe의 제목은 준비 조건의 이름이라 명사구입니다.
+
+		// describe의 제목은 준비 조건의 이름이라 문장이 아닙니다.
 		const titles = [...source.matchAll(/(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm)].map((match) => match[2]);
 
 		for (const title of titles) {

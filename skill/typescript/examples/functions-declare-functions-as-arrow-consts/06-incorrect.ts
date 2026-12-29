@@ -3,7 +3,6 @@ export const toStatusTone = (status: ProductStatus): string => {
 	if (status === "draft") {
 		return "muted";
 	}
-
 	if (status === "hidden") {
 		return "danger";
 	}

@@ -19,9 +19,7 @@ export const ProductListSection = () => {
 	});
 
 	const handleDeleteButtonClick = (productId: string) => () => {
-		if (mutationProductRemove.isPending) {
-			return;
-		}
+		if (mutationProductRemove.isPending) return;
 
 		mutationProductRemove.mutate({params: {productId}});
 	};

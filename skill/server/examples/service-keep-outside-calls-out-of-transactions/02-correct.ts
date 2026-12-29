@@ -16,11 +16,9 @@ interface AttachOrderReceiptParams {
 
 export const attachOrderReceipt = async (database: Database, fileStore: FileStore, params: AttachOrderReceiptParams) => {
 	const found = await findOrder(database, params.id);
-
 	if (found === undefined) return {status: "no-order"} as const;
 
 	const upload = validateOrderReceipt(found, params.actor);
-
 	if (upload.status !== "accepted") return upload;
 
 	// [!code ++]
@@ -28,12 +26,10 @@ export const attachOrderReceipt = async (database: Database, fileStore: FileStor
 
 	return database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-
 		if (order === undefined) return {status: "no-order"} as const;
 
 		// 파일을 올리는 동안 주문이 취소됐을 수 있어서 잠근 행으로 다시 판단합니다.
 		const attachment = validateOrderReceipt(order, params.actor);
-
 		if (attachment.status !== "accepted") return attachment;
 
 		await saveOrderReceipt(transaction, {id: order.id, receiptKey});

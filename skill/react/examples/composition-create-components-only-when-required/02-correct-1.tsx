@@ -1,7 +1,7 @@
 // page/products/products-page.tsx
 export const ProductsPage = () => {
 	return (
-		<Suspense fallback={<ScreenSkeleton />}>
+		<Suspense fallback={<ProductListSkeleton />}>
 			{/* [!code ++] */}
 			<ProductListSection />
 		</Suspense>

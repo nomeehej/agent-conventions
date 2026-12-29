@@ -20,7 +20,6 @@ export const validateOrderCancellation = (params: OrderCancellationParams) => {
 	if (params.order.status === "paid") return {status: "already-paid"} as const;
 
 	const limit = dayjs(params.order.placedAt).add(order_cancel_limit_hours, "hour");
-
 	if (dayjs(params.now).isAfter(limit)) return {status: "too-late"} as const;
 
 	return {status: "accepted"} as const;

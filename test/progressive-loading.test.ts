@@ -22,11 +22,7 @@ const packageDir = path.resolve(currentDir, "..");
 const tsxCliPath = path.join(packageDir, "node_modules", "tsx", "dist", "cli.mjs");
 const validateModulePath = path.join(packageDir, "script", "validate.ts");
 
-// ----------------------------------------------------------------------------------------
-// 계약 생성이 반드시 실패하는 본문
-//
-// build 트랜잭션이 기존 생성물을 덮지 않는지 확인하는 용도입니다.
-// ----------------------------------------------------------------------------------------
+// 예시가 비어 있어 contract를 만들지 못합니다. 실패한 build가 있던 파일을 덮지 않는지 볼 때 씁니다.
 const EmptyExampleBody = [
 	"---",
 	"title: Fixture Rule",
@@ -104,7 +100,7 @@ const buildFrontmatter = (rule: RuleFixture): string => {
 		`impact: ${rule.impact ?? "HIGH"}`,
 		`impactDescription: ${rule.impactDescription ?? "Fixture impact description."}`,
 
-		// null은 키 자체를 뺀 fixture이고 기본값은 유효한 조건입니다.
+		// null이면 키를 쓰지 않습니다.
 		rule.appliesWhen === null ? undefined : `appliesWhen: ${rule.appliesWhen ?? "Editing fixture code."}`,
 		rule.requiresSelected === undefined ? undefined : `requiresSelected: ${rule.requiresSelected.join(", ")}`,
 		rule.requiredOnCompletion === undefined ? undefined : `requiredOnCompletion: ${String(rule.requiredOnCompletion)}`,
@@ -172,7 +168,6 @@ const createSymlinkOrSkip = async (args: CreateSymlinkOrSkipArgs): Promise<boole
 		return true;
 	} catch (error) {
 		const errorCode = (error as NodeJS.ErrnoException).code;
-
 		if (errorCode === "EPERM" || errorCode === "EACCES" || errorCode === "ENOTSUP" || errorCode === "ENOSYS") {
 			args.context.skip(`Symlink creation is unavailable: ${errorCode}`);
 			return false;
@@ -208,19 +203,12 @@ const readFileTreeSnapshot = async (rootDir: string, currentDir: string = rootDi
 			continue;
 		}
 
-		if (entry.isFile()) {
-			snapshot.push([path.relative(rootDir, entryPath), (await readFile(entryPath)).toString("base64")]);
-		}
+		if (entry.isFile()) snapshot.push([path.relative(rootDir, entryPath), (await readFile(entryPath)).toString("base64")]);
 	}
 
 	return snapshot.sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath, "en-US"));
 };
 
-// ----------------------------------------------------------------------------------------
-// progressive skill 문서 생성
-//
-// renderer 단위 테스트에 씁니다.
-// ----------------------------------------------------------------------------------------
 const createRoutingDocument = (): LoadedSkillDocument => ({
 	skillName: "react",
 	metadata: {title: "React Convention", version: "2.0.0", organization: "Fixture Team", abstract: "Routing fixture."},
@@ -391,7 +379,6 @@ test("generated MEDIUM contract preserves the normative prefix and carries only 
 });
 
 test("long Impact and Description declarations may fold across source lines", () => {
-	// 규칙 본문을 접어 써도 계약에는 한 줄로 들어갑니다.
 	const foldedRule = createRoutingDocument().rules[0];
 	foldedRule.impact = "MEDIUM";
 	foldedRule.body = [
@@ -417,14 +404,12 @@ test("long Impact and Description declarations may fold across source lines", ()
 
 	assert.match(generateRuleContractMarkdown(foldedRule), /^\*\*Impact: MEDIUM \(State impact\.\)\*\*$/m);
 
-	// 접었다고 frontmatter와 어긋나도 되는 것은 아닙니다.
 	const driftedRule = createRoutingDocument().rules[0];
 	driftedRule.impact = "MEDIUM";
 	driftedRule.body = foldedRule.body.replace("impact.)**", "impact drift.)**");
 
 	assert.throws(() => generateRuleContractMarkdown(driftedRule), /state-observe.*Impact declaration matching frontmatter/i);
 
-	// _sections.md의 Description도 마찬가지입니다.
 	const sections = parseSections(
 		[
 			"# 섹션",
@@ -453,8 +438,6 @@ test("generated rule contract rejects missing boundaries and oversized normative
 	unfencedExamplesRule.body = "## Observe State\n\n**Impact: HIGH (State impact.)**\n\nNormative guidance.\n\n**Incorrect**\n\n**Correct**";
 	assert.throws(() => generateRuleContractMarkdown(unfencedExamplesRule), /state-observe.*Incorrect.*fenced example/i);
 
-	// 도구 설정처럼 대비가 뜻이 없는 규칙은 Correct만 가능하고, MEDIUM 계약은 그 첫 Correct를
-	// 싣습니다.
 	const correctOnlyRule = createRoutingDocument().rules[0];
 	correctOnlyRule.impact = "MEDIUM";
 	correctOnlyRule.body =
@@ -959,9 +942,8 @@ test("generated checks reject missing, stale, and unexpected compact contracts",
 
 		const relocatedIndexPath = path.join(skillRootDir, "relocated-owner-index.md");
 		await rename(ownerPaths.rulesIndexPath, relocatedIndexPath);
-		if (!(await createSymlinkOrSkip({context, targetPath: relocatedIndexPath, linkPath: ownerPaths.rulesIndexPath, type: "file"}))) {
-			return;
-		}
+		if (!(await createSymlinkOrSkip({context, targetPath: relocatedIndexPath, linkPath: ownerPaths.rulesIndexPath, type: "file"}))) return;
+
 		await assert.rejects(() => checkGeneratedSkill(ownerPaths), /generated file.*regular file.*symlink/i);
 	});
 });
@@ -987,6 +969,7 @@ test("generated checks validate the progressive companion closure and reject com
 		if (!(await createSymlinkOrSkip({context, targetPath: relocatedIndexPath, linkPath: dependencyPaths.rulesIndexPath, type: "file"}))) {
 			return;
 		}
+
 		await assert.rejects(() => checkGeneratedSkill(ownerPaths), /generated file.*regular file.*symlink/i);
 	});
 });
@@ -1141,6 +1124,7 @@ test("skill directory symlinks cannot escape the configured root or receive gene
 			if (!(await createSymlinkOrSkip({context, targetPath: outsideSkillDir, linkPath: path.join(skillRootDir, "owner"), type: "dir"}))) {
 				return;
 			}
+
 			const escapedPaths = buildSkillPaths("owner", skillRootDir);
 
 			assert.equal(await isBuildableSkill("owner", skillRootDir), false);
@@ -1162,9 +1146,8 @@ test("skill root symlinks fail discovery instead of becoming a successful all-sk
 
 	try {
 		await writeSkillFixture(realSkillRootDir, "owner");
-		if (!(await createSymlinkOrSkip({context, targetPath: realSkillRootDir, linkPath: linkedSkillRootDir, type: "dir"}))) {
-			return;
-		}
+		if (!(await createSymlinkOrSkip({context, targetPath: realSkillRootDir, linkPath: linkedSkillRootDir, type: "dir"}))) return;
+
 		await assert.rejects(() => listSkillNames(linkedSkillRootDir), /skill root.*real directory.*symlink/i);
 	} finally {
 		await rm(realSkillRootDir, {recursive: true, force: true});
@@ -1338,7 +1321,7 @@ test("progressive rules require a short, non-empty, one-line appliesWhen", async
 	const invalidConditions = [
 		{appliesWhen: null, expected: /appliesWhen.*one-line.*160/i},
 
-		// 값 없는 키는 block list 시작으로 읽혀 항목 없음 오류가 납니다.
+		// 값 없는 키는 목록의 시작으로 읽습니다.
 		{appliesWhen: "", expected: /appliesWhen.*no "- " items/i},
 		{appliesWhen: `line one\nline two`, expected: /Invalid frontmatter line.*one line/i},
 		{appliesWhen: "x".repeat(161), expected: /appliesWhen.*one-line.*160/i},
@@ -1505,8 +1488,7 @@ test("diamond companion graphs validate and resolve each skill once", async () =
 			},
 		});
 
-		// validate는 매니페스트까지 보므로 네 skill을 모두 켜고 owner 규칙 하나를 선택하는
-		// 시나리오를 하나 둡니다.
+		// 매니페스트까지 검증하므로 skill 넷을 모두 켜는 시나리오가 하나 있어야 합니다.
 		await writeFile(
 			path.join(skillRootDir, "owner", "routing-evals.json"),
 			`${JSON.stringify({

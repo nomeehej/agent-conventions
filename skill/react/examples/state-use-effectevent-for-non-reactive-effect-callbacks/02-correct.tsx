@@ -3,7 +3,7 @@ const handleProductChange = useEffectEvent((change: ProductChange) => {
 	props.onChange(change);
 });
 
-useEffect(() => {
+useEffect(function watchProduct() {
 	const unsubscribe = subscribeToProductChanges(props.productId, (change) => {
 		handleProductChange(change);
 	});

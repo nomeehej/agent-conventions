@@ -54,9 +54,8 @@
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-derive-subsets-with-indexed-access",
-					"types-document-custom-types-and-shapes",
 					"types-narrow-unknown-instead-of-asserting",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -72,8 +71,8 @@
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"types-choose-interface-for-object-contracts-and-type-for-composition",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -89,16 +88,16 @@
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-name-types-by-role-and-lifetime",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
 		},
 		{
 			"id": "helper-boundary-scope-drift",
-			"prompt": "inline the single-use `mapProfileRow` sub-step into the exported builder body in `profile-api.ts` with a step comment, and rename that builder by its result.",
+			"prompt": "inline the single-use `mapProfileRow` sub-step into the exported builder body in `profile-api.ts` with one reason comment above it, and rename that builder by its result.",
 			"files": [
 				"src/profile/profile-api.ts"
 			],
@@ -112,13 +111,12 @@
 					"functions-give-each-function-its-own-file",
 					"functions-order-declarations-top-down",
 					"functions-name-functions-by-what-comes-out",
-					"docs-keep-body-comments-for-intent-and-steps",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			},
 			"scopeDrift": {
-				"evidence": "the same normalization becomes necessary for a second owner, so decide whether it stays with an owner or moves to the root `util` folder, move the existing named function to `profile-support.ts`, export it, directly import it from `bulk-profile.ts`, and add a concise Korean header comment box.",
+				"evidence": "the same normalization becomes necessary for a second owner, so decide whether it stays with an owner or moves to the root `util` folder, move the existing named function to `profile-support.ts`, export it, directly import it from `bulk-profile.ts`, and add call and result examples above it.",
 				"files": [
 					"src/profile/profile-api.ts",
 					"src/profile/profile-support.ts",
@@ -136,8 +134,7 @@
 						"functions-order-declarations-top-down",
 						"functions-promote-owner-free-functions-to-root-util",
 						"functions-name-functions-by-what-comes-out",
-						"docs-keep-body-comments-for-intent-and-steps",
-						"docs-put-boxes-on-groups-and-blocks",
+						"docs-put-boxes-on-types-and-constants",
 						"docs-write-comments-about-purpose-and-constraints"
 					]
 				}
@@ -204,10 +201,9 @@
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"types-replace-enum-with-as-const-objects",
 					"naming-use-consistent-file-and-symbol-naming",
-					"docs-put-boxes-on-groups-and-blocks",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints",
 					"tooling-configure-biome-to-enforce-these-rules"
 				]
@@ -260,7 +256,7 @@
 				"typescript": [
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
 					"absence-resolve-defaults-at-the-boundary",
-					"docs-keep-body-comments-for-intent-and-steps",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints",
 					"docs-justify-convention-exceptions-with-a-reason-comment"
 				]
@@ -385,7 +381,7 @@
 			"expectedSelected": {
 				"typescript": [
 					"types-derive-subsets-with-indexed-access",
-					"types-document-custom-types-and-shapes",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}
@@ -416,8 +412,8 @@
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-document-custom-types-and-shapes",
 					"naming-use-consistent-file-and-symbol-naming",
+					"docs-put-boxes-on-types-and-constants",
 					"docs-write-comments-about-purpose-and-constraints"
 				]
 			}

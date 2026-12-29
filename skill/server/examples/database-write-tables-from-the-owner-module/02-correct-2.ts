@@ -10,12 +10,6 @@ interface StockChange {
 	change: number;
 }
 
-// ----------------------------------------------------------------------------------------
-// 재고 수량 변경
-//
-// 재고를 더하거나 빼고 바뀐 행을 돌려줍니다.
-// 뺀 결과가 0보다 작아지면 아무것도 바꾸지 않고 undefined를 돌려줍니다.
-// ----------------------------------------------------------------------------------------
 // [!code ++]
 export const saveStockChange = async (database: Database, params: StockChange) => {
 	const count = sql<number>`${stockTable.count} + ${params.change}`;
@@ -25,5 +19,6 @@ export const saveStockChange = async (database: Database, params: StockChange) =
 		.where(and(eq(stockTable.productId, params.productId), sql`${count} >= 0`))
 		.returning();
 
+	// 뺀 결과가 0보다 작으면 바꾼 행이 없어 undefined입니다.
 	return stocks.at(0);
 };

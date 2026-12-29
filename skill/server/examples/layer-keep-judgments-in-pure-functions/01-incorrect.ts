@@ -2,7 +2,6 @@
 export const redeemCoupon = (database: Database, params: RedeemCouponParams) =>
 	database.transaction(async (transaction) => {
 		const coupon = await lockCoupon(transaction, params.code);
-
 		if (coupon === undefined) return {status: "no-coupon"} as const;
 		// [!code error]
 		if (coupon.redeemedAt !== null) return {status: "already-redeemed"} as const;

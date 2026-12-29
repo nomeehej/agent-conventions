@@ -19,6 +19,7 @@ const reactIndexPath = path.join(repoDir, "skill/react/RULES_INDEX.md");
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageBinDir = path.join(packageDir, "node_modules/.bin");
 const nodeBinDir = path.dirname(process.execPath);
+
 // biome-ignore lint/style/useNamingConvention: PATH는 OS가 정한 환경변수 이름입니다.
 const commandEnv = {...process.env, PATH: [packageBinDir, nodeBinDir, process.env.PATH ?? ""].join(path.delimiter)};
 const tsxCliPath = path.join(packageDir, "node_modules", "tsx", "dist", "cli.mjs");
@@ -27,24 +28,13 @@ const checkGeneratedModulePath = path.join(packageDir, "script", "check-generate
 const _expectedSkillScriptNames = ["react", "css", "typescript", "testing", "figma", "blueprint"] as const;
 const _expectedProgressiveSkillNames = ["blueprint", "css", "figma", "react", "testing", "typescript"] as const;
 
-// ----------------------------------------------------------------------------------------
-// exact Markdown section 조회 조건
-//
-//   heading
-//      `#` prefix를 제외한 exact heading입니다.
-// ----------------------------------------------------------------------------------------
+// heading은 `#`을 뺀 글이고 대소문자까지 같아야 합니다.
 interface MarkdownSectionQuery {
 	source: string;
 	heading: string;
 	level: number;
 }
 
-// ----------------------------------------------------------------------------------------
-// exact Markdown table 조회 조건
-//
-//   section
-//      table을 포함해야 하는 section body입니다.
-// ----------------------------------------------------------------------------------------
 interface MarkdownTableQuery {
 	section: string;
 	expectedHeader: readonly string[];
@@ -84,19 +74,12 @@ const _listMarkdownFiles = async (dirPath: string): Promise<string[]> => {
 			continue;
 		}
 
-		if (dirent.isFile() && filePath.endsWith(".md")) {
-			files.push(filePath);
-		}
+		if (dirent.isFile() && filePath.endsWith(".md")) files.push(filePath);
 	}
 
 	return files.sort();
 };
 
-// ----------------------------------------------------------------------------------------
-// Markdown 렌더링 line 목록
-//
-// fenced/indented code와 HTML 주석은 제외합니다.
-// ----------------------------------------------------------------------------------------
 const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[] => {
 	const renderableLines: string[] = [];
 	let fenceCharacter: "`" | "~" | undefined;
@@ -106,14 +89,15 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 	for (const sourceLine of sourceLines) {
 		if (fenceCharacter !== undefined) {
 			const leadingSpacesMatch = /^ */.exec(sourceLine);
-			if (leadingSpacesMatch === null) {
-				throw new Error("Markdown fence indentation could not be resolved.");
-			}
+			if (leadingSpacesMatch === null) throw new Error("Markdown fence indentation could not be resolved.");
+
 			const leadingSpaceCount = leadingSpacesMatch[0].length;
+
 			if (leadingSpaceCount <= 3) {
 				const fenceCandidate = sourceLine.slice(leadingSpaceCount);
 				const closingFenceMatch = fenceCharacter === "`" ? /^`+/.exec(fenceCandidate) : /^~+/.exec(fenceCandidate);
 				const closingFence = closingFenceMatch === null ? undefined : closingFenceMatch[0];
+
 				if (
 					closingFence !== undefined &&
 					closingFence.length >= fenceLength &&
@@ -136,6 +120,7 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 					remainingLine = "";
 					continue;
 				}
+
 				insideHtmlComment = false;
 				remainingLine = remainingLine.slice(commentEndIndex + 3);
 				continue;
@@ -155,13 +140,13 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 				remainingLine = "";
 				continue;
 			}
+
 			remainingLine = remainingLine.slice(commentEndIndex + 3);
 		}
 
 		const leadingSpacesMatch = /^ */.exec(uncommentedLine);
-		if (leadingSpacesMatch === null) {
-			throw new Error("Markdown line indentation could not be resolved.");
-		}
+		if (leadingSpacesMatch === null) throw new Error("Markdown line indentation could not be resolved.");
+
 		const leadingSpaceCount = leadingSpacesMatch[0].length;
 		if (leadingSpaceCount >= 4 || uncommentedLine.startsWith("\t")) {
 			renderableLines.push("");
@@ -172,13 +157,13 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 		const openingFenceMatch = /^(`{3,}|~{3,})/.exec(fenceCandidate);
 		if (openingFenceMatch !== null) {
 			const openingFence = openingFenceMatch[1];
-			if (openingFence === undefined) {
-				throw new Error("Markdown opening fence is missing after a successful match.");
-			}
+			if (openingFence === undefined) throw new Error("Markdown opening fence is missing after a successful match.");
+
 			const openingCharacter = openingFence.charAt(0);
 			if (openingCharacter !== "`" && openingCharacter !== "~") {
 				throw new Error(`Unsupported Markdown fence character: ${openingCharacter}`);
 			}
+
 			fenceCharacter = openingCharacter;
 			fenceLength = openingFence.length;
 			renderableLines.push("");
@@ -191,11 +176,6 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 	return renderableLines;
 };
 
-// ----------------------------------------------------------------------------------------
-// 원본 Markdown section body 추출
-//
-// 렌더링 가능한 exact heading으로 찾습니다.
-// ----------------------------------------------------------------------------------------
 const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 	const {source, heading, level} = query;
 	const sourceLines = source.split("\n");
@@ -205,25 +185,18 @@ const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 	const headingLevelsByLine = new Map<number, number>();
 
 	for (const [index, line] of renderableLines.entries()) {
-		if (line === marker) {
-			markerIndexes.push(index);
-		}
+		if (line === marker) markerIndexes.push(index);
 
 		const headingMatch = /^(#+) /.exec(line);
 		const headingPrefix = headingMatch?.[1];
-		if (headingPrefix !== undefined) {
-			headingLevelsByLine.set(index, headingPrefix.length);
-		}
+
+		if (headingPrefix !== undefined) headingLevelsByLine.set(index, headingPrefix.length);
 	}
 
-	if (markerIndexes.length !== 1) {
-		throw new Error(`Expected exactly one Markdown section ${marker}, found ${markerIndexes.length}.`);
-	}
+	if (markerIndexes.length !== 1) throw new Error(`Expected exactly one Markdown section ${marker}, found ${markerIndexes.length}.`);
 
 	const markerIndex = markerIndexes[0];
-	if (markerIndex === undefined) {
-		throw new Error(`Markdown section index is missing after resolving ${marker}.`);
-	}
+	if (markerIndex === undefined) throw new Error(`Markdown section index is missing after resolving ${marker}.`);
 
 	let sectionEnd = sourceLines.length;
 	for (const [lineIndex, headingLevel] of headingLevelsByLine) {
@@ -239,25 +212,16 @@ const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 		.trim();
 };
 
-// ----------------------------------------------------------------------------------------
-// Markdown table 검증
-//
-// unfenced contiguous table을 exact header와 column shape로 검증합니다.
-// ----------------------------------------------------------------------------------------
 const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 	const {section, expectedHeader} = query;
 	const lines = filterRenderableMarkdownLines(section.split("\n"));
 	const tableLineIndexes: number[] = [];
 
 	for (const [index, line] of lines.entries()) {
-		if (/^ {0,3}\|.*\|[ \t]*$/.test(line)) {
-			tableLineIndexes.push(index);
-		}
+		if (/^ {0,3}\|.*\|[ \t]*$/.test(line)) tableLineIndexes.push(index);
 	}
 
-	if (tableLineIndexes.length < 3) {
-		throw new Error("Markdown section must contain an unfenced header, separator, and data row.");
-	}
+	if (tableLineIndexes.length < 3) throw new Error("Markdown section must contain an unfenced header, separator, and data row.");
 
 	for (let index = 1; index < tableLineIndexes.length; index += 1) {
 		const previousLineIndex = tableLineIndexes[index - 1];
@@ -269,9 +233,8 @@ const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 
 	const tableLines = tableLineIndexes.map((lineIndex) => {
 		const line = lines[lineIndex];
-		if (line === undefined) {
-			throw new Error(`Markdown table line ${lineIndex} is missing.`);
-		}
+		if (line === undefined) throw new Error(`Markdown table line ${lineIndex} is missing.`);
+
 		return line;
 	});
 	const tableCells = tableLines.map((line) =>
@@ -283,9 +246,7 @@ const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 	);
 	const headerCells = tableCells[0];
 	const separatorCells = tableCells[1];
-	if (headerCells === undefined || separatorCells === undefined) {
-		throw new Error("Markdown table header or separator is missing.");
-	}
+	if (headerCells === undefined || separatorCells === undefined) throw new Error("Markdown table header or separator is missing.");
 
 	assert.deepEqual(headerCells, expectedHeader, "Markdown table header mismatch");
 	if (separatorCells.length !== expectedHeader.length || separatorCells.some((cell) => !/^:?-{3,}:?$/.test(cell))) {
@@ -296,31 +257,25 @@ const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 		if (cells.length !== expectedHeader.length || cells.some((cell) => cell.length === 0)) {
 			throw new Error("Markdown table data rows must have non-empty cells matching the header column count.");
 		}
+
 		return cells;
 	});
 };
 
 const runPackageCommand = (args: string[]) => {
 	const npmCheckResult = spawnSync(npmCommand, ["--version"], {cwd: repoDir, encoding: "utf8", env: commandEnv});
-
 	if (npmCheckResult.status === 0) return spawnSync(npmCommand, args, {cwd: repoDir, encoding: "utf8", env: commandEnv});
 
 	const runIndex = args.indexOf("run");
 	const scriptName = args[runIndex + 1];
-
-	if (runIndex === -1 || !scriptName) {
-		throw new Error(`Unsupported package command without npm: ${args.join(" ")}`);
-	}
+	if (runIndex === -1 || !scriptName) throw new Error(`Unsupported package command without npm: ${args.join(" ")}`);
 
 	const separatorIndex = args.indexOf("--", runIndex + 2);
 	const passthroughArgs = separatorIndex === -1 ? args.slice(runIndex + 2) : args.slice(separatorIndex + 1);
 	const packageSource = readFileSync(path.join(packageDir, "package.json"), "utf8");
 	const packageJson = JSON.parse(packageSource) as {scripts: Record<string, string>};
 	const scriptCommand = packageJson.scripts[scriptName];
-
-	if (!scriptCommand) {
-		throw new Error(`Unknown package script: ${scriptName}`);
-	}
+	if (!scriptCommand) throw new Error(`Unknown package script: ${scriptName}`);
 
 	const [command, ...scriptArgs] = scriptCommand.split(/\s+/);
 

@@ -1,11 +1,9 @@
 // [!code error]
 const {items} = responseProductSearchSuspense.data;
 
-useEffect(() => {
+useEffect(function reportNoResult() {
 // [!code error]
-	if (items.length > 0) {
-		return;
-	}
+	if (items.length > 0) return;
 
 	reportEmptySearch(urlParams.keyword);
 // [!code error]

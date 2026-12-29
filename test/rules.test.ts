@@ -14,18 +14,13 @@ import {generateSiteFiles} from "../src/site.js";
 import {inlineSnippets} from "../src/snippets.js";
 import type {LoadedSkillDocument} from "../src/types.js";
 
-const expectedRuleCount = 303;
+const expectedRuleCount = 301;
 
-// ----------------------------------------------------------------------------------------
-// 사이트가 노출하는 skill 문서 전부
-// ----------------------------------------------------------------------------------------
 const readProgressiveDocuments = async (): Promise<LoadedSkillDocument[]> => {
 	const documents: LoadedSkillDocument[] = [];
 
 	for (const skillName of await listSkillNames()) {
-		if (!(await isBuildableSkill(skillName))) {
-			continue;
-		}
+		if (!(await isBuildableSkill(skillName))) continue;
 
 		documents.push(await readSkillDocument(buildSkillPaths(skillName)));
 	}
@@ -147,8 +142,7 @@ test("parseRuleBody handles every rule in the repository", async () => {
 });
 
 test("every example label is a 합쇼체 sentence", async () => {
-	// 라벨은 사이트에서 예시 제목으로 쓰이므로 validate가 막더라도 저장소 전체가 통과하는지
-	// 여기서도 셉니다.
+	// validate는 skill 하나씩 보므로 저장소 전체는 여기서 봅니다.
 	const offenders: string[] = [];
 	let labelCount = 0;
 
@@ -156,24 +150,18 @@ test("every example label is a 합쇼체 sentence", async () => {
 		for (const rule of document.rules) {
 			for (const example of parseRuleBody(rule.body).examples) {
 				const label = example.label.trim();
-
-				if (!label) {
-					continue;
-				}
+				if (!label) continue;
 
 				labelCount += 1;
 
-				if (!label.endsWith("니다")) {
-					offenders.push(`${document.skillName}/${rule.fileName}: ${label}`);
-				}
+				if (!label.endsWith("니다")) offenders.push(`${document.skillName}/${rule.fileName}: ${label}`);
 			}
 		}
 	}
 
 	assert.deepEqual(offenders, [], "합쇼체로 끝나지 않는 예시 라벨");
 
-	// 정확한 수는 예제를 손볼 때마다 바뀝니다. 문체가 검사 대상이고 개수는 검사가 살아 있다는
-	// 표시입니다.
+	// 예시의 수가 아니라 검사가 대상을 찾고 있는지를 봅니다.
 	assert.ok(labelCount > 380, `예시 라벨이 ${labelCount}개뿐이다. 검사가 대상을 못 찾고 있다`);
 });
 
@@ -278,13 +266,16 @@ test("every rule loads its examples from files and no rule keeps an example fenc
 	}
 });
 
-test("the example lint config extends the TypeScript tooling rule's own config and plugin files", async () => {
+test("the example lint config extends the tooling rules' own config and plugin files", async () => {
 	const skillDir = buildSkillPaths("typescript").skillDir;
 	const used = JSON.parse(await readFile(path.join(skillDir, "..", "examples.biome.json"), "utf8"));
 	const exampleDir = "./typescript/examples/tooling-configure-biome-to-enforce-these-rules";
 
 	assert.deepEqual(used.extends, [`${exampleDir}/01-correct.json`]);
-	assert.deepEqual(used.plugins, [`${exampleDir}/02-correct-2.grit`]);
+	assert.deepEqual(used.plugins, [
+		`${exampleDir}/02-correct-2.grit`,
+		"./react/examples/tooling-enable-the-biome-react-domain/02-correct-4.grit",
+	]);
 	assert.equal(used.linter, undefined, "rules live only in the example file");
 });
 

@@ -19,7 +19,7 @@ order: 10
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example, `blueprint` only. Outside the load path; the site build copies it. |
-| `check.mjs` | Editable design-document checker, `blueprint` only. Outside the load path; runs on Node with no dependencies. |
+| `check.mjs` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `typescript` checks the shape of `if`, its blank lines and where comments stand with `oxc-parser`. |
 
 모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
 사람이 읽는 전체 보기는 이 사이트입니다.
@@ -92,11 +92,11 @@ Mermaid는 필요한 페이지에서 자체 호스팅 모듈을 불러옵니다.
 | `npm run dev` | `build`, `sync:readme`, `sync:favicon` 후 for-humanity 개발 서버를 띄웁니다. 포트는 `for-humanity.config.ts`의 `port`입니다. |
 | `npm run content:build` | 규칙, 홈, 파비콘을 준비해 `content/dist`에 정적 사이트를 만듭니다. 파비콘 URL에 내용 해시를 붙여 배포 후 캐시를 갱신합니다. 홈의 언어도 지정합니다. |
 | `npm run content:preview` | `content/dist`의 공개 사이트를 포트 4322에서 미리 봅니다. 빌드 결과가 필요합니다. |
-| `npm run test` | 라우터와 생성물 계약, 매니페스트 검증기, build, validate fixture, 규칙 문체, 문서와 주석의 합쇼체, 사이트 생성 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
+| `npm run test` | 라우터와 생성물 계약, 매니페스트 검증기, build, validate fixture, 규칙 문체, `Correct` 예제와 저장소 코드의 `if` 형식과 빈 줄, 주석의 위치, 문서와 주석의 합쇼체, 사이트 생성 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
 | `npm run lint`, `npm run lint:fix` | 도구 소스의 Biome 검사와 자동 수정입니다. |
-| `npm run lint:examples` | `Correct` 예제 파일을 규칙이 보여 주는 설정 그대로 검사합니다. `skill/examples.biome.json`은 typescript 07-01의 예제 파일을 `extends`와 `plugins`로 읽고 예제에 필요한 예외(미사용 변수, 가져오기, 매개변수, 재선언, 훅 위치)만 더합니다. `skill/stylelint.config.mjs`는 css 09-01의 예제 파일을 `extends`로 읽고 예제에만 필요한 예외를 더합니다. `Incorrect` 예제는 `skill/incorrect.biome.json`, `skill/incorrect.stylelint.config.mjs`로 규칙 없이 문법만 검사합니다. 일부러 어기는 예제이기 때문입니다. |
+| `npm run lint:examples` | `Correct` 예제 파일을 규칙이 보여 주는 설정 그대로 검사합니다. `skill/examples.biome.json`은 typescript 07-01의 예제 파일을 `extends`와 `plugins`로, react 13-01의 이펙트 이름 플러그인을 `plugins`로 읽고 예제에 필요한 예외(미사용 변수, 가져오기, 매개변수, 재선언, 훅 위치)만 더합니다. `skill/stylelint.config.mjs`는 css 09-01의 예제 파일을 `extends`로 읽고 예제에만 필요한 예외를 더합니다. `Incorrect` 예제는 `skill/incorrect.biome.json`, `skill/incorrect.stylelint.config.mjs`로 규칙 없이 문법만 검사합니다. 일부러 어기는 예제이기 때문입니다. |
 | `npm run typecheck` | `tsc --noEmit`입니다. |
-| `npm run typecheck:examples` | `Correct` 예제 파일을 `skill/examples.tsconfig.json`으로 타입 검사합니다. 예제가 import 없이 쓰는 이름은 `skill/examples.d.ts`가 선언합니다. 실제 스택에 없는 API를 쓰면 실패합니다. React, es-toolkit, nuqs, react-router, TanStack Query, MUI, dayjs, clsx는 설치된 패키지의 타입을 그대로 가리키기 때문입니다. `skill/examples.d.ts`가 예제의 스키마입니다. 예제 세계관(작은 상점 관리자 콘솔)의 도메인, 컴포넌트와 프롭, 생성된 쿼리 훅, `@/` 모듈도 같은 파일이 실제 타입으로 선언하기 때문입니다. 규칙마다 같은 컴포넌트가 다른 프롭을 받거나 응답 모양이 어긋나면 이 검사에서 잡힙니다. 새 이름을 쓰면 tsc가 `Cannot find name`이나 `Cannot find module`로 알려 줍니다. 그 이름은 알맞은 절에 더합니다. |
+| `npm run typecheck:examples` | `Correct` 예제 파일을 `skill/examples.tsconfig.json`으로 타입 검사합니다. 예제가 import 없이 쓰는 이름은 `skill/examples.d.ts`가 선언합니다. 실제 스택에 없는 API를 쓰면 실패합니다. React, es-toolkit, nuqs, react-router, TanStack Query, MUI, dayjs, clsx는 설치된 패키지의 타입을 그대로 가리키기 때문입니다. `skill/examples.d.ts`가 예제의 스키마입니다. 예제 세계관(작은 상점 관리자 콘솔)의 도메인, 컴포넌트와 프롭, 생성된 쿼리 훅, `@/` 모듈도 같은 파일이 실제 타입으로 선언하기 때문입니다. 규칙마다 같은 컴포넌트가 다른 프롭을 받거나 응답 모양이 어긋나면 이 검사에서 잡힙니다. 새 이름을 쓰면 tsc가 `Cannot find name`이나 `Cannot find module`로 알려 줍니다. 그 이름은 같은 종류의 선언 곁에 더합니다. |
 
 커밋 전에 `check:generated`가 돕니다.
 `npm install`이 `prepare`로 `.githooks`를 git 훅 경로로 등록하기 때문입니다.
@@ -152,6 +152,9 @@ Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스�
 
 Hono, Zod OpenAPI Hono, Drizzle은 서버 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
+`skill/typescript/check.mjs`가 `if`의 형식과 빈 줄, 상자를 두는 위치와 이름, `//`의 줄 수를 검사합니다.
+사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.mjs src`로 실행합니다.
+`oxc-parser`는 이 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
 
 `routing-evals.json`과 회귀 테스트는 예상 선택 목록, 필수 규칙 관계, 전체 규칙의 적용 사례 유무를 검사합니다.

@@ -5,18 +5,6 @@ import {expect, fn, mocked, screen, waitFor} from "storybook/test";
 import {DatePicker} from "@/component/ui/date-picker/date-picker";
 import {getToday} from "@/util/date/get-today";
 
-// ----------------------------------------------------------------------------------------
-// 날짜 선택기 story
-//
-//   getToday
-//      preview에 spy로 등록한 모듈이라 beforeEach에서 달력의 오늘 표시를 고정합니다.
-//
-//   Open
-//      open 프롭이 없어 play에서 달력 버튼을 클릭합니다.
-//
-//   screen
-//      달력이 body 포털이라 canvas 밖에서 조회합니다.
-// ----------------------------------------------------------------------------------------
 const meta = {
 	title: "component/ui/date-picker",
 	component: DatePicker,
@@ -38,7 +26,7 @@ export const Open: Story = {
 	play: async (context) => {
 		await context.userEvent.click(context.canvas.getByRole("button", {name: "달력 열기"}));
 
-		// MUI 전환 효과가 끝나야 보이므로 waitFor 안에서 확인합니다.
+		// 달력은 body 포털이라 canvas 밖에서 찾고, MUI 전환 효과가 끝날 때까지 기다립니다.
 		await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
 	},
 };

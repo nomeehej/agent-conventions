@@ -5,11 +5,6 @@ import { getResponse } from "msw";
 import type { Route } from "@playwright/test";
 import type { RequestHandler } from "msw";
 
-// ----------------------------------------------------------------------------------------
-// API 전용 page.route 콜백
-//
-// 미처리와 passthrough 요청은 외부로 보내지 않고 오류를 던집니다.
-// ----------------------------------------------------------------------------------------
 export const createMockRoute = (handlers: RequestHandler[]) => {
 	return async (route: Route) => {
 		const request = route.request();
@@ -20,10 +15,11 @@ export const createMockRoute = (handlers: RequestHandler[]) => {
 			headers: await request.allHeaders(),
 			body: requestBody === null ? undefined : new Uint8Array(requestBody),
 		}), { baseUrl: new URL(request.url()).origin });
-
+		// 처리하지 못한 요청을 외부로 보내지 않고 여기서 멈춥니다.
 		if (!response || response.headers.get("x-msw-intention") === "passthrough") {
 			throw new Error(`Unhandled mock API: ${request.method()} ${request.url()}`);
 		}
+
 		const cookies = response.headers.getSetCookie();
 
 		await route.fulfill({

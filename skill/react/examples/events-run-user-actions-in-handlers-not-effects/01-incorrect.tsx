@@ -13,13 +13,9 @@ const mutationProductCreate = useProductCreate({
 const [shouldSubmit, setShouldSubmit] = useState(false);
 
 // [!code error]
-useEffect(() => {
+useEffect(function submitProduct() {
 // [!code error]
-	if (!shouldSubmit) {
-// [!code error]
-		return;
-// [!code error]
-	}
+	if (!shouldSubmit) return;
 
 // [!code error]
 	mutationProductCreate.mutate({data: buildProductCreateRequest(formValues)});
@@ -27,9 +23,7 @@ useEffect(() => {
 }, [mutationProductCreate, formValues, shouldSubmit]);
 
 const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
-	if (mutationProductCreate.isPending) {
-		return;
-	}
+	if (mutationProductCreate.isPending) return;
 
 // [!code error]
 	setShouldSubmit(true);
