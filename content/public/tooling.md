@@ -19,7 +19,7 @@ order: 10
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example, `blueprint` only. Outside the load path; the site build copies it. |
-| `check.mjs` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `comment` checks and aligns comment boxes and `typescript` checks the shape of `if` and its blank lines, both with `oxc-parser`. |
+| `check.mjs` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `comment` checks and aligns comment boxes and `typescript` checks the shape of `if` and its blank lines and lists local functions to review with `--notice`, both with `oxc-parser`. |
 
 모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
 사람이 읽는 전체 보기는 이 사이트입니다.
@@ -158,6 +158,7 @@ Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스�
 Hono, Zod OpenAPI Hono, Drizzle은 서버 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 `skill/typescript/check.mjs`가 `if`의 형식과 빈 줄을 검사합니다.
+`--notice`를 붙이면 합치거나 옮길 지역 함수의 후보도 표시하며, 종료 코드는 바뀌지 않습니다.
 사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.mjs src`로 실행합니다. `comment`의 검사도 같습니다.
 `oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.

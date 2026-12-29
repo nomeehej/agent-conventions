@@ -523,7 +523,7 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장입니다.
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
 | `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계서가 바뀌면 `test/sample.test.ts`가 `check.mjs`를 돌립니다 |
-| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01의 기준 표와 07-01의 검사 설명, `test/typescript-check.test.ts` |
+| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01의 기준 표, 03-03의 후보, 07-01의 검사 설명, `test/typescript-check.test.ts` |
 | `skill/comment/check.mjs`의 검사 추가, 변경 | comment 09-01의 검사 표와 그 검사가 보는 규칙, `test/comment-check.test.ts` |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
 

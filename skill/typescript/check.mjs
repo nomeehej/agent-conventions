@@ -19,8 +19,19 @@ const block_types = new Set(["Program", "BlockStatement", "SwitchCase"]);
 const exit_types = /^(?:Return|Throw|Continue|Break)Statement$/;
 const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts)$/;
-const usage = "쓰는 법: node check.mjs <파일이나 폴더>";
+const usage = "쓰는 법: node check.mjs [--notice] <파일이나 폴더>";
 const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 지역 함수의 알림에 쓰는 상수
+//
+// handler_name    이벤트 핸들러의 이름입니다. 핸들러는 JSX에 전달되는 함수이므로 알리지 않습니다.
+// branch_minimum  함수로 두는 판정의 분기 수입니다. 규칙 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const notice_option = "--notice";
+const function_types = /^(?:ArrowFunctionExpression|FunctionExpression|FunctionDeclaration)$/;
+const handler_name = /^handle(?=[A-Z]|$)/;
+const branch_minimum = 3;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 구문 분석기 조회
@@ -146,19 +157,155 @@ const readBlankLines = (previous, next) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 이름의 선언 조회
+//
+// @desc        매개변수, 블록, switch, 반복문, catch에서 선언한 이름을 반환하며, 이름을 붙인 함수는 그 함수의 노드를 함께 반환합니다.
+// @constraint  내보낸 선언은 export 문 안의 선언에서 이름을 읽습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readDeclared = (node) => {
+	const ownName = node.type === "FunctionExpression" ? node.id : undefined;
+	const params = [ownName, ...(node.params ?? []), node.param].flatMap(readPatternNames).map((name) => ({name}));
+
+	const statements = [node.type === "Program" || node.type === "BlockStatement" ? node.body : [], node.init, node.left]
+		.concat(node.type === "SwitchStatement" ? node.cases.map((item) => item.consequent) : [])
+		.flat()
+		.filter(isNode)
+		.map((statement) => statement.declaration ?? statement);
+
+	const declared = statements.flatMap((statement) => {
+		if (statement.type === "FunctionDeclaration") return [{name: statement.id?.name, statement, body: statement}];
+		if (statement.type !== "VariableDeclaration") return [];
+
+		return statement.declarations.flatMap(({id, init}) =>
+			readPatternNames(id).map((name) => ({name, statement, body: function_types.test(init?.type) ? init : undefined})),
+		);
+	});
+
+	return [...params, ...declared];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 지역 함수 조회
+//
+// @desc        함수 안에서 이름을 붙여 선언한 함수를 모두 찾고, 함수마다 이름이 쓰인 자리를 함께 반환합니다.
+// @constraint  같은 이름이 안쪽에서 다시 선언된 경우, 안쪽의 이름은 바깥 함수의 사용으로 세지 않습니다.
+// @caution     파일의 구문을 모두 순회하므로, 알림을 요청받은 경우에만 호출합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listLocalFunctions = (program) => {
+	const locals = [];
+
+	const visit = (node, {parent, scopes, functions}) => {
+		if (node.type === "Identifier") {
+			const found = scopes.findLast((scope) => scope.has(node.name))?.get(node.name);
+			found?.uses?.push({functions, isCall: parent.type === "CallExpression" && parent.callee === node});
+		}
+
+		const outer = function_types.test(node.type) ? [...functions, node] : functions;
+		const declared = readDeclared(node).map((item) =>
+			item.body === undefined || outer.length === 0 ? item : {...item, functions: outer, uses: []},
+		);
+		const context = {parent: node, scopes: [...scopes, new Map(declared.map((item) => [item.name, item]))], functions: outer};
+
+		locals.push(...declared.filter((item) => item.uses !== undefined));
+
+		for (const [key, child] of Object.entries(node)) {
+			const isName = (key === "id" && child?.type === "Identifier") || ((key === "key" || key === "property") && !node.computed);
+
+			const target = isName ? child?.typeAnnotation : child;
+
+			if (isNode(target)) visit(target, context);
+		}
+	};
+
+	visit(program, {parent: program, scopes: [], functions: []});
+
+	return locals;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 결과의 분기 수 계산
+//
+// @desc        함수가 반환하는 값의 갈래 수를 계산하며, 삼항은 두 갈래로 계산합니다.
+// @constraint  안쪽 함수의 반환은 계산에서 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const countResults = (node) => {
+	if (node.type === "ConditionalExpression") return countResults(node.consequent) + countResults(node.alternate);
+	if (node.type === "AwaitExpression") return countResults(node.argument);
+	if (isNode(node.expression)) return countResults(node.expression);
+
+	return 1;
+};
+
+const countBranches = (node) => {
+	if (node.type === "ReturnStatement") return isNode(node.argument) ? countResults(node.argument) : 0;
+
+	return Object.values(node)
+		.filter((child) => isNode(child) && !function_types.test(child.type))
+		.reduce((sum, child) => sum + countBranches(child), 0);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 함수로 두어야 하는 함수의 확인
+//
+// @desc  재귀, 제너레이터, 타입 가드, 동기 함수에서 호출하는 비동기 함수, 분기가 셋 이상인 판정인지 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const isFunctionRequired = ({body, uses}, use) =>
+	uses.length > 1 ||
+	body.generator ||
+	body.returnType?.typeAnnotation.type === "TSTypePredicate" ||
+	(body.async && !use.functions.at(-1).async) ||
+	(body.body.type === "BlockStatement" ? countBranches(body.body) : countResults(body.body)) >= branch_minimum;
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 지역 함수의 알림 조회
+//
+// @desc        다른 지역 함수를 부르는 지역 함수와 한 번만 쓰이는 지역 함수를 찾아 위치와 메시지를 반환합니다.
+// @constraint  값으로 전달되는 함수와 이벤트 핸들러는 함수로 두어야 하므로 알리지 않습니다.
+// @caution     알림은 위반이 아니므로, 함수를 합치거나 호출하는 자리로 옮길지는 리뷰에서 정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findLocalNotices = (program) => {
+	const locals = listLocalFunctions(program);
+	const bodies = new Set(locals.map(({body}) => body));
+
+	return locals
+		.filter(({name, uses}) => !handler_name.test(name) && uses.every(({isCall}) => isCall))
+		.flatMap((local) => {
+			const {name, statement, body, functions} = local;
+			const callees = locals.filter(
+				(other) =>
+					other !== local &&
+					!other.functions.includes(body) &&
+					!functions.includes(other.body) &&
+					other.uses.some((use) => use.isCall && use.functions.findLast((item) => bodies.has(item)) === body),
+			);
+			const outside = local.uses.filter((use) => !use.functions.includes(body));
+			const isInlinable = outside.length === 1 && !isFunctionRequired(local, outside[0]);
+
+			return [
+				...(callees.length > 0
+					? [`다른 지역 함수를 부르는 지역 함수입니다(${name} → ${callees.map((item) => item.name).join(", ")})`]
+					: []),
+				...(isInlinable ? [`한 번만 쓰이는 지역 함수입니다(${name})`] : []),
+			].map((message) => ({node: statement, message: `알림: ${message}`}));
+		})
+		.sort((left, right) => left.node.start - right.node.start);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 파일 하나의 검사
 //
-// @desc  분기의 형식과 문장 사이의 빈 줄을 검사하며, 위반의 위치와 메시지를 반환합니다.
+// @desc  분기의 형식과 문장 사이의 빈 줄을 검사하며, 위반과 지역 함수의 알림을 위치와 함께 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const checkSource = (parseSync, {path, source, lineWidth}) => {
+const checkSource = (parseSync, {path, source, lineWidth, isNoticed}) => {
 	const violations = [];
+	const notices = [];
 	const elseIfs = new Set();
 
-	const report = (node, message) => {
+	const report = (node, message, items = violations) => {
 		const line = source.slice(0, node.start).split("\n").length;
 		const [text] = source.slice(node.start).split("\n", 1);
 
-		violations.push({path, line, message, text});
+		items.push({path, line, message, text});
 	};
 
 	const checkShape = (node) => {
@@ -197,7 +344,9 @@ const checkSource = (parseSync, {path, source, lineWidth}) => {
 		});
 	});
 
-	return violations;
+	for (const {node, message} of isNoticed ? findLocalNotices(program) : []) report(node, message, notices);
+
+	return {violations, notices};
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -217,10 +366,14 @@ const listFiles = (path) => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 실행
 //
-// @desc  전달된 파일을 모두 검사하고, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// @desc        전달된 파일을 모두 검사하고, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// @constraint  알림은 `--notice`를 전달한 경우에만 출력하며, 종료 코드를 변경하지 않습니다.
+// @caution     마지막 줄을 읽어 검사가 끝났는지 확인하는 도구가 있으므로, 마지막 줄의 형식을 변경하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const main = async () => {
-	const paths = process.argv.slice(2);
+	const args = process.argv.slice(2);
+	const paths = args.filter((arg) => arg !== notice_option);
+	const isNoticed = args.includes(notice_option);
 	const parser = await findParser();
 	if (paths.length === 0 || parser === undefined) {
 		console.error(paths.length === 0 ? usage : missing_parser);
@@ -231,9 +384,16 @@ const main = async () => {
 
 	const files = paths.flatMap(listFiles);
 	const lineWidth = readLineWidth();
-	const violations = files.flatMap((path) => checkSource(parser.parseSync, {path, source: readFileSync(path, "utf8"), lineWidth}));
+	const results = files.map((path) => checkSource(parser.parseSync, {path, source: readFileSync(path, "utf8"), lineWidth, isNoticed}));
 
-	for (const {path, line, message, text} of violations) console.log(`${relative(process.cwd(), path)}:${line} ${message}: ${text}`);
+	const violations = results.flatMap((result) => result.violations);
+	const notices = results.flatMap((result) => result.notices);
+
+	for (const {path, line, message, text} of [...violations, ...notices]) {
+		console.log(`${relative(process.cwd(), path)}:${line} ${message}: ${text}`);
+	}
+
+	if (isNoticed) console.log(`알림 ${notices.length}개`);
 
 	console.log(`파일 ${files.length}개, 위반 ${violations.length}개`);
 	process.exitCode = violations.length === 0 ? 0 : fail_code;

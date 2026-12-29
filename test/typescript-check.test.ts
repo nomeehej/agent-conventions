@@ -62,6 +62,20 @@ const readLines = (...body: string[]): number[] =>
 		({line}) => line,
 	);
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 알림의 조회
+//
+// @desc  코드를 컴포넌트의 본문으로 감싸 알림을 요청하며, 알림마다 줄 번호, 종류, 이름을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readNotices = (...body: string[]): string[] => {
+	const file = path.join(workDir, "notice.tsx");
+	writeFileSync(file, ["export const Talk = (props: TalkProps) => {", ...body.map((line) => `\t${line}`), "};", ""].join("\n"));
+
+	return [...runCheck(["--notice", file]).output.matchAll(/:(\d+) 알림: (.*?입니다)\((.*?)\): /g)].map(
+		([, line, kind, name]) => `${line} ${kind} ${name}`,
+	);
+};
+
 test("every Correct example and the code of this repository pass the check", () => {
 	const examplesDir = path.join(workDir, "examples");
 	const files = readdirSync(skillDir, {recursive: true, withFileTypes: true})
@@ -123,4 +137,78 @@ test("the branches of one if are all on one line or all in braces", () => {
 	assert.deepEqual(readLines("if (isLate) {", "\tnotify(order);", "} else {", "\tclose(order);", "}"), [2]);
 	assert.deepEqual(readLines("if (isLate) notify(order);", "else {", "\tlog(order);", "\tclose(order);", "}"), [2]);
 	assert.deepEqual(readLines("if (isLate) {", "\tnotify(order);", "} else if (isOpen) {", "\tlog(order);", "\tclose(order);", "}"), []);
+});
+
+test("a notice names a local function that calls another or is used once", () => {
+	const chain = "다른 지역 함수를 부르는 지역 함수입니다";
+	const once = "한 번만 쓰이는 지역 함수입니다";
+	const toId = "const toId = (item: Item) => item.id;";
+	const toName = "const toName = (item: Item) => names.get(toId(item));";
+	const read = ["const show = () => {", "\tconst read = () => 5;", "\treturn read();", "};"];
+
+	assert.deepEqual(readNotices(toId, "return toId(props.item);"), [`2 ${once} toId`]);
+	assert.deepEqual(readNotices(toId, "return [toId(props.a), toId(props.b)];"), []);
+	assert.deepEqual(readNotices(toId, toName, "return [toName(props.a), toName(props.b), toId(props.a)];"), [`3 ${chain} toName → toId`]);
+	assert.deepEqual(readNotices(...read, "return [show(), show()];"), [`3 ${once} read`]);
+});
+
+test("a function that is passed on, handles an event or must stay a function has no notice", () => {
+	const toId = "const toId = (item: Item) => item.id;";
+	const toRank = "const toRank = (item: Item) => (item.a ? 1 : item.b ? 2 : 3)";
+	const branches = ["const toRank = (item: Item) => {", "\tif (item.a) return 1;", "\tif (item.b) return 2;", "", "\treturn 3;", "};"];
+	const count = "const count = (n: number): number => (n === 0 ? 0 : count(n - 1));";
+
+	assert.deepEqual(readNotices(toId, "return props.items.map(toId);"), []);
+	assert.deepEqual(readNotices(toId, "return <List toId={toId} />;"), []);
+	assert.deepEqual(readNotices(toId, "return {toId};"), []);
+	assert.deepEqual(readNotices(toId, "return toId;"), []);
+	assert.deepEqual(readNotices(toId, "const id: ReturnType<typeof toId> = toId(props.a);"), []);
+	assert.deepEqual(readNotices(toId, "const handleOpen = () => toId(props.a);", "handleOpen();", "return toId(props.b);"), []);
+	assert.deepEqual(readNotices("const showTalk = useEffectEvent(() => open());", "return showTalk();"), []);
+
+	assert.deepEqual(readNotices(`${toRank};`, "return toRank(props.item);"), []);
+	assert.deepEqual(readNotices(`${toRank} as Rank;`, "return toRank(props.item);"), []);
+	assert.deepEqual(readNotices(...branches, "return toRank(props.item);"), []);
+	assert.deepEqual(readNotices("const isItem = (value: unknown): value is Item => check(value);", "return isItem(props.item);"), []);
+	assert.deepEqual(readNotices(count, "return count(5);"), []);
+	assert.deepEqual(readNotices("function* walk() {", "\tyield 5;", "}", "return walk();"), []);
+	assert.deepEqual(readNotices("const load = async () => fetchTalk();", "void load();"), []);
+});
+
+test("a name that is declared again inside is not a use of the outer function", () => {
+	const run = "const run = () => 5;";
+	const notice = ["2 한 번만 쓰이는 지역 함수입니다 run"];
+	const again = ["const count = function run(n: number) {", "\treturn n === 0 ? 0 : run(n - 1);", "};"];
+	const choice = ["switch (props.kind) {", "\tcase 1:", "\t\tconst run = 5;", "\tcase 2:", "\t\tlog(run);", "}"];
+
+	assert.deepEqual(readNotices(run, "const read = (run: () => string) => run();", "return [read(a), read(b), run()];"), notice);
+	assert.deepEqual(readNotices(run, "for (const run of props.items) run();", "return run();"), notice);
+	assert.deepEqual(readNotices(run, "try {", "\topen();", "} catch (run) {", "\tlog(run);", "}", "return run();"), notice);
+	assert.deepEqual(readNotices(run, ...choice, "return run();"), notice);
+	assert.deepEqual(readNotices(run, ...again, "return [count(1), count(2), run()];"), notice);
+});
+
+test("the notices appear only with their option, and they keep the exit code and the last line", () => {
+	const file = path.join(workDir, "option.ts");
+	const wideFile = path.join(workDir, "wide.ts");
+	const wideSum = Array.from({length: 5000}, () => '"a"').join(" +\n");
+	const body = ["export const run = (item: Item) => {", "\tconst toId = () => item.id;", "", "\treturn toId();", "};", ""];
+	const lateIf = "\tif (item.isOpen) open();";
+
+	writeFileSync(file, body.join("\n"));
+	writeFileSync(wideFile, `export const text = ${wideSum};\n`);
+
+	const noticed = runCheck(["--notice", file]);
+
+	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
+	assert.equal(runCheck([wideFile]).output, "파일 1개, 위반 0개\n");
+	assert.equal(noticed.status, 0);
+	assert.match(noticed.output, /알림: 한 번만 쓰이는 지역 함수입니다\(toId\): const toId.*\n알림 1개\n파일 1개, 위반 0개\n$/);
+
+	writeFileSync(file, [...body.slice(0, 2), lateIf, ...body.slice(2)].join("\n"));
+
+	const violated = runCheck(["--notice", file]);
+
+	assert.equal(violated.status, 1);
+	assert.match(violated.output, /\n알림 1개\n파일 1개, 위반 1개\n$/);
 });
