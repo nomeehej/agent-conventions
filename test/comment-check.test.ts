@@ -101,12 +101,19 @@ test("the comments of every Correct example and of the code of this repository p
 test("a comment stands only in a box over a declaration", () => {
 	const outside = "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다";
 	const place = "상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다";
+	const overTest = "테스트와 describe의 위에는 상자를 두지 않습니다";
 
 	assert.deepEqual(readFaults([...box("onHand  예약된 수를 포함합니다."), ...type]), []);
 	assert.deepEqual(readFaults(["// 이유입니다.", ...type]), [outside]);
 	assert.deepEqual(readFaults(["type Row = {", "\t// 예약된 수를 포함합니다.", "\tonHand: number;", "};"]), [outside]);
 	assert.deepEqual(readFaults(["const Row = () => <p>{/* 재고 */}</p>;"]), [outside]);
 	assert.deepEqual(readFaults(["/** 재고 행 */", ...type]), [outside]);
+	assert.deepEqual(readFaults(["/** @jsxImportSource react */", ...type]), []);
+	assert.deepEqual(readFaults(["// [!code ++]", ...type]), [outside]);
+	assert.deepEqual(readFaults([...box("@caution  순서대로 실행합니다."), 'test.describe("재고", () => {});']), [overTest]);
+	assert.deepEqual(readFaults([...box("@caution  순서대로 실행합니다."), 'test("재고", () => {});']), [overTest]);
+	assert.deepEqual(readFaults([...box("@caution  순서대로 실행합니다."), 'test.use({locale: "ko-KR"});']), []);
+	assert.deepEqual(readFaults(['describe("재고", () => {', ...innerBox("onHand  재고입니다."), "\tconst onHand = 5;", "});"]), [place]);
 	assert.deepEqual(readFaults(["// biome-ignore lint/a: 이유입니다.", ...type]), []);
 	assert.deepEqual(readFaults([...box("onHand  예약된 수를 포함합니다."), "", ...type]), [place]);
 	assert.deepEqual(readFaults(["const read = () => {", ...innerBox("onHand  재고입니다."), "\tconst onHand = 5;", "};"]), [place]);
@@ -118,6 +125,16 @@ test("an exported function or type has a box, and a function box has a descripti
 
 	assert.deepEqual(readFaults([read]), missing("readRow"));
 	assert.deepEqual(readFaults(["export const Row = memo(() => null);"]), missing("Row"));
+	assert.deepEqual(readFaults(["export const Row = React.memo(BaseRow);"]), missing("Row"));
+	assert.deepEqual(readFaults(["export const useTotal = create(set);"]), missing("useTotal"));
+	assert.deepEqual(readFaults(["export const row_total = create(set);"]), []);
+	assert.deepEqual(readFaults(["export default memo(Row);"]), missing("Row"));
+	assert.deepEqual(readFaults(["const Row = () => null;", "export default memo(Row);"]), missing("Row"));
+	assert.deepEqual(readFaults([...box(desc), "const Row = () => null;", "export default memo(Row);"]), []);
+	assert.deepEqual(readFaults([...box(desc), "export default memo(Row);"]), []);
+	assert.deepEqual(readFaults([...box(desc), "const Row = () => null;", "export default memo(forwardRef(Row));"]), []);
+	assert.deepEqual(readFaults(["export const Row = memo(BaseRow) as typeof BaseRow;"]), missing("Row"));
+	assert.deepEqual(readFaults(["const Row = () => null;", "export default memo(Row) as typeof Row;"]), missing("Row"));
 	assert.deepEqual(readFaults(["export interface Row {", "\tonHand: number;", "}"]), missing("Row"));
 	assert.deepEqual(readFaults([read.replace("export ", ""), "export const row_limit = 5;"]), []);
 	assert.deepEqual(readFaults([...box(desc), read]), []);
@@ -185,6 +202,9 @@ test("a row holds one name of the code in its order", () => {
 
 	assert.deepEqual(readFaults([...box("onHand     가", "available  나"), ...type]), []);
 	assert.deepEqual(readFaults([...box("Variant=Fill  가"), ...type]), []);
+	assert.deepEqual(readFaults([...box("Map<string, number>  가"), ...type]), []);
+	assert.deepEqual(readFaults([...box("@shop/icons  가"), ...type]), []);
+	assert.deepEqual(readFaults([...box("Map<string, number>, onHand  가"), ...type]), [split]);
 	assert.deepEqual(readFaults([...box("onHand, available  가"), ...type]), [split]);
 	assert.deepEqual(readFaults([...box("onHand,available  가"), ...type]), [split]);
 	assert.deepEqual(readFaults([...box("onHand  가", "        나"), ...type]), [split]);
@@ -197,6 +217,7 @@ test("the title, tags and notations keep their fixed words", () => {
 	const read = "const readRow = () => 5;";
 	const unknownTag = "태그는 @desc, @example, @constraint, @caution, @exception, @temporary, @ref입니다(@param)";
 	const unknownUnit = "단위는 ms, sec, min, hour, day, px, byte, micro USD입니다(초)";
+	const malformed = "부연 표기는 키, 콜론, 공백, 값의 차례로 적습니다";
 
 	assert.deepEqual(readFaults([edge(), "// 재고를 반환합니다.", "//", `// ${desc}`, edge(), read]), [title]);
 	assert.deepEqual(readFaults([edge(), "// 재고를 계산한다", "//", `// ${desc}`, edge(), read]), [title]);
@@ -209,9 +230,34 @@ test("the title, tags and notations keep their fixed words", () => {
 	assert.deepEqual(readFaults([...box("onHand  가 [unit: 초] [range: 1-5]"), ...type]), [unknownUnit]);
 	assert.deepEqual(readFaults([...box("onHand  가 [unit: sec] 나"), ...type]), ["부연 표기는 줄의 끝에 적습니다"]);
 	assert.deepEqual(readFaults([...box("onHand  가 [min: 1]"), ...type]), ["부연 표기의 키는 unit, default, range, format입니다(min)"]);
+	assert.deepEqual(readFaults([...box("onHand  가 [단위: 초]"), ...type]), ["부연 표기의 키는 unit, default, range, format입니다(단위)"]);
 	assert.deepEqual(readFaults([...box("onHand  가 [default: []]"), ...type]), []);
-	assert.deepEqual(readFaults([...box("onHand  가 [unit:sec]"), ...type]), ["부연 표기는 키, 콜론, 공백, 값의 차례로 적습니다"]);
-	assert.deepEqual(readFaults([...box("onHand  가 [sec]"), ...type]), ["부연 표기는 키, 콜론, 공백, 값의 차례로 적습니다"]);
+	assert.deepEqual(readFaults([...box("onHand  가 [unit:sec]"), ...type]), [malformed]);
+	assert.deepEqual(readFaults([...box("onHand  가 [unit: ]"), ...type]), [malformed]);
+	assert.deepEqual(readFaults([...box("onHand  가 [단위:초]"), ...type]), [malformed]);
+	assert.deepEqual(readFaults([...box("onHand  가 [sec]"), ...type]), [malformed]);
+	assert.deepEqual(readFaults([...box("@desc     재고를 반환합니다.", "@example  (3) → [day]"), read]), []);
+});
+
+test("a tag line holds one sentence, and the ID of a record stands only in @ref", () => {
+	const outsideRef = (id: string) => [`기록의 ID는 @ref에만 적습니다(${id})`];
+	const read = "const readRow = () => 5;";
+
+	assert.deepEqual(readFaults([...box(desc, "@caution  순서를 유지합니다. 바꾸면 누락됩니다."), read]), [
+		"태그 한 줄에는 한 문장을 적습니다",
+	]);
+	assert.deepEqual(readFaults([...box("@desc  Keeps the order. Changing it drops rows."), read]), ["태그 한 줄에는 한 문장을 적습니다"]);
+	assert.deepEqual(readFaults([...box('@desc  "저장했습니다. 확인하세요" 문구를 반환합니다.'), read]), []);
+	assert.deepEqual(readFaults([...box("@constraint  간격입니다. [unit: sec]"), "const onHand = 5;"]), []);
+	assert.deepEqual(readFaults([...box("onHand  재고입니다. 예약된 수를 포함합니다."), ...type]), []);
+	assert.deepEqual(readFaults([...box(desc, "@ref   ACQ-226, D4343, N2012"), read]), []);
+	assert.deepEqual(readFaults([...box("onHand  재고입니다 (ACQ-226)."), ...type]), outsideRef("ACQ-226"));
+	assert.deepEqual(readFaults([...box("@desc  D4343에 따라 재고를 반환합니다."), read]), outsideRef("D4343"));
+	assert.deepEqual(
+		readFaults([...box("onHand     `ACQ-226` 형식입니다.", "available  SHA-256, UTF-8, GPT-4, CVE-2024, D3, R108입니다."), ...type]),
+		[],
+	);
+	assert.deepEqual(readFaults([...box("onHand  가 [format: ABC-123]"), ...type]), []);
 });
 
 test("a row ends within 140 columns, with Korean letters as two", () => {
@@ -266,6 +312,7 @@ test("a CSS file has one box at its top with closed lines of one width", () => {
 		"CSS의 상자는 파일 맨 위에 하나를 둡니다",
 		"상자의 이름이 아래 코드에 없습니다(row__root)",
 	]);
+	assert.deepEqual(readFaults([...css, "", ...css, ...rule], "body.css"), ["CSS의 상자는 파일 맨 위에 하나를 둡니다"]);
 	assert.deepEqual(readFaults(["/* 고정됩니다. */", ...rule], "body.css"), ["CSS의 주석은 파일 맨 위의 상자에만 씁니다"]);
 	assert.deepEqual(readFaults(['@charset "utf-8";', "", "/*! shop.css, MIT */", "", ...css, ...rule], "body.css"), []);
 	assert.deepEqual(

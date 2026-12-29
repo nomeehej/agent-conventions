@@ -4,7 +4,7 @@ titleKo: 기록을 가리키는 `@ref`
 impact: MEDIUM
 impactDescription: 설명이 기록과 코드로 나뉘어 어긋나지 않습니다
 appliesWhen:
-  - 주석에 노드, 결정, 티켓, 문서의 ID나 출처를 적을 때
+  - 주석에 노드, 결정, 티켓, 문서의 ID를 적을 때
   - 기록에 있는 설명을 주석에 옮겨 적으려 할 때
 requiresSelected: tag-write-facts-on-tag-lines
 tags: comments, tags
@@ -24,8 +24,9 @@ tags: comments, tags
 | 기록의 ID | `@ref`에만 적습니다 |
 
 - ID는 쉼표로 이어 한 줄에 적습니다. 예: `@ref  PLAN-123, PAY-210`.
-- 문장 끝의 괄호에는 ID와 날짜를 적지 않습니다.
-- 공개된 문서가 근거이면 주소를 적습니다.
+- 제목, 이름 줄, 다른 태그의 문장에는 ID와 날짜를 적지 않습니다.
+- 문서의 주소는 적지 않습니다. 근거가 있는 기록의 ID를 적습니다.
+- 형식을 설명하는 값은 백틱으로 감쌉니다. 예: `PAY-210` 형식.
 
 **Incorrect 1 (기록에 있는 결정의 내용을 주석에 옮겨 적습니다):**
 

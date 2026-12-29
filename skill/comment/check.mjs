@@ -10,14 +10,21 @@ import {pathToFileURL} from "node:url";
 // wide_character        한글처럼 두 열을 차지하는 글자입니다.
 // box_edge              상자의 위아래 선입니다. `//`나 `/*`를 제외한 글입니다.
 // box_row               이름과 설명입니다. 두 칸 이상의 공백으로 구분됩니다.
+// tag_line              태그로 시작하는 줄입니다. `@scope/name` 같은 패키지의 이름은 이름 줄로 처리합니다.
+// name_brackets         `Map<string, number>`처럼 이름에 포함된 괄호입니다. 그 안의 쉼표는 두 이름으로 계산하지 않습니다.
 // code_name             코드에서 찾는 이름입니다. `Variant=Fill`이나 한글 이름은 찾지 않습니다.
-// tool_comment          도구가 정한 자리에 두는 지시입니다. 앞의 `//`나 `/*`를 제외한 글입니다.
+// tool_comment          도구가 정한 자리에 두는 지시입니다. 앞의 `//`, `/*`, `/**`를 제외한 글입니다.
 // legal_notice          파일의 첫 주석에 두는 라이선스 고지입니다.
 // generated_line        생성된 파일의 머리글입니다. 상자 안의 글에서는 찾지 않습니다.
 // leading_box           파일의 머리글에 포함된 상자입니다.
 // component_name        본문에 상자를 둘 수 있는 컴포넌트와 훅의 이름입니다.
+// component_wrapper     인자가 함수의 이름이어도 컴포넌트를 반환하는 React의 함수입니다.
+// test_call             `test.use(…)` 같은 설정을 제외한, 테스트와 그 묶음의 호출입니다.
 // css_comment           문자열과 `url(…)`도 함께 찾아, 그 안의 `/*`를 주석에서 제외합니다.
-// malformed_notation    `[unit:초]`나 `[sec]`처럼 키, 콜론, 공백, 값의 형식이 아닌 표기입니다.
+// malformed_notation    `[unit:초]`, `[unit: ]`, `[sec]`처럼 키, 콜론, 공백, 값의 형식이 아닌 표기입니다.
+// record_id             노드, 결정, 티켓의 ID입니다. `SHA-256` 같은 표준의 이름과 `GPT-4` 같은 두 자리까지의 수는 제외합니다.
+// quoted_text           값이나 문구를 그대로 옮긴 글입니다. 그 안의 마침표와 ID는 문장의 것으로 처리하지 않습니다.
+// second_sentence       문장이 끝난 뒤에 이어지는 다른 문장입니다. 줄 끝의 부연 표기는 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const fail_code = 1;
 const box_width = 140;
@@ -28,32 +35,40 @@ const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uf
 const box_edge = /^-{20,}$/;
 const box_row = /^(\S.*?) {2,}(\S.*)$/;
 const box_tag = /^(@[A-Za-z]+)\s+(\S.*)$/;
+const tag_line = /^@[^\s/]*(?=\s|$)/;
+const name_brackets = /<.*>|\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/g;
 const code_name = /^[A-Za-z_$][\w$.-]*$/;
 const sentence_end = /(?:[.!?]|니다|[한된는린]다|[있없]다)$/;
 const tool_comment =
-	/^\/\s*<(?:reference|amd-)|^\s*(?:@ts-|@vite-|@vitest-|@jsx|@refresh|[@#]__PURE__|biome-|eslint-|oxlint-|prettier-|stylelint-|webpack[A-Z]\w*:|c8 |v8 |istanbul |#(?:end)?region)/;
+	/^\/\s*<(?:reference|amd-)|^\*?\s*(?:@ts-|@vite-|@vitest-|@jsx|@refresh|[@#]__PURE__|biome-|eslint-|oxlint-|prettier-|stylelint-|webpack[A-Z]\w*:|c8 |v8 |istanbul |#(?:end)?region)/;
 const legal_notice = /^!|@license|@preserve|\bcopyright\b|SPDX-License-Identifier/i;
 const generated_line =
 	/@generated\b|^[\s/*]*(?:code |this (?:file|is)\b.*)?(?:auto-?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
 const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
 const component_name = /^(?:[A-Z]|use[A-Z])/;
+const component_wrapper = /^(?:React\.)?(?:memo|forwardRef)$/;
 const hook_name = /^use[A-Z]/;
-const suite_call = /^(?:test\.)?describe(?:\.\w+)*$/;
+const test_call = /^(?:test|it|describe)(?:\.(?:describe|each|only|skip|serial|parallel|concurrent|sequential))*[(`]/;
 const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts|css)$/;
 const type_declaration = /^TS(?:Interface|TypeAlias|Enum)Declaration$/;
+const cast_expression = /^TS(?:As|Satisfies)Expression$/;
 const function_expression = /^(?:ArrowFunction|Function)Expression$/;
 const callable_declaration = /^(?:TSDeclareFunction|FunctionDeclaration|ClassDeclaration)$/;
 const css_comment = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\((?!\s*["'])[^)]*\)|\/\*[\s\S]*?\*\//g;
 const css_charset = /^\s*@charset "[^"]*";/;
 const tag_names = ["@desc", "@example", "@constraint", "@caution", "@exception", "@temporary", "@ref"];
 const single_tags = ["@desc", "@ref"];
-const notation = /\[([A-Za-z]+): ((?:[^[\]]|\[[^[\]]*\])+)\]/g;
-const row_end_notations = /(?: ?\[[A-Za-z]+: (?:[^[\]]|\[[^[\]]*\])+\])+$/;
+const notation = /\[([^[\]:{}"'\s]+): ((?:[^[\]]|\[[^[\]]*\])+)\]/g;
+const row_end_notations = /(?: ?\[[^[\]:{}"'\s]+: (?:[^[\]]|\[[^[\]]*\])+\])+$/;
 const known_notation = /\[(?:unit|default|range|format): (?:[^[\]]|\[[^[\]]*\])+\]/;
 const code_text = /`[^`]*`/g;
-const malformed_notation = /\[(?:(?:unit|default|range|format):\S[^\]]*|ms|sec|min|hour|day|px|byte)\]/;
+const malformed_notation = /\[(?:(?:unit|default|range|format):(?:\S[^\]]*|\s*)|[가-힣]+:\S[^\]]*|ms|sec|min|hour|day|px|byte)\]/;
 const notation_keys = ["unit", "default", "range", "format"];
+const record_id =
+	/\b(?:DEC-\d+|D\d{3,}|(?!(?:AES|BASE|CP|CRC|CVE|ECMA|ES|EUC|GMT|HMAC|HTTP|IEC|IEEE|ISA|ISO|KS|RFC|RSA|SHA|TLS|TS|UTC|UTF|WCAG|WIN)-)[A-Z]{2,}-\d{3,})\b/;
+const quoted_text = /`[^`]*`|"[^"]*"|“[^”]*”/g;
+const second_sentence = /(?:[가-힣]|[a-z]{2})\)?[.!?] +[A-Z가-힣]/;
 const unit_names = ["ms", "sec", "min", "hour", "day", "px", "byte", "micro USD"];
 const usage = "쓰는 법: node check.mjs [--fix] <파일이나 폴더>";
 const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
@@ -111,8 +126,8 @@ const padText = (text, width) => `${text}${" ".repeat(Math.max(0, width - measur
 const parseBox = (lines) => {
 	const [title = "", ...rest] = lines.slice(1, -1);
 	const entries = rest.filter((line) => line !== "");
-	const tags = entries.filter((line) => line.startsWith("@"));
-	const rows = entries.filter((line) => !line.startsWith("@"));
+	const tags = entries.filter((line) => tag_line.test(line));
+	const rows = entries.filter((line) => !tag_line.test(line));
 
 	const readEntry = (line, pattern) => {
 		const match = pattern.exec(line);
@@ -181,10 +196,15 @@ const findNotationFault = (text) => {
 const findTextFaults = (box, lines) => {
 	const {title, rows, tags} = box;
 	const faults = [];
-	const isSplitRow = ({line, name}) => name === undefined || line.startsWith(" ") || /[,·]/.test(name);
+	const isSplitRow = ({line, name}) => name === undefined || line.startsWith(" ") || /[,·]/.test(name.replace(name_brackets, ""));
 	const unknown = tags.find((tag) => !tag_names.includes(tag.name ?? tag.line.split(" ", 1)[0]));
 	const repeated = single_tags.find((name) => tags.filter((tag) => tag.name === name).length > 1);
-	const notationFaults = [...rows, ...tags].flatMap(({text}) => (text === undefined ? [] : (findNotationFault(text) ?? [])));
+	const statements = tags.filter(({name, text}) => text !== undefined && name !== "@example" && name !== "@ref");
+	const texts = [...rows.filter(({text}) => text !== undefined), ...statements].map(({text}) => text);
+	const notationFaults = texts.flatMap((text) => findNotationFault(text) ?? []);
+	const [recordId] = [title, ...texts].flatMap(
+		(text) => record_id.exec(text.replace(quoted_text, "").replace(row_end_notations, "")) ?? [],
+	);
 
 	if (title === "" || title.startsWith("@") || sentence_end.test(title)) faults.push("상자의 첫 줄은 명사로 끝나는 제목입니다");
 	if (rows.length + tags.length === 0) faults.push("제목만 있는 상자는 두지 않습니다. 이름 줄이나 태그 줄을 적습니다");
@@ -192,6 +212,8 @@ const findTextFaults = (box, lines) => {
 	if (unknown !== undefined) faults.push(`태그는 ${tag_names.join(", ")}입니다(${unknown.name ?? unknown.line})`);
 	else if (tags.some((tag) => tag.text === undefined)) faults.push("태그의 설명을 같은 줄에 적습니다");
 	if (repeated !== undefined) faults.push(`${repeated}는 상자마다 한 줄입니다`);
+	if (statements.some(({text}) => second_sentence.test(text.replace(quoted_text, "")))) faults.push("태그 한 줄에는 한 문장을 적습니다");
+	if (recordId !== undefined) faults.push(`기록의 ID는 @ref에만 적습니다(${recordId})`);
 	if (lines.some((line) => line.includes("\t"))) faults.push("상자의 글에는 탭을 쓰지 않습니다");
 
 	return [...faults, ...notationFaults];
@@ -253,6 +275,13 @@ const groupComments = (comments, source) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 타입 단언을 제외한 값의 조회
+//
+// @desc  `memo(Row) as typeof Row`처럼 `as`나 `satisfies`가 붙은 값에서 그 안의 값을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const stripCast = (value) => (cast_expression.test(value?.type) ? stripCast(value.expression) : value);
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 함수인 값의 조회
 //
 // @desc     값이 함수이거나 `memo(() => …)`처럼 함수를 감싸는 호출인 경우, 그 함수를 반환합니다.
@@ -270,20 +299,43 @@ const readFunction = (value) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 컴포넌트를 감싸는 호출의 판정
+//
+// @desc  값이 `memo`나 `forwardRef`의 호출인 경우, 참을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const isComponentCall = (value) => {
+	if (value?.type !== "CallExpression") return false;
+
+	const {name, object, property} = value.callee;
+
+	return component_wrapper.test(name ?? `${object?.name}.${property?.name}`);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 감싼 컴포넌트의 이름 조회
+//
+// @desc  `memo(forwardRef(Row))`처럼 겹친 호출에서도 가장 안쪽의 이름을 반환하며, 이름이 없는 경우 undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readWrappedName = (value) => (isComponentCall(value) ? readWrappedName(value.arguments[0]) : value?.name);
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 선언의 이름과 종류 조회
 //
-// @desc  문장에서 내보내기를 제외한 선언을 읽어 이름, 종류(callable, type, const, other), 내보낸 선언인지를 반환합니다.
+// @desc        문장에서 내보내기를 제외한 선언을 읽어 이름, 종류(callable, type, const, other), 내보낸 선언인지를 반환합니다.
+// @constraint  `create(…)`처럼 호출의 결과를 저장한 훅도 callable입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const readDeclaration = (statement) => {
 	const isExported = /^Export(?:Named|Default)Declaration$/.test(statement.type);
 	const declaration = statement.declaration ?? statement;
 	const [variable] = declaration.type === "VariableDeclaration" ? declaration.declarations : [];
-	const name = variable?.id.name ?? declaration.id?.name ?? "default";
+	const value = stripCast(variable === undefined ? declaration : variable.init);
+	const name = variable?.id.name ?? declaration.id?.name ?? readWrappedName(value) ?? "default";
 
 	if (type_declaration.test(declaration.type)) return {name, kind: "type", isExported};
 
-	const isCallable = callable_declaration.test(declaration.type) || readFunction(variable?.init ?? declaration) !== undefined;
-	if (isCallable) return {name, kind: "callable", isExported};
+	const isBuiltHook = hook_name.test(name) && value?.type === "CallExpression";
+	const isCallable = callable_declaration.test(declaration.type) || readFunction(value) !== undefined;
+	if (isCallable || isBuiltHook || isComponentCall(value)) return {name, kind: "callable", isExported};
 
 	return {name, kind: variable === undefined ? "other" : "const", isExported};
 };
@@ -291,12 +343,12 @@ const readDeclaration = (statement) => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자가 필요한 선언의 조회
 //
-// @desc        `export {name}`과 `export default name`을 포함하여, 내보낸 함수와 타입의 문장과 이름을 반환합니다.
+// @desc        `export {name}`, `export default name`, `export default memo(name)`을 포함하여, 내보낸 함수와 타입을 반환합니다.
 // @constraint  오버로드는 첫 번째 시그니처만 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listExports = (program) => {
 	const names = program.body.flatMap(({type, source, specifiers, declaration}) => {
-		if (type === "ExportDefaultDeclaration") return declaration.type === "Identifier" ? [declaration.name] : [];
+		if (type === "ExportDefaultDeclaration") return readWrappedName(stripCast(declaration)) ?? [];
 
 		return type === "ExportNamedDeclaration" && source === null ? specifiers.map(({local}) => local.name) : [];
 	});
@@ -312,22 +364,19 @@ const listExports = (program) => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자를 둘 수 있는 문장 목록의 조회
 //
-// @desc  파일의 맨 바깥, 컴포넌트와 훅의 본문, `describe`와 `declare global`의 본문에 있는 문장 목록을 반환합니다.
+// @desc  파일의 최상위, 컴포넌트와 훅의 본문, `declare global`의 본문에 있는 문장 목록을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listHolders = (program, source) => {
+const listHolders = (program) => {
 	const holders = [{statements: program.body, isInner: false}];
 
-	const addBody = (body, isInner) => {
-		if (body?.type === "BlockStatement") holders.push({statements: body.body, isInner});
+	const addBody = (body) => {
+		if (body?.type === "BlockStatement") holders.push({statements: body.body, isInner: true});
 	};
 
 	visitNodes(program, (node) => {
 		if (node.type === "TSModuleBlock") holders.push({statements: node.body, isInner: false});
-		if (node.type === "VariableDeclarator" && component_name.test(node.id.name ?? "")) addBody(readFunction(node.init)?.body, true);
-		if (node.type === "FunctionDeclaration" && component_name.test(node.id?.name ?? "")) addBody(node.body, true);
-		if (node.type === "CallExpression" && suite_call.test(source.slice(node.callee.start, node.callee.end))) {
-			addBody(node.arguments.find((argument) => function_expression.test(argument.type))?.body, false);
-		}
+		if (node.type === "VariableDeclarator" && component_name.test(node.id.name ?? "")) addBody(readFunction(node.init)?.body);
+		if (node.type === "FunctionDeclaration" && component_name.test(node.id?.name ?? "")) addBody(node.body);
 	});
 
 	return holders;
@@ -378,7 +427,7 @@ const findTarget = (box, {holders, boxes, source}) => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // TypeScript 파일의 주석 조회
 //
-// @desc  구문 분석기가 찾은 주석을 상자의 해석에 필요한 글과 위치로 변환합니다.
+// @desc  구문 분석의 결과에 있는 주석을 상자의 해석에 필요한 글과 위치로 변환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const readScriptComments = (comments) => comments.map(({type, value, start, end}) => ({text: value, isLine: type === "Line", start, end}));
 
@@ -427,7 +476,7 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 
 	const runs = groupComments(isStyle ? comments : readScriptComments(comments), source);
 	const boxes = runs.filter((run) => run.isBox && run.isClosed);
-	const holders = isStyle ? [] : listHolders(program, source);
+	const holders = isStyle ? [] : listHolders(program);
 	const innerCounts = new Map();
 	const described = new Map();
 	const edits = [];
@@ -485,6 +534,7 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 		else described.set(statement, run);
 
 		return [
+			...(test_call.test(code) ? ["테스트와 describe의 위에는 상자를 두지 않습니다"] : []),
 			...(holder.isInner && count > inner_box_limit ? [`컴포넌트와 훅 안의 상자는 ${inner_box_limit}개까지입니다`] : []),
 			...(!holder.isInner && declaration.kind === "callable" && !hasDesc ? [`함수의 상자에는 @desc를 적습니다(${declaration.name})`] : []),
 			...findNameFaults(box.rows, code),

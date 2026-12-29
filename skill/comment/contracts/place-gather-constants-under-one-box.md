@@ -13,7 +13,7 @@
 
 - 제목은 묶음의 이름입니다. 예: 주문 목록의 상수.
 - 묶음의 상수 사이에는 빈 줄을 두지 않습니다.
-- `as const` 객체 하나는 그 위에 상자를 두고 키마다 한 줄을 적습니다.
+- `as const` 객체도 같은 묶음에 두고 이름 줄 하나로 적습니다.
 - 함수 안에서 한 번 쓰는 값에는 상자를 두지 않습니다.
 
 **Requires selected:** `shape-lay-out-a-box-as-title-rows-and-tags`, `shape-write-one-name-on-one-row` (함께 적용)

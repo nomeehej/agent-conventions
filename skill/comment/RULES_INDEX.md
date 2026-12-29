@@ -1,7 +1,7 @@
 # 주석 컨벤션 Rule Index
 
 - Skill: `comment`
-- Routing digest: `sha256:72f15b0db4ebb09d4c4cb0aaa6d67aeaa44e7604fa2080a0877f7e22c964bec6`
+- Routing digest: `sha256:d68c3b9f2a0c5a158503e57fd2c028c4fcd16a5b5d5b084024f45031197cc9ba`
 
 ## Local Rules
 
@@ -12,7 +12,7 @@
 - C02-01 | shape-lay-out-a-box-as-title-rows-and-tags | 상자를 만들거나 모양을 고칠 때. 상자의 제목, 이름 줄, 태그 줄을 추가, 변경, 삭제할 때.
 - C02-02 | shape-write-one-name-on-one-row | 상자에 이름 줄을 추가하거나 바꿀 때. 한 줄에 두 이름을 묶거나 설명을 다음 줄로 이으려 할 때.
 - C03-01 | tag-write-facts-on-tag-lines | 함수, 컴포넌트, 훅의 하는 일을 상자에 적을 때. 제약, 주의, 없어질 사실을 상자에 적을 때.
-- C03-02 | tag-point-to-records-with-ref | 주석에 노드, 결정, 티켓, 문서의 ID나 출처를 적을 때. 기록에 있는 설명을 주석에 옮겨 적으려 할 때.
+- C03-02 | tag-point-to-records-with-ref | 주석에 노드, 결정, 티켓, 문서의 ID를 적을 때. 기록에 있는 설명을 주석에 옮겨 적으려 할 때.
 - C03-03 | tag-justify-exceptions-with-a-checkable-reason | 규칙이 허용한 예외를 코드에 남길 때. 이미 있는 \`@exception\`의 내용을 바꿀 때.
 - C03-04 | tag-show-calls-and-results-with-example | 여러 곳에서 부르는 포매터, 파서, 변환 함수를 추가하거나 결과를 바꿀 때.
 - C04-01 | notation-put-units-and-ranges-in-brackets | 이름 줄에 단위, 기본값, 범위, 문자열의 형식을 적을 때. 단위가 있는 상수나 필드의 이름을 정할 때.
