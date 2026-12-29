@@ -3,6 +3,11 @@ import {restockAlertTable} from "@/database/table/restock-alert.table";
 
 import type {Database} from "@/database/database";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 재입고 알림 신청 저장
+//
+// @desc  재입고 알림의 신청을 저장하며, 저장된 행을 반환합니다. 이미 신청한 경우, undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const saveRestockAlert = async (database: Database, alert: typeof restockAlertTable.$inferInsert) => {
 	// [!code ++]
 	const alerts = await database
@@ -11,6 +16,5 @@ export const saveRestockAlert = async (database: Database, alert: typeof restock
 		.onConflictDoNothing({target: [restockAlertTable.productId, restockAlertTable.userId]})
 		.returning();
 
-	// 이미 신청한 사람이면 넣은 행이 없어 undefined입니다.
 	return alerts.at(0);
 };

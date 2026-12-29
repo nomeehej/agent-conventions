@@ -33,6 +33,7 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 - React와 TSX 작업은 `convention-react`를 사용합니다.
 - TypeScript 작업은 `convention-typescript`를 사용합니다.
 - CSS 작업은 `convention-css`를 사용합니다.
+- 주석만 추가하거나 고치는 작업은 `convention-comment`를 사용합니다.
 - 서버의 주소, 업무 동작, 쿼리, 표 작업은 `convention-server`를 사용합니다.
 - 테스트 설계, 작성, 검토는 `convention-testing`을 사용합니다.
 - Figma 라이브러리 구성과 디자인 구현은 `convention-figma`를 사용합니다.
@@ -61,6 +62,7 @@ npm run dev
 
 ## 함께 읽는 스킬
 
+- TypeScript와 CSS 작업은 Comment를 항상 함께 읽습니다.
 - React 작업은 TypeScript를 항상 함께 읽고 스타일을 바꾸면 CSS도 읽습니다.
 - Figma 작업은 바뀌는 범위에 따라 React와 CSS를, story나 design 링크를 바꾸면 Storybook을 함께 활성화합니다.
 - Storybook은 TypeScript를 함께 읽고 story가 렌더하는 JSX를 바꾸면 React, 문맥 CSS를 바꾸면 CSS, `play` 단언이나 접근성 설정, story 테스트 project를 바꾸면 Testing을 켭니다.

@@ -1,5 +1,10 @@
-// 프로젝트 루트에서 실행합니다: node script/blueprint/figma-capture.mjs <저장 경로> <프레임 node>
-// <1번 node> ... [+자르기만 할 node]
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Figma 영역 그림의 생성
+//
+// @desc        Figma의 프레임에서 지정한 node에 번호와 테두리를 표시하며, 해당 영역의 그림을 파일로 저장합니다.
+// @constraint  프로젝트의 루트에서 node script/blueprint/figma-capture.mjs <저장 경로> <프레임 node> <영역 node>로 실행합니다.
+// @constraint  영역 node는 번호의 순서대로 여러 개를 전달하며, +로 시작하는 node는 번호 없이 그림의 범위에만 포함됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 import {readFileSync, writeFileSync} from "node:fs";
 import {chromium} from "playwright";
 
@@ -37,7 +42,11 @@ const top = Math.min(...boxes.map((box) => box.y)) - padding;
 const width = Math.max(...boxes.map((box) => box.x + box.width)) + padding - left;
 const height = Math.max(...boxes.map((box) => box.y + box.height)) + padding - top;
 
-// node의 테두리를 가리지 않도록 6 크게 잡습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 영역의 표시
+//
+// marks  node의 테두리가 가려지지 않도록, 상하좌우로 6px씩 크게 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const marks = markIds
 	.map(boxOf)
 	.map((box, index) => `<i style="left:${box.x - 6}px;top:${box.y - 6}px;width:${box.width + 12}px;height:${box.height + 12}px"><b>${index + 1}</b></i>`)

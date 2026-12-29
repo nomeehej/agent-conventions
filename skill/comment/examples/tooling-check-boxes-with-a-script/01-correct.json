@@ -1,0 +1,9 @@
+{
+	"scripts": {
+		"comment:lint": "node ~/.agents/skills/conventions/comment/check.mjs src",
+		"comment:fix": "node ~/.agents/skills/conventions/comment/check.mjs --fix src"
+	},
+	"devDependencies": {
+		"oxc-parser": "^0.127.0"
+	}
+}

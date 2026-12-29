@@ -3,7 +3,11 @@ import type {TextFieldProps as MuiTextFieldProps} from "@mui/material";
 import {clsx} from "clsx";
 import type {ChangeEventHandler} from "react";
 
-// 겉은 `div`이고 이벤트는 안쪽 `input`이 받으므로 요소 전용 타입을 상속하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// TextField 컴포넌트의 프롭스
+//
+// @constraint  className은 바깥의 div에, 이벤트는 안쪽의 input에 전달되므로, 한 요소의 타입을 상속하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export interface TextFieldProps {
 	label: string;
 	className?: string;

@@ -105,11 +105,10 @@ URL 상태의 바인딩 이름을 통일해 서버 응답과 구분합니다.
 모달은 여닫을 때 포커스를 옮기고 되돌립니다.
 
 ## 12. Documentation and Comments (docs)
-**TitleKo:** 문서화와 주석
-**Lead:** JSX 요소의 이유 주석 위치
+**TitleKo:** 주석
+**Lead:** `convention-comment`에서 정하는 주석 규칙
 **Impact:** MEDIUM
-**Description:** 주석을 둘 위치와 모양, 문장은 동반 스킬인 `convention-typescript`가 정합니다.
-이 섹션에서는 JSX 요소의 이유를 적는 위치만 정합니다.
+**Description:** 주석의 규칙은 `convention-comment`에 있습니다.
 
 ## 13. Tooling (tooling)
 **TitleKo:** 도구 설정

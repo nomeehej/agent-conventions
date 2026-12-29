@@ -1,6 +1,6 @@
 ---
 name: convention-typescript
-description: Use when editing TypeScript or TSX modules, types, configs, API or helper contracts, fallbacks, imports, exports, or comments.
+description: Use when editing TypeScript or TSX modules, types, configs, API or helper contracts, fallbacks, imports, or exports.
 metadata:
   author: agent-conventions
   version: "1.0.0"
@@ -14,7 +14,7 @@ metadata:
 
 **범위에 드는 것**
 
-- `.ts`, `.tsx`의 타입, 스키마, 설정, API, 보조 함수, 가져오기와 내보내기, 폴백, 주석의 실제 변경
+- `.ts`, `.tsx`의 타입, 스키마, 설정, API, 보조 함수, 가져오기와 내보내기, 폴백의 실제 변경
 - 추가, 삭제, 이동, 이름 변경, 재선언
 - byte-equivalent named shape가 새 callable의 input/output 역할을 맡으면 변경으로 봅니다.
 
@@ -26,7 +26,8 @@ metadata:
 
 적용되지 않는 규칙의 선택 사항을 새로 들여와 스스로 범위를 넓히지 않습니다.
 
-이 skill은 가장 아래 계층이라 companion을 선언하지 않습니다.
+`convention-comment`를 항상 함께 활성화합니다.
+주석과 상자는 그 skill이 담당합니다.
 React나 CSS 경계가 함께 바뀌어도 이 skill이 그쪽을 켜지 않습니다.
 그쪽 skill이 이 skill을 companion으로 활성화합니다.
 그래서 위 계층 규칙 ID를 여기서 가리키지 않습니다.

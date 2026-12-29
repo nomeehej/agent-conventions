@@ -1,6 +1,4 @@
 /* [!code error] */
-/* 블록 밖에 홀로 둔 요소 선택자라 문서의 모든 h2에 적용됩니다. */
-/* [!code error] */
 h2 {
 	margin: 24px 0 12px;
 }

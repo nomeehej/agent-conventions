@@ -1,2 +1,2 @@
-// page/products/products-page.tsx와 page/orders/orders-page.tsx가 함께 사용합니다.
+// page/products/products-page.tsx
 import {retry_max_attempts} from "@/constant/retry";

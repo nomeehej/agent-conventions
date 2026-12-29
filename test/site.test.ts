@@ -7,9 +7,9 @@ import Slugger from "github-slugger";
 import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
-const expectedRuleCount = 301;
-const expectedSectionCount = 71;
-const expectedSkillCount = 8;
+const expectedRuleCount = 313;
+const expectedSectionCount = 77;
+const expectedSkillCount = 9;
 
 const readFrontmatter = (file: SiteFile, key: string): string | undefined => {
 	const match = new RegExp(`^${key}: (.+)$`, "m").exec(file.content.split("\n---\n")[0] ?? "");
@@ -95,6 +95,21 @@ test("every rule renders once as a numbered heading, and the overview tables lis
 	assert.equal(headings.length, expectedRuleCount);
 	assert.equal(new Set(headings).size, expectedRuleCount, "rule numbers must be unique within a skill");
 	assert.equal(tableRows, expectedRuleCount);
+});
+
+test("a section without rules keeps its heading and links to the skill that has the rules", async () => {
+	const files = await generateSiteFiles();
+
+	for (const [page, heading] of [
+		["typescript.md", "### 6. 주석"],
+		["react.md", "### 12. 주석"],
+		["css.md", "### 8. 주석"],
+	] as const) {
+		const overview = files.find((file) => file.path === page);
+
+		assert.ok(overview, page);
+		assert.ok(overview.content.includes(`${heading}\n\n주석의 규칙은 [Comment](comment.md)에 있습니다.\n`), page);
+	}
 });
 
 test("pages carry no agent routing metadata", async () => {

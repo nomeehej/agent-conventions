@@ -14,7 +14,7 @@
 
 앱 상태는 각 요소의 수정자로 표현하고 조상에서 다시 읽지 않습니다.
 DOM 상태와 앱 상태의 구분은 `selector-use-pseudo-classes-for-dom-owned-states`를 따릅니다.
-직접 쓰지 않는 마크업의 `:not()`은 `selector-use-classes-instead-of-element-selectors`의 예외 주석 형태를 따릅니다.
+직접 쓰지 않는 마크업의 `:not()`은 `selector-use-classes-instead-of-element-selectors`의 예외의 지시를 따릅니다.
 
 참고: [MDN: :not()의 명시도와 일치 범위](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:not),
 [MDN: :enabled](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:enabled).

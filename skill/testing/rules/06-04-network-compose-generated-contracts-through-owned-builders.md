@@ -61,8 +61,8 @@ factory 이름과 합치기 방식은 설치 버전과 산출물에서 확인합
 ### 스펙에 없는 API
 
 스펙에 없는 API만 handler를 직접 만듭니다.
-직접 만든 handler에는 스펙에 없는 이유를 주석으로 남겨 생성된 endpoint의 handler와 구분합니다.
-주석에 적을 근거는 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`를 따릅니다.
+직접 만든 handler의 상자에는 스펙에 없는 이유를 `@exception`으로 적어 생성된 endpoint의 handler와 구분합니다.
+근거는 `comment/tag-justify-exceptions-with-a-checkable-reason`을 따릅니다.
 
 참고: [Kubb 문서: MSW 플러그인 옵션](https://docs.kubb.dev/extensions/kubb-labs/plugin-msw/options),
 [Kubb 문서: Faker 플러그인 옵션](https://docs.kubb.dev/extensions/kubb-labs/plugin-faker/options),

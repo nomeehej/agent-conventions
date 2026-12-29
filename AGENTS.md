@@ -49,6 +49,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 - [skill/react](./skill/react/SKILL.md)
 - [skill/typescript](./skill/typescript/SKILL.md)
 - [skill/css](./skill/css/SKILL.md)
+- [skill/comment](./skill/comment/SKILL.md)
 - [skill/server](./skill/server/SKILL.md)
 - [skill/testing](./skill/testing/SKILL.md)
 - [skill/figma](./skill/figma/SKILL.md)
@@ -60,8 +61,9 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 `metadata.json.companions`가 `required`와 `conditional` 활성화를 선언합니다.
 계층은 이 선언이 정합니다.
 나를 companion으로 켜는 skill이 위 계층입니다.
-`typescript`는 아무 skill도 켜지 않으므로 가장 아래입니다.
-`css`는 TSX 클래스 계약을 함께 바꾸면 `typescript`를 켭니다.
+`comment`는 아무 skill도 켜지 않으므로 가장 아래입니다.
+`typescript`는 `comment`를 항상 켜는 그 위 계층입니다.
+`css`는 `comment`를 항상 켜고 TSX 클래스 계약을 함께 바꾸면 `typescript`를 켭니다.
 `react`는 `typescript`를 항상 켜고 클래스 계약이나 스타일시트를 바꾸면 `css`를 켜는 그 위 계층입니다.
 `server`는 `typescript`를 항상 켜는 그 위 계층입니다.
 `testing`은 변경 범위에 따라 `react`, `css`, `server`를 켭니다.
@@ -83,11 +85,11 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. build가 사이트에 복사합니다. |
-| `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `typescript`는 `oxc-parser`로 `if`의 형식과 빈 줄, 주석의 위치를 검사합니다. |
+| `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
 
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `typescript`)입니다.
+`routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `comment`, `typescript`)입니다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물입니다.
 사람용 전체 보기는 `content/` 사이트입니다.
@@ -109,7 +111,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [content/public/tooling.md](./content/public/tooling.md),
    [content/public/usage.md](./content/public/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
-새 skill은 이미 정리된 `react`, `typescript`, `css`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
+새 skill은 이미 정리된 `react`, `typescript`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
 
 ### 4.1 routing 키
 
@@ -141,7 +143,7 @@ npm run content:preview  # content/dist의 공개 사이트 미리보기
 `dev`와 `content:build`에서도 자동 실행하므로 홈은 직접 편집하지 않습니다.
 `content/public/convention/`과 정적 출력 `content/dist/`는 생성 폴더라 커밋하지 않습니다.
 
-buildable skill: `blueprint` `css` `figma` `react` `server` `storybook` `testing` `typescript`
+buildable skill: `blueprint` `comment` `css` `figma` `react` `server` `storybook` `testing` `typescript`
 
 ---
 
@@ -161,7 +163,7 @@ buildable skill: `blueprint` `css` `figma` `react` `server` `storybook` `testing
    이 저장소 구조에 맞게 다시 씁니다.
 7. 루트 문서 갱신 시 현재 지원 skill 목록을 실제 상태로 기록합니다.
 8. 이 저장소의 TypeScript 코드(`src/`, `script/`, `test/`)도 skill 규칙을 따릅니다.
-   주석은 `//`로 쓰고 자리와 상자의 모양은 typescript `docs-put-boxes-on-types-and-constants`가 정합니다.
+   주석은 [skill/comment](./skill/comment/SKILL.md)가 정합니다.
 9. 규칙에 근거 링크를 달 때는 열어서 확인한 문서만 `참고:` 줄로 답니다.
    공식 문서와 다르게 정한 규칙은 우리 선택으로 두고 맞는 부분만 링크로 받칩니다.
 10. 커밋 메시지는 영어 제목 한 줄 뒤에 ` | aa`를 붙입니다.

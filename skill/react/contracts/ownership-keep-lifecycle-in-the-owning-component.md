@@ -20,7 +20,6 @@
 
 ```tsx
 // component/widget/chart-card/chart-card.tsx
-// 생성, resize, 정리가 _hook/use-chart-instance.ts로 빠져 이 파일에서 흐름이 안 보입니다.
 export const ChartCard = (props: ChartCardProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const chart = useChartInstance(containerRef);
@@ -37,6 +36,13 @@ export const ChartCard = (props: ChartCardProps) => {
 
 ```tsx
 // component/widget/chart-card/chart-card.tsx
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 차트 카드
+//
+// @desc     전달된 옵션에 따라 차트를 표시합니다.
+// @caution  차트는 외부 라이브러리의 인스턴스이므로, 크기 변경과 해제를 이 컴포넌트에서 처리합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const ChartCard = (props: ChartCardProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const chartRef = useRef<ChartInstance | null>(null);
@@ -44,7 +50,6 @@ export const ChartCard = (props: ChartCardProps) => {
 	useEffect(function attachChart() {
 		if (!containerRef.current) return;
 
-		// 외부 차트 라이브러리 인스턴스이므로 만든 컴포넌트에서 resize와 dispose까지 처리합니다.
 		const instance = mountChart(containerRef.current);
 		const handleWindowResize = (_event: UIEvent) => {
 			instance.resize();

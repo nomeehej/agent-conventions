@@ -85,8 +85,6 @@ MUI가 그리는 모달, 드로어, 툴팁, 스낵바에는 `theme.zIndex`를 �
 
 /* src/page/products/products-page.css */
 .productsPage__toolbar {
-	/* 화면 스크롤 컨테이너를 기준으로 고정합니다. */
-	/* 드롭다운이 툴바의 쌓임 맥락을 벗어나야 하면 포털 대상을 밖에 둡니다. */
 	position: sticky;
 	z-index: var(--app-z-index-sticky);
 }

@@ -7,7 +7,7 @@ appliesWhen:
   - `interface`와 `type` 사이에서 선언 형식을 바꿀 때
   - 객체 계약, 유니언, 튜플, 함수 시그니처, 매핑, 조건부 타입에 이름을 붙여 선언할 때
   - 제외: 외부, 생성된 계약을 그대로 참조하는 경우
-reviewWith: types-reuse-existing-contracts-before-new-types, docs-put-boxes-on-types-and-constants
+reviewWith: types-reuse-existing-contracts-before-new-types, comment/place-put-a-box-on-every-declaration
 tags: types, interface, type
 ---
 

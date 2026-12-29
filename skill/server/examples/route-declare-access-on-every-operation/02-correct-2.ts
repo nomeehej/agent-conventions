@@ -6,9 +6,13 @@ import {requireAccess} from "@/http/require-access";
 import type {RouteConfig} from "@hono/zod-openapi";
 import type {Access} from "@/http/_type/access";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// API 라우트의 설정
+//
+// middleware  접근 검사보다 먼저 실행될 수 있으므로 전달하지 않습니다. 공통 미들웨어는 app.ts에서 등록합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface ApiRouteConfig extends Omit<RouteConfig, "path" | "middleware"> {
 	access: Access;
-	// 여기서 받으면 접근 검사보다 먼저 돌 수 있어서 막습니다. 공통 middleware는 app.ts가 붙입니다.
 	middleware?: never;
 }
 

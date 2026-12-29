@@ -3,7 +3,11 @@ import type {ButtonProps as MuiButtonProps} from "@mui/material";
 import {clsx} from "clsx";
 import type {ButtonHTMLAttributes} from "react";
 
-// 스타일 주입 지점인 sx, classes, component는 일부러 받지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Button 컴포넌트의 프롭스
+//
+// @constraint  스타일을 변경하는 sx, classes, component는 프롭으로 공개하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	color?: MuiButtonProps["color"];
 	variant?: MuiButtonProps["variant"];

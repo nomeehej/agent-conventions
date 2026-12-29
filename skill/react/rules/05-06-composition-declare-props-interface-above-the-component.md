@@ -6,7 +6,7 @@ impactDescription: 계약과 구현을 일정한 순서로 읽을 수 있습니�
 appliesWhen:
   - 컴포넌트 프롭스 타입을 새로 선언할 때
   - 프롭스 타입의 위치나 공개 범위를 바꿀 때
-reviewWith: composition-read-props-without-destructuring, typescript/docs-put-boxes-on-types-and-constants
+reviewWith: composition-read-props-without-destructuring, comment/place-put-a-box-on-every-declaration
 tags: composition, props
 ---
 
@@ -24,7 +24,7 @@ tags: composition, props
 | 합성 부품 | 프롭스 형태가 같아도 부품마다 자기 파일에 `<부품 이름>Props`를 선언합니다 |
 | 폴더 밖과 함께 쓰는 계약 | 소유자 `_type` 폴더에 둡니다 |
 
-이름과 타입으로 모르는 프롭이 있으면 `interface` 위에 상자를 둡니다.
+프롭스의 상자는 `comment/place-put-a-box-on-every-declaration`이 정합니다.
 합성 공개 부품도 선언 위치와 상자의 기준이 같습니다.
 
 참고: [React TypeScript Cheatsheet: 타입과
@@ -38,10 +38,10 @@ tags: composition, props
 
 <<< ../examples/composition-declare-props-interface-above-the-component/02-correct.tsx
 
-**Incorrect 2 (설명이 컴포넌트에 붙어 계약과 떨어집니다):**
+**Incorrect 2 (프롭의 설명을 컴포넌트의 상자에 적어 계약과 떨어집니다):**
 
 <<< ../examples/composition-declare-props-interface-above-the-component/03-incorrect.tsx
 
-**Correct 2 (설명, 계약, 선언을 붙여 둡니다):**
+**Correct 2 (프롭의 설명을 프롭스의 상자에 적습니다):**
 
 <<< ../examples/composition-declare-props-interface-above-the-component/04-correct.tsx

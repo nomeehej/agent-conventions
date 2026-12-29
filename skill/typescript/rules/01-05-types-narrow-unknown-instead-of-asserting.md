@@ -7,7 +7,7 @@ appliesWhen:
   - `as` 단언, `!` `null` 아님 단언, `any`, `@ts-expect-error`를 추가, 변경, 제거할 때
   - 앱 밖에서 들어온 값을 타입 붙여 쓰기 시작할 때
   - 제외: 검증된 내부 값에 `as const`나 `satisfies`만 적용하는 경우
-reviewWith: docs-justify-convention-exceptions-with-a-reason-comment, tooling-configure-biome-to-enforce-these-rules
+reviewWith: comment/tag-justify-exceptions-with-a-checkable-reason, tooling-configure-biome-to-enforce-these-rules
 tags: types, safety
 ---
 
@@ -41,7 +41,7 @@ flowchart LR
 
 ### 유의 사항
 
-- 예외 주석은 `docs-justify-convention-exceptions-with-a-reason-comment`를 따릅니다.
+- 예외의 근거는 `comment/tag-justify-exceptions-with-a-checkable-reason`를 따릅니다.
 - "타입이 이상해서"는 확인할 수 있는 근거가 아닙니다.
 - `any`와 `!`는 `tooling-configure-biome-to-enforce-these-rules`로 막습니다.
 - `as`와 `@ts-expect-error`는 리뷰합니다.

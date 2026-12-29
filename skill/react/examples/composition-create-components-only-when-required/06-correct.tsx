@@ -1,4 +1,11 @@
 // page/products/product-tree-section.tsx
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 분류 영역
+//
+// @desc        상품의 분류를 트리로 표시하며, 분류가 없는 경우 안내 문구를 표시합니다.
+// @constraint  선택된 분류는 URL에 저장되며, 새로고침한 후에도 유지됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductTreeSection = () => {
 	const [urlParams, setUrlParams] = useQueryStates(urlParsers);
 	const [expandedItems, setExpandedItems] = useState<string[]>([]);
@@ -8,7 +15,6 @@ export const ProductTreeSection = () => {
 		{query: {select: (response) => ({categoryNodes: response.data.categoryNodes.map(toTreeData)})}},
 	);
 
-	// 새로고침해도 같은 화면이 되도록 선택한 분류를 URL에 기록합니다.
 	const handleTreeSelectedItemsChange: TreeProps["onSelectedItemsChange"] = (itemId) => {
 		if (itemId === null) return;
 

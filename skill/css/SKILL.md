@@ -26,10 +26,11 @@ metadata:
 
 적용되지 않는 규칙의 선택 사항을 새로 들여와 스스로 범위를 넓히지 않습니다.
 
+`convention-comment`를 항상 함께 활성화합니다.
 TSX 컴포넌트의 `className`, `style`이 바뀌면 `convention-typescript`를 함께 활성화합니다.
 그쪽에서 걸리는 규칙이 없더라도 활성화는 유지합니다.
 같은 변경은 `convention-react`의 범위이기도 하지만 아래 계층인 이 skill이 위 계층을 켜지는 않습니다.
-순수 CSS 변경이면 어느 쪽도 켜지 않습니다.
+순수 CSS 변경이면 `convention-comment`만 켭니다.
 TypeScript 타입, 가져오기, 보조 함수, 래퍼 프롭스는 `convention-typescript`가,
 React 상태, 핸들러는 `convention-react`가 담당합니다.
 

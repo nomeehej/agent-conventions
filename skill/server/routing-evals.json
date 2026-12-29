@@ -10,7 +10,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -18,7 +19,8 @@
 					"module-keep-role-folders-inside-a-module",
 					"module-place-files-by-what-they-depend-on"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -30,7 +32,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -38,7 +41,8 @@
 					"module-keep-role-folders-inside-a-module",
 					"module-place-files-by-what-they-depend-on"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -49,7 +53,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -58,6 +63,13 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"functions-name-functions-by-what-comes-out"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -73,7 +85,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -96,6 +109,14 @@
 					"naming-import-by-absolute-path",
 					"functions-extract-helpers-only-when-the-boundary-is-real",
 					"functions-give-each-function-its-own-file"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -109,7 +130,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -117,7 +139,8 @@
 				],
 				"typescript": [
 					"naming-import-by-absolute-path"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -129,14 +152,22 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
 					"layer-keep-judgments-in-pure-functions",
 					"service-finish-one-action-in-one-service"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -148,7 +179,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -156,7 +188,14 @@
 					"service-finish-one-action-in-one-service",
 					"entry-assemble-in-app-and-start-in-main"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -168,7 +207,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -179,7 +219,14 @@
 					"service-keep-outside-calls-out-of-transactions",
 					"entry-log-failures-once-at-the-edge"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -191,7 +238,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -201,6 +249,15 @@
 					"naming-place-owner-constants-in-the-owner-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
 					"values-declare-meaningful-numbers"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -212,7 +269,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -220,7 +278,8 @@
 					"route-keep-handlers-to-http",
 					"route-declare-response-fields-one-by-one"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -231,7 +290,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -239,7 +299,8 @@
 					"route-answer-errors-in-one-shape",
 					"entry-assemble-in-app-and-start-in-main"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -250,13 +311,15 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
 					"route-declare-access-on-every-operation"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -268,7 +331,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -278,7 +342,14 @@
 					"service-finish-one-action-in-one-service",
 					"service-return-refusals-and-throw-failures"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -289,14 +360,22 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
 					"service-finish-one-action-in-one-service",
 					"service-open-transactions-only-in-services"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -307,14 +386,22 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
 					"service-finish-one-action-in-one-service",
 					"service-keep-outside-calls-out-of-transactions"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -326,7 +413,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -337,6 +425,14 @@
 				"typescript": [
 					"functions-use-named-object-params-for-complex-signatures",
 					"values-handle-dates-with-dayjs"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -350,7 +446,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -362,6 +459,13 @@
 				],
 				"typescript": [
 					"naming-import-by-absolute-path"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -374,7 +478,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -386,6 +491,13 @@
 				],
 				"typescript": [
 					"naming-import-by-absolute-path"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -399,7 +511,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -409,7 +522,14 @@
 					"database-guard-invariants-with-constraints",
 					"database-change-tables-in-compatible-steps"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -421,7 +541,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -430,7 +551,14 @@
 					"database-guard-invariants-with-constraints",
 					"database-change-tables-in-compatible-steps"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -441,7 +569,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -455,6 +584,13 @@
 				"typescript": [
 					"values-declare-meaningful-numbers",
 					"values-handle-dates-with-dayjs"
+				],
+				"comment": [
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -466,7 +602,8 @@
 			],
 			"expectedSkills": [
 				"server",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"server": [
@@ -476,7 +613,8 @@
 				],
 				"typescript": [
 					"tooling-configure-biome-to-enforce-these-rules"
-				]
+				],
+				"comment": []
 			}
 		}
 	]

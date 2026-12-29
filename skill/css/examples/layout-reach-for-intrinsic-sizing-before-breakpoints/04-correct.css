@@ -1,5 +1,5 @@
 /* [!code ++] */
-/* button.css는 폭을 지정하지 않습니다. */
+/* button.css */
 .button__root {
 	display: inline-flex;
 	align-items: center;

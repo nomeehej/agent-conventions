@@ -16,7 +16,7 @@ tags: perf, state
 **Impact: HIGH (효과를 확인하지 않은 방어적 `useMemo`, `useCallback`, `memo`를 막습니다)**
 
 `useMemo`, `useCallback`, `memo`는 아래 네 경우에만 씁니다.
-어느 경우든 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
+어느 경우든 `comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다.
 
 | 허용 근거 | 확인할 내용 |
 | --- | --- |

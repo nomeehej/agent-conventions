@@ -53,14 +53,10 @@
 중간 함수는 검증된 타입을 사용합니다.
 
 ## 6. Comment Conventions (docs)
-**TitleKo:** 주석 규약
-**Lead:** 주석을 두는 세 위치, 상자 모양, 주석 언어와 문장, 예외 이유
+**TitleKo:** 주석
+**Lead:** `convention-comment`에서 정하는 주석 규칙
 **Impact:** MEDIUM
-**Description:** 주석은 `//` 줄 주석으로만 쓰고 이름과 타입으로 알 수 없는 것만 적습니다.
-상자는 타입과 `const` 묶음 위에만 두고 이름과 설명을 한 줄에 맞춥니다.
-그 밖에는 지우면 코드를 잘못 고치게 될 이유를 그 줄 위에 두 줄까지 적습니다.
-함수와 컴포넌트의 소개, 단계, 화면 구역은 적지 않습니다.
-규칙이 허용한 예외에는 확인할 수 있는 이유를 남깁니다.
+**Description:** 주석의 규칙은 `convention-comment`에 있습니다.
 
 ## 7. Tooling (tooling)
 **TitleKo:** 도구 설정

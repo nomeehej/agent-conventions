@@ -8,6 +8,7 @@
 			"src/**/*.ts",
 			"test/**/*.ts",
 			"skill/blueprint/check.mjs",
+			"skill/comment/check.mjs",
 			"skill/typescript/check.mjs",
 			"for-humanity.config.ts",
 			"*.json",

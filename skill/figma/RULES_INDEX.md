@@ -1,7 +1,7 @@
 # Figma 컨벤션 Rule Index
 
 - Skill: `figma`
-- Routing digest: `sha256:3c861acf852748c956d0580f10d652d97373e708fad027b3ac84c1456f765f52`
+- Routing digest: `sha256:4d07920c2bde13c4fc2062865c7ac77cffda04d120b4ed46660875f3e9cd9751`
 
 ## Direct Companions
 

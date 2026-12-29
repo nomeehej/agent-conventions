@@ -8,6 +8,11 @@ import {createDatabase} from "@/database/create-database";
 import {logError} from "@/module/log/_service/log-error";
 import {expireIdleSessions} from "@/module/session/_service/expire-idle-sessions";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 서버 실행의 상수
+//
+// shutdown_limit_ms  종료 신호가 전달된 후 처리 중인 요청을 기다리는 최대 시간입니다. 초과하는 경우, 연결이 남아 있어도 종료합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const session_sweep_interval_ms = 600_000;
 const shutdown_limit_ms = 10_000;
 
@@ -21,7 +26,6 @@ const sweep = setInterval(() => {
 
 process.once("SIGTERM", () => {
 	clearInterval(sweep);
-	// 받은 요청을 마치면 끝냅니다. 오래 열린 연결이 남으면 한도가 지나 끝냅니다.
 	server.close(() => process.exit(0));
 	setTimeout(() => process.exit(1), shutdown_limit_ms).unref();
 });

@@ -18,10 +18,14 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 5분 전에 갱신된 주문의 story
+//
+// @constraint  TanStack Query의 응답 시각은 Date.now()로 기록되므로, Date.now()의 값을 고정합니다.
+// @caution     모의 함수의 이름을 비우지 않으면, Storybook의 action 기록에서 Date.now()가 다시 호출됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const FiveMinutesOld: Story = {
 	beforeEach: () => {
-		// TanStack Query가 응답을 받은 시각을 Date.now()로 읽습니다.
-		// 이름을 비워야 Storybook의 action 기록이 Date.now()를 다시 부르지 않습니다.
 		// [!code ++]
 		spyOn(Date, "now").mockReturnValue(new Date("2026-03-01T09:05:00+09:00").getTime()).mockName("");
 

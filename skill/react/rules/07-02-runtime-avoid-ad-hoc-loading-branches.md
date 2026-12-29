@@ -44,7 +44,7 @@ tags: screen, loading, suspense
 
 캐시가 있는 재조회 실패는 `runtime-place-error-boundaries-by-blast-radius`를 따릅니다.
 `Suspense` 쿼리로 읽는 본문에는 외부 SDK나 폼이 잘못된 값으로 초기화될 때만 가림 분기를 둡니다.
-이때는 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
+이때는 `comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다.
 
 참고: [TanStack Query 문서: Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense),
 [React 문서: Suspense](https://react.dev/reference/react/Suspense).
@@ -69,6 +69,6 @@ tags: screen, loading, suspense
 
 <<< ../examples/runtime-avoid-ad-hoc-loading-branches/05-correct.tsx
 
-**Correct (외부 SDK가 잘못 초기화되므로 이유 주석을 남기고 로딩 동안 가립니다):**
+**Correct (외부 SDK가 잘못 초기화되므로 `@exception`에 근거를 적고 로딩 동안 가립니다):**
 
 <<< ../examples/runtime-avoid-ad-hoc-loading-branches/06-correct.tsx

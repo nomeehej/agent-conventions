@@ -7,6 +7,12 @@ type StageLabel = (typeof stage_labels)[number];
 
 const stagesByTest = new WeakMap<WeakKey, { label: StageLabel; sentence: string }[]>();
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 단계 함수 생성
+//
+// @desc     단계의 문장을 저장하는 함수를 반환합니다. 테스트가 실패한 경우, 오류 메시지의 앞에 단계의 목록이 추가됩니다.
+// @caution  재시도는 같은 테스트 객체로 실행되므로, 시도가 끝날 때마다 저장된 단계를 삭제합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const createStage = (label: StageLabel) => (sentence: string): void => {
 	const test = TestRunner.getCurrentTest();
 	if (!test || test.concurrent) throw new Error("Given, When and Then work only inside a test that does not run concurrently.");
@@ -17,7 +23,6 @@ const createStage = (label: StageLabel) => (sentence: string): void => {
 	stages.push({ label, sentence });
 	if (!lastStage) {
 		stagesByTest.set(test, stages);
-		// 재시도는 같은 테스트 객체로 다시 실행되므로 시도가 끝날 때마다 지웁니다.
 		test.context.onTestFinished(() => {
 			stagesByTest.delete(test);
 		});

@@ -75,7 +75,7 @@ story 파일(`*.stories.tsx`)만 예외입니다.
 | 감싸기만 하는 래퍼, 부모도 읽는 컨텍스트로 분기만 함 | 부모의 JSX로 둡니다. 진입 파일이 묶는 합성 부품은 `판단 기준` 표의 폴더 밖 줄을 따릅니다 |
 
 측정된 성능 문제처럼 목록 밖의 이유로 만들면
-`typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
+`comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다.
 
 ### 관련 규칙
 

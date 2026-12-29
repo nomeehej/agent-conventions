@@ -23,7 +23,7 @@ tags: components, wrappers, layout
 ```mermaid
 flowchart LR
 	q1{"우리가 만든<br>컴포넌트인가?"} -- 예 --> r1("className을 받도록 고침")
-	q1 -- 아니요 --> r2("마지막 수단으로 래퍼<br>역할 이름과 감싼 이유 주석")
+	q1 -- 아니요 --> r2("마지막 수단으로 래퍼<br>역할 이름과 상자의 @exception")
 ```
 
 역할 없는 래퍼는 `naming-name-elements-and-modifiers-by-role`이 요구하는 이름도 지을 수 없습니다.

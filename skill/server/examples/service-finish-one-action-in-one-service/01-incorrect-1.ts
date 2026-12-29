@@ -14,7 +14,6 @@ export const placeOrder = (database: Database, params: PlaceOrderParams) => {
 		await saveOrder(transaction, order);
 
 		// [!code error]
-		// 접수 메일은 이 함수를 부른 쪽이 보냅니다.
 		return {status: "placed", order} as const;
 	});
 };

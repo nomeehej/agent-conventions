@@ -44,7 +44,6 @@ useEffect(function watchProduct() {
 **Correct 1 (비반응형 콜백은 `useEffectEvent`로 분리합니다):**
 
 ```tsx
-// 항상 최신 onChange를 부릅니다. 구독은 productId가 바뀔 때만 다시 시작합니다.
 const handleProductChange = useEffectEvent((change: ProductChange) => {
 	props.onChange(change);
 });

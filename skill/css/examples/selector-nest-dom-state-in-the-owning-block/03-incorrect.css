@@ -2,8 +2,6 @@
 	transform: rotate(0deg);
 
 /* [!code error] */
-	/* 링크 어디에 hover해도 로고가 기울어야 하는데 로고 위에서만 적용됩니다. */
-/* [!code error] */
 	&:hover {
 /* [!code error] */
 		transform: rotate(-2deg);

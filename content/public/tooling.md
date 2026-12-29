@@ -19,7 +19,7 @@ order: 10
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example, `blueprint` only. Outside the load path; the site build copies it. |
-| `check.mjs` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `typescript` checks the shape of `if`, its blank lines and where comments stand with `oxc-parser`. |
+| `check.mjs` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `comment` checks and aligns comment boxes and `typescript` checks the shape of `if` and its blank lines, both with `oxc-parser`. |
 
 모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
 사람이 읽는 전체 보기는 이 사이트입니다.
@@ -92,7 +92,7 @@ Mermaid는 필요한 페이지에서 자체 호스팅 모듈을 불러옵니다.
 | `npm run dev` | `build`, `sync:readme`, `sync:favicon` 후 for-humanity 개발 서버를 띄웁니다. 포트는 `for-humanity.config.ts`의 `port`입니다. |
 | `npm run content:build` | 규칙, 홈, 파비콘을 준비해 `content/dist`에 정적 사이트를 만듭니다. 파비콘 URL에 내용 해시를 붙여 배포 후 캐시를 갱신합니다. 홈의 언어도 지정합니다. |
 | `npm run content:preview` | `content/dist`의 공개 사이트를 포트 4322에서 미리 봅니다. 빌드 결과가 필요합니다. |
-| `npm run test` | 라우터와 생성물 계약, 매니페스트 검증기, build, validate fixture, 규칙 문체, `Correct` 예제와 저장소 코드의 `if` 형식과 빈 줄, 주석의 위치, 문서와 주석의 합쇼체, 사이트 생성 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
+| `npm run test` | 라우터와 생성물 계약, 매니페스트 검증기, build, validate fixture, 규칙 문체, `Correct` 예제와 저장소 코드의 `if` 형식과 빈 줄, `Correct` 예제의 상자, 문서와 주석의 합쇼체, 사이트 생성 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
 | `npm run lint`, `npm run lint:fix` | 도구 소스의 Biome 검사와 자동 수정입니다. |
 | `npm run lint:examples` | `Correct` 예제 파일을 규칙이 보여 주는 설정 그대로 검사합니다. `skill/examples.biome.json`은 typescript 07-01의 예제 파일을 `extends`와 `plugins`로, react 13-01의 이펙트 이름 플러그인을 `plugins`로 읽고 예제에 필요한 예외(미사용 변수, 가져오기, 매개변수, 재선언, 훅 위치)만 더합니다. `skill/stylelint.config.mjs`는 css 09-01의 예제 파일을 `extends`로 읽고 예제에만 필요한 예외를 더합니다. `Incorrect` 예제는 `skill/incorrect.biome.json`, `skill/incorrect.stylelint.config.mjs`로 규칙 없이 문법만 검사합니다. 일부러 어기는 예제이기 때문입니다. |
 | `npm run typecheck` | `tsc --noEmit`입니다. |
@@ -109,8 +109,9 @@ CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니�
 | Skill | Companion contract |
 | --- | --- |
 | `react` | required `typescript`; conditional `css` |
-| `css` | conditional `typescript` |
-| `typescript` | none |
+| `css` | required `comment`; conditional `typescript` |
+| `typescript` | required `comment` |
+| `comment` | none |
 | `figma` | conditional `react`, `css`, `storybook` |
 | `storybook` | required `typescript`; conditional `react`, `css`, `testing` |
 | `server` | required `typescript` |
@@ -120,7 +121,11 @@ CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니�
 skill은 `SKILL.md` → activated `RULES_INDEX.md` 전체 scan과 completion gate → Selected/Unknown `contracts/*.md` → CRITICAL 또는 판정 근거가 필요한 `rules/*.md` full expansion → Unknown 해소 → final Selected의 `requiresSelected` closure 순서로 소비합니다.
 형태를 정하는 규칙은 원문의 `Correct` 예제도 읽습니다.
 새 selection이나 companion이 생기면 고정점까지 반복합니다.
-현재 제공하는 skill은 위 표의 여덟 가지입니다.
+현재 제공하는 skill은 위 표의 아홉 가지입니다.
+
+Comment는 Coding에 배치합니다.
+상자를 두는 위치와 모양, 태그, 부연 표기, 문장, 적지 않는 내용, CSS와 테스트 파일의 주석을 다룹니다.
+`skill/comment/check.mjs`가 상자의 위치와 모양을 검사하고 `--fix`로 열을 맞춥니다.
 
 Server는 Coding에 배치합니다.
 모듈과 층의 자리, 층 사이의 가져오기, HTTP 경계, 업무 동작과 트랜잭션, 쿼리와 표, 앱 조립과 로그, 층을 검사하는 린트를 다룹니다.
@@ -152,9 +157,9 @@ Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스�
 
 Hono, Zod OpenAPI Hono, Drizzle은 서버 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
-`skill/typescript/check.mjs`가 `if`의 형식과 빈 줄, 상자를 두는 위치와 이름, `//`의 줄 수를 검사합니다.
-사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.mjs src`로 실행합니다.
-`oxc-parser`는 이 검사가 코드를 읽는 개발 의존성입니다.
+`skill/typescript/check.mjs`가 `if`의 형식과 빈 줄을 검사합니다.
+사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.mjs src`로 실행합니다. `comment`의 검사도 같습니다.
+`oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
 
 `routing-evals.json`과 회귀 테스트는 예상 선택 목록, 필수 규칙 관계, 전체 규칙의 적용 사례 유무를 검사합니다.

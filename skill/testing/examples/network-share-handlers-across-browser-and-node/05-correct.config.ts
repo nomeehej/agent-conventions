@@ -1,6 +1,11 @@
 // playwright.config.ts
 import { defineConfig } from "@playwright/test";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Playwright의 설정
+//
+// command  모의 API를 사용하는 앱을 테스트용으로 빌드하고 실행하는 명령입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export default defineConfig({
 	projects: [
 		{
@@ -16,7 +21,6 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		// mock 모드의 앱을 테스트 빌드로 띄우는 명령입니다.
 		command: "npm run preview:test",
 		url: "http://localhost:5175",
 	},

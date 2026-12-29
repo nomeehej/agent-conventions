@@ -9,14 +9,18 @@ const scenario_clock = {
 	date: "2026-03-01",
 } as const;
 
-// service worker가 처리한 요청은 page.route가 가로채지 못하므로 차단합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트의 브라우저 설정
+//
+// @caution    서비스 워커에서 처리된 요청은 page.route로 변경할 수 없으므로, 서비스 워커를 차단합니다.
+// @exception  공유 핸들러의 목록이 없는 프로젝트이므로, 테스트에서 응답을 직접 지정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 test.use({ serviceWorkers: "block", timezoneId: "Asia/Seoul" });
 
 test("응답과 화면이 같은 기준 날짜를 사용합니다", async ({ page }) => {
 	Given("브라우저 시각과 조회 응답이 같은 기준 날짜를 씁니다");
 	await page.clock.setFixedTime(dayjs(scenario_clock.instant).toDate());
 
-	// 공유 handler 목록이 없는 프로젝트라서 응답을 직접 덮어씁니다.
 	await page.route("**/api/reports/range", async (route) => {
 		await route.fulfill({
 			json: { startDate: scenario_clock.date, endDate: scenario_clock.date },

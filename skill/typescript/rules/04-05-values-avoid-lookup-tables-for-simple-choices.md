@@ -6,7 +6,7 @@ impactDescription: 값과 선택 조건이 사용처에 함께 남아 선택 기
 appliesWhen:
   - 상태나 `variant`에 따라 쓸 값 하나를 선택하는 객체, Map을 추가, 변경할 때
   - 조회표의 키로 프롭이나 상태를 읽어 값을 넘기는 코드를 추가, 변경할 때
-requiresSelected: docs-justify-convention-exceptions-with-a-reason-comment
+requiresSelected: comment/tag-justify-exceptions-with-a-checkable-reason
 tags: values, lookup, mapping
 ---
 

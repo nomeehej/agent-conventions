@@ -12,7 +12,7 @@
 | 합성 부품 | 프롭스 형태가 같아도 부품마다 자기 파일에 `<부품 이름>Props`를 선언합니다 |
 | 폴더 밖과 함께 쓰는 계약 | 소유자 `_type` 폴더에 둡니다 |
 
-이름과 타입으로 모르는 프롭이 있으면 `interface` 위에 상자를 둡니다.
+프롭스의 상자는 `comment/place-put-a-box-on-every-declaration`이 정합니다.
 합성 공개 부품도 선언 위치와 상자의 기준이 같습니다.
 
 참고: [React TypeScript Cheatsheet: 타입과

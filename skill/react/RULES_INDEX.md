@@ -1,7 +1,7 @@
 # React 컨벤션 Rule Index
 
 - Skill: `react`
-- Routing digest: `sha256:1e40c072347f73e379bf6a1294b7183ed9526a48619c40a24b100951bb9fed4d`
+- Routing digest: `sha256:2729f9fef6bbe02a72546f48dfa9fd333cdac2f9764d1ac652d40fa5747a1c64`
 
 ## Direct Companions
 
@@ -24,7 +24,7 @@
 - R02-05 | data-handle-mutation-failure-where-it-is-called | 뮤테이션을 부르는 코드를 추가, 변경할 때. \`mutate\`와 \`mutateAsync\` 사이를 오갈 때. | reviewWith: data-invalidate-queries-the-mutation-changed, events-run-user-actions-in-handlers-not-effects
 - R02-06 | data-invalidate-queries-the-mutation-changed | 뮤테이션 성공 뒤 서버 상태를 다시 맞추는 코드를 추가, 변경할 때. 저장 결과를 캐시에 직접 쓰거나 \`refetch\`로 맞추는 코드를 넣을 때. 제외: 사용자 새로 고침 버튼이나 요청 전 낙관적 갱신만 바꾸는 경우. | reviewWith: data-handle-mutation-failure-where-it-is-called
 - R03-01 | typing-take-handler-types-from-existing-contracts | 커링 팩토리가 돌려주는 React 핸들러의 타입을 정할 때. \`component/ui\` 래퍼를 쓰는 곳에서 그 프롭스 타입을 참조할 때. 제외: \`query.select\` 같은 훅 옵션의 일회성 문맥 콜백인 경우.
-- R03-02 | typing-narrow-library-wrapper-contracts | 라이브러리 컴포넌트를 감싸는 \`component/ui\` 래퍼의 프롭스 타입을 만들거나 바꿀 때. 래퍼에 프롭을 추가하거나 여는 범위를 넓힐 때. 화면이나 \`widget\`에서 라이브러리 컴포넌트를 직접 가져올 때. | reviewWith: typescript/docs-justify-convention-exceptions-with-a-reason-comment, typing-choose-wrapper-shape-and-forwarding, typing-open-dom-props-in-three-steps, typing-take-handler-types-from-existing-contracts
+- R03-02 | typing-narrow-library-wrapper-contracts | 라이브러리 컴포넌트를 감싸는 \`component/ui\` 래퍼의 프롭스 타입을 만들거나 바꿀 때. 래퍼에 프롭을 추가하거나 여는 범위를 넓힐 때. 화면이나 \`widget\`에서 라이브러리 컴포넌트를 직접 가져올 때. | reviewWith: comment/tag-justify-exceptions-with-a-checkable-reason, typing-choose-wrapper-shape-and-forwarding, typing-open-dom-props-in-three-steps, typing-take-handler-types-from-existing-contracts
 - R03-03 | typing-open-dom-props-in-three-steps | 래퍼 프롭스가 \`HTMLAttributes\`를 \`extends\`하거나 그 상속을 뗄 때. 라이브러리 프롭과 DOM 프롭의 이름이 부딪혀 컴파일이 막힐 때. 제외: DOM 프롭이 아닌 표시 프롭만 더하거나 빼는 경우. | reviewWith: css/composition-do-not-style-through-the-style-attribute, typescript/types-reuse-existing-contracts-before-new-types, typing-narrow-library-wrapper-contracts
 - R03-04 | typing-choose-wrapper-shape-and-forwarding | 래퍼가 받은 프롭을 안쪽 컴포넌트나 요소로 넘기는 코드를 추가, 변경할 때. 래퍼에 자기 프롭을 더하거나 안쪽 요소를 늘릴 때. | reviewWith: typescript/values-avoid-lookup-tables-for-simple-choices
 - R04-01 | strategy-choose-single-composition-compound-and-variants | 내보낸 공용 컴포넌트에 슬롯, 공개 부품, 공용 컨텍스트나 동작을 추가할 때. 반복되는 기본 설정이나 모드 API를 추가할 때. 공용 컴포넌트의 조립 구조를 재설계할 때. | reviewWith: screen-avoid-premature-abstraction, strategy-avoid-boolean-prop-proliferation, strategy-expose-only-assembled-compound-parts, strategy-prefer-children-over-render-props
@@ -34,9 +34,9 @@
 - R05-01 | composition-read-props-without-destructuring | 함수 컴포넌트의 시그니처나 본문에서 프롭스를 읽는 코드를 추가, 변경할 때. 컴포넌트 안에서 \`props\`를 구조분해하는 줄을 넣거나 뺄 때. | reviewWith: data-preserve-origin-chaining, screen-keep-derived-values-close, typescript/values-read-objects-through-chains
 - R05-02 | composition-do-not-define-components-inside-components | 컴포넌트 본문 안에 JSX를 반환하는 지역 함수, 컴포넌트를 추가하거나 옮길 때. 다시 렌더 시 재마운트, 포커스 초기화 징후를 다룰 때. | reviewWith: composition-create-components-only-when-required, screen-avoid-premature-abstraction
 - R05-03 | composition-named-handlers-over-inline | TSX 이벤트 프롭에 인라인 화살표 콜백을 추가, 수정할 때. 제외: 인자 없이 핸들러 참조만 넘기는 경우. | reviewWith: events-curry-extra-handler-arguments, events-run-user-actions-in-handlers-not-effects, typescript/functions-extract-helpers-only-when-the-boundary-is-real
-- R05-04 | composition-open-ref-props-only-for-imperative-contracts | 컴포넌트에 \`ref\` 프롭을 추가하거나 공개할 대상을 바꿀 때. \`useImperativeHandle\`로 노출하는 명령형 계약 타입을 만들거나 이름을 바꿀 때. 제외: DOM 요소를 그대로 가리키는 기존 \`ref\` 계약의 타입만 바꾸는 경우. | reviewWith: typescript/docs-justify-convention-exceptions-with-a-reason-comment, typing-narrow-library-wrapper-contracts
+- R05-04 | composition-open-ref-props-only-for-imperative-contracts | 컴포넌트에 \`ref\` 프롭을 추가하거나 공개할 대상을 바꿀 때. \`useImperativeHandle\`로 노출하는 명령형 계약 타입을 만들거나 이름을 바꿀 때. 제외: DOM 요소를 그대로 가리키는 기존 \`ref\` 계약의 타입만 바꾸는 경우. | reviewWith: comment/tag-justify-exceptions-with-a-checkable-reason, typing-narrow-library-wrapper-contracts
 - R05-05 | composition-use-activity-only-to-preserve-mounted-subtrees | 조건부 렌더링과 \`Activity\` 사이를 오갈 때. \`\<Activity\>\`를 추가, 삭제하거나 \`mode\`를 계산하는 표현식을 바꿀 때. | reviewWith: composition-do-not-define-components-inside-components
-- R05-06 | composition-declare-props-interface-above-the-component | 컴포넌트 프롭스 타입을 새로 선언할 때. 프롭스 타입의 위치나 공개 범위를 바꿀 때. | reviewWith: composition-read-props-without-destructuring, typescript/docs-put-boxes-on-types-and-constants
+- R05-06 | composition-declare-props-interface-above-the-component | 컴포넌트 프롭스 타입을 새로 선언할 때. 프롭스 타입의 위치나 공개 범위를 바꿀 때. | reviewWith: comment/place-put-a-box-on-every-declaration, composition-read-props-without-destructuring
 - R05-07 | composition-name-fragments-explicitly | JSX에서 여러 요소를 \`Fragment\`나 \`\<\>\`로 감싸는 문법을 추가, 변경할 때. \`Fragment\`에 \`key\`를 붙이거나 떼어 낼 때.
 - R05-08 | composition-render-one-branch-with-and | JSX 안에 조건부 렌더링을 추가하거나 조건식을 바꿀 때. 기존 JSX 삼항이나 \`조건 && …\`을 넣거나 뺄 때.
 - R05-09 | composition-order-hooks-handlers-effects-then-return | 컴포넌트 본문에 훅, 핸들러, 이펙트를 추가하거나 자리를 옮길 때. 본문 선언이 아래 선언을 참조해 순서를 다시 잡을 때. 컴포넌트 본문에 지역 함수나 이름 붙인 판정을 둘 때. | reviewWith: events-run-user-actions-in-handlers-not-effects, screen-keep-derived-values-close
@@ -64,5 +64,4 @@
 - R11-02 | a11y-connect-field-errors-to-their-inputs | 입력의 검증 오류나 도움말 문구를 추가, 변경할 때. 제출이 검증에 걸렸을 때의 처리를 추가, 변경할 때. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region
 - R11-03 | a11y-announce-status-changes-in-a-live-region | 저장 결과, 검색 건수, 진행 상태처럼 포커스를 옮기지 않고 바뀌는 글을 추가, 변경할 때. 제외: 포커스가 새 화면이나 모달로 옮겨 가는 경우. 제외: 문구의 글자만 바꾸는 경우. | reviewWith: a11y-connect-field-errors-to-their-inputs
 - R11-04 | a11y-move-focus-into-modals-and-back | 뒤 화면의 조작을 막는 모달, 서랍을 추가하거나 여닫는 방식을 바꿀 때. 모달 안의 조작이 모달을 연 요소를 없앨 때. 제외: 라이브러리 모달의 내용만 바꾸는 경우. | reviewWith: a11y-announce-status-changes-in-a-live-region, events-run-user-actions-in-handlers-not-effects
-- R12-01 | docs-keep-comments-out-of-jsx-children | JSX 자식 자리에 주석을 쓰거나 기존 JSX 주석을 옮길 때. JSX 요소 하나에 이유나 예외를 적을 때. \`return\` 위에 화면 구역을 설명하는 주석을 쓰려 할 때. | reviewWith: typescript/docs-write-comments-about-purpose-and-constraints
 - R13-01 | tooling-enable-the-biome-react-domain | 프로젝트에 \`biome\` 설정을 처음 넣거나 lint 규칙을 바꿀 때. \`biome.json\`의 \`linter.domains\`, \`linter.rules\`, \`plugins\`에 항목을 추가, 삭제할 때.

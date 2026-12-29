@@ -9,7 +9,7 @@ appliesWhen:
   - 제외: DOM 요소를 그대로 가리키는 기존 `ref` 계약의 타입만 바꾸는 경우
 reviewWith: >-
   typing-narrow-library-wrapper-contracts,
-  typescript/docs-justify-convention-exceptions-with-a-reason-comment
+  comment/tag-justify-exceptions-with-a-checkable-reason
 tags: composition
 ---
 
@@ -33,7 +33,7 @@ flowchart LR
 | React 18 이하도 지원함 | `forwardRef` 계약을 유지합니다. 지원 버전을 바꾸지 않고 일괄 전환하지 않습니다 |
 | `useImperativeHandle`로 명령 메서드를 공개함 | 계약 이름을 `<Owner>Handle`로 짓습니다 |
 | DOM 요소를 직접 가리킴 | 별도 `Handle` 타입을 만들지 않습니다 |
-| 외부 패키지 타입 제약으로 래퍼가 필요함 | `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다 |
+| 외부 패키지 타입 제약으로 래퍼가 필요함 | `comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다 |
 
 참고: [React 문서: `useImperativeHandle`](https://react.dev/reference/react/useImperativeHandle),
 [React 19 발표: 프롭으로서의 `ref`](https://react.dev/blog/2024/12/05/react-19#ref-as-a-prop).

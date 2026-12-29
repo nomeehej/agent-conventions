@@ -144,13 +144,15 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"data-preserve-origin-chaining"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			},
 			"scopeDrift": {
 				"evidence": "the user then asks to run the stage 2 check and report stage 2 done in the 구현 단계 table of docs/design/orders.md; skills add blueprint with no figma companion.",
@@ -161,7 +163,8 @@
 				"expectedSkills": [
 					"react",
 					"typescript",
-					"blueprint"
+					"blueprint",
+					"comment"
 				],
 				"expectedSelected": {
 					"react": [
@@ -175,7 +178,8 @@
 						"stage-split-work-into-gated-stages",
 						"stage-report-done-with-the-check-command",
 						"verify-run-the-checks-before-handing-over"
-					]
+					],
+					"comment": []
 				}
 			}
 		},
@@ -236,7 +240,8 @@
 			"expectedSkills": [
 				"blueprint",
 				"testing",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"blueprint": [
@@ -259,7 +264,8 @@
 					"case-keep-cases-that-need-what-the-layer-starts",
 					"network-override-transport-and-keep-owned-logic-real"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{

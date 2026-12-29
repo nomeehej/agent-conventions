@@ -6,11 +6,15 @@ interface LogErrorParams {
 	error: unknown;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 오류 기록
+//
+// @desc     오류가 발생한 위치, 원인, 호출 경로를 한 줄의 JSON으로 기록합니다.
+// @caution  Drizzle과 DB의 오류 메시지에는 쿼리의 값이 포함되므로, code가 있는 경우 메시지 대신 code를 기록합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // [!code ++]
 export const logError = (params: LogErrorParams) => {
 	const error = params.error instanceof Error ? params.error : new Error("Error가 아닌 값");
-	// Drizzle 오류와 DB 오류의 메시지에는 쿼리의 값이 그대로 들어갑니다.
-	// 그래서 원인을 먼저 보고, code가 있으면 메시지 대신 code만 남깁니다.
 	const source = error.cause instanceof Error ? error.cause : error;
 	const reason = "code" in source ? String(source.code) : source.message;
 	const lines = error.stack === undefined ? [] : error.stack.split("\n").map((line) => line.trim());

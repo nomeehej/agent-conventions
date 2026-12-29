@@ -7,13 +7,9 @@ import type {LoadedSkillDocument, SkillRule} from "./types.js";
 //
 // maxProseWidth           한글은 두 칸이고 `.editorconfig`의 `max_line_length`와 같습니다.
 // violationExcerptLength  위반 문구에 옮길 원문의 글자 수입니다.
-// boxRuleDashes           `// `와 합쳐 91칸입니다.
-// boxContentWidth         상자의 위아래 줄과 같은 폭입니다. 한글은 두 칸입니다.
 // ----------------------------------------------------------------------------------------
 const maxProseWidth = 120;
 const violationExcerptLength = 40;
-const boxRuleDashes = 88;
-const boxContentWidth = 91;
 
 // `text`, `md` 펜스는 디렉터리 트리와 목록이라 공백으로 들여 씁니다.
 const tabIndentedFenceLanguages = new Set(["ts", "tsx", "css", "js", "json"]);
@@ -84,19 +80,6 @@ const stringLiteral = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 const jsxBranchTernary = /\?\s*\(\n[\s\S]*?\n\s*\)\s*:\s*\(/;
 const coreTokenFallback = /var\(--app-[a-z0-9-]+\s*,/;
 
-// ----------------------------------------------------------------------------------------
-// 주석 상자를 읽는 꼴
-//
-// codeMarkerLine   표시할 줄 바로 위에 붙으므로 상자 위의 빈 줄을 볼 때 건너뜁니다.
-// boxRow           이름과 설명이 있는 줄입니다. 괄호의 폭이 설명이 시작하는 칸입니다.
-// boxContinuation  설명만 이어지는 줄입니다.
-// ----------------------------------------------------------------------------------------
-const boxRule = /^\s*\/\/ -+$/;
-const cssBoxRule = /^\s*\/\* -{3,} \*\/$/;
-const codeMarkerLine = /^\s*(?:\/\/|\{\/\*)\s*\[!code [^\]]+\]/;
-const boxRow = /^(\/\/ \S(?:.*?\S)? {2,})\S/;
-const boxContinuation = /^(\/\/ {2,})\S/;
-
 // `@hono/zod-openapi`는 서버 예제의 스택이라 이름을 지운 본문에서 `zod`를 찾습니다.
 const serverSchemaPackage = "@hono/zod-openapi";
 const foreignStackTerms = ["ag-grid", "echarts", "EChartsType", "antd", "zod", "dataSource=", "treeData=", "UploadFile"];
@@ -139,46 +122,6 @@ const displayWidth = (text: string): number => {
 	}
 
 	return width;
-};
-
-const boxColumnOf = (row: string): number => displayWidth((boxRow.exec(row) ?? boxContinuation.exec(row))?.[1] ?? "");
-
-export const findBoxViolations = (lines: readonly string[]): string[] => {
-	const violations: string[] = [];
-	const ruleIndexes = lines.flatMap((line, index) => (boxRule.test(line) ? [index] : []));
-
-	if (ruleIndexes.length % 2 !== 0) violations.push("주석 상자는 위아래 대시 줄이 짝을 이룬다");
-
-	for (let pair = 0; pair + 1 < ruleIndexes.length; pair += 2) {
-		const open = ruleIndexes[pair] ?? 0;
-		const close = ruleIndexes[pair + 1] ?? 0;
-		const box = lines.slice(open, close + 1).map((line) => line.trim());
-		const [title = "", gap = "", ...rows] = box.slice(1, -1);
-		const above = lines
-			.slice(0, open)
-			.reverse()
-			.find((line) => !codeMarkerLine.test(line));
-		const nameRows = rows.filter((row) => boxRow.test(row));
-		const isShaped = /^\/\/ \S/.test(title) && gap === "//" && nameRows.length > 0 && rows.every((row) => boxColumnOf(row) > 0);
-
-		if (box.some((line) => boxRule.test(line) && line.length !== boxRuleDashes + "// ".length)) {
-			violations.push(`주석 상자 줄은 // 뒤 대시 ${boxRuleDashes}개다: "${title}"`);
-		}
-
-		if (!isShaped) {
-			violations.push(`주석 상자는 제목, 빈 // 줄, 이름과 설명을 한 줄에 둔 줄이다: "${title}"`);
-		} else if (new Set(rows.map(boxColumnOf)).size > 1 || !nameRows.some((row) => /^\/\/ \S(?:.*?\S)? {2}\S/.test(row))) {
-			violations.push(`주석 상자의 설명은 가장 긴 이름 뒤 두 칸에 맞춘다: "${title}"`);
-		}
-
-		if (box.some((line) => displayWidth(line) > boxContentWidth)) violations.push(`주석 상자는 ${boxContentWidth}칸 이하다: "${title}"`);
-
-		if (above !== undefined && !/^$|\{$/.test(above.trim())) violations.push(`주석 상자 위에는 빈 줄을 둔다: "${title}"`);
-
-		if ((lines[close + 1] ?? "").trim() === "") violations.push(`주석 상자 바로 아래는 코드다: "${title}"`);
-	}
-
-	return violations;
 };
 
 const collectRuleViolations = (rule: SkillRule): string[] => {
@@ -289,14 +232,6 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 			if (example.kind === "correct" && block.lang === "css") {
 				if (coreTokenFallback.test(block.code)) violations.push("Correct 예제는 공통 토큰 `--app-*`에 대체값을 두지 않는다");
 
-				for (const line of block.code.split("\n")) {
-					if (/\/\*/.test(line) && !/\*\//.test(line)) {
-						violations.push(`Correct 예제의 CSS 주석은 줄마다 /* */로 닫는다: "${line.trim().slice(0, violationExcerptLength)}"`);
-					}
-
-					if (cssBoxRule.test(line)) violations.push("Correct 예제의 CSS에는 주석 상자를 두지 않는다");
-				}
-
 				const mediaIndex = block.code.indexOf("@media");
 
 				if (mediaIndex >= 0 && block.code.slice(mediaIndex).includes("&:hover")) {
@@ -316,8 +251,6 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 			if (jsxBranchTernary.test(block.code)) violations.push("Correct 예제는 JSX 요소 둘을 삼항으로 선택하지 않고 `&&` 두 줄로 적는다");
 
 			const lines = block.code.split("\n");
-
-			violations.push(...findBoxViolations(lines).map((violation) => `Correct 예제의 ${violation}`));
 
 			for (const line of lines) {
 				if (nonButtonClick.test(line)) violations.push(`Correct 예제에서 누르는 요소는 button 이다: "${line.trim()}"`);

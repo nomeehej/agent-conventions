@@ -8,7 +8,7 @@
 
 **Coding conventions for AI-assisted development.**
 
-Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Testing, Server, Figma, Storybook and Blueprint.
+Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Comment, Testing, Server, Figma, Storybook and Blueprint.
 
 [![MIT](https://img.shields.io/badge/license-MIT-1111aa?style=flat-square)](LICENSE)
 [![Documentation](https://img.shields.io/github/actions/workflow/status/nomeehej/agent-conventions/docs.yml?branch=main&label=docs&style=flat-square)](https://github.com/nomeehej/agent-conventions/actions/workflows/docs.yml)
@@ -24,12 +24,13 @@ It covers how components own their state and data, where modules begin and end, 
 The repository keeps those decisions in two forms: structured skills that agents can apply to a task, and a documentation site for reading the explanations, examples and related rules.
 The conventions grow from actual project work, with changes to the rules and the reasoning behind them kept together.
 
-## Eight connected areas
+## Nine connected areas
 
 | Skill | What it covers |
 | --- | --- |
 | [React](https://agent-conventions.nomeehej.dev/convention/react/) | Component ownership, server data, state, composition, events, runtime boundaries and accessibility |
-| [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values, fallbacks and comments |
+| [TypeScript](https://agent-conventions.nomeehej.dev/convention/typescript/) | Types and contracts, imports, naming, function boundaries, values and fallbacks |
+| [Comment](https://agent-conventions.nomeehej.dev/convention/comment/) | Comment boxes over declarations, their title, rows and tags, units in brackets, sentences, what to leave out, CSS and test files, and the script that checks and aligns the boxes |
 | [CSS](https://agent-conventions.nomeehej.dev/convention/css/) | BEM class names, ownership, selectors, design tokens, layout, responsive behavior and motion |
 | [Testing](https://agent-conventions.nomeehej.dev/convention/testing/) | Test levels by what each case starts, which cases to keep, merge, move or delete, suite selection, Given/When/Then, generated API mocks, Vitest, Playwright, baselines, component tests, server and API tests, and verification |
 | [Server](https://agent-conventions.nomeehej.dev/convention/server/) | Modules before layers, four layers with downward imports, HTTP handlers, request and response schemas, access, services, transactions and locks, queries, constraints, migrations, app assembly, logs and the lint that enforces the layers |
@@ -38,6 +39,7 @@ The conventions grow from actual project work, with changes to the rules and the
 | [Blueprint](https://agent-conventions.nomeehej.dev/convention/blueprint/) | Markdown design documents, `project.md` and one file per screen, before and during implementation: materials and truth, question cards, document structure, layout and writing, stages and verification |
 
 The skills declare their dependencies explicitly.
+TypeScript and CSS always activate the shared Comment conventions, so every skill that works on code follows one comment style.
 React always activates the shared TypeScript conventions and adds CSS when styling changes.
 Figma activates React and CSS according to the implementation work involved, and Storybook when stories or design links change.
 Storybook activates TypeScript and adds React, CSS or Testing when story JSX, story styles, or play assertions and story test settings change.

@@ -40,20 +40,20 @@ skill/react/
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
   sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖이고 build가 사이트에 복사합니다
-  check.mjs           검사 스크립트. blueprint는 설계서 폴더, typescript는 if의 형식과 빈 줄, 주석의 위치를 봅니다. 로드 경로 밖입니다
+  check.mjs           검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 로드 경로 밖입니다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `typescript`에는 `check.mjs`가 더해집니다.
+`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `comment`와 `typescript`에는 `check.mjs`가 더해집니다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘입니다.
 사람이 읽는 전체 보기는 `content/` 사이트입니다.
 직접 고치면 `check:generated`가 실패합니다.
 고친 내용은 다음 build에서 사라집니다.
 
-`react`, `typescript`, `css`, `server`, `testing`, `figma`, `storybook`, `blueprint` 여덟 가지를 지원합니다.
+`react`, `typescript`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint` 아홉 가지를 지원합니다.
 
 ---
 
@@ -140,9 +140,11 @@ skill/react/
   설명과 표만 이어지면 어디서 주제가 바뀌는지 읽는 사람이 놓칩니다.
 - `Correct`는 저장소 전체 규칙을 지킵니다.
   다른 스킬 규칙도 포함합니다.
-  `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 상자 모양, 스택 밖 이름 등)은 `validate`가 막습니다.
-  상자 모양 검사는 대시 줄 짝, 안쪽 91칸, 제목과 빈 `//` 줄, 설명이 시작하는 칸, 위 빈 줄과 바로 아래 코드를 봅니다.
-  `if`의 형식과 빈 줄, 상자를 두는 위치와 이름, `//`의 줄 수는 `skill/typescript/check.mjs`가 봅니다.
+  `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 스택 밖 이름 등)은 `validate`가 막습니다.
+  주석의 상자는 `skill/comment/check.mjs`가, `if`의 형식과 빈 줄은 `skill/typescript/check.mjs`가 봅니다.
+  예제에는 그 규칙과 관계없는 상자를 두지 않습니다. 상자가 많으면 규칙이 보이려는 차이가 묻히기 때문입니다.
+  예제에 상자를 두면 모양과 문장은 `comment`의 규칙을 따릅니다. 같은 설명이 짝이 되는 예제에도 맞으면 같은 상자를 둡니다.
+  상자의 열은 `node skill/comment/check.mjs --fix <파일>`로 맞춥니다.
   `test/typescript-check.test.ts`가 `Correct` 예제 전부와 저장소 코드에 돌립니다.
   `Correct` 예제 파일은 `npm run lint:examples`가 규칙이 보여 주는 biome, stylelint 설정 그대로 검사합니다.
   규칙이 lint 설정으로 표현된다는 증명입니다.
@@ -240,8 +242,7 @@ titleKo: JSX 안 로직의 이름 붙인 핸들러 분리
 `~한다`, `~이다`로 끝나는 문장은 `test/tone.test.ts`가 막습니다.
 루트 `README.md`와 여기서 생성하는 사이트 홈은 영어로 프로젝트 목적과 구성을 설명합니다.
 설치와 적용 절차는 [Usage](./content/public/usage.md)에 둡니다.
-코드 주석을 둘 자리와 상자의 모양은 typescript `docs-put-boxes-on-types-and-constants`를 따릅니다.
-문장은 `docs-write-comments-about-purpose-and-constraints`를 따릅니다.
+코드 주석의 위치, 모양, 문장은 [skill/comment](./skill/comment/SKILL.md)를 따릅니다.
 `appliesWhen`의 `~할 때`, `~경우`만 예외입니다.
 이는 문체가 아니라 라우팅 문장을 만드는 규칙이라
 `validate`가 강제합니다.
@@ -445,6 +446,7 @@ API 이름과 코드 식별자도 그대로 둡니다.
 ## 4. 배치 기준
 
 언어, 타입, 모듈 공통 규칙은 `typescript`, 스타일 공통 규칙은 `css`에 둡니다.
+코드 주석의 규칙은 언어와 관계없이 `comment`에 둡니다.
 서버의 모듈과 층, HTTP 경계, 업무 동작, 쿼리와 표, 조립과 로그 규칙은 `server`에 둡니다.
 프레임워크나 ORM의 이름은 그 도구에만 있는 동작을 적을 때 씁니다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둡니다.
@@ -520,7 +522,8 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장입니다.
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
 | `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계서가 바뀌면 `test/sample.test.ts`가 `check.mjs`를 돌립니다 |
-| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01, 06-01의 기준 표와 07-01의 검사 설명, `test/typescript-check.test.ts` |
+| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01의 기준 표와 07-01의 검사 설명, `test/typescript-check.test.ts` |
+| `skill/comment/check.mjs`의 검사 추가, 변경 | comment 09-01의 검사 표와 그 검사가 보는 규칙, `test/comment-check.test.ts` |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).

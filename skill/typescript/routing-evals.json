@@ -10,7 +10,8 @@
 				"src/features/audit/audit-request.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
@@ -21,6 +22,13 @@
 					"naming-import-by-absolute-path",
 					"naming-read-environment-values-through-config-env",
 					"values-declare-meaningful-numbers"
+				],
+				"comment": [
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -31,14 +39,16 @@
 				"src/logging/log-sink.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"types-mark-unused-parameters-with-underscore",
 					"naming-use-consistent-file-and-symbol-naming"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -48,15 +58,23 @@
 				"src/users/user-preview.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-derive-subsets-with-indexed-access",
-					"types-narrow-unknown-instead-of-asserting",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"types-narrow-unknown-instead-of-asserting"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -67,42 +85,49 @@
 				"src/products/product-contracts.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-choose-interface-for-object-contracts-and-type-for-composition",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
-				]
+					"types-choose-interface-for-object-contracts-and-type-for-composition"
+				],
+				"comment": []
 			}
 		},
 		{
 			"id": "type-role-and-lifetime",
-			"prompt": "rename the owner-local `OrderReportViewModel` interface and its `orderReportViewModel` value to `ReportSnapshot` and `reportSnapshot` because they freeze rows, filters, and pagination from one query; keep fields, imports, and docs unchanged.",
+			"prompt": "rename the owner-local `OrderReportViewModel` interface and its `orderReportViewModel` value to `ReportSnapshot` and `reportSnapshot` because they freeze rows, filters, and pagination from one query; keep fields and imports unchanged, and carry the new name into the title of the comment box.",
 			"files": [
 				"src/report/report-panel.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-name-types-by-role-and-lifetime",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-name-types-by-role-and-lifetime"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "helper-boundary-scope-drift",
-			"prompt": "inline the single-use `mapProfileRow` sub-step into the exported builder body in `profile-api.ts` with one reason comment above it, and rename that builder by its result.",
+			"prompt": "inline the single-use `mapProfileRow` sub-step into the exported builder body in `profile-api.ts`, move the reason written in the sub-step to the comment box of the builder, and rename that builder by its result.",
 			"files": [
 				"src/profile/profile-api.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
@@ -110,9 +135,15 @@
 					"functions-extract-helpers-only-when-the-boundary-is-real",
 					"functions-give-each-function-its-own-file",
 					"functions-order-declarations-top-down",
-					"functions-name-functions-by-what-comes-out",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"functions-name-functions-by-what-comes-out"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			},
 			"scopeDrift": {
@@ -123,7 +154,8 @@
 					"src/bulk/bulk-profile.ts"
 				],
 				"expectedSkills": [
-					"typescript"
+					"typescript",
+					"comment"
 				],
 				"expectedSelected": {
 					"typescript": [
@@ -133,9 +165,15 @@
 						"functions-give-each-function-its-own-file",
 						"functions-order-declarations-top-down",
 						"functions-promote-owner-free-functions-to-root-util",
-						"functions-name-functions-by-what-comes-out",
-						"docs-put-boxes-on-types-and-constants",
-						"docs-write-comments-about-purpose-and-constraints"
+						"functions-name-functions-by-what-comes-out"
+					],
+					"comment": [
+						"place-write-comments-only-in-boxes",
+						"place-put-a-box-on-every-declaration",
+						"shape-lay-out-a-box-as-title-rows-and-tags",
+						"tag-write-facts-on-tag-lines",
+						"sentence-describe-behavior-and-screen-state",
+						"omission-leave-out-what-the-code-shows"
 					]
 				}
 			}
@@ -147,13 +185,15 @@
 				"src/search/filter-products.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"values-prefer-immutable-array-sorting",
 					"values-use-set-and-map-for-repeated-lookups"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -163,14 +203,16 @@
 				"src/owner/owner-summary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"naming-use-direct-imports-and-public-entry-points",
 					"values-use-es-toolkit-for-value-helpers",
 					"values-handle-dates-with-dayjs"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -180,32 +222,47 @@
 				"src/chart/to-toolbar-variant.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"values-avoid-lookup-tables-for-simple-choices",
-					"docs-justify-convention-exceptions-with-a-reason-comment"
+					"values-avoid-lookup-tables-for-simple-choices"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"tag-justify-exceptions-with-a-checkable-reason",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "enum-like-runtime-contract",
-			"prompt": "replace `enum ProductStatus` with `product_status as const`, include a multiword `waiting_review` member, derive `ProductStatus`, and document the object and derived type in Korean without per-key comments.",
+			"prompt": "replace `enum ProductStatus` with `product_status as const`, include a multiword `waiting_review` member, derive `ProductStatus`, and document the object and derived type in Korean boxes without comments between the keys.",
 			"files": [
 				"src/audit/audit-status.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"types-replace-enum-with-as-const-objects",
 					"naming-use-consistent-file-and-symbol-naming",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints",
 					"tooling-configure-biome-to-enforce-these-rules"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -216,13 +273,15 @@
 				"src/navigation/visible-tabs.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"functions-avoid-imperative-assembly-in-wide-scopes",
 					"functions-name-a-value-only-for-recompute-or-judgment"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -232,7 +291,8 @@
 				"src/http/to-request-url.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
@@ -240,25 +300,32 @@
 					"functions-declare-functions-as-arrow-consts",
 					"functions-use-named-object-params-for-complex-signatures",
 					"values-read-objects-through-chains"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
 			"id": "explicit-product-fallback",
-			"prompt": "replace an ungrounded optional page-size `??` literal with a reference to the declared config default and a Korean constraint comment; helper/header boundaries stay unchanged.",
+			"prompt": "replace an ungrounded optional page-size `??` literal with a reference to the declared config default and a Korean `@constraint` line in the box of the function; helper/header boundaries stay unchanged.",
 			"files": [
 				"src/search/resolve-page-size.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
-					"absence-resolve-defaults-at-the-boundary",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints",
-					"docs-justify-convention-exceptions-with-a-reason-comment"
+					"absence-resolve-defaults-at-the-boundary"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"tag-justify-exceptions-with-a-checkable-reason",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -270,14 +337,16 @@
 				"src/page/product-detail/_function/to-report-content.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"values-decide-once-and-carry-the-result",
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
 					"absence-do-not-guard-what-types-guarantee"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -289,14 +358,16 @@
 				"src/page/detail/_function/format-signed-percent.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"values-decide-once-and-carry-the-result",
 					"absence-do-not-guard-what-types-guarantee",
 					"absence-check-once-at-the-boundary"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -306,10 +377,12 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -319,12 +392,14 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"types-narrow-unknown-instead-of-asserting"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -334,10 +409,12 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -347,10 +424,12 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -360,13 +439,15 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"absence-expose-optional-values-instead-of-silent-fallbacks",
 					"absence-do-not-guard-what-types-guarantee"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -376,13 +457,19 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
-					"types-derive-subsets-with-indexed-access",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"types-derive-subsets-with-indexed-access"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -393,12 +480,14 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"values-handle-dates-with-dayjs"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -408,30 +497,44 @@
 				"src/contracts/value-boundary.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
-					"naming-use-consistent-file-and-symbol-naming",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-consistent-file-and-symbol-naming"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "narrow-library-field-with-extract",
-			"prompt": "In the existing chart axis contract, replace `min?: number` and `max?: number` with `Extract<ValueAxisOption['min'], number>` derived from the library axis option type, and type the dataZoom range fields as `NonNullable<DataZoomComponentOption['start']>` instead of restating `number`. Keep field names, optionality, and the existing Korean field comments unchanged.",
+			"prompt": "In the existing chart axis contract, replace `min?: number` and `max?: number` with `Extract<ValueAxisOption['min'], number>` derived from the library axis option type, and type the dataZoom range fields as `NonNullable<DataZoomComponentOption['start']>` instead of restating `number`. Keep field names, optionality, and the Korean rows of the comment box unchanged.",
 			"files": [
 				"src/component/ui/chart/_type/chart-axis.ts",
 				"src/component/ui/chart/_type/data-zoom-range.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-derive-subsets-with-indexed-access"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -442,12 +545,14 @@
 				"src/product/to-status-tone.ts"
 			],
 			"expectedSkills": [
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"typescript": [
 					"functions-declare-functions-as-arrow-consts"
-				]
+				],
+				"comment": []
 			}
 		}
 	]

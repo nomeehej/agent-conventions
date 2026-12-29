@@ -60,10 +60,9 @@
 
 ## 8. Comments (docs)
 **TitleKo:** 주석
-**Lead:** 줄마다 닫는 이유 주석
+**Lead:** `convention-comment`에서 정하는 주석 규칙
 **Impact:** MEDIUM
-**Description:** CSS 주석에는 지우면 스타일을 잘못 고치게 될 이유만 두 줄까지 적습니다.
-줄마다 `/* */`로 닫고, 구역을 나누는 주석은 쓰지 않습니다.
+**Description:** 주석의 규칙은 `convention-comment`에 있습니다.
 
 ## 9. Tooling (tooling)
 **TitleKo:** 도구 설정

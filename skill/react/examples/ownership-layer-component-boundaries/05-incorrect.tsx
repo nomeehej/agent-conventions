@@ -5,7 +5,6 @@ export interface LineChartProps {
 	points: ChartPoint[];
 }
 
-// 좌표 배열만 받고 도메인 타입은 쓰지 않습니다. 조립 규모만 보고 widget에 뒀습니다.
 // [!code error]
 export const LineChart = (props: LineChartProps) => {
 	return (

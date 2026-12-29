@@ -16,7 +16,8 @@ tags: design, figma, link
 story마다 `parameters.design`에 그 story와 같은 상태의 Figma 노드 URL을 `node-id`까지 둡니다.
 페이지, 섹션, 파일은 링크로 가리키지 않습니다.
 열어도 어느 상태인지 모르기 때문입니다.
-Figma 라이브러리에 master가 없는 부품은 링크를 두지 않고 meta 위에 `// 예외:`로 `코드에만 있음`이라고 적습니다.
+Figma 라이브러리에 master가 없는 부품은 링크를 두지 않습니다.
+meta 위의 상자에 `@exception`으로 코드에만 있는 부품임을 적습니다.
 
 | 링크를 두는 위치 | 가리키는 노드 |
 | --- | --- |
@@ -35,6 +36,6 @@ Figma 라이브러리에 master가 없는 부품은 링크를 두지 않고 meta
 
 <<< ../examples/design-link-each-story-to-its-figma-node/02-correct.stories.tsx
 
-**Correct (Figma master가 없는 부품은 링크 없이 meta 위에 예외로 적습니다):**
+**Correct (Figma master가 없는 부품은 링크 없이 meta 위의 상자에 `@exception`을 적습니다):**
 
 <<< ../examples/design-link-each-story-to-its-figma-node/03-correct.stories.tsx

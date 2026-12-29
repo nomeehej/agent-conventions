@@ -14,7 +14,8 @@
 				"storybook",
 				"typescript",
 				"react",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -33,16 +34,21 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-import-by-absolute-path"
 				],
 				"react": [],
 				"css": [
 					"naming-use-block-element-modifier-syntax",
 					"naming-name-elements-and-modifiers-by-role",
-					"composition-compose-classes-with-clsx",
-					"docs-close-comments-on-each-line"
+					"composition-compose-classes-with-clsx"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -56,7 +62,8 @@
 			],
 			"expectedSkills": [
 				"storybook",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -65,7 +72,8 @@
 					"docs-show-the-applied-library-version",
 					"verify-build-storybook-and-run-story-tests"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -77,7 +85,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -90,9 +99,7 @@
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
-					"values-read-objects-through-chains",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"values-read-objects-through-chains"
 				],
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
@@ -100,6 +107,12 @@
 					"case-keep-cases-that-need-what-the-layer-starts",
 					"vitest-assert-values-errors-and-async-completion",
 					"component-assert-the-state-each-action-reaches"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -115,7 +128,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -126,7 +140,8 @@
 				"typescript": [],
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -144,7 +159,8 @@
 				"storybook",
 				"typescript",
 				"react",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -159,14 +175,19 @@
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [
-					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-import-by-absolute-path"
 				],
 				"react": [],
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs",
 					"component-fail-on-accessibility-violations"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -178,13 +199,15 @@
 			],
 			"expectedSkills": [
 				"testing",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"testing": [
 					"playwright-prepare-state-and-exercise-the-target-journey"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			},
 			"scopeDrift": {
 				"evidence": "the user then asks to point the design link of the existing Default story in src/component/widget/order-dialog/order-dialog.stories.tsx at node 12:34 of the library file. Args, play, title, story names, types and imports stay the same; skills add storybook.",
@@ -195,7 +218,8 @@
 				"expectedSkills": [
 					"testing",
 					"typescript",
-					"storybook"
+					"storybook",
+					"comment"
 				],
 				"expectedSelected": {
 					"testing": [
@@ -206,7 +230,8 @@
 						"design-link-each-story-to-its-figma-node",
 						"design-regenerate-links-from-the-library-build",
 						"verify-build-storybook-and-run-story-tests"
-					]
+					],
+					"comment": []
 				}
 			}
 		},
@@ -220,7 +245,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"react"
+				"react",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -236,12 +262,17 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-import-by-absolute-path"
 				],
 				"react": [
 					"composition-name-fragments-explicitly"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -254,7 +285,8 @@
 			],
 			"expectedSkills": [
 				"storybook",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -271,9 +303,13 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-import-by-absolute-path",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-import-by-absolute-path"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -286,7 +322,8 @@
 			],
 			"expectedSkills": [
 				"storybook",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -298,9 +335,12 @@
 					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
-				"typescript": [
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+				"typescript": [],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -313,7 +353,8 @@
 			],
 			"expectedSkills": [
 				"storybook",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -324,7 +365,8 @@
 					"test-run-every-story-as-a-test",
 					"verify-build-storybook-and-run-story-tests"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -336,7 +378,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -356,7 +399,8 @@
 					"vitest-assert-values-errors-and-async-completion",
 					"network-override-transport-and-keep-owned-logic-real",
 					"component-assert-the-state-each-action-reaches"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -368,7 +412,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -379,12 +424,13 @@
 				"testing": [
 					"case-derive-expectations-from-independent-contracts",
 					"component-assert-the-state-each-action-reaches"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
 			"id": "enable-accessibility-error-in-preview",
-			"prompt": "새 프로젝트의 .storybook/preview.tsx에 접근성 검사를 켠다. parameters.a11y.test를 'error'로 두고, 토큰 교체 전까지 색 대비를 고치지 못하는 Secondary story에만 'todo'와 이유 한 줄을 단다. 다른 story, args, 러너 설정은 그대로다.",
+			"prompt": "새 프로젝트의 .storybook/preview.tsx에 접근성 검사를 켠다. parameters.a11y.test를 'error'로 두고, 토큰 교체 전까지 색 대비를 고치지 못하는 Secondary story에만 'todo'를 두고 그 story의 상자에 지울 조건을 적는다. 다른 story, args, 러너 설정은 그대로다.",
 			"files": [
 				".storybook/preview.tsx",
 				"src/component/ui/button/button.stories.tsx"
@@ -392,7 +438,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -402,19 +449,27 @@
 				"typescript": [],
 				"testing": [
 					"component-fail-on-accessibility-violations"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "exclude-camera-story-from-test-run",
-			"prompt": "카메라가 있어야 열리는 BarcodeScanner의 Scanning story를 story 테스트에서 뺀다. 그 story에만 tags ['!test']와 이유 한 줄을 달고 다른 story의 태그, play, 러너 설정과 이름은 그대로 둔다.",
+			"prompt": "카메라가 있어야 열리는 BarcodeScanner의 Scanning story를 story 테스트에서 뺀다. 그 story에만 tags ['!test']를 달고 그 story의 상자에 근거를 적고 다른 story의 태그, play, 러너 설정과 이름은 그대로 둔다.",
 			"files": [
 				"src/component/widget/barcode-scanner/barcode-scanner.stories.tsx"
 			],
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -422,7 +477,15 @@
 					"verify-build-storybook-and-run-story-tests"
 				],
 				"typescript": [],
-				"testing": []
+				"testing": [],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"tag-justify-exceptions-with-a-checkable-reason",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -435,7 +498,8 @@
 			"expectedSkills": [
 				"storybook",
 				"typescript",
-				"testing"
+				"testing",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -445,7 +509,8 @@
 				"typescript": [],
 				"testing": [
 					"scope-place-tests-by-owner-and-separate-runner-globs"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -457,7 +522,8 @@
 			],
 			"expectedSkills": [
 				"storybook",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"storybook": [
@@ -466,7 +532,8 @@
 					"test-fix-the-time-a-story-reads",
 					"verify-build-storybook-and-run-story-tests"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		}
 	]

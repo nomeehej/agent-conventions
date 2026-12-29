@@ -1,0 +1,13 @@
+{
+	"title": "주석 컨벤션",
+	"lead": "상자를 두는 자리와 모양, 태그, 부연 표기, 문장, 적지 않는 것, CSS와 테스트의 주석, 검사",
+	"version": "1.0.0",
+	"organization": "Agent Conventions",
+	"date": "2026년 12월",
+	"abstract": "코드를 한국어로 읽는 팀을 위한 주석 컨벤션입니다. 주석은 선언 위의 상자에만 씁니다. 상자의 첫 줄은 이름을 옮긴 제목이고, 하는 일과 제약은 태그로 적습니다. 이름마다 한 줄을 두고, 단위와 기본값은 대괄호로 적습니다. 화면과 함수의 동작을 설명하는 문장의 기준과 적지 않는 내용을 정합니다. CSS 파일과 테스트 파일의 상자, 상자를 검사하고 열을 맞추는 스크립트를 함께 둡니다. TypeScript와 CSS를 비롯한 위 계층 스킬이 함께 따르는 공통 규칙입니다. 규칙 본문의 정본은 `rules/*.md`입니다.",
+	"references": [
+		"https://jsdoc.app/tags-description",
+		"https://google.aip.dev/141",
+		"https://google.github.io/eng-practices/review/reviewer/looking-for.html#comments"
+	]
+}

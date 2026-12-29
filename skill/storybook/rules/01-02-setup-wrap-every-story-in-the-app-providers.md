@@ -38,7 +38,7 @@ story와 meta는 provider를 다시 감싸지 않습니다.
 앱의 provider를 story에서 그대로 쓸 수 없으면 그 provider만 story용으로 바꿉니다.
 바꾼 조합은 `.storybook/story-providers.tsx`의 `StoryProviders` 하나에 둡니다.
 preview 데코레이터는 `AppProviders` 대신 `StoryProviders`로 감쌉니다.
-바꾼 provider마다 이유를 `StoryProviders`의 주석에 적습니다.
+바꾼 provider마다 이유를 `StoryProviders`의 상자에 `@exception`으로 적습니다.
 
 | 앱의 provider가 하는 일 | story용 provider |
 | --- | --- |

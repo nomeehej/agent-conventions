@@ -3,6 +3,12 @@ export interface DeleteProductButtonProps {
 	productId: string;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 삭제 버튼
+//
+// @desc     상품을 삭제하며, 삭제에 실패한 경우 버튼의 아래에 오류 문구를 표시합니다.
+// @caution  상품을 삭제하면 요약 집계도 변경되므로, 목록과 요약의 쿼리를 함께 무효화합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const DeleteProductButton = (props: DeleteProductButtonProps) => {
 	const [removeErrorMessage, setRemoveErrorMessage] = useState<string | null>(null);
 	const queryClient = useQueryClient();
@@ -11,7 +17,6 @@ export const DeleteProductButton = (props: DeleteProductButtonProps) => {
 	const mutationProductRemove = useProductRemove({
 		mutation: {
 			onSuccess: (_data, _variables, _onMutateResult, _context) => {
-				// 삭제가 요약 집계도 바꾸므로 목록과 함께 무효화합니다.
 				void queryClient.invalidateQueries({queryKey: productListQueryKey()});
 				void queryClient.invalidateQueries({queryKey: productSummaryQueryKey()});
 			},

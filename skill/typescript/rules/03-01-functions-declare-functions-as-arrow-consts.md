@@ -57,7 +57,7 @@ tags: functions, declarations
 | --- | --- |
 | 문장 하나이고 한 줄에 들어감 | `if (조건) return 값;`, `if (조건) throw new Error(…);`, `if (조건) dialog.close();` |
 | 문장이 둘 이상이거나 한 줄에 안 들어감 | 중괄호 블록. 중괄호 없이 본문만 다음 줄로 내리지 않습니다 |
-| 본문이 다시 `if`나 반복문이거나 본문에 주석이 있음 | 중괄호 블록 |
+| 본문이 다시 `if`나 반복문이거나 본문에 도구의 지시가 있음 | 중괄호 블록 |
 | `else`가 있음 | 갈래가 모두 한 줄에 들어가면 모두 중괄호 없이, 하나라도 안 들어가면 모두 블록 |
 
 한 줄의 너비는 프로젝트 포매터의 `lineWidth`입니다.
@@ -75,7 +75,7 @@ tags: functions, declarations
 | 값을 선언한 문장과 빠져나가지 않는 `if` | 하나. 값을 확인하는 문장이 아니라 그 값으로 일하는 다음 단계입니다 |
 | 선언한 문장과 그 값을 보지 않는 `if` | 하나. `if`가 보는 값의 선언 바로 아래로 옮길 수 있으면 옮깁니다 |
 
-두 문장 사이에 주석이 있으면 이 기준을 적용하지 않습니다.
+두 문장 사이에 도구의 지시가 있으면 이 기준을 적용하지 않습니다.
 분기의 형식과 이 빈 줄은 `tooling-configure-biome-to-enforce-these-rules`의 `check.mjs`가 검사합니다.
 
 ### `this`를 쓰는 함수
@@ -83,7 +83,7 @@ tags: functions, declarations
 **`this`를 쓰는 함수는 기계적으로 치환하지 않습니다.**
 축약 메서드의 `this`는 호출 방식에 따라 달라집니다.
 화살표는 선언된 바깥 스코프의 `this`를 사용합니다.
-외부 콜백이 호출 시점의 `this`를 요구하면 계약을 유지하고 이유 주석을 남깁니다.
+외부 콜백이 호출 시점의 `this`를 요구하면 계약을 유지하고 선언의 상자에 `@exception`을 적습니다.
 
 참고: [Airbnb JS 가이드: 함수 선언 대신 표현식](https://github.com/airbnb/javascript#functions--declarations),
 [MDN: 화살표 함수와 this](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions),

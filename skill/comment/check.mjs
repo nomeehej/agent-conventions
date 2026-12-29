@@ -1,0 +1,579 @@
+import {existsSync, readdirSync, readFileSync, statSync, writeFileSync} from "node:fs";
+import {createRequire} from "node:module";
+import {join, relative} from "node:path";
+import {pathToFileURL} from "node:url";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주석 검사의 상수
+//
+// default_indent_width  `biome.json`에 `indentWidth`가 없는 경우, 탭 하나를 계산하는 열의 수입니다.
+// wide_character        한글처럼 두 열을 차지하는 글자입니다.
+// box_edge              상자의 위아래 선입니다. `//`나 `/*`를 제외한 글입니다.
+// box_row               이름과 설명입니다. 두 칸 이상의 공백으로 구분됩니다.
+// code_name             코드에서 찾는 이름입니다. `Variant=Fill`이나 한글 이름은 찾지 않습니다.
+// tool_comment          도구가 정한 자리에 두는 지시입니다. 앞의 `//`나 `/*`를 제외한 글입니다.
+// legal_notice          파일의 첫 주석에 두는 라이선스 고지입니다.
+// generated_line        생성된 파일의 머리글입니다. 상자 안의 글에서는 찾지 않습니다.
+// leading_box           파일의 머리글에 포함된 상자입니다.
+// component_name        본문에 상자를 둘 수 있는 컴포넌트와 훅의 이름입니다.
+// css_comment           문자열과 `url(…)`도 함께 찾아, 그 안의 `/*`를 주석에서 제외합니다.
+// malformed_notation    `[unit:초]`나 `[sec]`처럼 키, 콜론, 공백, 값의 형식이 아닌 표기입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const fail_code = 1;
+const box_width = 140;
+const inner_box_limit = 4;
+const default_indent_width = 2;
+const indent_width_setting = /"indentWidth":\s*(\d+)/;
+const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
+const box_edge = /^-{20,}$/;
+const box_row = /^(\S.*?) {2,}(\S.*)$/;
+const box_tag = /^(@[A-Za-z]+)\s+(\S.*)$/;
+const code_name = /^[A-Za-z_$][\w$.-]*$/;
+const sentence_end = /(?:[.!?]|니다|[한된는린]다|[있없]다)$/;
+const tool_comment =
+	/^\/\s*<(?:reference|amd-)|^\s*(?:@ts-|@vite-|@vitest-|@jsx|@refresh|[@#]__PURE__|biome-|eslint-|oxlint-|prettier-|stylelint-|webpack[A-Z]\w*:|c8 |v8 |istanbul |#(?:end)?region)/;
+const legal_notice = /^!|@license|@preserve|\bcopyright\b|SPDX-License-Identifier/i;
+const generated_line =
+	/@generated\b|^[\s/*]*(?:code |this (?:file|is)\b.*)?(?:auto-?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
+const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
+const component_name = /^(?:[A-Z]|use[A-Z])/;
+const hook_name = /^use[A-Z]/;
+const suite_call = /^(?:test\.)?describe(?:\.\w+)*$/;
+const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
+const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts|css)$/;
+const type_declaration = /^TS(?:Interface|TypeAlias|Enum)Declaration$/;
+const function_expression = /^(?:ArrowFunction|Function)Expression$/;
+const callable_declaration = /^(?:TSDeclareFunction|FunctionDeclaration|ClassDeclaration)$/;
+const css_comment = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\((?!\s*["'])[^)]*\)|\/\*[\s\S]*?\*\//g;
+const css_charset = /^\s*@charset "[^"]*";/;
+const tag_names = ["@desc", "@example", "@constraint", "@caution", "@exception", "@temporary", "@ref"];
+const single_tags = ["@desc", "@ref"];
+const notation = /\[([A-Za-z]+): ((?:[^[\]]|\[[^[\]]*\])+)\]/g;
+const row_end_notations = /(?: ?\[[A-Za-z]+: (?:[^[\]]|\[[^[\]]*\])+\])+$/;
+const known_notation = /\[(?:unit|default|range|format): (?:[^[\]]|\[[^[\]]*\])+\]/;
+const code_text = /`[^`]*`/g;
+const malformed_notation = /\[(?:(?:unit|default|range|format):\S[^\]]*|ms|sec|min|hour|day|px|byte)\]/;
+const notation_keys = ["unit", "default", "range", "format"];
+const unit_names = ["ms", "sec", "min", "hour", "day", "px", "byte", "micro USD"];
+const usage = "쓰는 법: node check.mjs [--fix] <파일이나 폴더>";
+const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구문 분석기 조회
+//
+// @desc        검사할 프로젝트의 oxc-parser를 먼저 찾고, 없는 경우 이 파일의 위치에서 찾아 반환합니다.
+// @constraint  프로젝트에 설치된 버전으로 읽어야 그 프로젝트의 문법과 일치합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findParser = async () => {
+	for (const base of [join(process.cwd(), "package.json"), import.meta.url]) {
+		try {
+			return await import(pathToFileURL(createRequire(base).resolve("oxc-parser")).href);
+		} catch {}
+	}
+
+	return undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 탭의 너비 조회
+//
+// @desc  `biome.json`의 `indentWidth`를 읽어 탭 하나를 계산하는 열의 수를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readIndentWidth = () => {
+	const path = join(process.cwd(), "biome.json");
+	const setting = existsSync(path) ? indent_width_setting.exec(readFileSync(path, "utf8")) : null;
+
+	return setting === null ? default_indent_width : Number(setting[1]);
+};
+
+const isNode = (value) => value !== null && typeof value === "object";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구문 노드 순회
+//
+// @desc  노드와 그 안의 모든 노드를 앞에서부터 방문하며, 노드마다 visit을 호출합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const visitNodes = (node, visit) => {
+	if (typeof node.type === "string") visit(node);
+
+	for (const child of Object.values(node)) if (isNode(child)) visitNodes(child, visit);
+};
+
+const measureWidth = (text) => text.length + (text.match(wide_character)?.length ?? 0);
+
+const padText = (text, width) => `${text}${" ".repeat(Math.max(0, width - measureWidth(text)))}`;
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자의 해석
+//
+// @desc  위아래 선을 제외한 줄을 제목, 이름 줄, 태그 줄로 나누어 반환합니다. 이름과 설명으로 나뉘지 않는 줄은 text가 없습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const parseBox = (lines) => {
+	const [title = "", ...rest] = lines.slice(1, -1);
+	const entries = rest.filter((line) => line !== "");
+	const tags = entries.filter((line) => line.startsWith("@"));
+	const rows = entries.filter((line) => !line.startsWith("@"));
+
+	const readEntry = (line, pattern) => {
+		const match = pattern.exec(line);
+
+		return {line, name: match?.[1], text: match?.[2]};
+	};
+
+	return {title, rows: rows.map((line) => readEntry(line, box_row)), tags: tags.map((line) => readEntry(line, box_tag))};
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 태그의 정렬 순서
+//
+// @desc  `@desc`는 처음에, `@ref`는 끝에 오는 수를 반환합니다. 나머지 태그는 적힌 순서를 유지합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const rankTag = ({name}) => {
+	if (name === "@desc") return 0;
+
+	return name === "@ref" ? 2 : 1;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자의 출력
+//
+// @desc  제목, 이름 줄, 태그 줄을 빈 줄로 구분하고, 묶음마다 설명의 열을 가장 긴 이름에 맞춘 줄을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const printBox = (box, dashCount) => {
+	const printEntries = (entries) => {
+		const width = Math.max(0, ...entries.map((entry) => measureWidth(entry.name))) + 2;
+
+		return entries.length === 0 ? [] : ["", ...entries.map((entry) => `${padText(entry.name, width)}${entry.text}`)];
+	};
+
+	const edge = "-".repeat(dashCount);
+	const tags = box.tags.toSorted((left, right) => rankTag(left) - rankTag(right));
+
+	return [edge, box.title, ...printEntries(box.rows), ...printEntries(tags), edge];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 부연 표기의 결함 조회
+//
+// @desc  설명에 적힌 대괄호 표기의 자리, 키, 단위를 확인하며, 결함의 문구를 반환합니다. 결함이 없는 경우 undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findNotationFault = (text) => {
+	if (malformed_notation.test(text.replace(code_text, ""))) return "부연 표기는 키, 콜론, 공백, 값의 차례로 적습니다";
+
+	const [atEnd = ""] = row_end_notations.exec(text) ?? [];
+	if (known_notation.test(text.slice(0, text.length - atEnd.length))) return "부연 표기는 줄의 끝에 적습니다";
+
+	const notations = [...atEnd.matchAll(notation)];
+	const unknown = notations.find(([, key]) => !notation_keys.includes(key));
+	if (unknown !== undefined) return `부연 표기의 키는 ${notation_keys.join(", ")}입니다(${unknown[1]})`;
+
+	const wrongUnit = notations.find(([, key, value]) => key === "unit" && !unit_names.includes(value));
+	if (wrongUnit !== undefined) return `단위는 ${unit_names.join(", ")}입니다(${wrongUnit[2]})`;
+
+	return undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자의 글에 있는 결함 조회
+//
+// @desc  제목, 이름 줄, 태그 줄을 확인하며, 자동으로 고칠 수 없는 결함의 문구를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findTextFaults = (box, lines) => {
+	const {title, rows, tags} = box;
+	const faults = [];
+	const isSplitRow = ({line, name}) => name === undefined || line.startsWith(" ") || /[,·]/.test(name);
+	const unknown = tags.find((tag) => !tag_names.includes(tag.name ?? tag.line.split(" ", 1)[0]));
+	const repeated = single_tags.find((name) => tags.filter((tag) => tag.name === name).length > 1);
+	const notationFaults = [...rows, ...tags].flatMap(({text}) => (text === undefined ? [] : (findNotationFault(text) ?? [])));
+
+	if (title === "" || title.startsWith("@") || sentence_end.test(title)) faults.push("상자의 첫 줄은 명사로 끝나는 제목입니다");
+	if (rows.length + tags.length === 0) faults.push("제목만 있는 상자는 두지 않습니다. 이름 줄이나 태그 줄을 적습니다");
+	if (rows.some(isSplitRow)) faults.push("한 행에는 이름 하나와 설명 한 줄을 적습니다");
+	if (unknown !== undefined) faults.push(`태그는 ${tag_names.join(", ")}입니다(${unknown.name ?? unknown.line})`);
+	else if (tags.some((tag) => tag.text === undefined)) faults.push("태그의 설명을 같은 줄에 적습니다");
+	if (repeated !== undefined) faults.push(`${repeated}는 상자마다 한 줄입니다`);
+	if (lines.some((line) => line.includes("\t"))) faults.push("상자의 글에는 탭을 쓰지 않습니다");
+
+	return [...faults, ...notationFaults];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자의 이름과 코드 대조
+//
+// @desc  상자의 이름을 아래 코드에서 차례로 찾으며, 없거나 다른 차례에 있는 이름의 문구를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findNameFaults = (rows, code) => {
+	const faults = [];
+	let from = 0;
+
+	for (const {name} of rows.filter((row) => code_name.test(row.name ?? ""))) {
+		const pattern = new RegExp(`(?<![\\w$-])${name.replace(/[.$]/g, "\\$&")}(?![\\w$-])`, "g");
+		const isKnown = pattern.test(code);
+
+		pattern.lastIndex = from;
+		const found = pattern.exec(code);
+
+		if (!isKnown) faults.push(`상자의 이름이 아래 코드에 없습니다(${name})`);
+		else if (found === null) faults.push(`상자의 이름이 코드와 다른 차례에 있습니다(${name})`);
+
+		from = found?.index ?? from;
+	}
+
+	return faults;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 이어진 주석의 묶음
+//
+// @desc  빈 줄 없이 이어진 주석을 묶으며, 위아래 선이 있는 묶음을 상자로 표시합니다. 도구의 지시는 제외됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const groupComments = (comments, source) => {
+	const runs = [];
+
+	for (const {text, isLine, start, end} of comments) {
+		const isAlone = source.slice(source.lastIndexOf("\n", start - 1) + 1, start).trim() === "";
+		const line = text.replace(/^ /, "").trimEnd();
+		const last = runs.at(-1);
+		const isEdge = isLine && isAlone && box_edge.test(line);
+		const isNext = last !== undefined && isLine && isAlone && /^\r?\n[^\S\n]*$/.test(source.slice(last.end, start));
+
+		const isInBox = isNext && last.isBox && !last.isClosed;
+		if (tool_comment.test(text) && !isInBox) continue;
+
+		if (isNext && (last.isBox ? !last.isClosed : !isEdge)) {
+			last.end = end;
+			last.isClosed = isEdge;
+			last.lines.push(line);
+		} else {
+			runs.push({isBox: isEdge, isClosed: false, start, end, lines: [line]});
+		}
+	}
+
+	return runs;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 함수인 값의 조회
+//
+// @desc     값이 함수이거나 `memo(() => …)`처럼 함수를 감싸는 호출인 경우, 그 함수를 반환합니다.
+// @caution  `rows.map(…)`과 `useMemo(…)`의 결과는 함수가 아니므로, 메서드와 훅의 호출은 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readFunction = (value) => {
+	if (!isNode(value)) return undefined;
+	if (function_expression.test(value.type)) return value;
+
+	const {type, callee} = value;
+	const isWrapper =
+		type === "CallExpression" && (callee.type === "Identifier" ? !hook_name.test(callee.name) : callee.object?.name === "React");
+
+	return isWrapper ? readFunction(value.arguments[0]) : undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 선언의 이름과 종류 조회
+//
+// @desc  문장에서 내보내기를 제외한 선언을 읽어 이름, 종류, 내보낸 선언인지를 반환합니다. 종류는 callable, type, const, other입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readDeclaration = (statement) => {
+	const isExported = /^Export(?:Named|Default)Declaration$/.test(statement.type);
+	const declaration = statement.declaration ?? statement;
+	const [variable] = declaration.type === "VariableDeclaration" ? declaration.declarations : [];
+	const name = variable?.id.name ?? declaration.id?.name ?? "default";
+
+	if (type_declaration.test(declaration.type)) return {name, kind: "type", isExported};
+
+	const isCallable = callable_declaration.test(declaration.type) || readFunction(variable?.init ?? declaration) !== undefined;
+	if (isCallable) return {name, kind: "callable", isExported};
+
+	return {name, kind: variable === undefined ? "other" : "const", isExported};
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자가 필요한 선언의 조회
+//
+// @desc        내보낸 함수와 타입의 문장과 이름을 반환합니다. `export {name}`과 `export default name`으로 내보낸 선언도 포함됩니다.
+// @constraint  오버로드는 첫 번째 시그니처만 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listExports = (program) => {
+	const names = program.body.flatMap(({type, source, specifiers, declaration}) => {
+		if (type === "ExportDefaultDeclaration") return declaration.type === "Identifier" ? [declaration.name] : [];
+
+		return type === "ExportNamedDeclaration" && source === null ? specifiers.map(({local}) => local.name) : [];
+	});
+	const declarations = program.body
+		.map((statement) => ({statement, ...readDeclaration(statement)}))
+		.filter(({name, kind, isExported}) => /^(?:type|callable)$/.test(kind) && (isExported || names.includes(name)));
+
+	return declarations.filter(
+		({name, kind}, index) => declarations.findIndex((other) => other.name === name && other.kind === kind) === index,
+	);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자를 둘 수 있는 문장 목록의 조회
+//
+// @desc  파일의 맨 바깥, 컴포넌트와 훅의 본문, `describe`와 `declare global`의 본문에 있는 문장 목록을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listHolders = (program, source) => {
+	const holders = [{statements: program.body, isInner: false}];
+
+	const addBody = (body, isInner) => {
+		if (body?.type === "BlockStatement") holders.push({statements: body.body, isInner});
+	};
+
+	visitNodes(program, (node) => {
+		if (node.type === "TSModuleBlock") holders.push({statements: node.body, isInner: false});
+		if (node.type === "VariableDeclarator" && component_name.test(node.id.name ?? "")) addBody(readFunction(node.init)?.body, true);
+		if (node.type === "FunctionDeclaration" && component_name.test(node.id?.name ?? "")) addBody(node.body, true);
+		if (node.type === "CallExpression" && suite_call.test(source.slice(node.callee.start, node.callee.end))) {
+			addBody(node.arguments.find((argument) => function_expression.test(argument.type))?.body, false);
+		}
+	});
+
+	return holders;
+};
+
+const hideToolComments = (text) =>
+	text
+		.split("\n")
+		.map((line) => (line.trim().startsWith("//") && tool_comment.test(line.trim().slice(2)) ? "-" : line))
+		.join("\n")
+		.replace(/^-$/gm, "");
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자가 설명하는 코드의 조회
+//
+// @desc        상자 바로 아래의 문장을 찾아 그 선언과 이름을 대조할 코드를 반환하며, 문장이 없는 경우 undefined를 반환합니다.
+// @constraint  상수의 상자는 이어진 상수까지, 컴포넌트 안의 상자는 다음 상자의 앞까지를 설명합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findTarget = (box, {holders, boxes, source}) => {
+	for (const holder of holders) {
+		const index = holder.statements.findIndex((statement) => statement.start >= box.end);
+		const statement = holder.statements[index];
+		const previousEnd = holder.statements[index - 1]?.end ?? 0;
+		if (statement === undefined || previousEnd > box.start) continue;
+
+		const gap = source.slice(box.end, statement.start);
+		const isBelow = hideToolComments(gap).trim() === "" && !/\n[^\S\n]*\n/.test(gap);
+		if (!isBelow) continue;
+
+		const declaration = readDeclaration(statement);
+		const next = boxes.find((other) => other.start > statement.start)?.start ?? source.length;
+		const rest = holder.statements.slice(index).filter(({start}) => start < next);
+		const apart = rest.findIndex((item) => readDeclaration(item).kind !== "const");
+		const constants = apart < 0 ? rest : rest.slice(0, apart);
+		const last = holder.isInner ? rest.at(-1) : (constants.at(-1) ?? statement);
+
+		return {holder, statement, declaration, code: source.slice(statement.start, last.end)};
+	}
+
+	return undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// TypeScript 파일의 주석 조회
+//
+// @desc  구문 분석기가 찾은 주석을 상자의 해석에 필요한 글과 위치로 변환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readScriptComments = (comments) => comments.map(({type, value, start, end}) => ({text: value, isLine: type === "Line", start, end}));
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// CSS 파일의 주석 조회
+//
+// @desc  문자열을 제외하고 주석을 찾아 글과 위치로 변환합니다. 여러 줄에 걸친 주석은 줄 주석이 아닌 것으로 표시됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readStyleComments = (source) =>
+	[...source.matchAll(css_comment)]
+		.filter(([text]) => text.startsWith("/*"))
+		.map((match) => {
+			const [comment] = match;
+			const text = comment.slice(2, -2);
+
+			return {text, isLine: !text.includes("\n"), start: match.index, end: match.index + comment.length};
+		});
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// CSS 상자의 앞에 있는 코드 조회
+//
+// @desc  파일의 첫머리에 둘 수 있는 `@charset`, 라이선스 고지, 도구의 지시를 제외한 글을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readStyleHead = (text) =>
+	text
+		.replace(css_charset, "")
+		.replace(css_comment, (part) => {
+			const comment = part.slice(2, -2);
+
+			return part.startsWith("/*") && (legal_notice.test(comment) || tool_comment.test(comment)) ? "" : part;
+		})
+		.trim();
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일 하나의 검사
+//
+// @desc     주석과 상자를 확인하며, 위반의 목록과 열을 맞춘 본문을 반환합니다.
+// @caution  글에 결함이 있는 상자는 열을 맞추지 않습니다. 잘못 나뉜 이름과 설명이 섞이기 때문입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const checkSource = ({path, source, indentWidth, parseSync}) => {
+	const isStyle = path.endsWith(".css");
+	const {comments, program, errors} = isStyle ? {comments: readStyleComments(source), errors: []} : parseSync(path, source);
+	if (errors.length > 0 && program.body.length === 0) {
+		return {fixed: source, violations: [{path, line: 1, message: "구문 오류가 있어 검사하지 못했습니다", text: errors[0].message}]};
+	}
+
+	const runs = groupComments(isStyle ? comments : readScriptComments(comments), source);
+	const boxes = runs.filter((run) => run.isBox && run.isClosed);
+	const holders = isStyle ? [] : listHolders(program, source);
+	const innerCounts = new Map();
+	const described = new Map();
+	const edits = [];
+	const violations = [];
+
+	const report = (start, message) => {
+		const line = source.slice(0, start).split("\n").length;
+		const [text] = source.slice(start).split(/\r?\n/, 1);
+
+		violations.push({path, line, message, text: box_edge.test(text.replace(/^\/[/*] ?/, "").replace(/ \*\/$/, "")) ? "상자" : text});
+	};
+
+	const checkGap = (run) => {
+		const lineStart = source.lastIndexOf("\n", run.start - 1) + 1;
+		const [previous] = source.slice(0, lineStart).split(/\r?\n/).slice(-2);
+		if (lineStart === 0 || previous.trim() === "" || previous.trimEnd().endsWith("{")) return;
+
+		edits.push({start: lineStart, end: lineStart, text: source.endsWith("\r\n", lineStart) ? "\r\n" : "\n"});
+		report(run.start, "상자의 위에는 빈 줄을 둡니다. --fix로 넣습니다");
+	};
+
+	const checkShape = (run, box) => {
+		const indent = source.slice(source.lastIndexOf("\n", run.start - 1) + 1, run.start);
+		const [open, close] = isStyle ? ["/* ", " */"] : ["// ", ""];
+		const inner = box_width - measureWidth(indent.replaceAll("\t", " ".repeat(indentWidth))) - open.length - close.length;
+		const printed = printBox(box, inner);
+		const widest = Math.max(...printed.map(measureWidth)) + box_width - inner;
+
+		if (widest > box_width) report(run.start, `한 줄은 들여 쓴 칸을 포함해 ${box_width}열까지입니다(${widest}열)`);
+
+		const lines = printed.map((line) => (isStyle ? `${open}${padText(line, inner)}${close}` : `${open}${line}`.trimEnd()));
+		const current = source.slice(run.start, run.end);
+		const text = lines.join(`${/\r?\n/.exec(current)[0]}${indent}`);
+		if (widest > box_width || text === current) return;
+
+		edits.push({start: run.start, end: run.end, text});
+		report(run.start, "상자의 폭, 열, 줄의 차례가 맞지 않습니다. --fix로 맞춥니다");
+	};
+
+	const checkPlace = (run, box) => {
+		if (isStyle) {
+			if (readStyleHead(source.slice(0, run.start)) !== "") report(run.start, "CSS의 상자는 파일 맨 위에 하나를 둡니다");
+
+			return findNameFaults(box.rows, source.slice(run.end));
+		}
+
+		const target = findTarget(run, {holders, boxes, source});
+		if (target === undefined) return ["상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다"];
+
+		const {holder, statement, declaration, code} = target;
+		const hasDesc = box.tags.some((tag) => tag.name === "@desc");
+		const count = (innerCounts.get(holder) ?? 0) + 1;
+
+		if (holder.isInner) innerCounts.set(holder, count);
+		else described.set(statement, run);
+
+		return [
+			...(holder.isInner && count > inner_box_limit ? [`컴포넌트와 훅 안의 상자는 ${inner_box_limit}개까지입니다`] : []),
+			...(!holder.isInner && declaration.kind === "callable" && !hasDesc ? [`함수의 상자에는 @desc를 적습니다(${declaration.name})`] : []),
+			...findNameFaults(box.rows, code),
+		];
+	};
+
+	for (const run of runs) {
+		if (!run.isBox && run === runs[0] && legal_notice.test(run.lines.join("\n"))) continue;
+		if (!run.isBox) {
+			report(run.start, isStyle ? "CSS의 주석은 파일 맨 위의 상자에만 씁니다" : "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다");
+			continue;
+		}
+		if (!run.isClosed) {
+			report(run.start, "상자의 아래 선이 없습니다");
+			continue;
+		}
+
+		const box = parseBox(run.lines);
+		const faults = findTextFaults(box, run.lines);
+
+		for (const fault of [...faults, ...checkPlace(run, box)]) report(run.start, fault);
+
+		checkGap(run);
+
+		if (faults.length === 0) checkShape(run, box);
+	}
+
+	for (const {statement, name} of isStyle ? [] : listExports(program)) {
+		if (!described.has(statement)) report(statement.start, `내보낸 선언 위에 상자를 둡니다(${name})`);
+	}
+
+	const fixed = edits.toReversed().reduce((text, edit) => `${text.slice(0, edit.start)}${edit.text}${text.slice(edit.end)}`, source);
+
+	return {fixed, violations: violations.toSorted((left, right) => left.line - right.line)};
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 검사할 파일의 목록 조회
+//
+// @desc  폴더 안의 TypeScript 파일과 CSS 파일의 경로를 반환합니다. 파일의 경로는 확장자와 관계없이 그대로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listFiles = (path) => {
+	if (!statSync(path).isDirectory()) return [path];
+
+	return readdirSync(path)
+		.filter((name) => !skipped_folder.test(name))
+		.flatMap((name) => listFiles(join(path, name)))
+		.filter((file) => checked_file.test(file));
+};
+
+const isGenerated = (source) => {
+	const [head] = /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*/.exec(source);
+
+	return generated_line.test(head.replace(leading_box, ""));
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 명령의 실행
+//
+// @desc  인자의 파일과 폴더를 검사하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다. `--fix`는 상자의 열을 먼저 맞춥니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const main = async () => {
+	const args = process.argv.slice(2);
+	const paths = args.filter((argument) => argument !== "--fix");
+	const parser = await findParser();
+	if (paths.length === 0 || parser === undefined) {
+		console.error(paths.length === 0 ? usage : missing_parser);
+		process.exitCode = fail_code;
+
+		return;
+	}
+
+	const indentWidth = readIndentWidth();
+
+	const checkFile = (path) => {
+		const raw = readFileSync(path, "utf8");
+		const source = raw.replace(/^\ufeff/, "");
+		if (isGenerated(source)) return [];
+
+		const result = checkSource({path, source, indentWidth, parseSync: parser.parseSync});
+		if (!args.includes("--fix") || result.fixed === source) return result.violations;
+
+		writeFileSync(path, `${raw.slice(0, raw.length - source.length)}${result.fixed}`);
+
+		return checkSource({path, source: result.fixed, indentWidth, parseSync: parser.parseSync}).violations;
+	};
+
+	const files = paths.flatMap(listFiles);
+	const violations = files.flatMap(checkFile);
+
+	for (const {path, line, message, text} of violations) console.log(`${relative(process.cwd(), path)}:${line} ${message}: ${text}`);
+
+	console.log(`파일 ${files.length}개, 위반 ${violations.length}개`);
+	process.exitCode = violations.length === 0 ? 0 : fail_code;
+};
+
+await main();

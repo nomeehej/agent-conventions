@@ -1,4 +1,11 @@
 // page/products/product-list-section.tsx
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 목록 영역
+//
+// @desc        URL의 페이지 번호에 해당하는 상품을 표로 표시하며, 표에서 입력된 상품을 저장합니다.
+// @constraint  새로운 상품은 첫 페이지의 최상단에 표시되므로, 저장한 후 첫 페이지로 이동합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductListSection = () => {
 	const [urlParams, setUrlParams] = useQueryStates(urlParsers);
 	const [saveErrorMessage, setSaveErrorMessage] = useState<string | null>(null);
@@ -15,7 +22,6 @@ export const ProductListSection = () => {
 			onSuccess: (_data, _variables, _onMutateResult, _context) => {
 				void queryClient.invalidateQueries({queryKey: productListQueryKey()});
 
-				// 새 상품은 첫 페이지 맨 앞에 옵니다.
 				startTransition(() => {
 					void setUrlParams({page: 1});
 				});

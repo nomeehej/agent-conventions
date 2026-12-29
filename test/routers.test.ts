@@ -55,7 +55,18 @@ test("TypeScript SKILL.md is a compact router without receipt or audit machinery
 	assertRouterProtocol(body);
 	assertRemovedApparatusStaysGone(body);
 
-	assertMentions(extractSection(body, 1), ["React", "CSS", "companion"], "typescript 1절");
+	assertMentions(extractSection(body, 1), ["`convention-comment`", "React", "CSS", "companion"], "typescript 1절");
+});
+
+test("Comment SKILL.md is a compact router at the lowest layer", async () => {
+	const source = await readFile(buildSkillPaths("comment").skillEntrypointPath, "utf8");
+	const {body} = splitFrontmatter(source);
+
+	assertRouterShape(source, "convention-comment");
+	assertRouterProtocol(body);
+	assertRemovedApparatusStaysGone(body);
+
+	assertMentions(extractSection(body, 1), ["companion"], "comment 1절");
 });
 
 test("React SKILL.md is a compact router with required TypeScript and conditional CSS", async () => {
@@ -85,6 +96,6 @@ test("CSS SKILL.md is a compact router with companion boundaries", async () => {
 
 	const cssScope = extractSection(body, 1);
 
-	assertMentions(cssScope, ["`convention-react`", "`convention-typescript`", "순수 CSS"], "css 1절");
+	assertMentions(cssScope, ["`convention-react`", "`convention-typescript`", "`convention-comment`", "순수 CSS"], "css 1절");
 	assert.equal(isNegated(blockContaining(cssScope, "순수 CSS")), true, "css 1절: 순수 CSS 예외가 없다");
 });

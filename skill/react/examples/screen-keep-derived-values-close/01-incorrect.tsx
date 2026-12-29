@@ -1,15 +1,18 @@
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 표 영역
+//
+// @desc        상품의 목록을 표로 표시하며, 선택된 행이 있는 경우 일괄 삭제 막대를 함께 표시합니다.
+// @constraint  선택된 행은 URL에 저장하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const ProductTableSection = () => {
 	const responseProductListSuspense = useProductListSuspense();
 
-	// 선택한 행은 이 내용물 안에만 두고 search 파라미터로 올리지 않습니다.
 	const [selectedRows, setSelectedRows] = useState<ProductRow[]>([]);
 
 	const handleTableRowSelect: TableProps<ProductRow>["onRowSelect"] = (rows) => {
 		setSelectedRows(rows);
 	};
 
-// [!code error]
-	// 아래 둘은 이름만 남고 무엇에서 나온 값인지 드러나지 않습니다.
 // [!code error]
 	const hasSelectedRows = selectedRows.length > 0;
 // [!code error]

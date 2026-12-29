@@ -10,7 +10,7 @@ appliesWhen:
 reviewWith: >-
   typing-open-dom-props-in-three-steps, typing-take-handler-types-from-existing-contracts,
   typing-choose-wrapper-shape-and-forwarding,
-  typescript/docs-justify-convention-exceptions-with-a-reason-comment
+  comment/tag-justify-exceptions-with-a-checkable-reason
 tags: typing, wrapper, contracts
 ---
 
@@ -44,7 +44,7 @@ flowchart LR
 인덱스 접근은 이미 있는 프롭을 그대로 열 때만 씁니다.
 라이브러리 컴포넌트가 상속으로 받는 프롭도 그 공개 프롭스 타입(`MuiTableRowProps["selected"]`)으로 접근합니다.
 값을 직접 적어 계약을 좁히는 선언은 의도적으로 좁힐 때만 허용합니다.
-이때 `typescript/docs-justify-convention-exceptions-with-a-reason-comment`에 따라 이유를 남깁니다.
+이때 `comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다.
 
 ### 자기 프롭 구분
 

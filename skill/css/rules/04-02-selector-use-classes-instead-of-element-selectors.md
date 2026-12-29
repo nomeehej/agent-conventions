@@ -32,9 +32,9 @@ flowchart LR
 예외에서도 최상위에 `h2 { }`를 선언하지 않습니다.
 해당 스타일시트를 읽은 문서 전체에 적용되기 때문입니다.
 
-### 예외 주석 형태
+### 예외의 지시
 
-예외에는 주석을 남깁니다.
+예외에는 stylelint의 지시를 남깁니다.
 `selector-disallowed-list`가 `&` 바로 뒤의 요소 선택자를 막기 때문입니다.
 예외 선택자가 하나면 `stylelint-disable-next-line`을 씁니다.
 둘 이상이면 `stylelint-disable`과 `stylelint-enable` 쌍으로 감쌉니다.

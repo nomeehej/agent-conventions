@@ -10,6 +10,11 @@ interface StockChange {
 	change: number;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 재고 변동 저장
+//
+// @desc  재고의 수량을 변동량만큼 변경하며, 변경된 행을 반환합니다. 수량이 0보다 작아지는 경우, undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // [!code ++]
 export const saveStockChange = async (database: Database, params: StockChange) => {
 	const count = sql<number>`${stockTable.count} + ${params.change}`;
@@ -19,6 +24,5 @@ export const saveStockChange = async (database: Database, params: StockChange) =
 		.where(and(eq(stockTable.productId, params.productId), sql`${count} >= 0`))
 		.returning();
 
-	// 뺀 결과가 0보다 작으면 바꾼 행이 없어 undefined입니다.
 	return stocks.at(0);
 };

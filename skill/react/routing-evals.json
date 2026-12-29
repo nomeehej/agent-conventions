@@ -11,7 +11,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -24,10 +25,9 @@
 					"types-reuse-existing-contracts-before-new-types",
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
-				]
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": []
 			}
 		},
 		{
@@ -39,7 +39,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -49,9 +50,14 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			},
 			"scopeDrift": {
@@ -64,7 +70,8 @@
 				"expectedSkills": [
 					"react",
 					"typescript",
-					"css"
+					"css",
+					"comment"
 				],
 				"expectedSelected": {
 					"react": [
@@ -74,9 +81,7 @@
 					],
 					"typescript": [
 						"naming-use-consistent-file-and-symbol-naming",
-						"naming-use-direct-imports-and-public-entry-points",
-						"docs-put-boxes-on-types-and-constants",
-						"docs-write-comments-about-purpose-and-constraints"
+						"naming-use-direct-imports-and-public-entry-points"
 					],
 					"css": [
 						"naming-default-to-plain-css-when-no-module-convention",
@@ -88,6 +93,15 @@
 						"composition-compose-classes-with-clsx",
 						"composition-do-not-build-structural-variants-with-modifiers",
 						"selector-nest-dom-state-in-the-owning-block"
+					],
+					"comment": [
+						"place-put-a-box-on-every-declaration",
+						"shape-lay-out-a-box-as-title-rows-and-tags",
+						"shape-write-one-name-on-one-row",
+						"tag-write-facts-on-tag-lines",
+						"sentence-describe-behavior-and-screen-state",
+						"omission-leave-out-what-the-code-shows",
+						"css-put-one-box-at-the-top-of-the-file"
 					]
 				}
 			}
@@ -101,7 +115,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -114,9 +129,15 @@
 					"naming-use-direct-imports-and-public-entry-points",
 					"functions-declare-functions-as-arrow-consts",
 					"functions-use-named-object-params-for-complex-signatures",
-					"functions-extract-helpers-only-when-the-boundary-is-real",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"functions-extract-helpers-only-when-the-boundary-is-real"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -131,7 +152,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -139,9 +161,14 @@
 					"types-replace-enum-with-as-const-objects",
 					"naming-place-project-constants-in-the-root-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -153,7 +180,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -167,9 +195,15 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -181,7 +215,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -194,9 +229,15 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -208,7 +249,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -226,19 +268,28 @@
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
 					"functions-extract-helpers-only-when-the-boundary-is-real"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "RTE09-route-runtime-section",
-			"prompt": "extract only the tree content that renders under its own Suspense boundary, together with its local search, expanded state, and tree adapter, into a file in the route folder, implement a named selection handler from TreeProps[\"onSelectedItemsChange\"], move the note between the JSX blocks that says why the tree has its own boundary onto that boundary element, and keep boundary placement and route navigation decisions visible at the route entry while the content component owns its data and interaction.",
+			"prompt": "extract only the tree content that renders under its own Suspense boundary, together with its local search, expanded state, and tree adapter, into a file in the route folder, implement a named selection handler from TreeProps[\"onSelectedItemsChange\"], move the note between the JSX blocks that says why the tree has its own boundary into the box over `return`, and keep boundary placement and route navigation decisions visible at the route entry while the content component owns its data and interaction.",
 			"files": [
 				"src/page/products/products-page.tsx",
 				"src/page/products/product-tree-section.tsx"
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -251,17 +302,24 @@
 					"screen-avoid-premature-abstraction",
 					"runtime-place-suspense-boundaries-at-the-section-owner",
 					"runtime-avoid-ad-hoc-loading-branches",
-					"events-name-handlers-predictably",
-					"docs-keep-comments-out-of-jsx-children"
+					"events-name-handlers-predictably"
 				],
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"absence-expose-optional-values-instead-of-silent-fallbacks",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"absence-expose-optional-values-instead-of-silent-fallbacks"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -273,7 +331,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -288,6 +347,14 @@
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -300,7 +367,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -310,9 +378,17 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -324,7 +400,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -337,18 +414,27 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "RTE13-heavy-search",
-			"prompt": "for a 50k-row search, directly import newly used React hooks, use lazy initialization, urgent input plus deferred result, a non-urgent category transition, and only evidence-backed memoization; update the constraint comment.",
+			"prompt": "for a 50k-row search, directly import newly used React hooks, use lazy initialization, urgent input plus deferred result, a non-urgent category transition, and only evidence-backed memoization; update the `@constraint` and `@exception` lines of its box.",
 			"files": [
 				"src/page/products/product-search.tsx"
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -358,22 +444,30 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints",
-					"docs-justify-convention-exceptions-with-a-reason-comment"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"tag-justify-exceptions-with-a-checkable-reason",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
 		{
 			"id": "RTE14-subscription-effectevent",
-			"prompt": "directly import useEffectEvent, replace only a socket subscription latest-callback ref-sync hack with a named handleMessage = useEffectEvent(...), name the anonymous function passed to the subscription effect, and turn the subscription effect header comment box into one reason line above the effect; do not change click or submit actions.",
+			"prompt": "directly import useEffectEvent, replace only a socket subscription latest-callback ref-sync hack with a named handleMessage = useEffectEvent(...), name the anonymous function passed to the subscription effect, and move the reason written above the subscription effect into the handler box of the component; do not change click or submit actions.",
 			"files": [
 				"src/page/products/product-socket.tsx"
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -385,9 +479,15 @@
 				"typescript": [
 					"types-prefer-function-variable-types-over-parameter-annotations",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -399,7 +499,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -412,9 +513,15 @@
 					"runtime-place-error-boundaries-by-blast-radius"
 				],
 				"typescript": [
-					"absence-expose-optional-values-instead-of-silent-fallbacks",
-					"docs-write-comments-about-purpose-and-constraints",
-					"docs-justify-convention-exceptions-with-a-reason-comment"
+					"absence-expose-optional-values-instead-of-silent-fallbacks"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -428,7 +535,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -439,6 +547,14 @@
 				"typescript": [
 					"naming-use-direct-imports-and-public-entry-points",
 					"naming-import-by-absolute-path"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -452,7 +568,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -461,7 +578,15 @@
 					"ownership-keep-lifecycle-in-the-owning-component",
 					"state-name-effect-functions"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
 			}
 		},
 		{
@@ -473,7 +598,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -482,9 +608,14 @@
 				"typescript": [
 					"naming-place-owner-constants-in-the-owner-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-gather-constants-under-one-box",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -496,7 +627,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -504,7 +636,8 @@
 				],
 				"typescript": [
 					"tooling-configure-biome-to-enforce-these-rules"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -515,7 +648,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -524,7 +658,8 @@
 				],
 				"typescript": [
 					"naming-use-direct-imports-and-public-entry-points"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -535,13 +670,15 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"data-preserve-origin-chaining"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -552,13 +689,15 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"data-preserve-origin-chaining"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -569,24 +708,27 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"a11y-give-interactive-elements-an-accessible-name"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
 			"id": "react-suspense-dependent-query",
-			"prompt": "Change the existing query declarations so the second Suspense query waits for the first response ID, using the already imported useSuspenseQuery in order instead of enabled. Preserve binding names, render code, handlers, and boundaries; replace the query header comment box with one reason line that says why the second query waits.",
+			"prompt": "Change the existing query declarations so the second Suspense query waits for the first response ID, using the already imported useSuspenseQuery in order instead of enabled. Preserve binding names, render code, handlers, and boundaries; keep one query box whose row says why the second query waits.",
 			"files": [
 				"src/page/products/product-detail-section.tsx"
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -594,9 +736,14 @@
 					"data-preserve-origin-chaining",
 					"runtime-avoid-ad-hoc-loading-branches"
 				],
-				"typescript": [
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+				"typescript": [],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -608,7 +755,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -617,12 +765,13 @@
 					"runtime-avoid-ad-hoc-loading-branches",
 					"runtime-place-error-boundaries-by-blast-radius"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
 			"id": "react-widget-part-split-and-part-naming",
-			"prompt": "In the chatbot widget, move the `chatbot-content.tsx` component that only reads context and picks a branch back into `chatbot.tsx`, rename the header file `header.tsx`/`Header` to `chatbot-header.tsx`/`ChatbotHeader` so the owner name is carried, and move the `{/* */}` notes between the JSX blocks of the entry file into the opening tag of the element each one explains. Keep behavior, props, and hooks unchanged.",
+			"prompt": "In the chatbot widget, move the `chatbot-content.tsx` component that only reads context and picks a branch back into `chatbot.tsx`, rename the header file `header.tsx`/`Header` to `chatbot-header.tsx`/`ChatbotHeader` so the owner name is carried, and move the `{/* */}` notes between the JSX blocks of the entry file into one box over `return` with a row for each element. Keep behavior, props, and hooks unchanged.",
 			"files": [
 				"src/component/widget/chatbot/chatbot.tsx",
 				"src/component/widget/chatbot/chatbot-content.tsx",
@@ -630,17 +779,27 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"ownership-name-component-files-after-their-symbols",
 					"ownership-place-owner-files-in-role-folders",
-					"composition-create-components-only-when-required",
-					"docs-keep-comments-out-of-jsx-children"
+					"composition-create-components-only-when-required"
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -655,7 +814,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -667,7 +827,8 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-import-by-absolute-path"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -679,7 +840,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -694,9 +856,17 @@
 				],
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -715,7 +885,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -735,6 +906,17 @@
 					"naming-keep-page-block-names-traceable",
 					"ownership-give-each-file-one-block",
 					"composition-compose-classes-with-clsx"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -746,7 +928,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -757,6 +940,16 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -770,7 +963,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -785,6 +979,13 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -797,7 +998,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -815,9 +1017,17 @@
 					"types-choose-interface-for-object-contracts-and-type-for-composition",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points",
-					"naming-name-types-by-role-and-lifetime",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-name-types-by-role-and-lifetime"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-a-box-on-every-declaration",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -829,13 +1039,15 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"composition-read-props-without-destructuring"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -848,7 +1060,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -856,7 +1069,8 @@
 				],
 				"typescript": [
 					"tooling-configure-biome-to-enforce-these-rules"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -867,7 +1081,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -885,6 +1100,14 @@
 					"naming-place-owner-constants-in-the-owner-constant-folder",
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -896,14 +1119,16 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"a11y-give-interactive-elements-an-accessible-name",
 					"a11y-connect-field-errors-to-their-inputs"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -914,14 +1139,16 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"composition-render-one-branch-with-and",
 					"a11y-announce-status-changes-in-a-live-region"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -932,7 +1159,8 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -942,6 +1170,14 @@
 				"typescript": [
 					"naming-use-consistent-file-and-symbol-naming",
 					"naming-use-direct-imports-and-public-entry-points"
+				],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-at-most-four-boxes-in-a-component",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -953,11 +1189,13 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		},
 		{
@@ -968,11 +1206,13 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			}
 		}
 	]

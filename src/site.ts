@@ -29,8 +29,9 @@ const placementBySkillName: Record<string, SitePlacement> = {
 	react: {name: "React", group: "Coding", order: 1},
 	css: {name: "CSS", group: "Coding", order: 2},
 	typescript: {name: "TypeScript", group: "Coding", order: 3},
-	server: {name: "Server", group: "Coding", order: 4},
-	testing: {name: "Testing", group: "Coding", order: 5},
+	comment: {name: "Comment", group: "Coding", order: 4},
+	server: {name: "Server", group: "Coding", order: 5},
+	testing: {name: "Testing", group: "Coding", order: 6},
 	figma: {name: "Figma", group: "Tool", order: 1},
 	storybook: {name: "Storybook", group: "Tool", order: 2},
 	blueprint: {name: "Blueprint", group: "Tool", order: 3},
@@ -88,6 +89,10 @@ const comparePlacement = (left: LoadedSkillDocument, right: LoadedSkillDocument)
 
 // 콜론과 따옴표가 들어가도 YAML이 깨지지 않게 JSON 문자열로 씁니다.
 const yamlScalar = (value: string): string => JSON.stringify(value);
+
+// `convention-comment`처럼 적힌 스킬 이름을 그 스킬의 개요로 가는 링크로 바꿉니다.
+const linkSkillNames = (text: string): string =>
+	text.replace(/`convention-([a-z]+)`/g, (_match, skillName: string) => `[${getPlacement(skillName).name}](${skillName}.md)`);
 
 const sectionLead = (section: SkillSection): string => {
 	if (section.lead !== "") return section.lead;
@@ -543,11 +548,17 @@ const renderOverviewPage = (document: LoadedSkillDocument, locations: Map<string
 
 	for (const section of document.sections) {
 		const rules = filterRulesForSection(section, document.rules);
-		if (rules.length === 0) continue;
+
+		lines.push(`### ${section.order}. ${sectionDisplayTitle(section)}`, "");
+
+		// 규칙이 다른 스킬에 있는 섹션은 페이지 없이 그 스킬을 가리키는 설명만 둡니다.
+		if (rules.length === 0) {
+			lines.push(linkSkillNames(section.description), "");
+			continue;
+		}
 
 		const sectionPage = sectionPagePath(document.skillName, section);
 
-		lines.push(`### ${section.order}. ${sectionDisplayTitle(section)}`, "");
 		lines.push(`${section.description} [섹션 페이지](${sectionPage})`, "");
 		lines.push("| 규칙 | 요지 |", "| --- | --- |");
 

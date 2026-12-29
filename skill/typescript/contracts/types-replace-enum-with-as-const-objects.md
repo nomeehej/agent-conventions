@@ -15,7 +15,7 @@
 참고: [TS 핸드북: 객체와 enum 비교](https://www.typescriptlang.org/docs/handbook/enums.html#objects-vs-enums),
 [tsconfig 문서: erasableSyntaxOnly](https://www.typescriptlang.org/tsconfig/#erasableSyntaxOnly).
 
-**Requires selected:** `docs-put-boxes-on-types-and-constants`, `naming-use-consistent-file-and-symbol-naming` (함께 적용)
+**Requires selected:** `comment/place-gather-constants-under-one-box`, `naming-use-consistent-file-and-symbol-naming` (함께 적용)
 
 **Incorrect 1 (`enum`을 직접 씁니다):**
 

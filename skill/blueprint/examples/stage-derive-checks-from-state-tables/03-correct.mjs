@@ -1,4 +1,10 @@
-// 프로젝트 루트에서 실행합니다: node script/blueprint/check-scenarios.mjs <설계서>
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 설계서와 테스트의 시나리오 대조
+//
+// @desc        설계서의 시나리오 표와 테스트의 제목을 대조하며, 일치하지 않는 항목을 출력합니다.
+// @constraint  프로젝트의 루트에서 node script/blueprint/check-scenarios.mjs <설계서>로 실행합니다.
+// @constraint  시나리오 표의 행은 | ID | 구역 | 태그 | 시나리오 | 형식이며, 태그는 쉼표로 구분합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 import {readFileSync} from "node:fs";
 
 const [docPath] = process.argv.slice(2);
@@ -15,7 +21,6 @@ for (const line of doc.split("\n")) {
 		continue;
 	}
 
-	// 행은 `| ID | 구역 | 태그 | 시나리오 |` 꼴이고 태그는 쉼표로 잇습니다.
 	const cells = line.split(/(?<!\\)\|/).slice(1, -1).map((cell) => cell.trim());
 
 	if (testFile !== null && cells.length === 4 && /^[A-Z]+-\d{3}$/.test(cells[0])) {

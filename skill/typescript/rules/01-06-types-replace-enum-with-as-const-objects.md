@@ -6,7 +6,7 @@ impactDescription: 객체로 실행 값을 선언하고 같은 값에서 타입�
 appliesWhen:
   - `enum`이나 타입과 실행 양쪽에서 함께 쓰는 값 집합을 추가, 변경할 때
   - 제외: 외부 패키지가 내보낸 `enum` 값을 그대로 읽어 쓰는 경우
-requiresSelected: naming-use-consistent-file-and-symbol-naming, docs-put-boxes-on-types-and-constants
+requiresSelected: naming-use-consistent-file-and-symbol-naming, comment/place-gather-constants-under-one-box
 tags: types
 ---
 

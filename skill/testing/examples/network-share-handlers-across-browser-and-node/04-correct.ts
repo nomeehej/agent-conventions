@@ -6,7 +6,11 @@ import type { RequestHandler } from "msw";
 
 import { mockHandlers } from "@/service/msw/handlers";
 
-// use는 `page.goto` 전에 부릅니다. 나중에 부르면 첫 조회에 반영되지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트의 fixture
+//
+// use  테스트에서 사용할 핸들러를 추가합니다. page.goto보다 먼저 호출해야 첫 조회에 반영됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface Fixtures {
 	mockApi: {
 		use: (...handlers: RequestHandler[]) => void;
@@ -15,6 +19,12 @@ interface Fixtures {
 
 export { expect };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 모의 API를 사용하는 테스트
+//
+// @desc     테스트마다 공유 핸들러로 모의 API를 시작하며, 테스트가 종료되면 해제합니다.
+// @caution  앞에 있는 핸들러가 먼저 사용되므로, 테스트에서 추가한 핸들러는 공유 핸들러의 앞에 둡니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const test = base.extend<Fixtures>({
 	mockApi: [async ({ page }, use) => {
 		const handlers: RequestHandler[] = [...mockHandlers];
@@ -23,7 +33,6 @@ export const test = base.extend<Fixtures>({
 		try {
 			await use({
 				use: (...overrides) => {
-					// 앞에 있는 handler가 먼저 해석되므로 공유 handler보다 앞에 넣습니다.
 					// [!code ++]
 					handlers.unshift(...overrides);
 				},

@@ -1,11 +1,15 @@
-// UserRecord { id: string; name: string; email: string }가 이미 있는 계약입니다.
-// 필드 이름, 타입, 선택 여부가 그대로입니다. 그래도 새 타입을 선언합니다.
 interface InviteRecipient {
 	id: string;
 	name: string;
 	email: string;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 초대 발송
+//
+// @desc        전달된 유저 모두에게 초대를 발송합니다.
+// @constraint  UserRecord의 필드는 id, name, email이며, 모두 필수입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const sendInvites = (recipients: InviteRecipient[]): Promise<void> => {
 	// …
 };

@@ -8,7 +8,11 @@ import type {Access} from "@/http/_type/access";
 import type {ApiEnv} from "@/http/_type/api-env";
 import type {Actor} from "@/module/session/_type/actor";
 
-// 접근 범위마다 지나갈 수 있는 역할입니다. undefined는 로그인하지 않은 사람입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 접근 검사의 상수
+//
+// access_roles  접근 범위마다 허용되는 역할입니다. undefined는 로그인하지 않은 상태입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const access_roles: Record<Access, readonly (Actor["role"] | undefined)[]> = {
 	public: [undefined, "member", "admin"],
 	member: ["member", "admin"],

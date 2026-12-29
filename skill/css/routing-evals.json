@@ -10,11 +10,13 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			},
 			"scopeDrift": {
 				"evidence": "add route-owned empty-state className, src/page/products/products-page.css, and its direct side-effect import in a project without a CSS Modules standard; final skills add CSS.",
@@ -25,7 +27,8 @@
 				"expectedSkills": [
 					"react",
 					"typescript",
-					"css"
+					"css",
+					"comment"
 				],
 				"expectedSelected": {
 					"react": [
@@ -41,6 +44,13 @@
 						"naming-keep-page-block-names-traceable",
 						"ownership-give-each-file-one-block",
 						"composition-compose-classes-with-clsx"
+					],
+					"comment": [
+						"shape-lay-out-a-box-as-title-rows-and-tags",
+						"shape-write-one-name-on-one-row",
+						"sentence-describe-behavior-and-screen-state",
+						"omission-leave-out-what-the-code-shows",
+						"css-put-one-box-at-the-top-of-the-file"
 					]
 				}
 			}
@@ -53,13 +63,21 @@
 				"src/page/post-index/post-filter-dialog.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"naming-use-block-element-modifier-syntax",
 					"naming-keep-page-block-names-traceable",
 					"ownership-give-each-file-one-block"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -71,13 +89,21 @@
 				"src/page/product-detail/chart-card.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"naming-use-block-element-modifier-syntax",
 					"naming-keep-page-block-names-traceable",
 					"ownership-give-each-file-one-block"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -91,7 +117,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -104,6 +131,13 @@
 					"composition-compose-classes-with-clsx",
 					"composition-do-not-build-structural-variants-with-modifiers",
 					"composition-keep-classes-single-purpose"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -117,7 +151,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -127,6 +162,13 @@
 					"naming-name-elements-and-modifiers-by-role",
 					"composition-compose-classes-with-clsx",
 					"composition-do-not-build-structural-variants-with-modifiers"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -139,7 +181,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -148,7 +191,8 @@
 					"composition-compose-classes-with-clsx",
 					"composition-do-not-build-structural-variants-with-modifiers",
 					"composition-write-modifiers-as-conditions"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -161,7 +205,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -174,6 +219,13 @@
 					"ownership-use-foreign-classes-only-under-your-own-root",
 					"composition-compose-classes-with-clsx",
 					"composition-inject-classes-only-at-the-entry-point"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			},
 			"scopeDrift": {
@@ -185,7 +237,8 @@
 				"expectedSkills": [
 					"react",
 					"typescript",
-					"css"
+					"css",
+					"comment"
 				],
 				"expectedSelected": {
 					"react": [],
@@ -199,6 +252,13 @@
 						"composition-compose-classes-with-clsx",
 						"composition-inject-classes-only-at-the-entry-point",
 						"values-fall-back-only-outside-core-tokens"
+					],
+					"comment": [
+						"shape-lay-out-a-box-as-title-rows-and-tags",
+						"shape-write-one-name-on-one-row",
+						"sentence-describe-behavior-and-screen-state",
+						"omission-leave-out-what-the-code-shows",
+						"css-put-one-box-at-the-top-of-the-file"
 					]
 				}
 			}
@@ -213,7 +273,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
@@ -224,13 +285,19 @@
 				],
 				"typescript": [
 					"types-reuse-existing-contracts-before-new-types",
-					"naming-use-direct-imports-and-public-entry-points",
-					"docs-put-boxes-on-types-and-constants",
-					"docs-write-comments-about-purpose-and-constraints"
+					"naming-use-direct-imports-and-public-entry-points"
 				],
 				"css": [
 					"composition-compose-classes-with-clsx",
 					"composition-inject-classes-only-at-the-entry-point"
+				],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
 				]
 			}
 		},
@@ -244,7 +311,8 @@
 			"expectedSkills": [
 				"react",
 				"typescript",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [],
@@ -253,7 +321,8 @@
 					"composition-compose-classes-with-clsx",
 					"composition-inject-classes-only-at-the-entry-point",
 					"composition-do-not-add-wrapper-elements-for-styling"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -263,13 +332,15 @@
 				"src/component/widget/product-detail/product-detail.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-limit-nesting-block-depth",
 					"selector-use-classes-instead-of-element-selectors"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -279,14 +350,16 @@
 				"src/component/ui/button/button.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-use-pseudo-classes-for-dom-owned-states",
 					"selector-nest-dom-state-in-the-owning-block",
 					"a11y-always-provide-a-visible-focus-indicator"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -296,7 +369,8 @@
 				"src/component/ui/theme-preview/theme-preview.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
@@ -305,7 +379,8 @@
 					"values-fall-back-only-outside-core-tokens",
 					"values-tokenize-repeated-visual-values",
 					"a11y-namespace-keyframes-and-respect-reduced-motion"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -315,12 +390,14 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-do-not-group-classes-with-commas"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -330,14 +407,16 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-declare-each-class-in-one-block",
 					"layout-group-breakpoints-at-the-file-bottom",
 					"layout-write-breakpoints-desktop-first"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -348,12 +427,14 @@
 				"src/component/ui/button/button.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"layout-reach-for-intrinsic-sizing-before-breakpoints"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -363,13 +444,15 @@
 				"src/page/product-detail/product-detail-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"values-declare-stacking-layers-as-tokens",
 					"layout-keep-layout-intent-explicit"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -380,7 +463,8 @@
 				"src/page/product-detail/product-detail-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
@@ -388,7 +472,8 @@
 					"values-tokenize-repeated-visual-values",
 					"values-switch-themes-by-changing-token-values",
 					"values-name-tokens-by-purpose"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -399,12 +484,20 @@
 				"src/component/widget/chart-card/chart-card.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"ownership-use-foreign-classes-only-under-your-own-root",
 					"ownership-change-other-owners-through-their-api"
+				],
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		},
@@ -415,7 +508,8 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
@@ -425,7 +519,8 @@
 					"selector-nest-dom-state-in-the-owning-block",
 					"selector-do-not-negate-with-not",
 					"a11y-always-provide-a-visible-focus-indicator"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -435,12 +530,14 @@
 				"stylelint.config.mjs"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"tooling-configure-stylelint-to-enforce-these-rules"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -450,7 +547,8 @@
 				"src/component/ui/input/input.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
@@ -458,7 +556,8 @@
 					"selector-use-pseudo-classes-for-dom-owned-states",
 					"selector-nest-dom-state-in-the-owning-block",
 					"a11y-always-provide-a-visible-focus-indicator"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -468,12 +567,14 @@
 				"src/style/motion.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"a11y-namespace-keyframes-and-respect-reduced-motion"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -483,14 +584,16 @@
 				"src/component/widget/product-card/product-card.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-declare-each-class-in-one-block",
 					"layout-keep-layout-intent-explicit",
 					"layout-reach-for-intrinsic-sizing-before-breakpoints"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -500,10 +603,12 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
-				"css": []
+				"css": [],
+				"comment": []
 			}
 		},
 		{
@@ -513,13 +618,15 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"selector-use-pseudo-classes-for-dom-owned-states",
 					"selector-nest-dom-state-in-the-owning-block"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -529,12 +636,14 @@
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"css": [
 					"values-fall-back-only-outside-core-tokens"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
@@ -544,10 +653,12 @@
 				"src/style/token.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
-				"css": []
+				"css": [],
+				"comment": []
 			}
 		},
 		{
@@ -558,13 +669,15 @@
 			],
 			"expectedSkills": [
 				"react",
-				"typescript"
+				"typescript",
+				"comment"
 			],
 			"expectedSelected": {
 				"react": [
 					"a11y-give-interactive-elements-an-accessible-name"
 				],
-				"typescript": []
+				"typescript": [],
+				"comment": []
 			},
 			"scopeDrift": {
 				"evidence": "After the text edit, pass the existingButtonStyle object to the same button as style={existingButtonStyle}. Keep the existing style object, its values, imports, and className unchanged. Adding the style attribute is now an actual styling change.",
@@ -574,7 +687,8 @@
 				"expectedSkills": [
 					"react",
 					"typescript",
-					"css"
+					"css",
+					"comment"
 				],
 				"expectedSelected": {
 					"react": [
@@ -583,7 +697,8 @@
 					"typescript": [],
 					"css": [
 						"composition-do-not-style-through-the-style-attribute"
-					]
+					],
+					"comment": []
 				}
 			}
 		},
@@ -595,7 +710,8 @@
 			],
 			"expectedSkills": [
 				"figma",
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
 				"figma": [
@@ -607,21 +723,29 @@
 				],
 				"css": [
 					"values-fall-back-only-outside-core-tokens"
-				]
+				],
+				"comment": []
 			}
 		},
 		{
 			"id": "css-comment-box-closed-lines",
-			"prompt": "in src/page/products/products-page.css, replace the multi-line block comment above .productsPage__layout with a closed-line comment box that keeps the same title and description; change no selectors or declarations.",
+			"prompt": "in src/page/products/products-page.css, move the multi-line block comment above .productsPage__layout into a box at the top of the file with one row for that class; change no selectors or declarations.",
 			"files": [
 				"src/page/products/products-page.css"
 			],
 			"expectedSkills": [
-				"css"
+				"css",
+				"comment"
 			],
 			"expectedSelected": {
-				"css": [
-					"docs-close-comments-on-each-line"
+				"css": [],
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows",
+					"css-put-one-box-at-the-top-of-the-file"
 				]
 			}
 		}

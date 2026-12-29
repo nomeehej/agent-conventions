@@ -3,21 +3,15 @@ import {createRequire} from "node:module";
 import {join, relative} from "node:path";
 import {pathToFileURL} from "node:url";
 
-// ----------------------------------------------------------------------------------------
-// 검사 기준
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// if 검사의 상수
 //
-// default_line_width  `biome.json`에 `lineWidth`가 없을 때 Biome이 쓰는 줄 너비입니다.
-// reason_line_limit   이유를 적은 `//`의 줄 수입니다.
-// example_line_limit  `호출 → 결과` 예시의 줄 수입니다.
-// wide_character      한글처럼 두 칸을 차지하는 글자입니다.
-// box_name            상자 한 줄에서 설명 앞에 있는 이름입니다. 쉼표로 여럿을 적습니다.
-// code_name           `Variant=Fill`이나 한글처럼 코드에 없는 이름은 찾지 않습니다.
-// tool_comment        도구가 읽는 주석이라 줄 수를 세지 않습니다.
-// ----------------------------------------------------------------------------------------
+// default_line_width  `biome.json`에 `lineWidth`가 없는 경우, Biome이 사용하는 한 줄의 너비입니다.
+// wide_character      한글처럼 두 열을 차지하는 글자입니다.
+// exit_types          함수나 반복문을 끝내는 문장입니다. 이 문장으로 끝나는 if는 바로 위의 값에 붙여 씁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const fail_code = 1;
 const default_line_width = 80;
-const reason_line_limit = 2;
-const example_line_limit = 4;
 const line_width_setting = /"lineWidth":\s*(\d+)/;
 const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
 const simple_types = /^(?:Expression|Return|Throw|Continue|Break)Statement$/;
@@ -25,16 +19,15 @@ const block_types = new Set(["Program", "BlockStatement", "SwitchCase"]);
 const exit_types = /^(?:Return|Throw|Continue|Break)Statement$/;
 const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts)$/;
-const type_declaration = /^TS(?:Interface|TypeAlias|Enum)Declaration$/;
-const function_expression = /^(?:ArrowFunction|Function)Expression$/;
-const box_edge = /^ -{20,}$/;
-const box_name = /^ (\S.*?) {2,}\S/;
-const code_name = /^[A-Za-z_$][\w$.-]*$/;
-const tool_comment = /^\/|^\s*(?:@ts-|biome-|eslint-|@vite-|\[!code |#(?:end)?region)/;
 const usage = "쓰는 법: node check.mjs <파일이나 폴더>";
 const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
 
-// 검사할 프로젝트에 설치된 것을 먼저 찾아야 그 프로젝트의 문법 버전으로 읽습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구문 분석기 조회
+//
+// @desc        검사할 프로젝트의 oxc-parser를 먼저 찾고, 없는 경우 이 파일의 위치에서 찾아 반환합니다.
+// @constraint  프로젝트에 설치된 버전으로 읽어야 그 프로젝트의 문법과 일치합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const findParser = async () => {
 	for (const base of [join(process.cwd(), "package.json"), import.meta.url]) {
 		try {
@@ -45,6 +38,11 @@ const findParser = async () => {
 	return undefined;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 한 줄의 너비 조회
+//
+// @desc  `biome.json`의 `lineWidth`를 읽어 한 줄에 들어가는 열의 수를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readLineWidth = () => {
 	const path = join(process.cwd(), "biome.json");
 	const setting = existsSync(path) ? line_width_setting.exec(readFileSync(path, "utf8")) : null;
@@ -54,12 +52,22 @@ const readLineWidth = () => {
 
 const isNode = (value) => value !== null && typeof value === "object";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구문 트리 순회
+//
+// @desc  노드와 모든 자식 노드를 코드의 순서대로 visit에 전달합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const visitNodes = (node, visit) => {
 	if (typeof node.type === "string") visit(node);
 
 	for (const child of Object.values(node)) if (isNode(child)) visitNodes(child, visit);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 선언된 이름 조회
+//
+// @desc  변수, 객체 구조분해, 배열 구조분해에서 선언된 이름을 모두 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readPatternNames = (pattern) => {
 	if (!isNode(pattern)) return [];
 	if (pattern.type === "Identifier") return [pattern.name];
@@ -71,6 +79,11 @@ const readPatternNames = (pattern) => {
 	return readPatternNames(pattern.left ?? pattern.argument);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// if의 분기 조회
+//
+// @desc  if, else if, else의 조건과 본문을 코드의 순서대로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readBranches = (node, source, prefix = "") => {
 	const branch = {head: `${prefix}${source.slice(node.start, node.consequent.start)}`, body: node.consequent};
 
@@ -80,7 +93,12 @@ const readBranches = (node, source, prefix = "") => {
 	return [branch, {head: "else ", body: node.alternate}];
 };
 
-// 안에 주석이 있으면 한 줄로 옮길 때 주석이 사라지므로 짧은 갈래로 보지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 짧은 분기 확인
+//
+// @desc     중괄호 없이 한 줄에 들어가는 분기인지 확인합니다.
+// @caution  주석이 있는 본문을 한 줄로 옮기면 주석이 삭제되므로, 짧은 분기로 처리하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const isShortBranch = ({head, body}, {indent, source, lineWidth}) => {
 	const statements = body.type === "BlockStatement" ? body.body : [body];
 	if (statements.length !== 1 || !simple_types.test(statements[0].type)) return false;
@@ -95,6 +113,11 @@ const isShortBranch = ({head, body}, {indent, source, lineWidth}) => {
 	return inside === "" && !line.includes("\n") && line.length + (line.match(wide_character)?.length ?? 0) <= lineWidth;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 종료 if 확인
+//
+// @desc  else가 없고 본문이 return, throw, continue, break로 끝나는 if인지 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const isGuard = (node) => {
 	if (node.type !== "IfStatement" || isNode(node.alternate)) return false;
 
@@ -103,6 +126,11 @@ const isGuard = (node) => {
 	return exit_types.test(last?.type);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 문장 사이의 빈 줄 계산
+//
+// @desc  앞뒤 문장의 종류에 따라 필요한 빈 줄의 수를 반환하며, 기준이 없는 경우 undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readBlankLines = (previous, next) => {
 	if (isGuard(previous)) return isGuard(next) ? 0 : 1;
 	if (previous.type !== "VariableDeclaration" || next.type !== "IfStatement") return undefined;
@@ -117,52 +145,11 @@ const readBlankLines = (previous, next) => {
 	return isGuard(next) && isRead ? 0 : 1;
 };
 
-const readCommentRuns = (comments, source) => {
-	const runs = [];
-
-	for (const {type, value, start, end} of comments) {
-		const isAlone = source.slice(source.lastIndexOf("\n", start - 1) + 1, start).trim() === "";
-		if (type !== "Line" || !isAlone || tool_comment.test(value)) continue;
-
-		const last = runs.at(-1);
-		const isEdge = box_edge.test(value);
-		const isNext = last !== undefined && /^\r?\n[^\S\n]*$/.test(source.slice(last.end, start));
-
-		if (isNext && (last.isBox ? !last.isClosed : !isEdge)) {
-			last.end = end;
-			last.isClosed = isEdge;
-			last.lines.push(value);
-		} else {
-			runs.push({isBox: isEdge, isClosed: false, start, end, lines: [value]});
-		}
-	}
-
-	return runs;
-};
-
-const isTable = (statement) => {
-	const declaration = statement.declaration ?? statement;
-	if (type_declaration.test(declaration.type)) return true;
-	if (declaration.type !== "VariableDeclaration" || declaration.kind !== "const") return false;
-
-	return declaration.declarations.every(({init}) => {
-		const made = init?.type === "CallExpression" ? init.arguments[0] : init;
-
-		return !function_expression.test(made?.type);
-	});
-};
-
-// 상자 아래에서 빈 줄 없이 이어진 문장까지가 상자가 설명하는 코드입니다.
-const readTable = (statements, box, source) => {
-	const first = statements.findIndex((statement) => statement.start >= box.end);
-	if (first < 0 || source.slice(box.end, statements[first].start).trim() !== "" || !isTable(statements[first])) return undefined;
-
-	const rest = statements.slice(first);
-	const apart = rest.findIndex((statement, index) => index > 0 && /\n[^\S\n]*\n/.test(source.slice(rest[index - 1].end, statement.start)));
-
-	return source.slice(rest[0].start, rest.at(apart < 0 ? -1 : apart - 1).end);
-};
-
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일 하나의 검사
+//
+// @desc  분기의 형식과 문장 사이의 빈 줄을 검사하며, 위반의 위치와 메시지를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const checkSource = (parseSync, {path, source, lineWidth}) => {
 	const violations = [];
 	const elseIfs = new Set();
@@ -197,42 +184,7 @@ const checkSource = (parseSync, {path, source, lineWidth}) => {
 		report(next, isApart ? "확인하는 값이나 앞의 if에 빈 줄 없이 붙입니다" : "앞 단계와의 사이에 빈 줄을 둡니다");
 	};
 
-	const checkNames = (box, table) => {
-		const names = box.lines.flatMap((line) => box_name.exec(line)?.[1].split(", ") ?? []);
-		let from = 0;
-
-		for (const name of names.filter((item) => code_name.test(item) && item !== "undefined")) {
-			const pattern = new RegExp(`(?<![\\w$-])${name.replace(/[.$]/g, "\\$&")}(?![\\w$-])`, "g");
-			const isKnown = pattern.test(table);
-
-			pattern.lastIndex = from;
-			const found = pattern.exec(table);
-
-			if (!isKnown) report(box, `상자의 이름이 아래 코드에 없습니다(${name})`);
-			else if (found === null) report(box, `상자의 이름이 코드와 다른 차례에 있습니다(${name})`);
-
-			from = found?.index ?? from;
-		}
-	};
-
-	const checkComment = (run, statements) => {
-		if (!run.isBox) {
-			const limit = run.lines.every((line) => line.includes(" → ")) ? example_line_limit : reason_line_limit;
-
-			if (run.lines.length > limit) report(run, `//는 ${limit}줄까지 씁니다`);
-
-			return;
-		}
-
-		const table = readTable(statements, run, source);
-
-		if (table === undefined) report(run, "상자는 파일 맨 바깥의 타입이나 const 위에만 둡니다");
-		else checkNames(run, table);
-	};
-
-	const {comments, program} = parseSync(path, source);
-
-	for (const run of readCommentRuns(comments, source)) checkComment(run, program.body);
+	const {program} = parseSync(path, source);
 
 	visitNodes(program, (node) => {
 		if (node.type === "IfStatement") checkShape(node);
@@ -248,6 +200,11 @@ const checkSource = (parseSync, {path, source, lineWidth}) => {
 	return violations;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 검사할 파일 조회
+//
+// @desc  폴더에서는 TypeScript 파일만 찾고, 파일이 전달된 경우 확장자와 관계없이 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const listFiles = (path) => {
 	if (!statSync(path).isDirectory()) return [path];
 
@@ -257,6 +214,11 @@ const listFiles = (path) => {
 		.filter((file) => checked_file.test(file));
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 검사 실행
+//
+// @desc  전달된 파일을 모두 검사하고, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const main = async () => {
 	const paths = process.argv.slice(2);
 	const parser = await findParser();
