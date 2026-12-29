@@ -3,7 +3,7 @@ import { expect, test } from "vitest";
 
 import { getOrder } from "@/service/orders";
 
-test("없는 주문은 오류로 거부된다", async () => {
+test("없는 주문은 오류로 거부됩니다", async () => {
 	const request = getOrder("missing");
 
 	// [!code ++]

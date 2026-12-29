@@ -78,9 +78,10 @@ npm run dev
 1. [범위와 배치](convention/testing/01-scope.md)에서 사례가 시작하는 것에 따라 unit, component, integration, 앱 E2E의 층을 정한다.
    smoke는 배포한 산출물의 대표 진입, sanity는 변경점과 인접 흐름의 선별이다.
    둘은 테스트 층과 구분한다.
-2. [시나리오와 기대값](convention/testing/02-case.md)에서 GIVEN, WHEN, THEN의 조건, 행동, 결과를 먼저 적는다.
-   실행되는 예제도 같은 블록 주석을 사용한다.
-   설정, handler, story 선언에는 빈 구간을 만들지 않는다.
+2. [시나리오와 기대값](convention/testing/02-case.md)에서 조건, 행동, 결과를 문장으로 먼저 적는다.
+   integration과 E2E는 그 문장을 `Given`, `When`, `Then` 함수에 넘긴다.
+   함수 파일이 없으면 같은 절의 예제를 러너에 맞게 복사한다.
+   설정, handler, story 선언에는 단계를 두지 않는다.
    같은 절의 표로 층마다 남기는 사례를 정한다.
    기존 사례는 남김, 합침, 내림, 지움으로 판정하고 지우기 전에 증거를 적는다.
 3. [데이터와 격리](convention/testing/03-data.md)에서 화면이 읽는 값, 참조 관계, 날짜를 명시한다.

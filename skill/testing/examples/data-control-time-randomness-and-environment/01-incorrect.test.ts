@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 
 import { normalizeDateRange } from "@/util/date/normalize-date-range";
 
-test("빈 기간의 종료일은 오늘이다", () => {
+test("빈 기간의 종료일은 오늘입니다", () => {
 	const range = normalizeDateRange({ startDate: "", endDate: "" });
 
 	// [!code error]

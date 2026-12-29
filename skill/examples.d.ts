@@ -970,6 +970,11 @@ declare module "@test/_fixture/orders" {
 	export const orderRow: typeof import("./testing/examples/playwright-keep-one-subject-per-support-file/04-correct-1").orderRow;
 	export const statusFilter: typeof import("./testing/examples/playwright-keep-one-subject-per-support-file/04-correct-1").statusFilter;
 }
+declare module "@test/_fixture/scenario" {
+	export const Given: typeof import("./testing/examples/case-provide-stage-functions-for-each-runner/01-correct").Given;
+	export const When: typeof import("./testing/examples/case-provide-stage-functions-for-each-runner/01-correct").When;
+	export const Then: typeof import("./testing/examples/case-provide-stage-functions-for-each-runner/01-correct").Then;
+}
 declare module "@test/_fixture/test" {
 	export const test: typeof import("./testing/examples/network-share-handlers-across-browser-and-node/04-correct").test;
 	export const expect: typeof import("@playwright/test").expect;

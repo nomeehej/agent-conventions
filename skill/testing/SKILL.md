@@ -3,7 +3,7 @@ name: convention-testing
 description: Use when planning, writing, modifying, or explicitly reviewing unit, component, integration, E2E, smoke, sanity, golden, visual, or server and API tests, generated API mocks, fixtures, and test-runner configuration, or when judging which existing test cases to keep, merge, move, or delete.
 metadata:
   author: agent-conventions
-  version: "1.1.0"
+  version: "2.0.0"
 ---
 
 # Testing Convention Router
@@ -14,7 +14,7 @@ metadata:
 
 **범위에 드는 것**
 
-- 단위, 컴포넌트, 화면과 서버의 통합, E2E의 설계, smoke와 sanity 선별, 테스트 코드의 시나리오 구간
+- 단위, 컴포넌트, 화면과 서버의 통합, E2E의 설계, smoke와 sanity 선별, 테스트 제목과 시나리오 단계
 - 기존 사례의 남김, 합침, 내림, 지움 판정
 - fixture, 지원 파일, page object, 생성 API mock의 조립, 골든과 이미지 기준값
 - 층마다의 실행 환경과 러너 설정, 실행 결과, 결과서의 검증 범위

@@ -17,7 +17,7 @@ afterAll(() => {
 	server.close();
 });
 
-test("공유 handler 목록이 주문 목록 응답을 돌려준다", async () => {
+test("공유 handler 목록이 주문 목록 응답을 돌려줍니다", async () => {
 	const response = await fetch("https://app.example.test/api/orders");
 
 	expect(await response.json()).toMatchObject({ total: 1, items: [{ id: "order-1" }] });

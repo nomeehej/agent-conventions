@@ -98,11 +98,14 @@ skill/react/
 - 한 쌍은 한 변수만 바꾼다.
   `Incorrect`와 `Correct`는 그 규칙이 정하는 것 하나만 달라야 독자가 무엇이 규칙인지 짚는다.
   이름, 구조, 무관한 코드를 함께 바꾸지 않는다.
-- Testing의 integration, E2E 실행 예제는 `// GIVEN 설명`처럼 구간마다 한 줄 주석으로 조건, 행동, 결과를 드러낸다.
-  unit과 골든 예제는 구간 주석 없이 빈 줄로 준비, 실행, 단언을 나눈다.
+- Testing의 integration, E2E 실행 예제는 `Given("...")`, `When("...")`, `Then("...")` 함수로 조건, 행동, 결과를 드러낸다.
+  한 테스트에서 각 단계는 한 번씩만 쓴다.
+  unit, 컴포넌트, 골든 예제는 단계 함수 없이 빈 줄로 준비, 실행, 단언을 나눈다.
+  예제의 테스트 제목과 단계 문장은 `~합니다`, `~입니다`로 끝낸다.
+  `test/testing.test.ts`가 검사한다.
   층은 러너가 아니라 예제 첫 줄의 파일 경로로 구분한다.
   이름에 `.integration.`, `.e2e.`가 있으면 integration, E2E 예제다.
-  handler, story, 러너 설정 선언에는 실행 사례용 빈 구간을 붙이지 않는다.
+  handler, story, 러너 설정 선언에는 단계를 붙이지 않는다.
   생성 API 예제는 Kubb 계약과 소유 mock, handler, 소비 fixture의 파일을 나눠 보여 준다.
 - 예시 차례는 **짝 → 홀로 선 Incorrect → 홀로 선 Correct** 다.
   짝은 `**Incorrect 1 (…):**` 바로 뒤에 `**Correct 1 (…):**`이 온다.

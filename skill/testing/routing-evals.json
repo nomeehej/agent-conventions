@@ -47,7 +47,7 @@
 		},
 		{
 			"id": "name-a-single-contract",
-			"prompt": "기존 테스트의 제목 '잘된다'만 '수량이 없으면 빈 값 표시를 반환한다'로 고친다. 코드, 입력, 기대값, 함수와 파일 이름은 바꾸지 않는다.",
+			"prompt": "기존 테스트의 제목 '잘됩니다'만 '수량이 없으면 빈 값 표시를 반환합니다'로 고친다. 코드, 입력, 기대값, 함수와 파일 이름은 바꾸지 않는다.",
 			"files": [
 				"src/util/number/format-quantity.test.ts"
 			],
@@ -534,8 +534,8 @@
 			}
 		},
 		{
-			"id": "describe-gwt-sections-only",
-			"prompt": "기존 integration과 E2E Playwright spec의 실행 코드는 그대로 두고 실제 존재하는 준비, 호출과 단언 앞에 GIVEN, WHEN, THEN 블록과 한국어 시나리오 설명만 넣는다. 함수, 변수, 입력, 타입, import와 결과서는 바꾸지 않는다.",
+			"id": "describe-gwt-stages-only",
+			"prompt": "일부 사례만 단계가 나뉜 integration과 E2E Playwright spec에서 나머지 사례의 준비, 호출과 단언 앞에 Given, When, Then과 한국어 문장을 넣는다. 세 함수는 파일이 이미 가져온다. 실행 코드, 변수, 입력, 타입, import와 결과서는 바꾸지 않는다.",
 			"files": [
 				"test/orders/orders.integration.spec.ts",
 				"test/orders/orders.e2e.spec.ts"
@@ -547,6 +547,43 @@
 			"expectedSelected": {
 				"testing": [
 					"case-describe-one-observable-behavior"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "split-case-that-repeats-when",
+			"prompt": "기존 주문 정렬 integration 사례 하나가 When과 Then을 세 번 되풀이한다. 행동마다 사례를 나누고 둘째와 셋째 사례는 정렬 값이 있는 주소를 열어 시작한다. locator와 단언의 기대값은 그대로 옮긴다. 지우는 단언은 없고 파일, 타입, import도 그대로다.",
+			"files": [
+				"test/orders/orders-sort.integration.spec.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-describe-one-observable-behavior",
+					"case-count-cases-by-rule-and-skip-useless-ones",
+					"case-keep-cases-that-need-what-the-layer-starts",
+					"playwright-prepare-state-and-exercise-the-target-journey"
+				],
+				"typescript": []
+			}
+		},
+		{
+			"id": "attach-stages-to-the-last-error",
+			"prompt": "기존 test/_fixture/scenario.ts의 onTestFailed 안에서 단계 목록을 첫 오류에 붙이던 식만 마지막 오류에 붙이도록 고친다. 새 이름, 타입, 주석, import는 없고 Given, When, Then을 부르는 테스트 파일은 그대로다.",
+			"files": [
+				"test/_fixture/scenario.ts"
+			],
+			"expectedSkills": [
+				"testing",
+				"typescript"
+			],
+			"expectedSelected": {
+				"testing": [
+					"case-provide-stage-functions-for-each-runner"
 				],
 				"typescript": []
 			}
@@ -955,7 +992,7 @@
 		},
 		{
 			"id": "replace-query-mock-with-owned-database",
-			"prompt": "기존 결제한 주문 조회 테스트가 vi.mock으로 loadOrders를 대체한다. mock을 지우고 createTestDatabase로 만든 실제 DB에 saveTestOrder로 주문 둘을 넣는다. 넣은 주문을 설명하는 GIVEN 주석을 새로 쓴다. 앱을 조립하고 요청을 보내는 방법, 제목, 단언, 다른 사례는 그대로다.",
+			"prompt": "기존 결제한 주문 조회 테스트가 vi.mock으로 loadOrders를 대체한다. mock을 지우고 createTestDatabase로 만든 실제 DB에 saveTestOrder로 주문 둘을 넣는다. 넣은 주문을 설명하도록 Given의 문장을 새로 쓴다. 앱을 조립하고 요청을 보내는 방법, 제목, 단언, 다른 사례는 그대로다.",
 			"files": [
 				"src/module/order/order.route.integration.test.ts"
 			],

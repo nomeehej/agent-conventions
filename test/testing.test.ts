@@ -36,67 +36,82 @@ test("Testing renders under Coding with section links and real example assets", 
 	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.test.ts")));
 });
 
-test("integration and E2E examples expose GIVEN, WHEN and THEN while unit and golden examples stay unmarked", async () => {
-	// GIVEN 독자가 복사하는 실행 예제 전체
+// ----------------------------------------------------------------------------------------
+// 단계 표기의 Incorrect 예제
+//
+// 주석으로 나눈 단계와 되풀이한 단계를 일부러 보여 주는 파일이다.
+// ----------------------------------------------------------------------------------------
+const commentStageExample = "case-describe-one-observable-behavior/05-incorrect.test.ts";
+const repeatedStageExample = "case-describe-one-observable-behavior/07-incorrect.test.ts";
+
+const caseStart = /^(?=[ \t]*test(?:\(|\.each\(|\.skipIf\(|\.fixme\())/gm;
+
+test("integration and E2E examples mark each stage once with Given, When and Then while the other layers stay unmarked", async () => {
 	const examplesUrl = new URL("../skill/testing/examples/", import.meta.url);
-	const paths = (await readdir(examplesUrl, {recursive: true})).filter((path) => path.endsWith(".test.ts"));
-	assert.ok(paths.length > 0);
-	const order = ["GIVEN", "WHEN", "THEN"];
+	const paths = (await readdir(examplesUrl, {recursive: true})).filter((path) => /\.test\.tsx?$/.test(path));
+	const order = ["Given", "When", "Then"];
+	assert.ok(paths.includes(commentStageExample));
+	assert.ok(paths.includes(repeatedStageExample));
 
 	for (const path of paths) {
-		// WHEN 첫 줄 경로가 나타내는 층과 시나리오 구간의 수집
 		const source = await readFile(new URL(path, examplesUrl), "utf8");
-		const filePath = source.match(/^\/\/ (\S+\.(?:spec|test)\.ts)\n/)?.[1];
+		const filePath = source.match(/^\/\/ (\S+\.(?:spec|test)\.tsx?)\n/)?.[1];
 		assert.ok(filePath, `${path} must start with the path of the test file`);
-		const caseSources = source.split(/^(?=[ \t]*test(?:\(|\.each\(|\.skipIf\())/gm).slice(1);
-		const stepCases = caseSources.filter((caseSource) => caseSource.includes("test.step("));
-		const markedCases = caseSources.filter((caseSource) => !caseSource.includes("test.step("));
-		const phases = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
-		const markedPhases = [...markedCases.join("").matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
-
-		// THEN unit과 골든 사례는 구간 표시 없음, integration과 E2E 사례는 THEN으로 끝나는 구간과 설명
+		const caseSources = source.split(caseStart).slice(1);
 		assert.ok(caseSources.length > 0, `${path} has no executable case`);
-		if (!/\.(?:integration|e2e)\.(?:spec|test)\.ts$/.test(filePath)) {
-			assert.deepEqual(phases, [], `${path} is a unit or golden case and keeps no GIVEN, WHEN, THEN blocks`);
+
+		const commentStages = [...source.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)];
+		if (path === commentStageExample) {
+			assert.equal(commentStages.length, 3);
 			continue;
 		}
-		// 바퀴를 step으로 나눈 사례는 함께 쓰는 준비의 GIVEN만 둔다.
-		for (const stepCase of stepCases) {
-			const stepCasePhases = [...stepCase.matchAll(/^\s*\/\/ (GIVEN|WHEN|THEN)\b/gm)].map((match) => match[1]);
+		assert.equal(commentStages.length, 0, `${path} must not mark stages with comments`);
+		assert.ok(!source.includes("test.step("), `${path} must not divide a case with test.step`);
+
+		const isMarkedLayer = /\.(?:integration|e2e)\.(?:spec|test)\.ts$/.test(filePath);
+		for (const caseSource of caseSources) {
+			const stages = [...caseSource.matchAll(/^\s*(Given|When|Then)\((["`])(.+)\2\);$/gm)];
+			const indexes = stages.map((stage) => order.indexOf(stage[1] ?? ""));
+
+			if (!isMarkedLayer) {
+				assert.deepEqual(stages, [], `${path} is not an integration or E2E case and keeps no stages`);
+				continue;
+			}
+			assert.equal(stages.at(-1)?.[1], "Then", `${path} must end every case with Then`);
 			assert.ok(
-				stepCasePhases.every((phase) => phase === "GIVEN"),
-				`${path} must keep only the shared GIVEN outside the steps of a case`,
+				stages.every((stage) => stage[3]?.endsWith("니다")),
+				`${path} must end every stage sentence in 합쇼체`,
+			);
+			assert.equal(
+				indexes.every((index, position) => position === 0 || (indexes[position - 1] ?? 0) < index),
+				path !== repeatedStageExample,
+				`${path} must use each stage once and in order`,
 			);
 		}
-		const cases = markedPhases
-			.join(" ")
-			.split(/(?<=THEN)\s*/)
-			.filter(Boolean);
-		assert.equal(cases.length, markedCases.length, `${path} must end every case with THEN`);
-		for (const phasesOfCase of cases.map((text) => text.split(" "))) {
-			const indexes = phasesOfCase.map((phase) => order.indexOf(phase));
-			assert.equal(phasesOfCase.at(-1), "THEN", `${path} must end every case with THEN`);
-			assert.ok(
-				indexes.every((index, position) => position === 0 || indexes[position - 1] < index),
-				`${path} must keep scenario order`,
-			);
-		}
-		for (const phase of order) {
-			const labels = phases.filter((label) => label === phase).length;
-			const described = [...source.matchAll(new RegExp(`^\\s*// ${phase} \\S`, "gm"))];
-			assert.equal(described.length, labels, `${path} must describe every ${phase} on the same line`);
+	}
+});
+
+test("Korean test titles in every skill example end in 합쇼체", async () => {
+	const skillsUrl = new URL("../skill/", import.meta.url);
+	const paths = (await readdir(skillsUrl, {recursive: true})).filter((path) => /\/examples\/.*\.test\.tsx?$/.test(path));
+	assert.ok(paths.length > 0);
+
+	for (const path of paths) {
+		const source = await readFile(new URL(path, skillsUrl), "utf8");
+		// describe의 제목은 준비 조건의 이름이라 명사구다.
+		const titles = [...source.matchAll(/(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm)].map((match) => match[2]);
+
+		for (const title of titles) {
+			assert.ok(title?.endsWith("니다"), `${path} has the title "${title}"`);
 		}
 	}
 });
 
 test("Testing exposes suite selection, component tests and generated API composition as reader-facing rules", async () => {
-	// GIVEN Testing 규칙과 사이트를 읽는 소비자
 	const document = await readSkillDocument(buildSkillPaths("testing"));
 
-	// WHEN 문서와 예제의 생성
 	const files = await generateSiteFiles();
 
-	// THEN 선별 기준, 컴포넌트 테스트, 생성 계약 조립의 탐색 경로
 	for (const id of [
 		"scope-separate-test-level-from-suite-purpose",
 		"network-compose-generated-contracts-through-owned-builders",
@@ -108,6 +123,7 @@ test("Testing exposes suite selection, component tests and generated API composi
 		"component-render-and-act-with-testing-library",
 		"case-keep-cases-that-need-what-the-layer-starts",
 		"case-judge-existing-cases-with-evidence",
+		"case-provide-stage-functions-for-each-runner",
 	]) {
 		assert.ok(
 			document.rules.some((rule) => rule.fileName.endsWith(`-${id}.md`)),

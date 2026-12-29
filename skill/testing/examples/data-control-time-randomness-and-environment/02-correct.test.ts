@@ -9,7 +9,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-test("빈 기간의 종료일은 오늘이다", () => {
+test("빈 기간의 종료일은 오늘입니다", () => {
 	// [!code ++]
 	vi.useFakeTimers({ toFake: ["Date"] });
 	vi.setSystemTime(dayjs("2026-03-01T12:00:00+09:00").toDate());

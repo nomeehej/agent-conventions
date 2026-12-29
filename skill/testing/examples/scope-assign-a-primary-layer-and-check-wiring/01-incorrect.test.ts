@@ -1,4 +1,5 @@
 // test/reports/reports.integration.spec.ts
+import { Then, When } from "@test/_fixture/scenario";
 import { expect, test } from "@test/_fixture/test";
 
 const ranges = [
@@ -8,11 +9,11 @@ const ranges = [
 ];
 
 for (const range of ranges) {
-	test(`뒤집힌 기간 ${range.start}를 보정한다`, async ({ page }) => {
-		// WHEN 날짜 보정 함수를 입력 조합마다 화면에서 실행
+	test(`뒤집힌 기간 ${range.start}를 보정합니다`, async ({ page }) => {
+		When("뒤집힌 기간이 있는 URL로 보고서 화면에 진입합니다");
 		await page.goto(`/reports?startDate=${range.start}&endDate=${range.end}`);
 
-		// THEN 같은 함수의 입력 표를 화면에서 재검사
+		Then("시작일과 종료일이 제 순서로 표시됩니다");
 		await expect(page.getByLabel("시작일")).toHaveValue(range.end);
 		await expect(page.getByLabel("종료일")).toHaveValue(range.start);
 	});

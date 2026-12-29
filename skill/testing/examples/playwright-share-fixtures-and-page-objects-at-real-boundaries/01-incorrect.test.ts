@@ -1,27 +1,29 @@
 // test/orders/orders.e2e.spec.ts
 import { expect, test } from "@playwright/test";
 
-test("목록에 주문이 표시된다", async ({ page }) => {
-	// WHEN 주문 목록 진입
+import { Given, Then, When } from "@test/_fixture/scenario";
+
+test("목록에 주문이 표시됩니다", async ({ page }) => {
+	When("주문 목록에 진입합니다");
 	await page.goto("/orders");
 
-	// THEN 목록의 대표 주문
+	Then("목록에 주문 order-1이 표시됩니다");
 	await expect(page
 		.getByRole("table", { name: "주문 목록" })
 		.getByRole("row")
 		.filter({ hasText: "order-1" })).toBeVisible();
 });
 
-test("주문을 누르면 상세로 이동한다", async ({ page }) => {
-	// GIVEN 대표 주문이 있는 목록
+test("주문을 누르면 상세로 이동합니다", async ({ page }) => {
+	Given("주문 order-1이 있는 목록을 열었습니다");
 	await page.goto("/orders");
 
-	// WHEN 대표 주문 링크 클릭
+	When("주문 order-1의 링크를 누릅니다");
 	await page
 		.getByRole("table", { name: "주문 목록" })
 		.getByRole("row")
 		.filter({ hasText: "order-1" }).getByRole("link").click();
 
-	// THEN 선택한 주문의 상세 URL
+	Then("그 주문의 상세 주소로 이동합니다");
 	await expect(page).toHaveURL(/\/orders\/order-1$/);
 });

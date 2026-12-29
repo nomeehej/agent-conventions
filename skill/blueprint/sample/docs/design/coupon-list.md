@@ -440,30 +440,30 @@ src/page/coupons/
 
 | ID | 구역 | 태그 | 시나리오 |
 | --- | --- | --- | --- |
-| CPL-001 | [Filter bar](#filter-bar) | high | 조회를 누르면 선택한 상태와 검색어로 목록이 갱신된다 |
-| CPL-002 | [Filter bar](#filter-bar) | mid | 초기화를 누르면 조건이 기본값으로 돌아가고 목록이 갱신된다 |
-| CPL-003 | [Permissions](#permissions) | mid | 운영자와 열람자에게는 쿠폰 등록 버튼이 표시되지 않는다 |
-| CPL-004 | [Permissions](#permissions) | mid, negative | 역할이 없으면 조건 줄이 표시되지 않는다 |
-| CPL-010 | [Coupons table](#coupons-table) | mid | 초안과 만료 쿠폰에는 작업 버튼이 표시되지 않는다 |
-| CPL-011 | [Coupons table](#coupons-table) | mid | 첫 조회 중에는 대기 행 8줄이 표시된다 |
-| CPL-012 | [Coupons table](#coupons-table) | mid, negative | 쿠폰이 없으면 안내와 초기화 버튼이 표시된다 |
-| CPL-013 | [Permissions](#permissions) | high | 열람자에게는 작업 열이 표시되지 않는다 |
-| CPL-014 | [Permissions](#permissions) | high, negative | 역할이 없으면 표 자리에 권한 없음 안내가 표시되고 조회 요청이 없다 |
-| CPL-015 | [Coupons table](#coupons-table) | low | 지원하는 가장 좁은 폭에서도 열이 모두 표시된다 |
-| CPL-016 | [Coupons table](#coupons-table) | mid | 총 발급 수량이 없는 쿠폰은 사용 현황에 제한 없음이 표시된다 |
-| CPL-017 | [Errors](#errors) | mid, negative | 목록 조회가 403이면 표 자리에 권한 없음 안내가 표시된다 |
-| CPL-018 | [Errors](#errors) | mid, negative | 목록 조회가 500이면 표 자리만 다시 시도가 표시된다 |
-| CPL-020 | [Coupons table](#coupons-table) | high | 진행 중 쿠폰의 작업을 누르면 상태 칩이 일시 중지로 바뀐다 |
-| CPL-021 | [Coupons table](#coupons-table) | mid | 일시 중지 쿠폰의 작업을 누르면 상태 칩이 진행 중으로 바뀐다 |
-| CPL-022 | [Errors](#errors) | mid, negative | 상태 변경이 409면 목록을 다시 불러오고 그 행이 만료로 표시된다 |
-| CPL-023 | [Errors](#errors) | mid, negative | 상태 변경이 403이면 행은 그대로 있고 권한 없음 안내가 표시된다 |
-| CPL-024 | [Errors](#errors) | mid, negative | 상태 변경이 500이면 행은 그대로 있고 오류 안내가 표시된다 |
+| CPL-001 | [Filter bar](#filter-bar) | high | 조회를 누르면 선택한 상태와 검색어로 목록이 갱신됩니다 |
+| CPL-002 | [Filter bar](#filter-bar) | mid | 초기화를 누르면 조건이 기본값으로 돌아가고 목록이 갱신됩니다 |
+| CPL-003 | [Permissions](#permissions) | mid | 운영자와 열람자에게는 쿠폰 등록 버튼이 표시되지 않습니다 |
+| CPL-004 | [Permissions](#permissions) | mid, negative | 역할이 없으면 조건 줄이 표시되지 않습니다 |
+| CPL-010 | [Coupons table](#coupons-table) | mid | 초안과 만료 쿠폰에는 작업 버튼이 표시되지 않습니다 |
+| CPL-011 | [Coupons table](#coupons-table) | mid | 첫 조회 중에는 대기 행 8줄이 표시됩니다 |
+| CPL-012 | [Coupons table](#coupons-table) | mid, negative | 쿠폰이 없으면 안내와 초기화 버튼이 표시됩니다 |
+| CPL-013 | [Permissions](#permissions) | high | 열람자에게는 작업 열이 표시되지 않습니다 |
+| CPL-014 | [Permissions](#permissions) | high, negative | 역할이 없으면 표 자리에 권한 없음 안내가 표시되고 조회 요청이 없습니다 |
+| CPL-015 | [Coupons table](#coupons-table) | low | 지원하는 가장 좁은 폭에서도 열이 모두 표시됩니다 |
+| CPL-016 | [Coupons table](#coupons-table) | mid | 총 발급 수량이 없는 쿠폰은 사용 현황에 제한 없음이 표시됩니다 |
+| CPL-017 | [Errors](#errors) | mid, negative | 목록 조회가 403이면 표 자리에 권한 없음 안내가 표시됩니다 |
+| CPL-018 | [Errors](#errors) | mid, negative | 목록 조회가 500이면 표 자리만 다시 시도가 표시됩니다 |
+| CPL-020 | [Coupons table](#coupons-table) | high | 진행 중 쿠폰의 작업을 누르면 상태 칩이 일시 중지로 바뀝니다 |
+| CPL-021 | [Coupons table](#coupons-table) | mid | 일시 중지 쿠폰의 작업을 누르면 상태 칩이 진행 중으로 바뀝니다 |
+| CPL-022 | [Errors](#errors) | mid, negative | 상태 변경이 409면 목록을 다시 불러오고 그 행이 만료로 표시됩니다 |
+| CPL-023 | [Errors](#errors) | mid, negative | 상태 변경이 403이면 행은 그대로 있고 권한 없음 안내가 표시됩니다 |
+| CPL-024 | [Errors](#errors) | mid, negative | 상태 변경이 500이면 행은 그대로 있고 오류 안내가 표시됩니다 |
 
 **`test/1-coupon-list/1.2-coupon-list.e2e.spec.ts` 시나리오**
 
 | ID | 구역 | 태그 | 시나리오 |
 | --- | --- | --- | --- |
-| CPL-030 | [Filter bar](#filter-bar) | mid | 쿠폰 등록 버튼을 누르면 쿠폰 등록 화면으로 이동한다 |
+| CPL-030 | [Filter bar](#filter-bar) | mid | 쿠폰 등록 버튼을 누르면 쿠폰 등록 화면으로 이동합니다 |
 
 ## Reference
 

@@ -40,16 +40,17 @@ Vitest는 설정에 정의한 태그만 받습니다.
 
 ```ts
 // test/orders/orders-table.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
 import { expect, test } from "@test/_fixture/test";
 
-test("좁은 창에서도 주문 표가 가로로 넘치지 않는다", async ({ page }) => {
-	// GIVEN 폭이 좁은 창
+test("좁은 창에서도 주문 표가 가로로 넘치지 않습니다", async ({ page }) => {
+	Given("창의 폭이 1024px입니다");
 	await page.setViewportSize({ width: 1024, height: 768 });
 
-	// WHEN 주문 화면 진입
+	When("주문 화면에 진입합니다");
 	await page.goto("/orders");
 
-	// THEN 표의 내용 폭이 보이는 폭 이하
+	Then("표의 내용이 보이는 폭을 넘지 않습니다");
 	const table = page.getByRole("table", { name: "주문 목록" });
 	await expect.poll(() => table.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
 });
@@ -59,16 +60,17 @@ test("좁은 창에서도 주문 표가 가로로 넘치지 않는다", async ({
 
 ```ts
 // test/orders/orders-table.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
 import { expect, test } from "@test/_fixture/test";
 
-test("좁은 창에서도 주문 표가 가로로 넘치지 않는다", { tag: "@layout" }, async ({ page }) => {
-	// GIVEN 폭이 좁은 창
+test("좁은 창에서도 주문 표가 가로로 넘치지 않습니다", { tag: "@layout" }, async ({ page }) => {
+	Given("창의 폭이 1024px입니다");
 	await page.setViewportSize({ width: 1024, height: 768 });
 
-	// WHEN 주문 화면 진입
+	When("주문 화면에 진입합니다");
 	await page.goto("/orders");
 
-	// THEN 표의 내용 폭이 보이는 폭 이하
+	Then("표의 내용이 보이는 폭을 넘지 않습니다");
 	const table = page.getByRole("table", { name: "주문 목록" });
 	await expect.poll(() => table.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0);
 });

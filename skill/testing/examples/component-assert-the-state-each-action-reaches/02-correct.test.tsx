@@ -5,7 +5,7 @@ import { expect, test, vi } from "vitest";
 
 import { DatePicker } from "@/component/ui/date-picker/date-picker";
 
-test("달력에서 날짜를 누르면 그 날짜를 알린다", async () => {
+test("달력에서 날짜를 누르면 그 날짜를 알립니다", async () => {
 	const user = userEvent.setup();
 	const handleDatePickerChange = vi.fn();
 	render(<DatePicker label="시작일" value="2026-05-01" onChange={handleDatePickerChange} />);

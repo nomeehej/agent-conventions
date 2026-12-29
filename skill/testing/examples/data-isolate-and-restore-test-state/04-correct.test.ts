@@ -1,15 +1,17 @@
 // test/session/session.e2e.spec.ts
 import { expect, test } from "@playwright/test";
 
+import { Given, Then, When } from "@test/_fixture/scenario";
+
 // [!code ++]
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test("세션이 없으면 인증 안내가 표시된다", async ({ page }) => {
-	// GIVEN 세션을 넣지 않은 러너의 context
+test("세션이 없으면 인증 안내가 표시됩니다", async ({ page }) => {
+	Given("세션이 없습니다");
 
-	// WHEN 보호된 주문 화면 진입
+	When("주문 화면에 진입합니다");
 	await page.goto("/orders");
 
-	// THEN 인증이 필요한 사용자 안내
+	Then("인증 안내가 표시됩니다");
 	await expect(page.getByRole("alert")).toHaveText("로그인이 필요합니다");
 });

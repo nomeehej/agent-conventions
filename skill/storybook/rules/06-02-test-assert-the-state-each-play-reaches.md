@@ -26,7 +26,7 @@ tags: story, test, play
 | callback 호출과 인자 | meta `args`의 `fn()`과 `toHaveBeenCalledWith` |
 | 전환 효과가 있는 요소가 보임 | `waitFor` 안의 `toBeVisible`. `findBy`가 풀린 순간에는 opacity가 0이라 `toBeVisible`이 실패합니다 |
 
-- `play`에는 GIVEN, WHEN, THEN 주석을 달지 않습니다.
+- `play`에는 `Given`, `When`, `Then`을 쓰지 않습니다.
 - 조작 뒤의 단언에 공통인 기준은 `testing/component-assert-the-state-each-action-reaches`가 정합니다.
 
 참고: [Storybook 문서: Interaction tests](https://storybook.js.org/docs/writing-tests/interaction-testing),

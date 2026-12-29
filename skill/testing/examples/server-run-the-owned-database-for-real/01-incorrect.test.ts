@@ -2,6 +2,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 
 import { createTestDatabase } from "@test/_fixture/create-test-database";
+import { Given, Then, When } from "@test/_fixture/scenario";
 import { signIn } from "@test/_fixture/sign-in";
 
 import { createApp } from "@/app";
@@ -18,14 +19,14 @@ beforeEach(async () => {
 	app = createApp(await createTestDatabase());
 });
 
-test("결제한 주문만 돌려준다", async () => {
-	// GIVEN 로그인한 요청
+test("결제한 주문만 돌려줍니다", async () => {
+	Given("kim이 로그인했습니다");
 	const cookie = await signIn(app, "kim");
 
-	// WHEN 결제한 주문 조회
+	When("결제한 주문만 조회합니다");
 	const response = await app.request("/orders?status=paid", { headers: { cookie } });
 
-	// THEN 대체한 조회 함수가 돌려준 주문
+	Then("결제한 주문 하나를 받습니다");
 	const body: unknown = await response.json();
 	orderListSchema.parse(body);
 	expect(body).toStrictEqual({ orders: [{ id: "order-1", status: "paid" }] });

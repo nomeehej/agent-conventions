@@ -1,14 +1,15 @@
 // test/fold/fold.e2e.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
 import { expect, test } from "@test/_fixture/test";
 
-test("접힌 구역의 제목을 누르면 내용이 펼쳐진다", async ({ page }) => {
-	// GIVEN 접힌 구역이 있는 주문 화면
+test("접힌 구역의 제목을 누르면 내용이 펼쳐집니다", async ({ page }) => {
+	Given("배송 정보 구역이 접힌 주문 화면을 열었습니다");
 	// [!code error]
 	await page.goto("/orders/order-1");
 
-	// WHEN 구역 제목 클릭
+	When("구역 제목을 누릅니다");
 	await page.getByRole("button", { name: "배송 정보" }).click();
 
-	// THEN 펼쳐진 내용
+	Then("배송 정보의 내용이 표시됩니다");
 	await expect(page.getByRole("region", { name: "배송 정보" })).toBeVisible();
 });

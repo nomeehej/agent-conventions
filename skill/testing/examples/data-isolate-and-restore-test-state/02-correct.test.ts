@@ -8,7 +8,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-test("잘못된 날짜 문자열은 경고를 남기고 빈 문자열을 표시한다", () => {
+test("잘못된 날짜 문자열은 경고를 남기고 빈 문자열을 표시합니다", () => {
 	const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
 
 	const label = formatDisplayDate("not-a-date");

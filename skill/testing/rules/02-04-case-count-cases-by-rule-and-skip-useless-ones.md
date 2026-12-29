@@ -62,12 +62,12 @@ tags: testing, case
 | --- | --- | --- |
 | unit | 규칙의 구간과 경계 | 입력 하나와 결과 하나. 표(`test.each`)로 묶습니다 |
 | component | 뜻이 다른 상태와 조작 | 상태 하나를 그리고, 그 상태의 표시와 조작을 함께 봅니다 |
-| integration | 화면 안에서 부품이 이어지는 흐름 | 사용자의 흐름 하나를 끝까지 따라가며 단언을 여럿 둡니다(`case-describe-one-observable-behavior`) |
-| 앱 E2E | 화면 사이의 여정과 배선 | 여정 하나. 화면 안의 상태 조합은 넣지 않습니다 |
+| integration | 화면 안에서 부품이 이어지는 행동 | 사용자의 행동 하나와 그 결과. 결과의 단언은 여럿 둡니다 |
+| 앱 E2E | 화면 사이의 여정과 배선 | 여정 하나. 여정 전체가 `When` 하나입니다. 화면 안의 상태 조합은 넣지 않습니다 |
 
 브라우저를 여는 사례는 단언 하나마다 나누지 않습니다.
 준비가 비싸기 때문입니다.
-같은 흐름의 단계는 `case-describe-one-observable-behavior`대로 `test.step`으로 나눕니다.
+나누는 기준은 단언이 아니라 행동입니다(`case-describe-one-observable-behavior`).
 
 ### 기한이 있는 사례
 
@@ -95,6 +95,6 @@ tags: testing, case
 
 <<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/02-correct.test.ts
 
-**Correct (화면에서는 건수 표시가 목록과 이어졌는지를 흐름 하나로 봅니다):**
+**Correct (화면에서는 건수 표시가 목록과 이어졌는지를 행동 하나로 봅니다):**
 
 <<< ../examples/case-count-cases-by-rule-and-skip-useless-ones/03-correct.test.ts

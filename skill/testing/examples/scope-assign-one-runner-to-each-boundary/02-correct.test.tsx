@@ -7,7 +7,7 @@ import "@testing-library/jest-dom/vitest";
 import { Fold } from "@/component/ui/fold/fold";
 
 // [!code ++]
-test("제목을 누르면 내용이 펼쳐진다", async () => {
+test("제목을 누르면 내용이 펼쳐집니다", async () => {
 	const user = userEvent.setup();
 	render(<Fold title="배송 정보">서울시 중구 세종대로 110</Fold>);
 

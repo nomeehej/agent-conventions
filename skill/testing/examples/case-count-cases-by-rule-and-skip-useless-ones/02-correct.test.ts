@@ -9,7 +9,7 @@ test.each([
 	{ count: 1, expected: "주문 1건" },
 	{ count: 999, expected: "주문 999건" },
 	{ count: 1000, expected: "주문 999건 이상" },
-])("주문 $count건은 '$expected'로 표시한다", (input) => {
+])("주문 $count건은 '$expected'로 표시합니다", (input) => {
 	const label = formatOrderCount(input.count);
 
 	expect(label).toBe(input.expected);

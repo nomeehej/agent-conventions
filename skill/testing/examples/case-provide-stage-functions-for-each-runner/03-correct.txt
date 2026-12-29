@@ -1,0 +1,6 @@
+FAIL src/module/order/order.route.integration.test.ts > 남의 주문은 취소할 수 없습니다
+AssertionError: ✓ GIVEN kim이 주문했고, kim과 lee가 로그인했습니다
+✓ WHEN lee가 kim의 주문을 취소합니다
+✗ THEN 403을 받고, kim의 주문은 그대로 남아 있습니다
+
+expected 204 to be 403 // Object.is equality

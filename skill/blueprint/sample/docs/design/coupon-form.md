@@ -401,34 +401,34 @@ src/page/coupon-new/
 
 | ID | 구역 | 태그 | 시나리오 |
 | --- | --- | --- | --- |
-| CPF-001 | [Coupon fields](#coupon-fields) | mid | 할인 방식을 정률로 바꾸면 할인 값 단위가 %로 바뀌고 값이 비워진다 |
-| CPF-002 | [Coupon fields](#coupon-fields) | low | 소문자로 입력한 쿠폰 코드가 대문자로 표시된다 |
-| CPF-003 | [Form actions](#form-actions) | high | 등록을 누르면 active 상태로 요청한다 |
-| CPF-004 | [Form actions](#form-actions) | mid | 초안 저장을 누르면 draft 상태로 요청한다 |
-| CPF-005 | [Responsive](#responsive) | low | 폭이 1280px 이상이면 할인 방식과 할인 값이 한 줄에 표시된다 |
-| CPF-006 | [Responsive](#responsive) | low | 폭이 1280px 미만이면 입력 칸이 한 줄에 하나씩 표시된다 |
-| CPF-007 | [Form actions](#form-actions) | mid | 제출 중에는 두 저장 버튼이 비활성이다 |
-| CPF-008 | [Permissions](#permissions) | high, negative | 운영자, 열람자, 역할 없음 사용자에게는 폼 자리에 권한 없음 안내가 표시된다 |
-| CPF-009 | [Permissions](#permissions) | mid, negative | 운영자, 열람자, 역할 없음 사용자에게는 취소와 저장 버튼이 표시되지 않는다 |
-| CPF-010 | [Validation](#validation) | mid, negative | 쿠폰 코드가 비어 있으면 제출할 때 오류 글이 표시된다 |
-| CPF-011 | [Validation](#validation) | mid, negative | 쿠폰 코드가 형식에 맞지 않으면 포커스를 옮길 때 오류 글이 표시된다 |
-| CPF-012 | [Validation](#validation) | mid, negative | 쿠폰 이름이 비어 있으면 제출할 때 오류 글이 표시된다 |
-| CPF-013 | [Validation](#validation) | mid, negative | 쿠폰 이름이 40자를 넘으면 입력하는 동안 오류 글이 표시된다 |
-| CPF-014 | [Validation](#validation) | mid, negative | 정액 할인 값이 범위를 벗어나면 포커스를 옮길 때 오류 글이 표시된다 |
-| CPF-015 | [Validation](#validation) | mid, negative | 정률 할인 값이 상한을 넘으면 포커스를 옮길 때 오류 글이 표시된다 |
-| CPF-016 | [Validation](#validation) | mid, negative | 시작일이 종료일보다 늦으면 포커스를 옮길 때 오류 글이 표시된다 |
-| CPF-017 | [Validation](#validation) | mid, negative | 총 발급 수량이 범위를 벗어나면 포커스를 옮길 때 오류 글이 표시된다 |
-| CPF-020 | [Errors](#errors) | high, negative | 저장이 409면 쿠폰 코드 칸에 중복 오류가 표시되고 다른 입력값은 유지된다 |
-| CPF-021 | [Errors](#errors) | mid, negative | 저장이 400이면 오류 응답의 칸에 서버 글이 표시된다 |
-| CPF-022 | [Errors](#errors) | mid, negative | 저장이 403이면 폼 자리에 권한 없음 안내가 표시된다 |
-| CPF-023 | [Errors](#errors) | mid, negative | 저장이 500이면 입력값이 유지되고 오류 안내가 표시된다 |
+| CPF-001 | [Coupon fields](#coupon-fields) | mid | 할인 방식을 정률로 바꾸면 할인 값 단위가 %로 바뀌고 값이 비워집니다 |
+| CPF-002 | [Coupon fields](#coupon-fields) | low | 소문자로 입력한 쿠폰 코드가 대문자로 표시됩니다 |
+| CPF-003 | [Form actions](#form-actions) | high | 등록을 누르면 active 상태로 요청합니다 |
+| CPF-004 | [Form actions](#form-actions) | mid | 초안 저장을 누르면 draft 상태로 요청합니다 |
+| CPF-005 | [Responsive](#responsive) | low | 폭이 1280px 이상이면 할인 방식과 할인 값이 한 줄에 표시됩니다 |
+| CPF-006 | [Responsive](#responsive) | low | 폭이 1280px 미만이면 입력 칸이 한 줄에 하나씩 표시됩니다 |
+| CPF-007 | [Form actions](#form-actions) | mid | 제출 중에는 두 저장 버튼이 비활성입니다 |
+| CPF-008 | [Permissions](#permissions) | high, negative | 운영자, 열람자, 역할 없음 사용자에게는 폼 자리에 권한 없음 안내가 표시됩니다 |
+| CPF-009 | [Permissions](#permissions) | mid, negative | 운영자, 열람자, 역할 없음 사용자에게는 취소와 저장 버튼이 표시되지 않습니다 |
+| CPF-010 | [Validation](#validation) | mid, negative | 쿠폰 코드가 비어 있으면 제출할 때 오류 글이 표시됩니다 |
+| CPF-011 | [Validation](#validation) | mid, negative | 쿠폰 코드가 형식에 맞지 않으면 포커스를 옮길 때 오류 글이 표시됩니다 |
+| CPF-012 | [Validation](#validation) | mid, negative | 쿠폰 이름이 비어 있으면 제출할 때 오류 글이 표시됩니다 |
+| CPF-013 | [Validation](#validation) | mid, negative | 쿠폰 이름이 40자를 넘으면 입력하는 동안 오류 글이 표시됩니다 |
+| CPF-014 | [Validation](#validation) | mid, negative | 정액 할인 값이 범위를 벗어나면 포커스를 옮길 때 오류 글이 표시됩니다 |
+| CPF-015 | [Validation](#validation) | mid, negative | 정률 할인 값이 상한을 넘으면 포커스를 옮길 때 오류 글이 표시됩니다 |
+| CPF-016 | [Validation](#validation) | mid, negative | 시작일이 종료일보다 늦으면 포커스를 옮길 때 오류 글이 표시됩니다 |
+| CPF-017 | [Validation](#validation) | mid, negative | 총 발급 수량이 범위를 벗어나면 포커스를 옮길 때 오류 글이 표시됩니다 |
+| CPF-020 | [Errors](#errors) | high, negative | 저장이 409면 쿠폰 코드 칸에 중복 오류가 표시되고 다른 입력값은 유지됩니다 |
+| CPF-021 | [Errors](#errors) | mid, negative | 저장이 400이면 오류 응답의 칸에 서버 글이 표시됩니다 |
+| CPF-022 | [Errors](#errors) | mid, negative | 저장이 403이면 폼 자리에 권한 없음 안내가 표시됩니다 |
+| CPF-023 | [Errors](#errors) | mid, negative | 저장이 500이면 입력값이 유지되고 오류 안내가 표시됩니다 |
 
 **`test/2-coupon-form/2.2-coupon-form.e2e.spec.ts` 시나리오**
 
 | ID | 구역 | 태그 | 시나리오 |
 | --- | --- | --- | --- |
-| CPF-030 | [Form actions](#form-actions) | high | 등록에 성공하면 쿠폰 목록으로 이동하고 성공 글이 표시된다 |
-| CPF-031 | [Form actions](#form-actions) | mid | 취소를 누르면 보던 조건 그대로 쿠폰 목록으로 돌아간다 |
+| CPF-030 | [Form actions](#form-actions) | high | 등록에 성공하면 쿠폰 목록으로 이동하고 성공 글이 표시됩니다 |
+| CPF-031 | [Form actions](#form-actions) | mid | 취소를 누르면 보던 조건 그대로 쿠폰 목록으로 돌아갑니다 |
 
 ## Reference
 

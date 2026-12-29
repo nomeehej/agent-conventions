@@ -26,8 +26,8 @@ tags: testing, component
 | callback 호출과 인자 | mock 함수에 전달된 인자 |
 | 조작 뒤에 늦게 나타나는 상태 | 조건이 맞을 때까지 기다리는 단언. 고정 시간으로 기다리지 않습니다 |
 
-부품 사례에는 GIVEN, WHEN, THEN 주석을 달지 않습니다.
-구간 주석은 `case-describe-one-observable-behavior`대로 integration, E2E 사례만 씁니다.
+부품 사례에는 `Given`, `When`, `Then`을 쓰지 않습니다.
+단계 표기는 `case-describe-one-observable-behavior`대로 integration, E2E 사례만 씁니다.
 조작에 쓰는 도구는 `component-render-and-act-with-testing-library`가 정합니다.
 
 참고: [Testing Library 문서: user-event](https://testing-library.com/docs/user-event/intro).

@@ -1,25 +1,21 @@
-// test/orders/orders-sort.integration.spec.ts
+// test/orders/orders.e2e.spec.ts
 import { expect, test } from "@playwright/test";
 
-test("금액 헤더를 누를 때마다 오름차순, 내림차순, 정렬 없음 순으로 바뀐다", async ({ page }) => {
-	// GIVEN 주문 목록 화면
-	await page.goto("/orders");
+import { Given, Then, When } from "@test/_fixture/scenario";
+
+test("저장하면 완료 안내가 표시됩니다", async ({ page }) => {
+	// [!code ++]
+	Given("주문 등록 모달을 열었습니다");
+	await page.goto("/orders/new");
 
 	// [!code ++]
-	await test.step("한 번 누르면 오름차순이 된다", async () => {
-		await page.getByRole("button", { name: "금액", exact: true }).click();
-		await expect(page).toHaveURL(/sort=amount&order=asc/);
-	});
+	When("주문을 저장합니다");
+	await page
+		.getByRole("dialog", { name: "주문 등록" })
+		.getByRole("button", { name: "저장", exact: true })
+		.click();
 
 	// [!code ++]
-	await test.step("두 번 누르면 내림차순이 된다", async () => {
-		await page.getByRole("button", { name: "금액", exact: true }).click();
-		await expect(page).toHaveURL(/sort=amount&order=desc/);
-	});
-
-	// [!code ++]
-	await test.step("세 번 누르면 정렬이 없어진다", async () => {
-		await page.getByRole("button", { name: "금액", exact: true }).click();
-		await expect(page).not.toHaveURL(/sort=/);
-	});
+	Then("저장 완료 안내가 표시됩니다");
+	await expect(page.getByRole("status")).toHaveText("저장했습니다");
 });

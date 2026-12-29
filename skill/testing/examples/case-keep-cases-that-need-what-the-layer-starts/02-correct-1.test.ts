@@ -11,6 +11,6 @@ test.each([
 	{ text: "2026-13", valid: false },
 	{ text: "202605", valid: false },
 	{ text: "", valid: false },
-])("달 '$text'의 판정은 $valid이다", (input) => {
+])("달 '$text'의 판정은 $valid입니다", (input) => {
 	expect(isMonth(input.text)).toBe(input.valid);
 });

@@ -23,6 +23,6 @@
 
 | ID | 구역 | 태그 | 시나리오 |
 | --- | --- | --- | --- |
-| CPL-011 | [Coupons table](#coupons-table) | mid | 첫 조회 중에는 대기 행 8줄이 표시된다 |
-| CPL-012 | [Coupons table](#coupons-table) | mid, negative | 쿠폰이 없으면 안내와 초기화 버튼이 표시된다 |
-| CPL-022 | [Errors](#errors) | mid, negative | 상태 변경이 409면 목록을 다시 불러오고 그 행이 만료로 표시된다 |
+| CPL-011 | [Coupons table](#coupons-table) | mid | 첫 조회 중에는 대기 행 8줄이 표시됩니다 |
+| CPL-012 | [Coupons table](#coupons-table) | mid, negative | 쿠폰이 없으면 안내와 초기화 버튼이 표시됩니다 |
+| CPL-022 | [Errors](#errors) | mid, negative | 상태 변경이 409면 목록을 다시 불러오고 그 행이 만료로 표시됩니다 |

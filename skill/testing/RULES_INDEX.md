@@ -1,7 +1,7 @@
 # Testing 컨벤션 Rule Index
 
 - Skill: `testing`
-- Routing digest: `sha256:ebb488e74285aa4f9db0e4f49ab762b50159dfaacca05a95828fb2030789b89c`
+- Routing digest: `sha256:ce578c76357f8c3c87cef7936d5bce106d76f7588c2acc9c252d0570db4190d9`
 
 ## Direct Companions
 
@@ -19,12 +19,13 @@
 - T01-05 | scope-assign-one-runner-to-each-boundary | 정해진 층의 테스트를 어느 러너로 쓸지 정하거나 같은 대상을 두 러너가 테스트할 때. 한 층을 흉내 낸 DOM과 실제 브라우저로 나눌 때. 부품을 Playwright로 열 때.
 - T01-06 | scope-record-boundaries-in-the-project-contract | 프로젝트 문서에 테스트 층, 러너, 명령, mock 경계, 예외를 적거나 바꿀 때. 테스트 층을 새로 두거나 없앨 때.
 - T01-07 | scope-state-why-a-case-needs-a-browser | 흉내 낸 DOM도 쓰는 프로젝트에서 브라우저 사례를 추가하거나 옮길 때. 브라우저 사례의 까닭 목록이나 표시를 정할 때. 제외: 같은 경계의 러너가 브라우저 하나뿐인 경우.
-- T02-01 | case-describe-one-observable-behavior | 테스트 제목, 본문 구간, describe, step을 추가하거나 시나리오를 나눌 때. GIVEN, WHEN, THEN 주석을 새로 쓰거나 그 형식을 바꿀 때.
+- T02-01 | case-describe-one-observable-behavior | 테스트 제목, 본문 단계, describe, step을 추가하거나 시나리오를 나눌 때. Given, When, Then의 문장이나 순서를 바꿀 때.
 - T02-02 | case-cover-relevant-states-and-boundaries | 새 기능의 테스트 사례를 선택하거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때.
 - T02-03 | case-derive-expectations-from-independent-contracts | 기대값을 추가, 변경하거나 테스트 안에서 기대 결과를 계산할 때.
 - T02-04 | case-count-cases-by-rule-and-skip-useless-ones | 테스트 사례를 더하거나 줄일 때. 사례를 얼마나 쓸지 정할 때. 되풀이하는 사례를 정리할 때. 제외: 기존 사례의 제목, 단언, 입력값만 고치는 경우.
 - T02-05 | case-keep-cases-that-need-what-the-layer-starts | 부품, 화면, 앱과 DB, 프로세스, 브라우저를 시작하는 테스트에 사례를 더하거나 줄일 때. 기존 사례를 다른 층으로 옮길 때. 제외: 기존 사례의 제목, 단언, 입력값만 고치는 경우.
 - T02-06 | case-judge-existing-cases-with-evidence | 기존 사례를 지우거나 합치거나 더 가벼운 층으로 옮길 때. 겹치는 사례나 기한이 지난 사례를 정리할 때.
+- T02-07 | case-provide-stage-functions-for-each-runner | Given, When, Then을 내보내는 지원 파일을 만들거나 고칠 때. Vitest나 Playwright를 처음 두거나 주 버전을 올릴 때. 제외: 이미 있는 함수를 테스트에서 부르기만 하는 경우.
 - T03-01 | data-build-small-valid-typed-fixtures | 테스트 데이터, 응답 생성기, 데이터 타입과 덮어쓰기 값을 추가하거나 바꿀 때.
 - T03-02 | data-control-time-randomness-and-environment | 테스트가 현재 시각, 타이머, 난수를 쓰는 코드를 추가하거나 바꿀 때. 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때. 제외: 날짜 리터럴만 함수 인자로 넘기는 경우. 제외: 시각 비교의 렌더 환경이나 화면 상태의 대기만 바꾸는 경우.
 - T03-03 | data-isolate-and-restore-test-state | 공유 context, 저장소, 캐시, mock, 타이머, 구독의 생성이나 초기화, 종료를 바꿀 때. 테스트 파일 사이의 격리를 끄거나 켤 때.

@@ -29,7 +29,7 @@ tags: stage, check, testing, story, scenario
 | `Validation` | 입력 규칙마다 `검사` 칸의 ID | 그 규칙을 어기는 입력의 케이스 |
 | `Permissions` | 역할별 화면과 권한 미보유 시 화면 | 역할마다 다른 화면과 권한 없는 화면을 덮는 케이스 |
 | `Responsive` | 폭 범위 행 | 그 폭에서 달라지는 구역을 덮는 케이스 |
-| 구역 절의 흐름 갈래 | 조작 하나 | 케이스의 WHEN 한 줄 |
+| 구역 절의 흐름 갈래 | 조작 하나 | 케이스의 `When` 하나 |
 | `Scenarios` 표 한 행 | `ID`, `구역`, `태그`, `시나리오` | 케이스 하나. 제목 `[ID] 문장` |
 | `단계별 검사 명령` | 그 단계의 케이스를 선택하는 명령 | `--grep 'CPL-01'` |
 
@@ -48,7 +48,7 @@ tags: stage, check, testing, story, scenario
 | `ID` | 화면 약어와 세 자리 번호 `CPL-016`. 십의 자리가 `Plan`의 단계 순서. 1단계는 `CPL-00x`, 2단계는 `CPL-01x`. 정한 ID는 바꾸지 않음 |
 | `구역` | 그 규칙을 적은 절. 대기와 오류 경계는 `[Loading, empty and errors](#loading-empty-and-errors)`나 그 상태를 보이는 구역, 빈 값은 보이는 구역, 응답 코드는 `[Errors](#errors)`, 입력 검사는 `[Validation](#validation)`, 역할은 `[Permissions](#permissions)`, 조회 인자는 `[Data and API](#data-and-api)`, 폭은 `[Responsive](#responsive)`가 있으면 그 절이고 없으면 구역 |
 | `태그` | 우선순위 `high`, `mid`, `low` 하나. 빈 값과 실패는 `negative`, 그림 비교는 `visual`을 쉼표로 덧붙임 |
-| `시나리오` | 테스트 제목의 문장 그대로. `-다`로 끝나는 한 문장 |
+| `시나리오` | 테스트 제목의 문장 그대로. `~합니다`, `~입니다`로 끝나는 한 문장 |
 
 다른 표와 본문은 시나리오를 ID 글자 `CPL-016`으로 가리킵니다.
 
@@ -61,7 +61,7 @@ tags: stage, check, testing, story, scenario
 
 ### 관련 규칙
 
-- `testing/case-describe-one-observable-behavior`: 케이스 제목과 GIVEN, WHEN, THEN의 꼴
+- `testing/case-describe-one-observable-behavior`: 케이스 제목과 `Given`, `When`, `Then`의 꼴
 - `testing/network-override-transport-and-keep-owned-logic-real`: API 응답을 덮고 실제 화면에서 단언하는 법
 - `stage-split-work-into-gated-stages`: 단계와 검사 명령
 

@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { formatQuantity } from "@/util/number/format-quantity";
 
 // [!code error]
-test("수량이 없으면 빈 값을, 있으면 천 단위 구분을 표시한다", () => {
+test("수량이 없으면 빈 값을, 있으면 천 단위 구분을 표시합니다", () => {
 	const emptyLabel = formatQuantity(null);
 	const quantityLabel = formatQuantity(1234);
 
