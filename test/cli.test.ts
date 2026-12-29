@@ -7,10 +7,13 @@ import path from "node:path";
 import test from "node:test";
 import {fileURLToPath} from "node:url";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 명령 테스트의 경로와 환경
+//
+// packageDir  `package.json`이 저장소의 루트에 있으므로 repoDir과 같습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const repoDir = path.resolve(currentDir, "..");
-
-// package.json이 저장소 루트에 있습니다.
 const packageDir = repoDir;
 const _repositoryAgentsPath = path.join(repoDir, "AGENTS.md");
 const _repositoryReadmePath = path.join(repoDir, "README.md");
@@ -19,7 +22,6 @@ const reactIndexPath = path.join(repoDir, "skill/react/RULES_INDEX.md");
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageBinDir = path.join(packageDir, "node_modules/.bin");
 const nodeBinDir = path.dirname(process.execPath);
-
 // biome-ignore lint/style/useNamingConvention: PATH는 OS가 정한 환경변수 이름입니다.
 const commandEnv = {...process.env, PATH: [packageBinDir, nodeBinDir, process.env.PATH ?? ""].join(path.delimiter)};
 const tsxCliPath = path.join(packageDir, "node_modules", "tsx", "dist", "cli.mjs");
@@ -28,7 +30,11 @@ const checkGeneratedModulePath = path.join(packageDir, "script", "check-generate
 const _expectedSkillScriptNames = ["react", "css", "typescript", "testing", "figma", "blueprint"] as const;
 const _expectedProgressiveSkillNames = ["blueprint", "css", "figma", "react", "testing", "typescript"] as const;
 
-// heading은 `#`을 뺀 글이고 대소문자까지 같아야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Markdown 절의 조회 조건
+//
+// heading  `#`을 제외한 제목입니다. 대소문자까지 일치해야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface MarkdownSectionQuery {
 	source: string;
 	heading: string;
@@ -40,6 +46,11 @@ interface MarkdownTableQuery {
 	expectedHeader: readonly string[];
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 명령 테스트용 스킬의 생성
+//
+// @desc  규칙이 하나인 스킬의 파일을 스킬 루트에 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const writeCliSkillFixture = async (skillRootDir: string, skillName: string): Promise<void> => {
 	const skillDir = path.join(skillRootDir, skillName);
 	const rulesDir = path.join(skillDir, "rules");
@@ -62,6 +73,11 @@ const writeCliSkillFixture = async (skillRootDir: string, skillName: string): Pr
 	await writeFile(path.join(skillDir, "SKILL.md"), "# CLI Fixture\n", "utf8");
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Markdown 파일의 목록 조회
+//
+// @desc  폴더와 모든 하위 폴더에 있는 Markdown 파일의 경로를 정렬하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const _listMarkdownFiles = async (dirPath: string): Promise<string[]> => {
 	const dirents = await readdir(dirPath, {withFileTypes: true});
 	const files: string[] = [];
@@ -80,6 +96,11 @@ const _listMarkdownFiles = async (dirPath: string): Promise<string[]> => {
 	return files.sort();
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 화면에 표시되는 줄의 조회
+//
+// @desc  줄의 수를 유지하면서 코드 블록을 빈 줄로 바꾸며, HTML 주석을 제거하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[] => {
 	const renderableLines: string[] = [];
 	let fenceCharacter: "`" | "~" | undefined;
@@ -176,6 +197,11 @@ const filterRenderableMarkdownLines = (sourceLines: readonly string[]): string[]
 	return renderableLines;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Markdown 절의 조회
+//
+// @desc  제목과 단계가 일치하는 절의 본문을 반환하며, 일치하는 절이 하나가 아닌 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 	const {source, heading, level} = query;
 	const sourceLines = source.split("\n");
@@ -212,6 +238,11 @@ const _extractMarkdownSection = (query: MarkdownSectionQuery): string => {
 		.trim();
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Markdown 표의 해석
+//
+// @desc  표 머리가 일치하는지 확인한 후 행마다 칸의 목록을 반환하며, 절에 표가 하나가 아닌 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 	const {section, expectedHeader} = query;
 	const lines = filterRenderableMarkdownLines(section.split("\n"));
@@ -262,6 +293,11 @@ const _parseMarkdownTableRows = (query: MarkdownTableQuery): string[][] => {
 	});
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 패키지 명령의 실행
+//
+// @desc  npm으로 명령을 실행하며, npm을 실행할 수 없는 경우 `package.json`의 스크립트를 직접 실행하여 결과를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const runPackageCommand = (args: string[]) => {
 	const npmCheckResult = spawnSync(npmCommand, ["--version"], {cwd: repoDir, encoding: "utf8", env: commandEnv});
 	if (npmCheckResult.status === 0) return spawnSync(npmCommand, args, {cwd: repoDir, encoding: "utf8", env: commandEnv});

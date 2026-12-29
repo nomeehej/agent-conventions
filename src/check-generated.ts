@@ -8,6 +8,11 @@ import {assertProgressiveSkillEntrypoint} from "./progressive.js";
 import {generateRuleContractMarkdown, generateRulesIndexMarkdown, toRuleId} from "./routing.js";
 import type {SkillPaths} from "./types.js";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// companion을 포함한 생성물 확인
+//
+// @desc  생성물이 현재 규칙으로 만든 결과와 다른 경우 오류를 발생시키며, companion 스킬까지 차례로 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<string>, completed: Set<string>): Promise<void> => {
 	if (completed.has(skillPaths.skillName)) return;
 	if (visiting.has(skillPaths.skillName)) throw new Error(`Circular generated companion check detected at "${skillPaths.skillName}".`);
@@ -50,7 +55,6 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 		throw new Error(`${skillPaths.skillName}: stale generated RULES_INDEX.md at ${skillPaths.rulesIndexPath}. Run the skill build.`);
 	}
 
-	// contract 파일명은 번호 접두사 없는 stable ID 기준입니다.
 	const expectedContracts = new Map<string, string>(
 		localDocument.rules.map((rule) => [`${toRuleId(rule)}.md`, generateRuleContractMarkdown(rule)]),
 	);
@@ -89,6 +93,11 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 	completed.add(skillPaths.skillName);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬의 생성물 확인
+//
+// @desc  스킬과 모든 companion의 생성물이 최신인지 확인하며, 최신이 아닌 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const checkGeneratedSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	await checkGeneratedSkillTree(skillPaths, new Set(), new Set());
 };

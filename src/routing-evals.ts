@@ -34,7 +34,11 @@ interface ParseStringArrayArgs {
 	allowEmpty?: boolean;
 }
 
-// documents는 매니페스트 하나를 검증하는 동안 함께 쓰는 캐시입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬 문서의 조회 조건
+//
+// documents  매니페스트 하나를 확인하는 동안 재사용하는 캐시입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface ReadExpectedSkillDocumentArgs {
 	skillName: string;
 	skillRootDir: string;
@@ -47,7 +51,11 @@ interface ValidateRulePartitionArgs {
 	selected: string[];
 }
 
-// documents는 매니페스트 하나를 검증하는 동안 함께 쓰는 캐시입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 기대값의 확인 조건
+//
+// documents  매니페스트 하나를 확인하는 동안 재사용하는 캐시입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface ValidateExpectedPartitionArgs {
 	label: string;
 	partition: RoutingExpectedPartition;
@@ -61,12 +69,22 @@ interface ValidateMonotonicDriftArgs {
 	drift: RoutingScopeDrift;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// JSON 객체의 확인
+//
+// @desc  값이 객체인지 확인하여 반환하며, 객체가 아닌 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const assertJsonObject = (value: unknown, label: string): JsonObject => {
 	if (typeof value !== "object" || value === null || Array.isArray(value)) throw new Error(`${label} must be an object.`);
 
 	return value as JsonObject;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 객체의 키 확인
+//
+// @desc  필수 키가 없거나 정해지지 않은 키가 있는 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const assertExactKeys = (args: AssertExactKeysArgs): void => {
 	const {value, requiredKeys, optionalKeys, label} = args;
 	const allowedKeys = new Set([...requiredKeys, ...optionalKeys]);
@@ -80,12 +98,22 @@ const assertExactKeys = (args: AssertExactKeysArgs): void => {
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 비어 있지 않은 문자열의 해석
+//
+// @desc  공백이 아닌 글자가 있는 문자열인지 확인하여 반환하며, 그렇지 않은 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parseNonEmptyString = (value: unknown, label: string): string => {
 	if (typeof value !== "string" || value.trim().length === 0) throw new Error(`${label} must be a non-empty string.`);
 
 	return value;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 문자열 목록의 해석
+//
+// @desc  빈 문자열과 중복이 없는 목록인지 확인하여 반환하며, 그렇지 않은 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parseStringArray = (args: ParseStringArrayArgs): string[] => {
 	const {value, label, allowEmpty = true} = args;
 	if (!Array.isArray(value) || (!allowEmpty && value.length === 0)) {
@@ -99,6 +127,11 @@ const parseStringArray = (args: ParseStringArrayArgs): string[] => {
 	return result;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬별 규칙 목록의 해석
+//
+// @desc  스킬의 이름별로 규칙 ID의 목록을 확인하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parsePartitionRecord = (value: unknown, label: string): Record<string, string[]> => {
 	const source = assertJsonObject(value, label);
 
@@ -110,11 +143,21 @@ const parsePartitionRecord = (value: unknown, label: string): Record<string, str
 	);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 기대값의 해석
+//
+// @desc  활성화할 스킬과 선택할 규칙을 읽어 반환하며, 활성화할 스킬이 없는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parseExpectedPartition = (source: JsonObject, label: string): RoutingExpectedPartition => ({
 	expectedSkills: parseStringArray({value: source.expectedSkills, label: `${label}.expectedSkills`, allowEmpty: false}),
 	expectedSelected: parsePartitionRecord(source.expectedSelected, `${label}.expectedSelected`),
 });
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 넓어진 변경 범위의 해석
+//
+// @desc  `scopeDrift`의 키와 값을 확인하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parseScopeDrift = (value: unknown, label: string): RoutingScopeDrift => {
 	const source = assertJsonObject(value, label);
 	assertExactKeys({value: source, requiredKeys: ["evidence", "files", "expectedSkills", "expectedSelected"], optionalKeys: [], label});
@@ -126,6 +169,11 @@ const parseScopeDrift = (value: unknown, label: string): RoutingScopeDrift => {
 	};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 시나리오의 해석
+//
+// @desc  시나리오 하나의 키와 값을 확인하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const parseScenario = (value: unknown, index: number): RoutingEvalScenario => {
 	const label = `routing-evals scenario[${index}]`;
 	const source = assertJsonObject(value, label);
@@ -145,6 +193,11 @@ const parseScenario = (value: unknown, index: number): RoutingEvalScenario => {
 	};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 매니페스트의 조회
+//
+// @desc  `routing-evals.json`을 읽어 반환하며, 형식이 맞지 않거나 시나리오의 id가 중복된 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const readRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<RoutingEvalManifest> => {
 	let parsed: unknown;
 
@@ -187,6 +240,11 @@ export const readRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<R
 	return {version: 1, skill: ownerSkill, scenarios};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 기대값에 있는 스킬의 문서 조회
+//
+// @desc  캐시의 문서를 반환하며, 캐시에 없는 경우 companion의 문서까지 읽어 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readExpectedSkillDocument = async (args: ReadExpectedSkillDocumentArgs): Promise<LoadedSkillDocument> => {
 	const {skillName, skillRootDir, documents} = args;
 	const cached = documents.get(skillName);
@@ -205,6 +263,11 @@ const readExpectedSkillDocument = async (args: ReadExpectedSkillDocumentArgs): P
 	return document;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 선택할 규칙의 확인
+//
+// @desc  없는 규칙이나 중복된 규칙이 있는 경우, 또는 `RULES_INDEX.md`의 순서와 다른 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateRulePartition = (args: ValidateRulePartitionArgs): void => {
 	const {label, document, selected} = args;
 	const universe = toCanonicalRoutingRuleIds(document);
@@ -225,6 +288,11 @@ const validateRulePartition = (args: ValidateRulePartitionArgs): void => {
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 기대값의 확인
+//
+// @desc  필수 companion, 마무리 규칙, `requiresSelected`의 규칙이 기대값에 빠진 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): Promise<void> => {
 	const {label, partition, skillRootDir, documents} = args;
 	const expectedSkillSet = new Set(partition.expectedSkills);
@@ -295,6 +363,11 @@ const validateExpectedPartition = async (args: ValidateExpectedPartitionArgs): P
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 넓어진 변경 범위의 확인
+//
+// @desc  처음의 파일, 스킬, 규칙이 넓어진 범위의 기대값에 빠진 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateMonotonicDrift = (args: ValidateMonotonicDriftArgs): void => {
 	const {label, scenario, drift} = args;
 	const driftFiles = new Set(drift.files);
@@ -312,6 +385,11 @@ const validateMonotonicDrift = (args: ValidateMonotonicDriftArgs): void => {
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 매니페스트의 확인
+//
+// @desc  모든 시나리오의 기대값을 확인하며, 매니페스트와 확인에 사용한 문서를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateManifest = async (skillPaths: SkillPaths): Promise<ManifestValidationResult> => {
 	await readResolvedSkillDocuments(skillPaths);
 	const manifest = await readRoutingEvalManifest(skillPaths);
@@ -338,10 +416,20 @@ const validateManifest = async (skillPaths: SkillPaths): Promise<ManifestValidat
 	return {documents, manifest};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬의 라우팅 매니페스트 검증
+//
+// @desc  스킬 하나의 매니페스트가 현재 규칙과 맞지 않는 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const validateRoutingEvalManifest = async (skillPaths: SkillPaths): Promise<void> => {
 	await validateManifest(skillPaths);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 모든 라우팅 매니페스트의 검증
+//
+// @desc  모든 매니페스트를 확인하며, 시나리오의 id가 중복되거나 어디에서도 선택되지 않은 규칙이 있는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const validateRoutingEvalManifests = async (skillRootDir: string = packagePaths.skillRootDir): Promise<void> => {
 	const skillDocuments = new Map<string, LoadedSkillDocument>();
 

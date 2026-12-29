@@ -16,6 +16,11 @@ import type {LoadedSkillDocument} from "../src/types.js";
 
 const expectedRuleCount = 313;
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 모든 스킬 문서의 조회
+//
+// @desc  빌드할 수 있는 모든 스킬의 문서를 스킬 이름의 순서로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readProgressiveDocuments = async (): Promise<LoadedSkillDocument[]> => {
 	const documents: LoadedSkillDocument[] = [];
 
@@ -142,7 +147,6 @@ test("parseRuleBody handles every rule in the repository", async () => {
 });
 
 test("every example label is a 합쇼체 sentence", async () => {
-	// validate는 skill 하나씩 보므로 저장소 전체는 여기서 봅니다.
 	const offenders: string[] = [];
 	let labelCount = 0;
 
@@ -161,7 +165,6 @@ test("every example label is a 합쇼체 sentence", async () => {
 
 	assert.deepEqual(offenders, [], "합쇼체로 끝나지 않는 예시 라벨");
 
-	// 예시의 수가 아니라 검사가 대상을 찾고 있는지를 봅니다.
 	assert.ok(labelCount > 380, `예시 라벨이 ${labelCount}개뿐이다. 검사가 대상을 못 찾고 있다`);
 });
 

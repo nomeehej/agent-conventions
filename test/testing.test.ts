@@ -36,10 +36,16 @@ test("Testing renders under Coding with section links and real example assets", 
 	assert.ok(files.some((file) => file.path.startsWith("examples/testing/") && file.path.endsWith("-correct.test.ts")));
 });
 
-// 주석으로 단계를 나눈 것을 일부러 보여 주는 Incorrect 예제입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Testing 예제를 확인하는 기준
+//
+// commentStageExample   단계를 주석으로 나눈 것을 의도적으로 표시하는 Incorrect 예제입니다.
+// repeatedStageExample  같은 단계를 반복한 것을 의도적으로 표시하는 Incorrect 예제입니다.
+// caseTitle             한국어로 적은 테스트의 제목입니다. describe의 제목은 준비 조건의 이름이므로 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const commentStageExample = "case-describe-one-observable-behavior/05-incorrect.test.ts";
 const repeatedStageExample = "case-describe-one-observable-behavior/07-incorrect.test.ts";
-
+const caseTitle = /(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm;
 const caseStart = /^(?=[ \t]*test(?:\(|\.each\(|\.skipIf\(|\.fixme\())/gm;
 
 test("integration and E2E examples mark each stage once with Given, When and Then while the other layers stay unmarked", async () => {
@@ -98,8 +104,7 @@ test("Korean test titles in every skill example end in 합쇼체", async () => {
 	for (const path of paths) {
 		const source = await readFile(new URL(path, skillsUrl), "utf8");
 
-		// describe의 제목은 준비 조건의 이름이라 문장이 아닙니다.
-		const titles = [...source.matchAll(/(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm)].map((match) => match[2]);
+		const titles = [...source.matchAll(caseTitle)].map((match) => match[2]);
 
 		for (const title of titles) {
 			assert.ok(title?.endsWith("니다"), `${path} has the title "${title}"`);

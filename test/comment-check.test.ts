@@ -8,17 +8,42 @@ import {fileURLToPath} from "node:url";
 
 import {toFenceBody} from "../src/snippets.js";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주석 검사 테스트의 기준
+//
+// pathComment  문서에 표시하는 파일의 경로와 생략 표시입니다. 검사할 사본에서는 비웁니다.
+// missingBox   다른 스킬의 예제는 그 규칙과 관계없는 상자를 생략하므로, 이 위반은 제외합니다.
+// checkedCode  주석의 상자를 확인하는 저장소의 코드입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const skillDir = path.join(repoDir, "skill");
 const checkScript = path.join(skillDir, "comment", "check.mjs");
 const checkTimeoutMs = 60_000;
 const boxWidth = 140;
-const checkedCode = ["skill/comment/check.mjs", "skill/typescript/check.mjs"];
+const pathComment = /^\s*(?:\/\/|\/\*)\s*(?:[\w@()./-]+\.(?:tsx?|css|m?js)|…|\.\.\.)\s*(?:\*\/)?\s*$/;
+const missingBox = "내보낸 선언 위에 상자를 둡니다";
+const checkedCode = [
+	"src",
+	"script",
+	"test",
+	"for-humanity.config.ts",
+	"skill/examples.d.ts",
+	"skill/stylelint.config.mjs",
+	"skill/incorrect.stylelint.config.mjs",
+	"skill/typescript/check.mjs",
+	"skill/comment/check.mjs",
+	"skill/blueprint/check.mjs",
+];
 
 const workDir = mkdtempSync(path.join(tmpdir(), "comment-check-"));
 
 after(() => rmSync(workDir, {recursive: true, force: true}));
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 검사 명령의 실행
+//
+// @desc  저장소의 루트에서 대상을 검사하며, 종료 코드와 출력을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const runCheck = (targets: string[]): {status: number | null; output: string} => {
 	const result = spawnSync(process.execPath, [checkScript, ...targets], {
 		cwd: repoDir,
@@ -30,6 +55,11 @@ const runCheck = (targets: string[]): {status: number | null; output: string} =>
 	return {status: result.status, output: `${result.stdout}${result.stderr}`};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 코드의 위반 조회
+//
+// @desc  코드를 임시 파일로 저장하여 검사하며, 위반의 문구를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readFaults = (source: string[], name = "body.tsx"): string[] => {
 	const file = path.join(workDir, name);
 	writeFileSync(file, [...source, ""].join("\n"));
@@ -43,14 +73,12 @@ const innerBox = (row: string): string[] => [edge(1), "// 재고 상태", "//", 
 const type = ["type Row = {", "\tonHand?: number;", "\tavailable?: number;", "};"];
 const desc = "@desc  재고를 반환합니다.";
 
-test("the comments of every Correct example and of the checkers pass the check", () => {
+test("the comments of every Correct example and of the code of this repository pass the check", () => {
 	const examplesDir = path.join(workDir, "examples");
-	const pathComment = /^\s*(?:\/\/|\/\*)\s*(?:[\w@()./-]+\.(?:tsx?|css|m?js)|…|\.\.\.)\s*(?:\*\/)?\s*$/;
 	const files = readdirSync(skillDir, {recursive: true, withFileTypes: true})
 		.filter((entry) => entry.isFile() && /-correct[^/]*\.(?:tsx?|m?js|css)$/.test(entry.name))
 		.map((entry) => path.join(entry.parentPath, entry.name));
 
-	// 파일의 위치를 보이는 줄과 생략 표시는 문서에만 필요하므로 검사할 사본에서 비웁니다.
 	const copies = files.map((file) => {
 		const copy = path.join(examplesDir, path.relative(skillDir, file));
 		const lines = toFenceBody(readFileSync(file, "utf8")).split("\n");
@@ -60,10 +88,9 @@ test("the comments of every Correct example and of the checkers pass the check",
 		return copy;
 	});
 
-	// 다른 skill의 예제는 그 규칙과 관계없는 상자를 생략합니다.
 	const faults = runCheck(copies)
 		.output.split("\n")
-		.filter((line) => /:\d+ /.test(line) && (line.includes("/comment/") || !line.includes("내보낸 선언 위에 상자를 둡니다")));
+		.filter((line) => /:\d+ /.test(line) && (line.includes("/comment/") || !line.includes(missingBox)));
 	const code = runCheck(checkedCode);
 
 	assert.ok(files.length > 450, `Correct 예제가 ${files.length}개뿐이다. 검사가 대상을 못 찾고 있다`);

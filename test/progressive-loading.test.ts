@@ -17,12 +17,15 @@ import type {LoadedSkillDocument, SkillCompanion} from "../src/types.js";
 import {assertRuleDiscipline} from "../src/rule-discipline.js";
 import {validateSkill} from "../src/validate.js";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 단계별 로딩 테스트의 데이터
+//
+// EmptyExampleBody  예시가 비어 있어 contract를 만들 수 없는 규칙입니다. 빌드에 실패한 경우, 이미 있는 파일이 유지되는지 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const packageDir = path.resolve(currentDir, "..");
 const tsxCliPath = path.join(packageDir, "node_modules", "tsx", "dist", "cli.mjs");
 const validateModulePath = path.join(packageDir, "script", "validate.ts");
-
-// 예시가 비어 있어 contract를 만들지 못합니다. 실패한 build가 있던 파일을 덮지 않는지 볼 때 씁니다.
 const EmptyExampleBody = [
 	"---",
 	"title: Fixture Rule",
@@ -50,7 +53,25 @@ const EmptyExampleBody = [
 	"```",
 	"",
 ].join("\n");
+const defaultMetadata = {
+	title: "Fixture Convention",
+	version: "1.0.0",
+	organization: "Fixture Team",
+	abstract: "Fixture skill used by package integration tests.",
+} as const;
+const directCompanions: SkillCompanion[] = [
+	{skill: "typescript", mode: "required"},
+	{skill: "css", mode: "conditional", appliesWhen: "Changing a class contract."},
+];
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 규칙의 값
+//
+// body         규칙 파일의 전체 내용입니다. 있는 경우, 나머지 값은 파일명만 사용합니다.
+// bodyMarker   생성물에 본문이 포함되는지 확인할 수 있도록 산문에 넣는 글입니다.
+// frontmatter  frontmatter의 전체 내용입니다. 있는 경우, 키별 값은 본문의 제목과 Impact 줄에만 사용합니다.
+// appliesWhen  null인 경우, 키를 적지 않습니다. 없는 경우, 기본 조건을 적습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface RuleFixture {
 	body?: string;
 	bodyMarker?: string;
@@ -67,6 +88,11 @@ interface RuleFixture {
 	tags?: string[];
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 스킬의 값
+//
+// withEntrypoint  거짓인 경우, `SKILL.md`를 만들지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface SkillFixture {
 	metadata?: Record<string, unknown>;
 	rules?: RuleFixture[];
@@ -82,15 +108,13 @@ interface SectionFixture {
 	titleKo?: string;
 }
 
-const defaultMetadata = {
-	title: "Fixture Convention",
-	version: "1.0.0",
-	organization: "Fixture Team",
-	abstract: "Fixture skill used by package integration tests.",
-} as const;
-
 const createFixtureRoot = async (): Promise<string> => await mkdtemp(path.join(tmpdir(), "agent-conventions-progressive-"));
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙의 frontmatter 생성
+//
+// @desc  전달된 값과 기본값으로 frontmatter를 반환하며, 기본값이 없는 라우팅 키는 전달된 경우에만 적습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const buildFrontmatter = (rule: RuleFixture): string => {
 	if (rule.frontmatter !== undefined) return rule.frontmatter;
 
@@ -100,7 +124,6 @@ const buildFrontmatter = (rule: RuleFixture): string => {
 		`impact: ${rule.impact ?? "HIGH"}`,
 		`impactDescription: ${rule.impactDescription ?? "Fixture impact description."}`,
 
-		// null이면 키를 쓰지 않습니다.
 		rule.appliesWhen === null ? undefined : `appliesWhen: ${rule.appliesWhen ?? "Editing fixture code."}`,
 		rule.requiresSelected === undefined ? undefined : `requiresSelected: ${rule.requiresSelected.join(", ")}`,
 		rule.requiredOnCompletion === undefined ? undefined : `requiredOnCompletion: ${String(rule.requiredOnCompletion)}`,
@@ -111,6 +134,11 @@ const buildFrontmatter = (rule: RuleFixture): string => {
 		.join("\n");
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 스킬의 생성
+//
+// @desc  전달된 값과 기본값으로 메타데이터, 진입점, 섹션, 규칙의 파일을 스킬 루트에 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const writeSkillFixture = async (skillRootDir: string, skillName: string, fixture: SkillFixture = {}): Promise<void> => {
 	const skillDir = path.join(skillRootDir, skillName);
 	const rulesDir = path.join(skillDir, "rules");
@@ -145,6 +173,11 @@ const writeSkillFixture = async (skillRootDir: string, skillName: string, fixtur
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬 루트의 준비
+//
+// @desc  임시 스킬 루트를 만들어 run에 전달하며, 실행이 끝난 후 폴더를 삭제합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const withFixtureRoot = async (run: (skillRootDir: string) => Promise<void>): Promise<void> => {
 	const skillRootDir = await createFixtureRoot();
 
@@ -162,6 +195,11 @@ interface CreateSymlinkOrSkipArgs {
 	type: "file" | "dir";
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 심볼릭 링크의 생성
+//
+// @desc  심볼릭 링크를 만들며, 운영 체제에서 허용하지 않는 경우 테스트를 건너뛰고 거짓을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const createSymlinkOrSkip = async (args: CreateSymlinkOrSkipArgs): Promise<boolean> => {
 	try {
 		await symlink(args.targetPath, args.linkPath, args.type);
@@ -177,6 +215,11 @@ const createSymlinkOrSkip = async (args: CreateSymlinkOrSkipArgs): Promise<boole
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 콘솔 출력의 수집
+//
+// @desc  run을 실행하는 동안 `console.log`로 출력된 글을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const captureConsoleLogs = async (run: () => Promise<void>): Promise<string[]> => {
 	const logs: string[] = [];
 	const originalConsoleLog = console.log;
@@ -191,6 +234,11 @@ const captureConsoleLogs = async (run: () => Promise<void>): Promise<string[]> =
 	return logs;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 폴더 내용의 스냅샷 조회
+//
+// @desc  폴더에 있는 모든 파일의 상대 경로와 base64로 변환한 내용을 경로의 순서로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readFileTreeSnapshot = async (rootDir: string, currentDir: string = rootDir): Promise<[string, string][]> => {
 	const entries = await readdir(currentDir, {withFileTypes: true});
 	const snapshot: [string, string][] = [];
@@ -209,6 +257,11 @@ const readFileTreeSnapshot = async (rootDir: string, currentDir: string = rootDi
 	return snapshot.sort(([leftPath], [rightPath]) => leftPath.localeCompare(rightPath, "en-US"));
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 테스트용 문서의 생성
+//
+// @desc  정렬 결과를 확인할 수 있도록, 섹션과 규칙을 정렬하지 않은 스킬 문서를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const createRoutingDocument = (): LoadedSkillDocument => ({
 	skillName: "react",
 	metadata: {title: "React Convention", version: "2.0.0", organization: "Fixture Team", abstract: "Routing fixture."},
@@ -273,11 +326,11 @@ const createRoutingDocument = (): LoadedSkillDocument => ({
 	],
 });
 
-const directCompanions: SkillCompanion[] = [
-	{skill: "typescript", mode: "required"},
-	{skill: "css", mode: "conditional", appliesWhen: "Changing a class contract."},
-];
-
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Routing digest의 조회
+//
+// @desc  `RULES_INDEX.md`의 본문에서 digest를 읽어 반환하며, digest가 없는 경우 테스트에 실패합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readRoutingDigest = (source: string): string => {
 	const digest = source.match(/Routing digest: `(sha256:[a-f0-9]{64})`/)?.[1];
 
@@ -285,12 +338,13 @@ const readRoutingDigest = (source: string): string => {
 	return digest;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 저장소에 있는 스킬의 변경 조회
+//
+// @desc  테스트 전후를 비교할 수 있도록, `skill` 폴더의 git 상태를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readRealSkillGitStatus = (): string => {
-	const result = spawnSync("git", ["status", "--short", "--untracked-files=all", "--", "skill"], {
-		// package.json이 저장소 루트에 있어 git 루트와 같습니다.
-		cwd: packageDir,
-		encoding: "utf8",
-	});
+	const result = spawnSync("git", ["status", "--short", "--untracked-files=all", "--", "skill"], {cwd: packageDir, encoding: "utf8"});
 
 	assert.equal(result.status, 0, result.stderr);
 	return result.stdout;
@@ -1321,7 +1375,6 @@ test("progressive rules require a short, non-empty, one-line appliesWhen", async
 	const invalidConditions = [
 		{appliesWhen: null, expected: /appliesWhen.*one-line.*160/i},
 
-		// 값 없는 키는 목록의 시작으로 읽습니다.
 		{appliesWhen: "", expected: /appliesWhen.*no "- " items/i},
 		{appliesWhen: `line one\nline two`, expected: /Invalid frontmatter line.*one line/i},
 		{appliesWhen: "x".repeat(161), expected: /appliesWhen.*one-line.*160/i},
@@ -1488,7 +1541,6 @@ test("diamond companion graphs validate and resolve each skill once", async () =
 			},
 		});
 
-		// 매니페스트까지 검증하므로 skill 넷을 모두 켜는 시나리오가 하나 있어야 합니다.
 		await writeFile(
 			path.join(skillRootDir, "owner", "routing-evals.json"),
 			`${JSON.stringify({

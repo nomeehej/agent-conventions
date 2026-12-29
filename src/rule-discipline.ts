@@ -2,20 +2,31 @@ import {parseRuleBody} from "./rule-body.js";
 import type {RuleExample} from "./rule-body.js";
 import type {LoadedSkillDocument, SkillRule} from "./types.js";
 
-// ----------------------------------------------------------------------------------------
-// 길이와 폭의 한도
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙의 문장과 예제를 확인하는 기준
 //
-// maxProseWidth           한글은 두 칸이고 `.editorconfig`의 `max_line_length`와 같습니다.
-// violationExcerptLength  위반 문구에 옮길 원문의 글자 수입니다.
-// ----------------------------------------------------------------------------------------
+// maxProseWidth              산문의 최대 폭입니다. `.editorconfig`의 `max_line_length`와 같습니다.
+// violationExcerptLength     위반 문구에 포함하는 원문의 글자 수입니다.
+// tabIndentedFenceLanguages  `text`와 `md`는 폴더 구조와 목록에 공백을 사용하므로 제외합니다.
+// bannedTerms                쓰지 않는 말과 바꿀 말의 짝입니다.
+// objectLiteralMethod        객체의 축약형 메서드입니다. 이펙트에 전달하는 이름 있는 함수는 제외합니다.
+// emptyVerbDeclaration       직접 선언한 이름만 찾습니다. 외부 함수의 호출은 제외합니다.
+// lookupEmptyFallback        조회 바로 뒤에 허용하는 0과 빈 문자열입니다.
+// handRolledValueHelper      `.toSorted(`는 키로 적을 수 없는 비교에 사용하므로 제외합니다.
+// blockComment               줄 표기(`[!code …]`)만 있는 블록 주석은 제외합니다.
+// stringLiteral              `"**/api/**"`를 블록 주석으로 읽지 않도록, 주석을 찾기 전에 비웁니다.
+// serverSchemaPackage        서버 예제의 패키지입니다. foreignStackTerms를 찾기 전에 본문에서 제거합니다.
+// foreignStackTerms          예제에 사용하지 않는 라이브러리의 이름과 속성입니다.
+// spacedJosaAfterLatin       띄어 쓴 조사입니다. 조사는 앞말에 붙여 씁니다(한글 맞춤법 제41항).
+// sentenceFaults             CONTRIBUTING 3.5의 표에서 정규식으로 찾을 수 있는 항목만 포함합니다.
+// wideCodePointRanges        Unicode East Asian Width의 Wide와 Fullwidth 범위입니다.
+//
+// @constraint  bannedTerms의 바꿀 말은 MDN, React, TypeScript의 한국어 문서에서 찾고, 없는 경우 널리 쓰는 외래어로 정합니다.
+// @constraint  `쌓임 맥락`, `단언`, `좁히기`는 그 문서에 있는 말이므로 bannedTerms에 추가하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const maxProseWidth = 120;
 const violationExcerptLength = 40;
-
-// `text`, `md` 펜스는 디렉터리 트리와 목록이라 공백으로 들여 씁니다.
 const tabIndentedFenceLanguages = new Set(["ts", "tsx", "css", "js", "json"]);
-
-// MDN, React, TypeScript의 한국어 문서에 있는 역어를 쓰고, 없으면 널리 쓰는 외래어를 씁니다.
-// `쌓임 맥락`, `단언`, `좁히기`는 그 문서에 있는 역어라 넣지 않습니다.
 const bannedTerms: ReadonlyArray<readonly [string, string]> = [
 	["분기점", "브레이크포인트"],
 	["감속 곡선", "이징"],
@@ -47,7 +58,6 @@ const bannedTerms: ReadonlyArray<readonly [string, string]> = [
 	["쥡니다", "둡니다"],
 	["기대는 앞 단계", "선행 단계"],
 ];
-
 const josaPairs = [
 	["이", "가"],
 	["은", "는"],
@@ -55,17 +65,6 @@ const josaPairs = [
 	["과", "와"],
 ] as const;
 const backtickedIdentifierJosa = /`([a-z][a-z0-9/-]{6,})`(이|가|은|는|을|를|과|와)(?![가-힣])/g;
-
-// ----------------------------------------------------------------------------------------
-// Correct 예제의 코드에서 잡는 꼴
-//
-// objectLiteralMethod    `this`가 묶이는 축약형입니다. 이펙트의 이름 있는 함수는 뺍니다.
-// emptyVerbDeclaration   우리가 짓는 선언만 봅니다. 외부 함수의 호출은 잡지 않습니다.
-// lookupEmptyFallback    조회 바로 뒤의 0과 빈 문자열은 허용합니다.
-// handRolledValueHelper  `.toSorted(`는 키로 적지 못하는 비교에 쓰므로 잡지 않습니다.
-// blockComment           줄 표기(`[!code …]`)를 적은 블록 주석은 뺍니다.
-// stringLiteral          먼저 비워야 `"**/api/**"`를 블록 주석으로 읽지 않습니다.
-// ----------------------------------------------------------------------------------------
 const objectLiteralMethod = /^\t+[a-z]\w*\((?!function\b)[^)]*\)\s*(?::\s*[^{]+?)?\s*\{\s*$/;
 const emptyVerbDeclaration = /^\s*(?:export\s+)?const\s+(make|process|manage|do|perform|execute)[A-Z]/;
 const relativeImport = /^\s*import\s[^"']*["']\.\.?\//;
@@ -79,15 +78,9 @@ const blockComment = /\/\*(?!\s*\[!code [^\]]+\]\s*\*\/)/;
 const stringLiteral = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 const jsxBranchTernary = /\?\s*\(\n[\s\S]*?\n\s*\)\s*:\s*\(/;
 const coreTokenFallback = /var\(--app-[a-z0-9-]+\s*,/;
-
-// `@hono/zod-openapi`는 서버 예제의 스택이라 이름을 지운 본문에서 `zod`를 찾습니다.
 const serverSchemaPackage = "@hono/zod-openapi";
 const foreignStackTerms = ["ag-grid", "echarts", "EChartsType", "antd", "zod", "dataSource=", "treeData=", "UploadFile"];
-
-// 조사는 앞말에 붙여 씁니다(한글 맞춤법 제41항).
 const spacedJosaAfterLatin = /(?<![`\w/-])[A-Za-z][A-Za-z0-9_-]+ (?:로|가|를|은|는|이|와|과|의|에|도|만)(?=[\s,.)])/;
-
-// CONTRIBUTING 3.5의 표에서 정규식으로 셀 수 있는 항목만 있습니다.
 const sentenceFaults: ReadonlyArray<readonly [RegExp, string]> = [
 	[/[·ㆍ‧∙]/, "가운뎃점은 쓰지 않는다"],
 	[/[—―]/, "줄표는 쓰지 않는다"],
@@ -97,8 +90,6 @@ const sentenceFaults: ReadonlyArray<readonly [RegExp, string]> = [
 	[/(?<![가-힣])(?:고르(?!게)|고른|고를|고릅|골라|골랐|고름)/, '"고르다" 대신 "선택하다"를 쓴다'],
 	[/(?<![가-힣])(?:늙|자라[는고나며]|자랍|핑계|비대)|살아 ?있|죽은 코드|[가이] 사는 |먹지 않|삼키/, "사물에 생물의 동작을 쓰지 않는다"],
 ];
-
-// Unicode East Asian Width의 Wide와 Fullwidth 구간입니다.
 const wideCodePointRanges = {
 	hangulJamo: {first: 0x1100, last: 0x115f},
 	cjk: {first: 0x2e80, last: 0xa4cf},
@@ -109,9 +100,13 @@ const wideCodePointRanges = {
 	fullwidthSign: {first: 0xffe0, last: 0xffe6},
 } as const;
 
-// displayWidth("abc") → 3
-// displayWidth("한글") → 4
-// displayWidth("") → 0
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 글의 표시 폭 계산
+//
+// @desc     한글과 전각 문자를 두 칸으로 계산한 폭을 반환합니다.
+// @example  ("abc") → 3
+// @example  ("한글") → 4
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const displayWidth = (text: string): number => {
 	let width = 0;
 
@@ -124,6 +119,15 @@ const displayWidth = (text: string): number => {
 	return width;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙 하나의 위반 조회
+//
+// @desc        규칙의 산문, 적용 조건, 예시의 짝, 코드를 확인하며, 위반마다 문구를 반환합니다.
+// @constraint  Incorrect 예제는 의도적으로 규칙을 위반하므로, 들여쓰기와 금지한 낱말을 제외한 코드의 내용은 Correct 예제만 확인합니다.
+// @constraint  Correct만 여러 파일로 나뉘는 짝이 있으므로, 짝의 블록 수는 확인하지 않습니다.
+// @constraint  클래스의 메서드는 축약형으로 적으므로, 클래스가 있는 코드에서는 objectLiteralMethod를 확인하지 않습니다.
+// @constraint  `naming-import-by-absolute-path`에 따라, `.css`는 상대 경로로 가져와도 허용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectRuleViolations = (rule: SkillRule): string[] => {
 	const violations: string[] = [];
 	const parsed = parseRuleBody(rule.body);
@@ -174,7 +178,6 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 			continue;
 		}
 
-		// Correct만 파일 여럿으로 나뉘는 짝이 있어 블록 수는 보지 않습니다.
 		incorrect.blocks.forEach((block, index) => {
 			const counterpart = correct.blocks[index];
 
@@ -241,7 +244,6 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 
 			if (example.kind !== "correct" || (block.lang !== "ts" && block.lang !== "tsx")) continue;
 
-			// 클래스 메서드는 축약형이 규범이므로 클래스가 든 펜스에서는 축약형 검사를 끕니다.
 			const hasClass = /^\s*(?:export\s+)?(?:abstract\s+)?class\s/m.test(block.code);
 
 			if (block.code.includes("mutateAsync") && !/\btry\s*\{/.test(block.code)) {
@@ -287,7 +289,6 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 
 				if (line.includes("(props: {")) violations.push(`Correct 예제의 프롭스 타입은 컴포넌트 위에 선언한다: "${line.trim()}"`);
 
-				// `naming-import-by-absolute-path`가 `.css`만 상대경로로 정합니다.
 				if (relativeImport.test(line) && !line.includes(".css")) violations.push(`Correct 예제의 가져오기는 절대경로다: "${line.trim()}"`);
 			}
 		}
@@ -330,10 +331,20 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 	return violations;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 쓰지 않는 말을 찾을 글의 조회
+//
+// @desc  규칙의 한국어 제목, Impact 설명, 적용 조건, 본문을 이은 글을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const searchableText = (rule: SkillRule): string =>
 	[rule.titleKo, rule.impactDescription, ...(rule.appliesWhenBullets ?? []), rule.body].join("\n");
 
-// 받침은 식별자마다 하나라 조사가 갈리면 한쪽은 틀립니다. 어느 쪽이 맞는지는 사람이 정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 조사가 다른 식별자의 조회
+//
+// @desc     같은 식별자의 뒤에 `이`와 `가`처럼 짝이 되는 조사가 모두 쓰인 경우, 조사와 파일명을 문구로 반환합니다.
+// @caution  어느 조사가 맞는지는 판정하지 않으므로, 식별자의 발음에 따라 직접 정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectJosaConflicts = (document: LoadedSkillDocument): string[] => {
 	const seen = new Map<string, Map<string, string>>();
 	const conflicts: string[] = [];
@@ -361,10 +372,14 @@ const collectJosaConflicts = (document: LoadedSkillDocument): string[] => {
 	return conflicts;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬의 문장과 예제 확인
+//
+// @desc  스킬의 모든 규칙을 확인하며, 위반이 있는 경우 모든 위반을 하나의 오류로 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const assertRuleDiscipline = (document: LoadedSkillDocument): void => {
 	const failures: string[] = [];
 
-	// Incorrect 예제는 일부러 규칙을 어기므로 Correct 예제만 봅니다.
 	for (const rule of document.rules) {
 		for (const violation of collectRuleViolations(rule)) {
 			failures.push(`  ${rule.fileName}: ${violation}`);

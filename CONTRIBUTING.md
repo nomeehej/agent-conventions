@@ -142,6 +142,7 @@ skill/react/
   다른 스킬 규칙도 포함합니다.
   `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 스택 밖 이름 등)은 `validate`가 막습니다.
   주석의 상자는 `skill/comment/check.mjs`가, `if`의 형식과 빈 줄은 `skill/typescript/check.mjs`가 봅니다.
+  두 검사는 `npm run test`에서 이 저장소의 코드에도 적용됩니다.
   예제에는 그 규칙과 관계없는 상자를 두지 않습니다. 상자가 많으면 규칙이 보이려는 차이가 묻히기 때문입니다.
   예제에 상자를 두면 모양과 문장은 `comment`의 규칙을 따릅니다. 같은 설명이 짝이 되는 예제에도 맞으면 같은 상자를 둡니다.
   상자의 열은 `node skill/comment/check.mjs --fix <파일>`로 맞춥니다.

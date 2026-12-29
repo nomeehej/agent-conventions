@@ -16,10 +16,22 @@ import {validateRoutingEvalManifest} from "./routing-evals.js";
 import {generateRuleContractMarkdown} from "./routing.js";
 import type {LoadedSkillDocument, SkillMetadata, SkillPaths} from "./types.js";
 
-// 없는 규칙을 가리켜도 사이트에서는 코드로만 보여 알아채기 어려우므로 여기서 막습니다.
-// 하이픈이 3개 이상인 것만 잡아 `query.select` 같은 코드 조각과 구분합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 본문에 적힌 규칙 ID의 형식
+//
+// proseRuleReferencePattern  `query.select`와 같은 코드를 제외하도록, 하이픈이 세 개 이상인 이름만 찾습니다.
+//
+// @constraint  `site.ts`의 ruleReferencePattern과 같아야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const proseRuleReferencePattern = /`((?:[a-z][a-z0-9]*\/)?[a-z][a-z0-9]*(?:-[a-z0-9]+){3,})`/g;
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙 참조의 확인 조건
+//
+// knownIds       모든 스킬의 규칙입니다. [format: 스킬/규칙 ID]
+// knownPrefixes  규칙 ID의 첫 부분입니다. 여기에 없는 이름은 규칙이 아닌 코드로 처리합니다.
+// skillsAbove    이 스킬을 companion으로 활성화하는 상위 스킬입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface AssertProseRuleReferencesArgs {
 	document: LoadedSkillDocument;
 	knownIds: ReadonlySet<string>;
@@ -27,6 +39,13 @@ interface AssertProseRuleReferencesArgs {
 	skillsAbove: ReadonlySet<string>;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 본문에 적힌 규칙 참조의 확인
+//
+// @desc        본문에서 없는 규칙이나 상위 스킬의 규칙을 가리키는 경우, 오류를 발생시킵니다.
+// @constraint  없는 규칙의 ID는 사이트에서 코드로만 표시되어 확인하기 어려우므로, 검증에서 오류로 처리합니다.
+// @constraint  tooling 규칙에는 도구의 규칙 이름이 많이 인용되므로, 스킬의 이름이 있는 참조만 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const assertProseRuleReferences = (args: AssertProseRuleReferencesArgs): void => {
 	for (const rule of args.document.rules) {
 		const prose = rule.body.replace(/```[\s\S]*?```/g, "");
@@ -40,8 +59,6 @@ const assertProseRuleReferences = (args: AssertProseRuleReferencesArgs): void =>
 					`${args.document.skillName}: ${rule.fileName} prose references upper-layer rule "${reference}". ${args.document.skillName} 만 쓰는 쪽에서 끊긴다. skill 이름 없이 쓰거나 참조를 지워라.`,
 				);
 			}
-
-			// tooling 규칙은 도구의 규칙 이름을 많이 인용하므로 `css/…`처럼 skill을 붙인 것만 봅니다.
 			if (rule.prefix === "tooling" && !reference.includes("/")) continue;
 			if (!args.knownPrefixes.has(localId.split("-")[0] ?? "")) continue;
 
@@ -55,8 +72,12 @@ const assertProseRuleReferences = (args: AssertProseRuleReferencesArgs): void =>
 	}
 };
 
-// 나를 companion으로 켜는 skill이 위 계층입니다. 아래 계층만 쓰는 프로젝트에는 위 계층이 없어
-// 아래 계층의 본문이 위 계층의 규칙 ID를 가리키면 참조가 끊깁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상위 스킬의 조회
+//
+// @desc        이 스킬을 companion으로 직접 또는 간접적으로 활성화하는 모든 스킬을 반환합니다.
+// @constraint  하위 스킬만 설치한 프로젝트에서 참조가 끊기지 않도록, 하위 스킬의 본문에는 상위 스킬의 규칙을 적지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectSkillsAbove = async (skillName: string, skillRootDir?: string): Promise<Set<string>> => {
 	const parentsBySkill = new Map<string, Set<string>>();
 
@@ -93,6 +114,11 @@ interface LocalValidationResult {
 	sectionCount: number;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 메타데이터의 확인
+//
+// @desc  필수 항목이 없거나 비어 있는 경우 오류를 발생시키며, companion 선언의 해석 결과를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateMetadata = (skillName: string, metadata: SkillMetadata): DependencyDeclaration => {
 	const rawMetadata = metadata as unknown as Record<string, unknown>;
 	const dependencies = parseDependencyDeclaration(skillName, metadata);
@@ -105,6 +131,13 @@ const validateMetadata = (skillName: string, metadata: SkillMetadata): Dependenc
 	return dependencies;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬 하나의 확인
+//
+// @desc        companion을 제외한 스킬의 메타데이터, 섹션, 규칙을 확인하며, 읽은 문서와 규칙의 수를 반환합니다.
+// @constraint  대비할 코드가 없는 규칙은 Correct만 있으므로, Incorrect가 없어도 허용합니다.
+// @constraint  규칙은 파일명의 번호로 찾으므로, 번호는 섹션의 번호와 일치하고 1부터 빠짐없이 이어져야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateLocalSkill = async (skillPaths: SkillPaths): Promise<LocalValidationResult> => {
 	const document = await readSkillDocument(skillPaths);
 	const {metadata, rules, sections} = document;
@@ -172,14 +205,11 @@ const validateLocalSkill = async (skillPaths: SkillPaths): Promise<LocalValidati
 				`${skillPaths.skillName}: ${rule.fileName} targets must not appear in both requiresSelected and reviewWith: ${overlappingTargets.join(", ")}.`,
 			);
 		}
-
-		// 도구 설정처럼 대비할 것이 없는 규칙은 Correct만 두므로 Incorrect는 요구하지 않습니다.
 		if (!rule.body.includes("**Correct")) {
 			throw new Error(`${skillPaths.skillName}: ${rule.fileName} must contain at least one Correct section.`);
 		}
 	}
 
-	// 사람은 파일명의 번호로 규칙을 찾으므로 번호가 섹션과 다르거나 건너뛰면 안 됩니다.
 	for (const section of sections) {
 		const sectionRules = rules.filter((rule) => rule.prefix === section.prefix);
 		const numberedOrders: number[] = [];
@@ -212,6 +242,11 @@ const validateLocalSkill = async (skillPaths: SkillPaths): Promise<LocalValidati
 	return {document, dependencies, ruleCount: ruleFileNames.length, sectionCount: sections.length};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// companion을 포함한 확인의 조건
+//
+// lineage  현재 스킬에 이르기까지 거친 스킬의 이름입니다. 순환을 찾는 데 사용됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface ValidateSkillTreeArgs {
 	skillPaths: SkillPaths;
 	lineage: string[];
@@ -220,6 +255,11 @@ interface ValidateSkillTreeArgs {
 	dependenciesBySkill: Map<string, DependencyDeclaration>;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// companion을 포함한 스킬의 확인
+//
+// @desc  스킬과 모든 companion을 차례로 확인하며, companion이 순환하거나 빌드할 수 없는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateSkillTree = async (args: ValidateSkillTreeArgs): Promise<LocalValidationResult> => {
 	const cachedDocument = args.documents.get(args.skillPaths.skillName);
 	const cachedDependencies = args.dependenciesBySkill.get(args.skillPaths.skillName);
@@ -259,7 +299,12 @@ const validateSkillTree = async (args: ValidateSkillTreeArgs): Promise<LocalVali
 	return localResult;
 };
 
-// 의존하는 skill로 좁히면 아래 계층이 위 계층의 규칙을 제외한다고 적은 문장까지 막힙니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 모든 규칙 ID의 조회
+//
+// @desc     모든 스킬의 규칙 ID와 ID의 첫 부분을 반환합니다.
+// @caution  대상을 companion으로 좁히면, 하위 스킬에서 상위 스킬의 규칙을 제외한다고 적은 문장까지 오류로 처리됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectAllRuleIds = async (skillRootDir?: string): Promise<{ids: Set<string>; prefixes: Set<string>}> => {
 	const ids = new Set<string>();
 	const prefixes = new Set<string>();
@@ -277,6 +322,11 @@ const collectAllRuleIds = async (skillRootDir?: string): Promise<{ids: Set<strin
 	return {ids, prefixes};
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 활성화될 수 있는 companion의 조회
+//
+// @desc  스킬에서 직접 또는 간접적으로 활성화되는 모든 companion의 이름을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectReachableSkillNames = (
 	skillName: string,
 	dependenciesBySkill: Map<string, DependencyDeclaration>,
@@ -292,6 +342,11 @@ const collectReachableSkillNames = (
 	return collected;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙 참조의 확인
+//
+// @desc  `reviewWith`와 `requiresSelected`에서 없는 규칙이나 companion이 아닌 스킬을 가리키는 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const validateRoutingTargets = (
 	documents: Map<string, LoadedSkillDocument>,
 	dependenciesBySkill: Map<string, DependencyDeclaration>,
@@ -328,6 +383,11 @@ const validateRoutingTargets = (
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬의 검증
+//
+// @desc  스킬의 구조, 참조, 문장, 라우팅 매니페스트를 확인하며, 위반이 있는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const validateSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const validatedSkillNames = new Set<string>();
 	const documents = new Map<string, LoadedSkillDocument>();

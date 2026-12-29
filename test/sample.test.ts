@@ -14,6 +14,11 @@ const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
 const checkTimeoutMs = 30_000;
 const designFiles = ["coupon-form.md", "coupon-list.md", "project.md"];
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 코드 블록 밖의 줄 조회
+//
+// @desc  코드 블록과 코드 블록을 여닫는 줄을 제외한 줄을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const linesOutsideFences = (content: string): string[] => {
 	let inFence = false;
 
@@ -30,6 +35,11 @@ const linesOutsideFences = (content: string): string[] => {
 
 const isSamplePage = (file: {path: string}): boolean => file.path.startsWith("blueprint/sample/");
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 견본 설계서의 파일 조회
+//
+// @desc  견본 설계서 폴더에 있는 파일의 상대 경로를 반환하며, 숨김 파일은 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const listDesignFiles = (): string[] =>
 	readdirSync(designDir, {recursive: true, withFileTypes: true})
 		.filter((entry) => entry.isFile() && !entry.name.startsWith("."))

@@ -7,6 +7,12 @@ import {readResolvedSkillDocuments} from "./parser.js";
 import {generateRuleContractMarkdown, generateRulesIndexMarkdown, toRuleId} from "./routing.js";
 import type {SkillPaths} from "./types.js";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬의 생성물 작성
+//
+// @desc        현재 규칙으로 `RULES_INDEX.md`와 규칙별 contract를 작성하며, 삭제된 규칙의 contract는 함께 삭제합니다.
+// @constraint  규칙의 번호가 바뀌어도 참조가 유지되도록, contract의 파일명에는 번호를 제외한 stable ID를 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export const buildSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const documents = await readResolvedSkillDocuments(skillPaths);
 	const rootDocument = documents.find((document) => document.skillName === skillPaths.skillName);
@@ -15,12 +21,10 @@ export const buildSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const dependencies = parseDependencyDeclaration(rootDocument.skillName, rootDocument.metadata);
 	const rulesIndexMarkdown = generateRulesIndexMarkdown(rootDocument, dependencies.companions);
 
-	// 파일명은 번호를 뺀 stable ID입니다. 규칙의 번호가 바뀌어도 참조가 끊기지 않습니다.
 	const contractMarkdownByFileName = new Map<string, string>(
 		rootDocument.rules.map((rule) => [`${toRuleId(rule)}.md`, generateRuleContractMarkdown(rule)]),
 	);
 
-	// 지워진 규칙의 옛 contract는 content 없이 넘겨 함께 지웁니다.
 	const existingContractFileNames = await readGeneratedDirectoryFileNames(skillPaths.ruleContractsDir);
 	const contractFileNames = Array.from(new Set([...existingContractFileNames, ...contractMarkdownByFileName.keys()])).sort((left, right) =>
 		left.localeCompare(right, "en-US"),

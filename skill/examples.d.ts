@@ -1,5 +1,8 @@
-// 예제가 import 없이 쓰는 이름입니다. 실제 스택의 이름은 설치된 패키지의 타입을 가리킵니다.
-
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 예제에 사용되는 이름의 선언
+//
+// @desc  예제에서 `import` 없이 사용하는 이름을 선언하며, 실제 스택의 이름은 설치된 패키지의 타입으로 연결합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "*.css";
 declare module "*.svg";
 
@@ -641,7 +644,11 @@ declare const setStatusFilter: Dispatch<ProductStatusFilter>;
 declare const setSubmitErrorMessage: Dispatch<string | null>;
 declare const setVisibleRowCount: Dispatch<number>;
 
-// 컴포넌트나 함수의 본문만 보여 주는 예제가 바깥에서 받는 값입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 본문만 있는 예제의 외부 값
+//
+// @desc  컴포넌트나 함수의 본문만 표시하는 예제에 외부에서 전달되는 값입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface FragmentProps {
 	columns: TableColumn[];
 	formValues: ProductFormValues;
@@ -736,7 +743,11 @@ declare const mutationAttachmentUpload: UseMutationResult<{attachmentIds: string
 type ExampleQueryOptions<T> = {queryKey: readonly unknown[]; queryFn: () => Promise<T>};
 declare const products: Product[];
 
-// 모듈 안에서는 전역의 같은 이름이 가려지므로 Shape, Component 별칭으로 다시 내보냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 전역 타입의 별칭
+//
+// @constraint  모듈 안에서는 같은 이름의 전역 타입이 가려지므로, 별칭을 거쳐 다시 내보냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 type ButtonPropsShape = ButtonProps;
 type ChartSeriesShape = ChartSeries;
 type PanelPartComponent = (props: PanelPartProps) => ReactElement;
@@ -854,7 +865,12 @@ declare module "@/util/request/retry-request" {
 	export const retryRequest: <T>(request: () => Promise<T>) => Promise<T>;
 }
 declare module "@/util/date/normalize-date-range" {
-	// 입력에서는 두 날짜 모두 빈 문자열일 수 있습니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 정규화할 날짜의 범위
+	//
+	// startDate  정규화하기 전에는 빈 문자열일 수 있습니다.
+	// endDate    정규화하기 전에는 빈 문자열일 수 있습니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
 	export interface DateRange {
 		startDate: string;
 		endDate: string;
@@ -877,12 +893,21 @@ declare module "@/page/orders/_function/to-order-rows" {
 	export const toOrderRows: (orders: import("@/service/orders").OrderDto[]) => OrderRow[];
 }
 
-// 생성 파일의 모양을 옮긴 선언입니다. 실제 프로젝트에서는 Kubb가 만든 이름과 시그니처를 씁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Kubb 생성 파일의 선언
+//
+// @constraint  생성 파일의 형식만 옮긴 선언이며, 실제 프로젝트에서는 Kubb로 생성된 이름과 시그니처를 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@/service/__kubb/type/order-dto" {
 	export type OrderDto = import("@/service/orders").OrderDto;
 }
 declare module "@/service/__kubb/type/orders/get-orders" {
-	// items는 조회한 페이지의 주문이고 total은 모든 페이지를 합친 수입니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 응답
+	//
+	// items  조회한 페이지의 주문입니다.
+	// total  모든 페이지를 합친 주문의 수입니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
 	export interface GetOrdersStatus200 {
 		items: import("@/service/__kubb/type/order-dto").OrderDto[];
 		total: number;
@@ -950,7 +975,11 @@ declare module "@/app-providers" {
 	export const AppProviders: (props: {children: ReactNode}) => ReactElement;
 }
 
-// 규칙의 Correct 예제가 정본인 파일은 그 예제의 타입을 가리킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 예제가 정본인 모듈의 선언
+//
+// @constraint  규칙의 Correct 예제가 정본인 파일은 그 예제의 타입으로 연결합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@/database/database" {
 	export type Database = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Database;
 	export type Transaction = import("./server/examples/service-open-transactions-only-in-services/02-correct-2").Transaction;
@@ -1194,28 +1223,48 @@ declare module "@/app" {
 	export type App = ReturnType<typeof createApp>;
 }
 
-// 테스트마다 migration을 마친 새 DB를 열고, 테스트가 끝나면 닫습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 데이터베이스의 생성
+//
+// @desc  테스트마다 migration을 완료한 새 데이터베이스를 연결하며, 테스트가 끝난 후 연결을 닫습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@test/_fixture/create-test-database" {
 	export type TestDatabase = import("@/database/database").Database;
 	export const createTestDatabase: () => Promise<TestDatabase>;
 }
 
-// order에 적지 않은 필드는 기본값으로 채웁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 주문의 저장
+//
+// @desc  order에 없는 필드를 기본값으로 채워 주문을 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@test/_fixture/save-test-order" {
 	export const saveTestOrder: (database: import("@/database/database").Database, order: Pick<import("@/module/order/_type/order").Order, "id" | "status"> & Partial<import("@/module/order/_type/order").Order>) => Promise<void>;
 }
 
-// 기한이 남고 아직 쓰지 않은 쿠폰을 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 쿠폰의 저장
+//
+// @desc  기한이 남아 있고 아직 사용하지 않은 쿠폰을 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@test/_fixture/save-test-coupon" {
 	export const saveTestCoupon: (database: import("@/database/database").Database, code: string) => Promise<void>;
 }
 
-// 실제 로그인을 요청하고 cookie 헤더의 값을 돌려줍니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 로그인
+//
+// @desc  실제 로그인을 요청하며, 이후의 요청에 사용할 cookie 헤더의 값을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@test/_fixture/sign-in" {
 	export const signIn: (app: import("@/app").App, userName: string) => Promise<string>;
 }
 
-// sent는 앱이 보낸 메일입니다. 테스트마다 비웁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 메일 서버
+//
+// sent  앱에서 발송한 메일의 목록입니다. 테스트마다 비웁니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@test/_fixture/mail-server" {
 	export const mailServer: {sent: {to: string; template: string}[]};
 }
@@ -1314,19 +1363,31 @@ declare const buildNewOrder: typeof import("@/module/order/_function/build-new-o
 declare const orderSchema: typeof import("@/module/order/order.schema").orderSchema;
 declare const placeOrderSchema: typeof import("@/module/order/order.schema").placeOrderSchema;
 
-// 달력은 팝업이라 play가 canvas 바깥의 screen에서 찾습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 날짜 선택의 프롭스
+//
+// @caution  달력은 팝업으로 표시되므로, `play`에서는 canvas가 아니라 screen에서 찾습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface DatePickerProps {
 	label: string;
 	value: string;
 	onChange?: (value: string) => void;
 }
 
-// 카메라가 있어야 스캔 화면이 열립니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 바코드 스캐너의 프롭스
+//
+// @constraint  카메라가 있는 경우에만 스캔 화면이 표시됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface BarcodeScannerProps {
 	onScan: (code: string) => void;
 }
 
-// title 버튼을 누르면 같은 이름의 region으로 내용이 펼쳐집니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 접힌 영역의 프롭스
+//
+// title  버튼의 이름입니다. 버튼을 누르면 같은 이름의 region이 표시됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface FoldProps {
 	title: string;
 	children: ReactNode;
@@ -1344,7 +1405,12 @@ declare module "vitest/browser" {
 	export const userEvent: {hover: (element: Element) => Promise<void>; unhover: (element: Element) => Promise<void>};
 }
 
-// `YYYY-MM-DD`를 돌려줍니다. story는 sb.mock으로 바꿉니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 오늘 날짜의 조회
+//
+// @desc        오늘 날짜를 `YYYY-MM-DD` 형식으로 반환합니다.
+// @constraint  story에서는 `sb.mock`으로 대체합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@/util/date/get-today" {
 	export const getToday: () => string;
 }
@@ -1364,12 +1430,20 @@ declare module "@/component/ui/select/select" {
 	export const Select: (props: SelectProps) => ReactElement;
 }
 
-// story 하나의 응답만 바꿉니다. 나머지는 공유 handler가 답합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// story의 API 응답 대체
+//
+// @desc  story 하나의 응답만 대체하며, 나머지 요청에는 공유 handler의 응답이 반환됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@story/mock-api" {
 	export const mockApi: {use: (...handlers: import("msw").RequestHandler[]) => void};
 }
 
-// 예외: 주문을 직접 조회하는 컴포넌트라 프롭이 없습니다(예제 프로젝트의 AGENTS.md).
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 요약 컴포넌트
+//
+// @exception  주문을 직접 조회하는 컴포넌트이므로 프롭스가 없습니다(예제 프로젝트의 AGENTS.md).
+// -----------------------------------------------------------------------------------------------------------------------------------------
 declare module "@/component/widget/order-summary/order-summary" {
 	export const OrderSummary: () => ReactElement;
 }
@@ -1389,7 +1463,11 @@ declare module "@/component/ui/divider/divider" {
 	export const Divider: () => ReactElement;
 }
 
-// isBusy를 주지 않은 상태를 부르는 말이 없어 첫 story의 이름은 반대말로 짓습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 저장 버튼의 프롭스
+//
+// isBusy  전달하지 않은 상태를 나타내는 이름이 없으므로, 첫 story의 이름에는 반대말을 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface SaveButtonProps {
 	isBusy?: boolean;
 	onClick: () => void;

@@ -1,5 +1,11 @@
 import type {SiteConfig} from "for-humanity";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 문서 사이트의 설정
+//
+// navigation  앞의 두 이름은 `src/site.ts`의 navigationGroups와 순서까지 같아야 합니다.
+// port        for-humanity 저장소의 개발 서버가 사용하는 4321과 겹치지 않는 번호입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 export default {
 	url: "https://agent-conventions.nomeehej.dev",
 	content: {root: "content", public: "public", private: "private"},
@@ -11,7 +17,6 @@ export default {
 	cursorFace: true,
 	navigation: ["Coding", "Tool", "Research", "Development"],
 
-	// for-humanity 저장소의 개발 서버가 쓰는 4321과 함께 띄울 수 있습니다.
 	port: 4322,
 	status: [],
 } satisfies SiteConfig;

@@ -10,7 +10,12 @@ import type {RoutingEvalManifest, RoutingScopeDrift, SkillCompanion} from "../sr
 
 const fixtureRuleIds = ["fixture-first", "fixture-second"] as const;
 
-// ruleRouting과 ruleTitles의 키는 규칙의 stable ID입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 스킬의 값
+//
+// ruleRouting  규칙별 라우팅 값입니다. 키는 규칙의 stable ID입니다.
+// ruleTitles   규칙별 제목입니다. 키는 규칙의 stable ID입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface SkillFixtureOptions {
 	companions?: SkillCompanion[];
 	ruleIds?: string[];
@@ -24,13 +29,22 @@ interface WriteFixtureSkillArgs {
 	options?: SkillFixtureOptions;
 }
 
-// manifest에는 형식이 틀린 값도 넣습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 매니페스트의 저장 조건
+//
+// manifest  오류를 확인하는 테스트에서는 형식이 맞지 않는 값도 전달됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 interface WriteManifestArgs {
 	skillRootDir: string;
 	skillName: string;
 	manifest: unknown;
 }
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 올바른 매니페스트의 생성
+//
+// @desc  테스트용 스킬의 모든 규칙을 선택하는 시나리오가 하나 있는 매니페스트를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const createValidManifest = (skill: string = "owner"): RoutingEvalManifest => ({
 	version: 1,
 	skill,
@@ -45,6 +59,11 @@ const createValidManifest = (skill: string = "owner"): RoutingEvalManifest => ({
 	],
 });
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트용 스킬의 생성
+//
+// @desc  전달된 값과 기본값으로 매니페스트를 제외한 스킬의 파일을 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const writeFixtureSkill = async (args: WriteFixtureSkillArgs): Promise<void> => {
 	const {skillRootDir, skillName, options = {}} = args;
 	const {companions = [], ruleIds = [...fixtureRuleIds], ruleRouting = {}, ruleTitles = {}} = options;
@@ -94,6 +113,11 @@ const writeFixtureSkill = async (args: WriteFixtureSkillArgs): Promise<void> => 
 	}
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 첫 시나리오의 넓어진 변경 범위 조회
+//
+// @desc  첫 시나리오의 `scopeDrift`를 반환하며, 없는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const getFirstScopeDrift = (candidate: RoutingEvalManifest): RoutingScopeDrift => {
 	const drift = candidate.scenarios[0]?.scopeDrift;
 	if (drift === undefined) throw new Error("fixture 의 첫 시나리오에 scopeDrift 가 없다");
@@ -101,11 +125,21 @@ const getFirstScopeDrift = (candidate: RoutingEvalManifest): RoutingScopeDrift =
 	return drift;
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 매니페스트의 저장
+//
+// @desc  전달된 값을 확인하지 않고 스킬의 `routing-evals.json`에 저장합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const writeManifest = async (args: WriteManifestArgs): Promise<void> => {
 	const {skillRootDir, skillName, manifest} = args;
 	await writeFile(path.join(skillRootDir, skillName, "routing-evals.json"), `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬 루트의 준비
+//
+// @desc  임시 스킬 루트를 만들어 run에 전달하며, 실행이 끝난 후 폴더를 삭제합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const withFixtureRoot = async (run: (skillRootDir: string) => Promise<void>): Promise<void> => {
 	const skillRootDir = await mkdtemp(path.join(tmpdir(), "routing-evals-"));
 

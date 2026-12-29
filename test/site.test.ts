@@ -7,10 +7,21 @@ import Slugger from "github-slugger";
 import {generateSiteCopies, generateSiteFiles} from "../src/site.js";
 import type {SiteFile} from "../src/site.js";
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 사이트 테스트의 기준
+//
+// inlineCode  코드 스팬입니다. 예로 적은 링크를 확인하지 않도록, 링크를 찾기 전에 제거합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const expectedRuleCount = 313;
 const expectedSectionCount = 77;
 const expectedSkillCount = 9;
+const inlineCode = /(`+)(?!`).+?(?<!`)\1(?!`)/g;
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 페이지의 frontmatter 조회
+//
+// @desc  키에 해당하는 값을 반환하며, 키가 없는 경우 undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const readFrontmatter = (file: SiteFile, key: string): string | undefined => {
 	const match = new RegExp(`^${key}: (.+)$`, "m").exec(file.content.split("\n---\n")[0] ?? "");
 	if (!match) return undefined;
@@ -20,7 +31,12 @@ const readFrontmatter = (file: SiteFile, key: string): string | undefined => {
 	return raw.startsWith('"') ? (JSON.parse(raw) as string) : raw;
 };
 
-// for-humanity가 겹친 제목의 앵커 뒤에 `-1`, `-2`를 붙이는 것과 같아야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 페이지의 앵커 조회
+//
+// @desc        제목의 앵커와 견본 문서의 `id`, `name`을 반환하며, 코드 블록 안의 글은 제외합니다.
+// @constraint  for-humanity와 같도록, 중복된 제목의 앵커에는 `-1`, `-2`를 차례로 붙입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const collectAnchors = (file: SiteFile): Set<string> => {
 	const slugger = new Slugger();
 	const anchors = new Set<string>();
@@ -34,7 +50,6 @@ const collectAnchors = (file: SiteFile): Set<string> => {
 
 		const heading = inFence ? null : /^#{1,6} (.+)$/.exec(line);
 
-		// 견본 문서는 앵커를 `<a id>`, `<details id>`로 적습니다.
 		if (!inFence) {
 			for (const [, id] of line.matchAll(/\s(?:id|name)="([^"]+)"/g)) {
 				anchors.add(id ?? "");
@@ -55,7 +70,6 @@ const isOverviewPage = (file: SiteFile): boolean => !file.path.includes("/") && 
 test("generateSiteFiles emits one overview per skill and one page per section, nothing else", async () => {
 	const files = await generateSiteFiles();
 
-	// 홈은 sync:readme가 만들고 사이트 설정은 손으로 고치므로 생성 목록에 없어야 합니다.
 	assert.equal(
 		files.some((file) => !file.path.endsWith(".md") && !isExampleCopy(file)),
 		false,
@@ -136,8 +150,7 @@ test("every relative link resolves to a generated page and an existing heading a
 
 			if (inFence) continue;
 
-			// 규칙이 백틱 안에 보기로 적은 링크 꼴은 링크가 아닙니다.
-			const prose = line.replace(/(`+)(?!`).+?(?<!`)\1(?!`)/g, "");
+			const prose = line.replace(inlineCode, "");
 
 			for (const [, target] of prose.matchAll(/\]\(([^)\s]+)\)/g)) {
 				if (/^[a-z]+:/.test(target ?? "")) continue;
@@ -148,7 +161,6 @@ test("every relative link resolves to a generated page and an existing heading a
 
 				linkCount += 1;
 
-				// 그림에는 앵커가 없어 파일이 있는지만 봅니다.
 				if (!anchors && isSampleFile(file)) {
 					assert.ok(copyPaths.has(resolvedPath), `${file.path}: link target ${target} is not a copied file`);
 					continue;
