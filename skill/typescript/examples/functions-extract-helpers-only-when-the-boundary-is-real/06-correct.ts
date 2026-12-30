@@ -2,7 +2,7 @@
 
 export const buildProductChanges = (product: Product, formValues: ProductFormValues): Partial<ProductFormValues> => {
 // [!code ++]
-	const findChangedValue = (field: "name" | "categoryId") => (formValues[field] === product[field] ? undefined : formValues[field]);
+	const getChangedValue = (field: "name" | "categoryId") => (formValues[field] === product[field] ? undefined : formValues[field]);
 
-	return {name: findChangedValue("name"), categoryId: findChangedValue("categoryId")};
+	return {name: getChangedValue("name"), categoryId: getChangedValue("categoryId")};
 };

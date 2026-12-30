@@ -5,6 +5,7 @@
 함수 이름은 동사와 대상으로 짓습니다.
 동사는 돌려주는 값이나 효과를, 대상은 그것이 무엇인지를 나타냅니다.
 내보낸 함수와 다른 함수 안의 지역 함수에 똑같이 적용합니다.
+이름에 도메인을 적는 기준만 다릅니다.
 
 ### 동사의 선택
 
@@ -25,8 +26,8 @@
 
 | 동사 | 돌려주는 것 | 예 | 쓰지 않는 말 |
 | --- | --- | --- | --- |
-| `get` | 입력에서 읽어 낸 값 하나. 꺼낸 값, 종류, 상태 | `getClosedDay(node)` | `retrieve`, `obtain` |
-| `find` | 조건에 맞는 하나. 없으면 `undefined` | `findPathWithin(params)` | `search`, `lookup` |
+| `get` | 입력에서 읽어 낸 값 하나. 꺼낸 값, 종류, 상태. 상태가 없다는 `undefined`도 포함합니다 | `getClosedDay(node)` | `retrieve`, `obtain` |
+| `find` | 모음이나 저장된 곳에서 조건으로 찾은 하나. 없으면 `undefined` | `findPathWithin(params)` | `search`, `lookup` |
 | `pick` | 후보 여럿에서 택한 하나 | `pickNextNode(nodes)` | `choose`, `select` |
 | `resolve` | 여러 출처를 순서대로 따져 정한 값 | `resolveBoardUrl(publicUrl)` | `choose`, `determine` |
 | `extract` | 글이나 큰 값에서 떼어 낸 일부 | `extractFileName(path)` | |
@@ -146,7 +147,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | --- | --- |
 | `to`와 `build` | 단위나 타입만 바꾸면 `to`, 필드를 옮기거나 모아 객체를 만들면 `build` |
 | `to`와 `parse` | 이미 확인한 값의 타입을 바꾸면 `to`, 틀릴 수 있는 입력을 확인하면 `parse` |
-| `get`과 `find` | 늘 값이 있으면 `get`, 없을 수 있으면 `find` |
+| `get`과 `find` | 모음이나 저장된 곳에서 찾으면 `find`, 받은 값으로 상태 하나를 정하면 `undefined`를 돌려줘도 `get` |
 | `get`과 `format` | 상태마다 정해진 문구를 돌려주면 `get`, 값을 넣어 글을 만들면 `format` |
 | `get`과 `calculate` | 있는 값을 읽어 내면 `get`, 식으로 셈하면 `calculate` |
 | `pick`과 `resolve` | 같은 종류의 후보에서 택하면 `pick`, 출처를 앞에서부터 따지면 `resolve` |
@@ -155,9 +156,13 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 
 ### 이름에 적는 대상
 
-- 대상은 지역 함수에도 적습니다. `formatName`이 아니라 `formatAgentName`입니다.
-  파일 경로나 바깥 함수가 이미 알려 주는 도메인도 적습니다.
-  빼면 `toState` 같은 이름이 여러 파일에 따로 생기고 부르는 줄만 읽어서는 뜻을 알 수 없습니다.
+- 대상은 지역 함수에도 적습니다. `getState`가 아니라 `getTableState`입니다.
+  빼면 부르는 줄만 읽어서는 무엇의 상태인지 알 수 없습니다.
+- 도메인이 있는 함수를 내보내면 도메인까지 적습니다. `formatName`이 아니라 `formatAgentName`입니다.
+  부르는 줄에는 함수가 있는 파일의 경로가 보이지 않기 때문입니다.
+  루트 `util`의 함수처럼 도메인이 없으면 대상만 적습니다.
+- 지역 함수에는 파일이 이미 알려 주는 도메인을 적지 않아도 됩니다.
+  주문 표 파일과 상품 표 파일에 `getTableState`가 하나씩 있어도 됩니다.
 - 입력은 반복하지 않습니다. `buildUserRowFromResponse`가 아니라 `buildUserRow`입니다. 시그니처가 설명하기 때문입니다.
 - 반환 타입의 이름보다 호출부가 쓰는 결과 개념을 적습니다. `buildOrderSummaryContent`보다 `buildOrderSummary`입니다.
   요청 계약 자체가 출력이면 `buildUserSaveRequest`처럼 짓습니다.
