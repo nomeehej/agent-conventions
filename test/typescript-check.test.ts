@@ -225,20 +225,29 @@ test("a name that is declared again inside is not a use of the outer function", 
 	assert.deepEqual(readNotices(run, ...again, "return [count(1), count(2), run()];"), notice);
 });
 
+test("an expression with thousands of terms is checked to its end, also for the notices", () => {
+	const file = path.join(workDir, "wide.ts");
+	const sum = Array.from({length: 20_000}, () => "item.name").join(" +\n");
+
+	writeFileSync(
+		file,
+		`export const run = (item: Item) => {\n\tconst buildText = () => {\n\t\treturn ${sum};\n\t};\n\n\treturn buildText();\n};\n`,
+	);
+
+	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
+	assert.match(runCheck(["--notice", file]).output, /알림: 한 번만 쓰이는 지역 함수입니다\(buildText\).*\n알림 1개\n파일 1개, 위반 0개\n$/);
+});
+
 test("the notices appear only with their option, and they keep the exit code and the last line", () => {
 	const file = path.join(workDir, "option.ts");
-	const wideFile = path.join(workDir, "wide.ts");
-	const wideSum = Array.from({length: 5000}, () => '"a"').join(" +\n");
 	const body = ["export const run = (item: Item) => {", "\tconst toId = () => item.id;", "", "\treturn toId();", "};", ""];
 	const lateIf = "\tif (item.isOpen) open();";
 
 	writeFileSync(file, body.join("\n"));
-	writeFileSync(wideFile, `export const text = ${wideSum};\n`);
 
 	const noticed = runCheck(["--notice", file]);
 
 	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
-	assert.equal(runCheck([wideFile]).output, "파일 1개, 위반 0개\n");
 	assert.equal(noticed.status, 0);
 	assert.match(noticed.output, /알림: 한 번만 쓰이는 지역 함수입니다\(toId\): const toId.*\n알림 1개\n파일 1개, 위반 0개\n$/);
 

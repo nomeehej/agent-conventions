@@ -66,15 +66,28 @@ const readLineWidth = () => {
 const isNode = (value) => value !== null && typeof value === "object";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 트리 순회
+//
+// @desc     항목을 readNext에 전달하고, 반환된 다음 항목을 반환된 순서대로 이어서 전달합니다.
+// @caution  재귀로 순회하면, 항이 수천 개인 식에서 호출 스택이 초과됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const walkTree = (root, readNext) => {
+	const waiting = [root];
+
+	while (waiting.length > 0) for (const next of readNext(waiting.pop()).toReversed()) waiting.push(next);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 구문 트리 순회
 //
 // @desc  노드와 모든 자식 노드를 코드의 순서대로 visit에 전달합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const visitNodes = (node, visit) => {
-	if (typeof node.type === "string") visit(node);
+const visitNodes = (root, visit) =>
+	walkTree(root, (node) => {
+		if (typeof node.type === "string") visit(node);
 
-	for (const child of Object.values(node)) if (isNode(child)) visitNodes(child, visit);
-};
+		return Object.values(node).filter(isNode);
+	});
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 선언된 이름 조회
@@ -207,7 +220,7 @@ const isDepthNode = (node, parent) =>
 const listLocalFunctions = (program) => {
 	const locals = [];
 
-	const visit = (node, {parent, scopes, functions, wrappers}) => {
+	walkTree({node: program, parent: program, scopes: [], functions: [], wrappers: []}, ({node, parent, scopes, functions, wrappers}) => {
 		if (node.type === "Identifier") {
 			const found = scopes.findLast((scope) => scope.has(node.name))?.get(node.name);
 			found?.uses?.push({functions, wrappers, isCall: parent.type === "CallExpression" && parent.callee === node});
@@ -219,23 +232,20 @@ const listLocalFunctions = (program) => {
 		);
 		const context = {
 			parent: node,
-			scopes: [...scopes, new Map(declared.map((item) => [item.name, item]))],
+			scopes: declared.length > 0 ? [...scopes, new Map(declared.map((item) => [item.name, item]))] : scopes,
 			functions: outer,
 			wrappers: functions.length > 0 && isDepthNode(node, parent) ? [...wrappers, node] : wrappers,
 		};
 
 		locals.push(...declared.filter((item) => item.uses !== undefined));
 
-		for (const [key, child] of Object.entries(node)) {
+		return Object.entries(node).flatMap(([key, child]) => {
 			const isName = (key === "id" && child?.type === "Identifier") || ((key === "key" || key === "property") && !node.computed);
-
 			const target = isName ? child?.typeAnnotation : child;
 
-			if (isNode(target)) visit(target, context);
-		}
-	};
-
-	visit(program, {parent: program, scopes: [], functions: [], wrappers: []});
+			return isNode(target) ? [{node: target, ...context}] : [];
+		});
+	});
 
 	return locals;
 };
@@ -254,12 +264,18 @@ const countResults = (node) => {
 	return 1;
 };
 
-const countBranches = (node) => {
-	if (node.type === "ReturnStatement") return isNode(node.argument) ? countResults(node.argument) : 0;
+const countBranches = (body) => {
+	const returned = [];
 
-	return Object.values(node)
-		.filter((child) => isNode(child) && !function_types.test(child.type))
-		.reduce((sum, child) => sum + countBranches(child), 0);
+	walkTree(body, (node) => {
+		if (node.type !== "ReturnStatement") return Object.values(node).filter((child) => isNode(child) && !function_types.test(child.type));
+
+		if (isNode(node.argument)) returned.push(node.argument);
+
+		return [];
+	});
+
+	return returned.reduce((sum, node) => sum + countResults(node), 0);
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -285,15 +301,19 @@ const countMovedDepth = ({body}, use, source) => {
 	const statements = body.body.type === "BlockStatement" && body.body.body.length > 0 ? body.body.body : [body.body];
 	const isWideBody = isWide(statements[0], statements.at(-1));
 
-	const countDepth = (node, parent) => {
-		const inner = Object.values(node)
+	const depths = [];
+
+	walkTree({node: body.body, parent: body, outerDepth: 0}, ({node, parent, outerDepth}) => {
+		const depth = outerDepth + (isDepthNode(node, parent) && isWide(node) ? 1 : 0);
+
+		depths.push(depth);
+
+		return Object.values(node)
 			.filter(isNode)
-			.map((child) => countDepth(child, node));
+			.map((child) => ({node: child, parent: node, outerDepth: depth}));
+	});
 
-		return Math.max(0, ...inner) + (isDepthNode(node, parent) && isWide(node) ? 1 : 0);
-	};
-
-	return use.wrappers.filter((node) => isWideBody || isWide(node)).length + countDepth(body.body, body);
+	return use.wrappers.filter((node) => isWideBody || isWide(node)).length + depths.reduce((left, right) => Math.max(left, right), 0);
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

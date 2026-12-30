@@ -114,12 +114,19 @@ const isNode = (value) => value !== null && typeof value === "object";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 구문 노드 순회
 //
-// @desc  노드와 그 안의 모든 노드를 앞에서부터 방문하며, 노드마다 visit을 호출합니다.
+// @desc     노드와 그 안의 모든 노드를 앞에서부터 방문하며, 노드마다 visit을 호출합니다.
+// @caution  재귀로 순회하면, 항이 수천 개인 식에서 호출 스택이 초과됩니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const visitNodes = (node, visit) => {
-	if (typeof node.type === "string") visit(node);
+const visitNodes = (root, visit) => {
+	const waiting = [root];
 
-	for (const child of Object.values(node)) if (isNode(child)) visitNodes(child, visit);
+	while (waiting.length > 0) {
+		const node = waiting.pop();
+
+		if (typeof node.type === "string") visit(node);
+
+		for (const child of Object.values(node).filter(isNode).toReversed()) waiting.push(child);
+	}
 };
 
 const measureWidth = (text) => text.length + (text.match(wide_character)?.length ?? 0);
@@ -374,10 +381,13 @@ const listExports = (program) => {
 //
 // @desc  노드나 그 안의 노드가 트랜잭션을 여는 호출인 경우, 참을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const hasTransaction = (node) => {
-	if (node.type === "CallExpression" && transaction_method.test(node.callee.property?.name ?? "")) return true;
+const hasTransaction = (root) => {
+	const calls = [];
+	visitNodes(root, (node) => {
+		if (node.type === "CallExpression" && transaction_method.test(node.callee.property?.name ?? "")) calls.push(node);
+	});
 
-	return Object.values(node).some((child) => isNode(child) && hasTransaction(child));
+	return calls.length > 0;
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

@@ -297,6 +297,18 @@ test("a long service with a transaction holds one box for each of its four secti
 	assert.deepEqual(readFaults(service({rows: ["row", "saved", "findRow"]})), stray("findRow"));
 });
 
+test("an expression with thousands of terms is checked to its end", () => {
+	const file = path.join(workDir, "wide.ts");
+	const sum = Array.from({length: 20_000}, () => "item.name").join(" +\n");
+
+	writeFileSync(
+		file,
+		[...box("@desc  재고의 이름을 반환합니다."), "export const run = (item: Item) => {", `\treturn ${sum};`, "};", ""].join("\n"),
+	);
+
+	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
+});
+
 test("a row holds one name of the code in its order", () => {
 	const split = "한 행에는 이름 하나와 설명 한 줄을 적습니다";
 
