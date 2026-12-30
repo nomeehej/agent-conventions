@@ -1,19 +1,24 @@
-// page/orders/_function/to-order-status-metric.ts
+// page/orders/_function/start-order-sync.ts
 
-// -----------------------------------------------------------------------------------------------------------------------------------------
-// 주문 상태의 요약 행 변환
-//
-// @desc        주문의 취소 여부와 마감 임박 여부에 따라 상태 문구를 정하며, 요약 행을 반환합니다.
-// @constraint  취소된 주문은 마감이 임박한 경우에도 취소로 표시됩니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-export const toOrderStatusMetric = (row: OrderRow): SummaryMetric => {
+export const startOrderSync = (socket: OrderSocket, orderViews: OrderView[]) => {
 // [!code ++]
-	const toStatusLabel = (): StatusLabel => {
-		if (row.isCancelled) return "취소";
-		if (row.isDueSoon) return "임박";
+	const saveLines = (order: Order, orderView: OrderView) => {
+		order.lines.forEach((line) => {
+			if (line.amount === 0) {
+				orderView.removeLine(line.id);
+				return;
+			}
 
-		return "진행";
+			orderView.saveLine(line);
+		});
 	};
 
-	return {id: row.id, label: row.name, value: toStatusLabel()};
+	socket.on("change", (event) => {
+		event.orders.forEach((order) => {
+			orderViews.forEach((orderView) => {
+// [!code ++]
+				saveLines(order, orderView);
+			});
+		});
+	});
 };

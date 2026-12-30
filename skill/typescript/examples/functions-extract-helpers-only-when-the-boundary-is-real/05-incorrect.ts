@@ -1,15 +1,10 @@
-// page/orders/_function/build-order-metrics.ts
+// page/product-edit/_function/build-product-changes.ts
 
-export const buildOrderMetrics = (summary: OrderSummary): SummaryMetric[] => {
+export const buildProductChanges = (product: Product, formValues: ProductFormValues): Partial<ProductFormValues> => {
+	return {
 // [!code error]
-	const formatAmount = (amount: Amount) => {
+		name: formValues.name === product.name ? undefined : formValues.name,
 // [!code error]
-		return amount.value.toFixed(2);
-// [!code error]
+		categoryId: formValues.categoryId === product.categoryId ? undefined : formValues.categoryId,
 	};
-
-	return [
-		{id: "orderAmount", label: "주문 금액", value: formatAmount(summary.orderAmount)},
-		{id: "totalAmount", label: "총 금액", value: formatAmount(summary.totalAmount)},
-	];
 };

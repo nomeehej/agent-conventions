@@ -27,11 +27,13 @@ const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 �
 //
 // handler_name    이벤트 핸들러의 이름입니다. 핸들러는 JSX에 전달되는 함수이므로 알리지 않습니다.
 // branch_minimum  함수로 두는 판정의 분기 수입니다. 규칙 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
+// depth_maximum   쓰는 자리로 옮긴 코드에 허용되는 콜백과 블록의 깊이입니다. 같은 규칙이 정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const notice_option = "--notice";
 const function_types = /^(?:ArrowFunctionExpression|FunctionExpression|FunctionDeclaration)$/;
 const handler_name = /^handle(?=[A-Z]|$)/;
 const branch_minimum = 3;
+const depth_maximum = 4;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 구문 분석기 조회
@@ -185,26 +187,42 @@ const readDeclared = (node) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 깊이를 더하는 노드 확인
+//
+// @desc        콜백과 if, for, try, switch의 블록인지 확인합니다.
+// @constraint  함수의 본문과 case의 중괄호는 바깥의 함수나 switch와 같은 깊이이므로 따로 세지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const isDepthNode = (node, parent) =>
+	function_types.test(node.type) ||
+	node.type === "SwitchStatement" ||
+	(node.type === "BlockStatement" && !Array.isArray(parent) && !function_types.test(parent.type));
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 지역 함수 조회
 //
-// @desc        함수 안에서 이름을 붙여 선언한 함수를 모두 찾고, 함수마다 이름이 쓰인 자리를 함께 반환합니다.
+// @desc        함수 안에서 이름을 붙여 선언한 함수를 모두 찾고, 함수마다 이름이 쓰인 자리와 그 자리를 감싼 콜백과 블록을 함께 반환합니다.
 // @constraint  같은 이름이 안쪽에서 다시 선언된 경우, 안쪽의 이름은 바깥 함수의 사용으로 세지 않습니다.
 // @caution     파일의 구문을 모두 순회하므로, 알림을 요청받은 경우에만 호출합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listLocalFunctions = (program) => {
 	const locals = [];
 
-	const visit = (node, {parent, scopes, functions}) => {
+	const visit = (node, {parent, scopes, functions, wrappers}) => {
 		if (node.type === "Identifier") {
 			const found = scopes.findLast((scope) => scope.has(node.name))?.get(node.name);
-			found?.uses?.push({functions, isCall: parent.type === "CallExpression" && parent.callee === node});
+			found?.uses?.push({functions, wrappers, isCall: parent.type === "CallExpression" && parent.callee === node});
 		}
 
 		const outer = function_types.test(node.type) ? [...functions, node] : functions;
 		const declared = readDeclared(node).map((item) =>
 			item.body === undefined || outer.length === 0 ? item : {...item, functions: outer, uses: []},
 		);
-		const context = {parent: node, scopes: [...scopes, new Map(declared.map((item) => [item.name, item]))], functions: outer};
+		const context = {
+			parent: node,
+			scopes: [...scopes, new Map(declared.map((item) => [item.name, item]))],
+			functions: outer,
+			wrappers: functions.length > 0 && isDepthNode(node, parent) ? [...wrappers, node] : wrappers,
+		};
 
 		locals.push(...declared.filter((item) => item.uses !== undefined));
 
@@ -217,7 +235,7 @@ const listLocalFunctions = (program) => {
 		}
 	};
 
-	visit(program, {parent: program, scopes: [], functions: []});
+	visit(program, {parent: program, scopes: [], functions: [], wrappers: []});
 
 	return locals;
 };
@@ -257,13 +275,36 @@ const isFunctionRequired = ({body, uses}, use) =>
 	(body.body.type === "BlockStatement" ? countBranches(body.body) : countResults(body.body)) >= branch_minimum;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 쓰는 자리로 옮긴 코드의 깊이 계산
+//
+// @desc        쓰는 자리를 감싼 콜백과 블록의 수에 함수의 본문에서 겹치는 수를 더해 반환합니다.
+// @constraint  한 줄로 적힌 콜백은 여러 줄의 본문이 그 안에 들어가는 경우에만 셉니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const countMovedDepth = ({body}, use, source) => {
+	const isWide = (first, last = first) => source.slice(first.start, last.end).includes("\n");
+	const statements = body.body.type === "BlockStatement" && body.body.body.length > 0 ? body.body.body : [body.body];
+	const isWideBody = isWide(statements[0], statements.at(-1));
+
+	const countDepth = (node, parent) => {
+		const inner = Object.values(node)
+			.filter(isNode)
+			.map((child) => countDepth(child, node));
+
+		return Math.max(0, ...inner) + (isDepthNode(node, parent) && isWide(node) ? 1 : 0);
+	};
+
+	return use.wrappers.filter((node) => isWideBody || isWide(node)).length + countDepth(body.body, body);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 지역 함수의 알림 조회
 //
 // @desc        다른 지역 함수를 부르는 지역 함수와 한 번만 쓰이는 지역 함수를 찾아 위치와 메시지를 반환합니다.
 // @constraint  값으로 전달되는 함수와 이벤트 핸들러는 함수로 두어야 하므로 알리지 않습니다.
+// @constraint  쓰는 자리로 옮기면 깊어지는 함수는 한 번만 쓰이는 함수로 알리지 않습니다.
 // @caution     알림은 위반이 아니므로, 함수를 합치거나 호출하는 자리로 옮길지는 리뷰에서 정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findLocalNotices = (program) => {
+const findLocalNotices = (program, source) => {
 	const locals = listLocalFunctions(program);
 	const bodies = new Set(locals.map(({body}) => body));
 
@@ -279,7 +320,8 @@ const findLocalNotices = (program) => {
 					other.uses.some((use) => use.isCall && use.functions.findLast((item) => bodies.has(item)) === body),
 			);
 			const outside = local.uses.filter((use) => !use.functions.includes(body));
-			const isInlinable = outside.length === 1 && !isFunctionRequired(local, outside[0]);
+			const isInlinable =
+				outside.length === 1 && !isFunctionRequired(local, outside[0]) && countMovedDepth(local, outside[0], source) <= depth_maximum;
 
 			return [
 				...(callees.length > 0
@@ -344,7 +386,7 @@ const checkSource = (parseSync, {path, source, lineWidth, isNoticed}) => {
 		});
 	});
 
-	for (const {node, message} of isNoticed ? findLocalNotices(program) : []) report(node, message, notices);
+	for (const {node, message} of isNoticed ? findLocalNotices(program, source) : []) report(node, message, notices);
 
 	return {violations, notices};
 };

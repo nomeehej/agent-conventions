@@ -161,6 +161,13 @@ interface OrderRow extends Row {
 	isDueSoon: boolean;
 }
 type StatusLabel = "취소" | "임박" | "진행";
+interface OrderView {
+	saveLine: (line: OrderLine) => void;
+	removeLine: (lineId: string) => void;
+}
+interface OrderSocket {
+	on: (name: "change", listener: (event: {orders: Order[]}) => void) => void;
+}
 interface OrderFilters {
 	status?: OrderStatus;
 	keyword?: string;

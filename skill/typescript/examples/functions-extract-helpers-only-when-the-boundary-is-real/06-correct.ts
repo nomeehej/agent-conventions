@@ -1,10 +1,8 @@
-// page/orders/_function/build-order-metrics.ts
+// page/product-edit/_function/build-product-changes.ts
 
-export const buildOrderMetrics = (summary: OrderSummary): SummaryMetric[] => {
-	return [
+export const buildProductChanges = (product: Product, formValues: ProductFormValues): Partial<ProductFormValues> => {
 // [!code ++]
-		{id: "orderAmount", label: "주문 금액", value: summary.orderAmount.value.toFixed(2)},
-// [!code ++]
-		{id: "totalAmount", label: "총 금액", value: summary.totalAmount.value.toFixed(2)},
-	];
+	const toChangedValue = (field: "name" | "categoryId") => (formValues[field] === product[field] ? undefined : formValues[field]);
+
+	return {name: toChangedValue("name"), categoryId: toChangedValue("categoryId")};
 };

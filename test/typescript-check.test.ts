@@ -175,6 +175,43 @@ test("a function that is passed on, handles an event or must stay a function has
 	assert.deepEqual(readNotices("const load = async () => fetchTalk();", "void load();"), []);
 });
 
+test("a function used once has no notice when its code would be more than four levels deep at the call", () => {
+	const notice = ["2 한 번만 쓰이는 지역 함수입니다 save"];
+	const readCount = "const readCount = (item: Item) => item.count;";
+	const readDeep = (code: string | string[], depth: number) => [
+		...Array.from({length: depth}, (_, index) => `${"\t".repeat(index)}lists.forEach(() => {`),
+		...[code].flat().map((line) => `${"\t".repeat(depth)}${line}`),
+		...Array.from({length: depth}, (_, index) => `${"\t".repeat(depth - index - 1)}});`),
+	];
+	const flat = ["const save = (item: Item) => {", "\topen(item);", "\tclose(item);", "};"];
+	const nested = ["const save = (item: Item) => {", "\tif (item.isOpen) {", "\t\topen(item);", "\t\tclose(item);", "\t}", "};"];
+	const choice = ["const save = (item: Item) => {", "\tswitch (item.kind) {", "\t\tcase 1:", "\t\t\topen(item);", "\t}", "};"];
+	const attempt = ["const save = (item: Item) => {", "\ttry {", "\t\topen(item);", "\t} catch {", "\t\tclose(item);", "\t}", "};"];
+	const single = ["const save = (item: Item) => {", "\treturn item.name;", "};"];
+	const narrow = ["const save = (item: Item) => {", "\titem.parts.forEach((part) => open(part));", "\tclose(item);", "};"];
+	const inCase = ["switch (props.kind) {", "\tcase 1: {", "\t\tsave(item);", "\t}", "}"];
+	const inElse = ["if (props.a) {", "\topen(item);", "} else if (props.b) {", "\tsave(item);", "}"];
+
+	assert.deepEqual(readNotices(...flat, ...readDeep("save(item);", 4)), notice);
+	assert.deepEqual(readNotices(...flat, ...readDeep("save(item);", 5)), []);
+	assert.deepEqual(readNotices(...nested, ...readDeep("save(item);", 3)), notice);
+	assert.deepEqual(readNotices(...nested, ...readDeep("save(item);", 4)), []);
+	assert.deepEqual(readNotices(...choice, ...readDeep("save(item);", 3)), notice);
+	assert.deepEqual(readNotices(...choice, ...readDeep("save(item);", 4)), []);
+	assert.deepEqual(readNotices(...attempt, ...readDeep("save(item);", 3)), notice);
+	assert.deepEqual(readNotices(...attempt, ...readDeep("save(item);", 4)), []);
+	assert.deepEqual(readNotices(...narrow, ...readDeep("save(item);", 4)), notice);
+	assert.deepEqual(readNotices(...flat, ...readDeep(inCase, 3)), notice);
+	assert.deepEqual(readNotices(...flat, ...readDeep(inCase, 4)), []);
+	assert.deepEqual(readNotices(...flat, ...readDeep(inElse, 3)), notice);
+	assert.deepEqual(readNotices(...flat, ...readDeep(inElse, 4)), []);
+	assert.deepEqual(readNotices(...single, ...readDeep("items.map((item) => save(item));", 4)), notice);
+	assert.deepEqual(readNotices(...flat, ...readDeep("items.map((item) => save(item));", 4)), []);
+	assert.deepEqual(readNotices(readCount, ...readDeep("items.map((item) => readCount(item));", 4)), [
+		"2 한 번만 쓰이는 지역 함수입니다 readCount",
+	]);
+});
+
 test("a name that is declared again inside is not a use of the outer function", () => {
 	const run = "const run = () => 5;";
 	const notice = ["2 한 번만 쓰이는 지역 함수입니다 run"];

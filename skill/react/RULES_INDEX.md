@@ -1,7 +1,7 @@
 # React 컨벤션 Rule Index
 
 - Skill: `react`
-- Routing digest: `sha256:c84e21346bb195af5ed5d7e663ba43e10ea84d4d505083f5918c49d42321a3c4`
+- Routing digest: `sha256:703ae40cb28e71de9e61bc0a646346b6462916ef5d8b34263bb0c5ba8f73f7c9`
 
 ## Direct Companions
 
