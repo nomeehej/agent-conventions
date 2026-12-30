@@ -15,7 +15,7 @@ or {
 		},
 		and {
 			$left <: `$first ?? $second`,
-			register_diagnostic(span = $left, message = "Do not chain ??. Choose among the candidates in a function with return branches.")
+			register_diagnostic(span = $left, message = "Do not chain ??. Resolve the sources in order in a function with return branches.")
 		}
 	}
 }

@@ -100,11 +100,11 @@ tags: absence
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/04-correct.ts
 
-**Incorrect 3 (대체를 이어 붙여 후보 셋에서 선택합니다):**
+**Incorrect 3 (대체를 이어 붙여 출처 셋을 한 식에서 따집니다):**
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/05-incorrect.ts
 
-**Correct 3 (선택하는 판단은 `return` 분기로 적습니다):**
+**Correct 3 (출처를 순서대로 따지는 판단은 `return` 분기로 적습니다):**
 
 <<< ../examples/absence-expose-optional-values-instead-of-silent-fallbacks/06-correct.ts
 
