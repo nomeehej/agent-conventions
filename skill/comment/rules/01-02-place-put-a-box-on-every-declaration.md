@@ -43,6 +43,7 @@ tags: comments, boxes, types
   같은 설명을 두 곳에 적으면 한쪽만 고치게 되기 때문입니다.
 - 적을 필드가 하나도 없는 타입은 `@desc`에 쓰는 곳을 적습니다.
 - 서버의 service와 쿼리는 잠금의 차례, 트랜잭션, 커밋 후의 호출을 `@caution`으로 적습니다.
+  긴 service는 그 코드가 있는 구획의 상자에 적습니다. `place-put-one-box-on-each-service-section`이 정합니다.
 - 선언이 하는 일을 바꾸면 상자도 같은 변경에서 고칩니다.
 
 **Incorrect 1 (내보낸 함수에 상자가 없어 이름과 본문을 함께 읽어야 합니다):**

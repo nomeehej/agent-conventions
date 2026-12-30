@@ -6,6 +6,8 @@ import {pathToFileURL} from "node:url";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 주석 검사의 상수
 //
+// service_line_min      본문에 상자를 둘 수 있는 service의 줄 수입니다. 본문의 주석은 세지 않습니다.
+// service_sections      service의 본문을 나누는 구획의 이름과 차례입니다.
 // default_indent_width  `biome.json`에 `indentWidth`가 없는 경우, 탭 하나를 계산하는 열의 수입니다.
 // wide_character        한글처럼 두 열을 차지하는 글자입니다.
 // box_edge              상자의 위아래 선입니다. `//`나 `/*`를 제외한 글입니다.
@@ -19,6 +21,7 @@ import {pathToFileURL} from "node:url";
 // leading_box           파일의 머리글에 포함된 상자입니다.
 // component_name        본문에 상자를 둘 수 있는 컴포넌트와 훅의 이름입니다.
 // component_wrapper     인자가 함수의 이름이어도 컴포넌트를 반환하는 React의 함수입니다.
+// transaction_method    트랜잭션을 여는 메서드의 이름입니다. Prisma의 `$transaction`을 포함합니다.
 // test_call             `test.use(…)` 같은 설정을 제외한, 테스트와 그 묶음의 호출입니다.
 // css_comment           문자열과 `url(…)`도 함께 찾아, 그 안의 `/*`를 주석에서 제외합니다.
 // malformed_notation    `[unit:초]`, `[unit: ]`, `[sec]`처럼 키, 콜론, 공백, 값의 형식이 아닌 표기입니다.
@@ -29,6 +32,8 @@ import {pathToFileURL} from "node:url";
 const fail_code = 1;
 const box_width = 140;
 const inner_box_limit = 5;
+const service_line_min = 30;
+const service_sections = ["조회", "저장", "후속", "결과"];
 const default_indent_width = 2;
 const indent_width_setting = /"indentWidth":\s*(\d+)/;
 const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
@@ -47,6 +52,7 @@ const generated_line =
 const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
 const component_name = /^(?:[A-Z]|use[A-Z])/;
 const component_wrapper = /^(?:React\.)?(?:memo|forwardRef)$/;
+const transaction_method = /^\$?transaction$/;
 const hook_name = /^use[A-Z]/;
 const test_call = /^(?:test|it|describe)(?:\.(?:describe|each|only|skip|serial|parallel|concurrent|sequential))*[(`]/;
 const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
@@ -70,6 +76,8 @@ const record_id =
 const quoted_text = /`[^`]*`|"[^"]*"|“[^”]*”/g;
 const second_sentence = /(?:[가-힣]|[a-z]{2})\)?[.!?] +[A-Z가-힣]/;
 const unit_names = ["ms", "sec", "min", "hour", "day", "px", "byte", "micro USD"];
+const korean_letter = /[가-힣]/;
+const wrong_place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
 const usage = "쓰는 법: node check.mjs [--fix] <파일이나 폴더>";
 const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
 
@@ -362,12 +370,51 @@ const listExports = (program) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 트랜잭션의 판정
+//
+// @desc  노드나 그 안의 노드가 트랜잭션을 여는 호출인 경우, 참을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const hasTransaction = (node) => {
+	if (node.type === "CallExpression" && transaction_method.test(node.callee.property?.name ?? "")) return true;
+
+	return Object.values(node).some((child) => isNode(child) && hasTransaction(child));
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구획 상자를 둘 수 있는 service의 본문 조회
+//
+// @desc        내보낸 함수에서 트랜잭션이 있고 줄 수가 service_line_min 이상인 본문을 반환합니다.
+// @constraint  상자를 넣거나 지워도 결과가 같도록, 본문의 주석은 줄 수에서 제외합니다.
+// @caution     listExports는 오버로드의 첫 번째 시그니처만 반환하므로, 본문이 있는 선언을 이름으로 다시 찾습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listServiceBodies = (program, source) => {
+	const names = listExports(program)
+		.filter(({name, kind}) => kind === "callable" && !component_name.test(name))
+		.map(({name}) => name);
+
+	return program.body
+		.filter((statement) => names.includes(readDeclaration(statement).name))
+		.map((statement) => statement.declaration ?? statement)
+		.map((item) => (item.type === "FunctionDeclaration" ? item : readFunction(stripCast(item.declarations?.[0].init ?? item)))?.body)
+		.filter((body) => {
+			if (body?.type !== "BlockStatement" || !hasTransaction(body)) return false;
+
+			const lines = source.slice(body.start, body.end).split("\n").slice(1, -1);
+
+			return lines.filter((line) => !line.trim().startsWith("//")).length >= service_line_min;
+		});
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자를 둘 수 있는 문장 목록의 조회
 //
-// @desc  파일의 최상위, 컴포넌트와 훅의 본문, `declare global`의 본문에 있는 문장 목록을 반환합니다.
+// @desc  파일의 최상위, 컴포넌트와 훅과 긴 service의 본문, `declare global`의 본문에 있는 문장 목록을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listHolders = (program) => {
-	const holders = [{statements: program.body, isInner: false}];
+const listHolders = (program, source) => {
+	const holders = [
+		{statements: program.body, isInner: false},
+		...listServiceBodies(program, source).map(({body}) => ({statements: body, isInner: true, isService: true})),
+	];
 
 	const addBody = (body) => {
 		if (body?.type === "BlockStatement") holders.push({statements: body.body, isInner: true});
@@ -442,6 +489,37 @@ const findSectionFaults = (rows, {holder, section, code}) => {
 		...lateRows.map(({name}) => `화면의 상자에는 값과 함수를 구역보다 먼저 적습니다(${name})`),
 		...findNameFaults(valueRows, code),
 		...findNameFaults(regionRows, code),
+	];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// service 구획의 상자 검사
+//
+// @desc        제목의 구획 이름과 차례, 그 구획에서 선언하지 않은 이름의 줄을 찾아 위반 문장을 반환합니다.
+// @constraint  구획의 이름은 한국어로 쓴 제목에서만 검사합니다.
+// @caution     트랜잭션 안에서 다시 선언한 이름도 그 구획의 선언입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findServiceFaults = (box, {section, code}, earlierTitles) => {
+	const declared = [];
+	visitNodes(section, (node) => {
+		if (/^(?:VariableDeclarator|FunctionDeclaration)$/.test(node.type)) declared.push(...readPatternNames(node.id));
+	});
+
+	const readRank = (title) => service_sections.findIndex((name) => title.endsWith(`의 ${name}`));
+	const isLate = earlierTitles.some((title) => readRank(title) >= readRank(box.title));
+	const strayRows = box.rows.filter(({name}) => code_name.test(name ?? "") && !declared.includes(name));
+	const titleFaults = [
+		...(readRank(box.title) < 0 ? [`service의 구획은 ${service_sections.join(", ")}입니다. 제목을 \`의 조회\`처럼 끝냅니다`] : []),
+		...(readRank(box.title) >= 0 && isLate ? [`service의 상자는 ${service_sections.join(", ")}의 차례로 하나씩 둡니다`] : []),
+	];
+
+	return [
+		...(korean_letter.test(box.title) ? titleFaults : []),
+		...strayRows.map(({name}) => `상자의 이름이 이 구획의 선언이 아닙니다(${name})`),
+		...findNameFaults(
+			box.rows.filter((row) => !strayRows.includes(row)),
+			code,
+		),
 	];
 };
 
@@ -527,8 +605,8 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 
 	const runs = groupComments(isStyle ? comments : readScriptComments(comments), source);
 	const boxes = runs.filter((run) => run.isBox && run.isClosed);
-	const holders = isStyle ? [] : listHolders(program);
-	const innerCounts = new Map();
+	const holders = isStyle ? [] : listHolders(program, source);
+	const innerTitles = new Map();
 	const described = new Map();
 	const edits = [];
 	const violations = [];
@@ -575,20 +653,27 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 		}
 
 		const target = findTarget(run, {holders, boxes, source});
-		if (target === undefined) return ["상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다"];
+		if (target === undefined) return [wrong_place];
 
 		const {holder, statement, declaration, code} = target;
 		const hasDesc = box.tags.some((tag) => tag.name === "@desc");
-		const count = (innerCounts.get(holder) ?? 0) + 1;
+		const earlierTitles = innerTitles.get(holder) ?? [];
+		const [owner, limit] = holder.isService ? ["service", service_sections.length] : ["컴포넌트와 훅", inner_box_limit];
 
-		if (holder.isInner) innerCounts.set(holder, count);
+		if (holder.isInner) innerTitles.set(holder, [...earlierTitles, box.title]);
 		else described.set(statement, run);
+
+		const findRowFaults = () => {
+			if (holder.isService) return findServiceFaults(box, target, earlierTitles);
+
+			return holder.isInner ? findSectionFaults(box.rows, target) : findNameFaults(box.rows, code);
+		};
 
 		return [
 			...(test_call.test(code) ? ["테스트와 describe의 위에는 상자를 두지 않습니다"] : []),
-			...(holder.isInner && count > inner_box_limit ? [`컴포넌트와 훅 안의 상자는 ${inner_box_limit}개까지입니다`] : []),
+			...(holder.isInner && earlierTitles.length >= limit ? [`${owner} 안의 상자는 ${limit}개까지입니다`] : []),
 			...(!holder.isInner && declaration.kind === "callable" && !hasDesc ? [`함수의 상자에는 @desc를 적습니다(${declaration.name})`] : []),
-			...(holder.isInner ? findSectionFaults(box.rows, target) : findNameFaults(box.rows, code)),
+			...findRowFaults(),
 		];
 	};
 

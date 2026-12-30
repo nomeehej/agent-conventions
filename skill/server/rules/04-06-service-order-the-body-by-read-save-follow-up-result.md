@@ -7,7 +7,9 @@ appliesWhen:
   - 쓰는 service를 만들거나 본문의 차례를 바꿀 때
   - service에 읽기, 바깥 호출, 커밋한 뒤의 일을 더할 때
   - 한 service의 본문이 분기마다 다른 일을 하게 될 때
-reviewWith: service-open-transactions-only-in-services, service-keep-outside-calls-out-of-transactions
+reviewWith: >-
+  service-open-transactions-only-in-services, service-keep-outside-calls-out-of-transactions,
+  comment/place-put-one-box-on-each-service-section
 tags: service, transaction
 ---
 

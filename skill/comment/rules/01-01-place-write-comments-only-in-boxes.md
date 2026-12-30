@@ -22,8 +22,9 @@ tags: comments, boxes
 | 위치 | 주석 |
 | --- | --- |
 | 함수, 컴포넌트, 훅, 타입, 상수 묶음의 바로 위 | 상자를 둡니다 |
-| 컴포넌트와 훅의 본문 | 구획마다 상자를 하나씩 둡니다. `place-put-one-box-on-each-component-section`가 정합니다 |
-| 함수 본문의 문장 사이 | 두지 않습니다. 함수의 상자에 `@caution`이나 `@constraint`로 적습니다 |
+| 컴포넌트와 훅의 본문 | 구획마다 상자를 하나씩 둡니다. `place-put-one-box-on-each-component-section`이 정합니다 |
+| 트랜잭션이 있고 본문이 30줄 이상인 service의 본문 | 구획마다 상자를 하나씩 둡니다. `place-put-one-box-on-each-service-section`이 정합니다 |
+| 그 밖의 함수 본문의 문장 사이 | 두지 않습니다. 함수의 상자에 `@caution`이나 `@constraint`로 적습니다 |
 | 타입의 필드, 객체의 속성 사이 | 두지 않습니다. 선언의 상자에 이름 줄이나 태그 줄로 적습니다 |
 | JSX 안 | 두지 않습니다. 화면 구획의 상자에 이름 줄로 적습니다 |
 | 도구가 정한 지시 | 그 도구가 정한 위치에 둡니다. 예: `// biome-ignore`, `// @ts-expect-error` |

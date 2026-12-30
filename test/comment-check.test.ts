@@ -101,7 +101,7 @@ test("the comments of every Correct example and of the code of this repository p
 
 test("a comment stands only in a box over a declaration", () => {
 	const outside = "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다";
-	const place = "상자는 선언의 바로 위와 컴포넌트, 훅의 본문에만 둡니다";
+	const place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
 	const overTest = "테스트와 describe의 위에는 상자를 두지 않습니다";
 
 	assert.deepEqual(readFaults([...box("onHand  예약된 수를 포함합니다."), ...type]), []);
@@ -231,6 +231,70 @@ test("a component holds five boxes at most, and each names only what its section
 	assert.deepEqual(readFaults(sections("onHand", "setOnHand")), elsewhere("setOnHand"));
 	assert.deepEqual(readFaults(screen("renderCell", "isEmpty", "Cell", "Field")), []);
 	assert.deepEqual(readFaults(screen("Field", "isEmpty")), ["화면의 상자에는 값과 함수를 구역보다 먼저 적습니다(isEmpty)"]);
+});
+
+test("a long service with a transaction holds one box for each of its four sections", () => {
+	const place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
+	const order = "service의 상자는 조회, 저장, 후속, 결과의 차례로 하나씩 둡니다";
+	const name = "service의 구획은 조회, 저장, 후속, 결과입니다. 제목을 `의 조회`처럼 끝냅니다";
+	const service = (params: {titles?: string[]; rows?: string[]; opens?: string; lines?: number; head?: string}) => {
+		const {
+			titles = ["재고의 조회", "재고의 저장", "재고의 결과"],
+			rows = ["row", "saved", "count"],
+			opens = "database.transaction",
+			lines = 30,
+		} = params;
+		const code = [
+			["\tconst row = await findRow(database);"],
+			[
+				`\tconst saved = await ${opens}(async (transaction) => {`,
+				"\t\tconst row = await lockRow(transaction);",
+				"\t\treturn row;",
+				"\t});",
+			],
+			["\tconst count = await countRows(database);"],
+		];
+		const body = code.flatMap((statements, index) => [
+			"",
+			...innerBox(`${rows[index]}  재고입니다.`).map((line) => line.replace("재고 상태", titles[index] ?? "")),
+			...statements,
+		]);
+		const filler = Array.from({length: lines - 9}, () => "\tawait wait();");
+
+		return [
+			...(params.head === undefined ? box("@desc  재고를 저장합니다.") : []),
+			params.head ?? "export const saveRow = async (database: Database) => {",
+			...body.slice(1),
+			...filler,
+			"\treturn {saved, count};",
+			"};",
+		];
+	};
+
+	const signature = "export async function saveRow(database: Database)";
+	const overloaded = [
+		...box("@desc  재고를 저장합니다."),
+		`${signature}: Promise<void>;`,
+		...service({head: `${signature} {`}).slice(0, -1),
+		"}",
+	];
+
+	const stray = (row: string) => [`상자의 이름이 이 구획의 선언이 아닙니다(${row})`];
+
+	assert.deepEqual(readFaults(service({})), []);
+	assert.deepEqual(readFaults(service({opens: "prisma.$transaction"})), []);
+	assert.deepEqual(readFaults(service({rows: ["row", "row", "count"]})), []);
+	assert.deepEqual(readFaults(service({titles: ["Stock: read", "Stock: save", "Stock: result"]})), []);
+	assert.deepEqual(readFaults(service({}).map((line) => line.replace("const row = await findRow(database);", "function row() {}"))), []);
+	assert.deepEqual(readFaults(overloaded), []);
+	assert.deepEqual(readFaults(service({lines: 29})), [place, place, place]);
+	assert.deepEqual(readFaults(service({opens: "database.batch"})), [place, place, place]);
+	assert.deepEqual(readFaults(service({head: "const saveRow = async (database: Database) => {"})), [place, place, place]);
+	assert.deepEqual(readFaults(service({titles: ["재고의 저장", "재고의 조회", "재고의 결과"]})), [order]);
+	assert.deepEqual(readFaults(service({titles: ["재고의 조회", "재고의 저장", "재고의 저장"]})), [order]);
+	assert.deepEqual(readFaults(service({titles: ["재고의 준비", "재고의 저장", "재고의 결과"]})), [name]);
+	assert.deepEqual(readFaults(service({rows: ["saved", "saved", "count"]})), stray("saved"));
+	assert.deepEqual(readFaults(service({rows: ["row", "saved", "findRow"]})), stray("findRow"));
 });
 
 test("a row holds one name of the code in its order", () => {

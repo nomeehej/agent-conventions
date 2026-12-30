@@ -1220,7 +1220,7 @@ declare module "@/module/order/_function/can-view-order" {
 	export const canViewOrder: typeof import("./server/examples/layer-import-downward-only/02-correct-2").canViewOrder;
 }
 declare module "@/module/order/_function/build-new-order" {
-	export const buildNewOrder: (params: {id: string; productId: string; quantity: number; price: number; actor: import("@/module/session/_type/actor").Actor; now: Date}) => import("@/module/order/_type/order").Order;
+	export const buildNewOrder: (params: {id: string; productId: string; quantity: number; price: number; discount?: number; actor: import("@/module/session/_type/actor").Actor; now: Date}) => import("@/module/order/_type/order").Order;
 }
 declare module "@/module/order/_query/lock-order" {
 	export const lockOrder: typeof import("./server/examples/layer-divide-by-what-code-depends-on/02-correct-4").lockOrder;

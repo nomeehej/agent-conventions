@@ -104,6 +104,45 @@
 			}
 		},
 		{
+			"id": "comment-service-section-boxes",
+			"prompt": "트랜잭션이 있는 80줄짜리 service `placeGiftOrder`의 상자에 `@constraint`와 `@caution`이 여섯 줄 있다. 본문을 조회, 저장, 후속, 결과로 나누고 사실마다 그 코드가 있는 구획의 상자로 옮긴다. 코드는 그대로다.",
+			"files": [
+				"src/module/order/_service/place-gift-order.ts"
+			],
+			"expectedSkills": [
+				"comment"
+			],
+			"expectedSelected": {
+				"comment": [
+					"place-write-comments-only-in-boxes",
+					"place-put-one-box-on-each-service-section",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"shape-write-one-name-on-one-row",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
+			}
+		},
+		{
+			"id": "comment-short-service-caution",
+			"prompt": "트랜잭션이 있는 20줄짜리 service `placeOrder`의 상자에 재고를 먼저 줄여야 하는 이유를 `@caution`으로 더한다. 코드는 그대로다.",
+			"files": [
+				"src/module/order/_service/place-order.ts"
+			],
+			"expectedSkills": [
+				"comment"
+			],
+			"expectedSelected": {
+				"comment": [
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
+			}
+		},
+		{
 			"id": "comment-exception-with-record",
 			"prompt": "`useProductTableColumns`의 `useMemo` 위에 `성능을 위해`라고만 적혀 있다. 열 너비가 초기화되는 MUI Data Grid의 동작을 근거로 적고 결정이 있는 티켓 ID를 함께 적는다.",
 			"files": [

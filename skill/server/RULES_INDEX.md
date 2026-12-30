@@ -1,7 +1,7 @@
 # Server 컨벤션 Rule Index
 
 - Skill: `server`
-- Routing digest: `sha256:0cf8d88899a6bead59214cfeba7a1568a43ef303f96f38f4884798d530e1b186`
+- Routing digest: `sha256:6f4e21a74e38750aa35403b38922b052ea0209c8c381cb3a8873d3317b92a5ce`
 
 ## Direct Companions
 
@@ -30,7 +30,7 @@
 - S04-03 | service-open-transactions-only-in-services | 문장 둘 이상이 함께 저장되어야 할 때. 저장된 값을 읽어 판단한 뒤 쓸 때. 행을 잠그거나 잠그는 순서를 바꿀 때. | reviewWith: database-guard-invariants-with-constraints, service-keep-outside-calls-out-of-transactions, service-return-refusals-and-throw-failures
 - S04-04 | service-keep-outside-calls-out-of-transactions | service가 메일, 파일 저장, 결제, 다른 서버를 부를 때. 저장과 바깥 호출이 함께 성공하거나 실패해야 할 때. | reviewWith: entry-log-failures-once-at-the-edge, service-open-transactions-only-in-services
 - S04-05 | service-take-the-database-first-and-now-in-params | \`\_service\`나 \`\_query\` 함수의 매개변수를 정하거나 바꿀 때. 서버 코드에서 지금 시각을 읽을 때. | reviewWith: layer-create-long-lived-objects-at-the-entry, layer-keep-judgments-in-pure-functions
-- S04-06 | service-order-the-body-by-read-save-follow-up-result | 쓰는 service를 만들거나 본문의 차례를 바꿀 때. service에 읽기, 바깥 호출, 커밋한 뒤의 일을 더할 때. 한 service의 본문이 분기마다 다른 일을 하게 될 때. | reviewWith: service-keep-outside-calls-out-of-transactions, service-open-transactions-only-in-services
+- S04-06 | service-order-the-body-by-read-save-follow-up-result | 쓰는 service를 만들거나 본문의 차례를 바꿀 때. service에 읽기, 바깥 호출, 커밋한 뒤의 일을 더할 때. 한 service의 본문이 분기마다 다른 일을 하게 될 때. | reviewWith: comment/place-put-one-box-on-each-service-section, service-keep-outside-calls-out-of-transactions, service-open-transactions-only-in-services
 - S05-01 | database-keep-queries-free-of-judgment | \`\_query\`에 함수를 만들거나 고칠 때. SQL에 요청에서 온 값을 넣거나 조건을 선택적으로 붙일 때. | reviewWith: layer-keep-judgments-in-pure-functions, service-open-transactions-only-in-services
 - S05-02 | database-collect-sql-fragments-in-one-folder | 같은 \`where\` 조건, 식, 서브쿼리를 두 번째 query에 적을 때. \`database/\_sql\`에 파일을 더하거나 옮길 때. | reviewWith: database-keep-queries-free-of-judgment
 - S05-03 | database-write-tables-from-the-owner-module | \`insert\`, \`update\`, \`delete\`나 잠금이 있는 query를 만들거나 옮길 때. 한 모듈의 동작이 다른 모듈의 표를 바꾸게 될 때. | reviewWith: service-open-transactions-only-in-services

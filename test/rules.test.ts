@@ -14,7 +14,7 @@ import {generateSiteFiles} from "../src/site.js";
 import {inlineSnippets} from "../src/snippets.js";
 import type {LoadedSkillDocument} from "../src/types.js";
 
-const expectedRuleCount = 317;
+const expectedRuleCount = 318;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 모든 스킬 문서의 조회
