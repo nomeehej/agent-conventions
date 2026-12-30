@@ -20,5 +20,5 @@ test.skipIf(!hasDocker)("같은 쿠폰을 동시에 두 번 쓰면 하나만 성
 	const results = await Promise.all([redeemCoupon(server.database, params), redeemCoupon(server.database, params)]);
 
 	Then("하나만 성공합니다");
-	expect(results.map((result) => result.status).toSorted()).toStrictEqual(["already-redeemed", "redeemed"]);
+	expect(results.map((result) => result.status).toSorted()).toStrictEqual(["already_redeemed", "redeemed"]);
 });

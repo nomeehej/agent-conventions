@@ -2,13 +2,13 @@
 export const redeemCoupon = (database: Database, params: RedeemCouponParams) =>
 	database.transaction(async (transaction) => {
 		const coupon = await lockCoupon(transaction, params.code);
-		if (coupon === undefined) return {status: "no-coupon"} as const;
+		if (coupon === undefined) return {status: "no_coupon"} as const;
 		// [!code error]
-		if (coupon.redeemedAt !== null) return {status: "already-redeemed"} as const;
+		if (coupon.redeemedAt !== null) return {status: "already_redeemed"} as const;
 		// [!code error]
 		if (dayjs(params.now).isAfter(coupon.expiresAt)) return {status: "expired"} as const;
 		// [!code error]
-		if (params.total < coupon.minimumTotal) return {status: "total-too-small"} as const;
+		if (params.total < coupon.minimumTotal) return {status: "total_too_small"} as const;
 
 		await saveCouponRedemption(transaction, {code: coupon.code, redeemedAt: params.now});
 

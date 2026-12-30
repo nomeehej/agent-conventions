@@ -33,7 +33,7 @@ DB를 쓰는 service와 query의 첫 인자는 `database`이고 값은 마지막
 // src/module/coupon/_service/end-coupon.ts
 export const endCoupon = async (code: string, database: Database) => {
 	const coupon = await saveCouponExpiry(database, {code, expiresAt: dayjs().toDate()});
-	if (coupon === undefined) return {status: "no-coupon"} as const;
+	if (coupon === undefined) return {status: "no_coupon"} as const;
 
 	return {status: "ended"} as const;
 };
@@ -54,7 +54,7 @@ interface EndCouponParams {
 
 export const endCoupon = async (database: Database, params: EndCouponParams) => {
 	const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
-	if (coupon === undefined) return {status: "no-coupon"} as const;
+	if (coupon === undefined) return {status: "no_coupon"} as const;
 
 	return {status: "ended"} as const;
 };

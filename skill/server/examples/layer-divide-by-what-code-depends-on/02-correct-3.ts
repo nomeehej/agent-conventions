@@ -20,12 +20,12 @@ interface OrderCancellationParams {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // [!code ++]
 export const validateOrderCancellation = (params: OrderCancellationParams) => {
-	if (params.order.owner !== params.actor.id) return {status: "not-owner"} as const;
-	if (params.order.status === "canceled") return {status: "already-canceled"} as const;
-	if (params.order.status === "paid") return {status: "already-paid"} as const;
+	if (params.order.owner !== params.actor.id) return {status: "not_owner"} as const;
+	if (params.order.status === "canceled") return {status: "already_canceled"} as const;
+	if (params.order.status === "paid") return {status: "already_paid"} as const;
 
 	const limit = dayjs(params.order.placedAt).add(order_cancel_limit_hours, "hour");
-	if (dayjs(params.now).isAfter(limit)) return {status: "too-late"} as const;
+	if (dayjs(params.now).isAfter(limit)) return {status: "too_late"} as const;
 
 	return {status: "accepted"} as const;
 };

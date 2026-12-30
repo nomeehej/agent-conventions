@@ -11,7 +11,7 @@ interface EndCouponParams {
 // [!code ++]
 export const endCoupon = async (database: Database, params: EndCouponParams) => {
 	const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
-	if (coupon === undefined) return {status: "no-coupon"} as const;
+	if (coupon === undefined) return {status: "no_coupon"} as const;
 
 	return {status: "ended"} as const;
 };

@@ -1,6 +1,6 @@
 ---
 name: convention-server
-description: Use when planning, writing, modifying, or explicitly reviewing server code — HTTP routes, services, database queries, transactions, table definitions, migrations, access checks, error responses, app assembly, or the lint that enforces server layers.
+description: Use when planning, writing, modifying, or explicitly reviewing server code — HTTP routes, services, database queries, transactions, table definitions, migrations, access checks, error responses, API documentation text, app assembly, or the lint that enforces server layers.
 metadata:
   author: agent-conventions
   version: "1.0.0"
@@ -15,6 +15,7 @@ metadata:
 **범위에 드는 것**
 
 - HTTP 주소와 핸들러, 요청과 응답 스키마, 접근 범위, 오류 응답
+- API 문서에 나가는 제목, 설명, 예시
 - 업무 동작, 트랜잭션과 잠금, 바깥 서비스 호출
 - 쿼리, SQL 조각, 표 정의, migration
 - 서버의 폴더와 파일 배치, 층 사이의 가져오기

@@ -4,7 +4,7 @@ export const packGiftSet = (database: Database, params: PackGiftSetParams) =>
 		for (const productId of params.productIds) {
 			const stock = await saveStockChange(transaction, {productId, change: -params.count});
 			// [!code error]
-			if (stock === undefined) return {status: "not-enough-stock"} as const;
+			if (stock === undefined) return {status: "not_enough_stock"} as const;
 		}
 
 		await saveStockChange(transaction, {productId: params.giftSetId, change: params.count});

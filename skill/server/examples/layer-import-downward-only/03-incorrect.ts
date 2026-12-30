@@ -5,5 +5,5 @@ import type {Context} from "hono";
 export const readOrder = async (database: Database, context: Context) => {
 	const order = await findOrder(database, context.req.param("id"));
 
-	return order === undefined ? context.json({code: "no-order"}, http_status.not_found) : context.json(order);
+	return order === undefined ? context.json({code: "no_order"}, http_status.not_found) : context.json(order);
 };

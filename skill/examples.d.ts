@@ -1031,8 +1031,28 @@ declare module "@/http/_type/api-env" {
 		Variables: {actor: import("@/module/session/_type/actor").Actor | undefined};
 	}
 }
+declare module "@/http/_type/api-error-code" {
+	export type ApiErrorCode = keyof typeof import("./server/examples/route-answer-errors-in-one-shape/04-correct-3").api_error_statuses;
+}
+declare module "@/http/_constant/api-error" {
+	export const api_error_statuses: typeof import("./server/examples/route-answer-errors-in-one-shape/04-correct-3").api_error_statuses;
+	export const api_error_summaries: typeof import("./server/examples/route-answer-errors-in-one-shape/04-correct-3").api_error_summaries;
+}
+declare module "@/http/api-error.schema" {
+	export interface ApiErrorBody {
+		code: string;
+		values?: Record<string, string | number>;
+	}
+	export const apiErrorSchema: import("@hono/zod-openapi").z.ZodType<ApiErrorBody>;
+}
 declare module "@/http/build-api-error" {
-	export const buildApiError: (code: string) => {code: string};
+	export const buildApiError: (code: import("@/http/_type/api-error-code").ApiErrorCode, values?: Record<string, string | number>) => import("@/http/api-error.schema").ApiErrorBody;
+}
+declare module "@/http/build-error-content" {
+	export const buildErrorContent: typeof import("./server/examples/route-answer-errors-in-one-shape/04-correct-4").buildErrorContent;
+}
+declare module "@/http/answer-refusal" {
+	export const answerRefusal: typeof import("./server/examples/route-answer-errors-in-one-shape/04-correct-2").answerRefusal;
 }
 declare module "@/http/get-actor" {
 	export const getActor: (context: import("hono").Context<import("@/http/_type/api-env").ApiEnv>) => import("@/module/session/_type/actor").Actor;
@@ -1088,8 +1108,26 @@ declare module "@/module/user/_type/user" {
 		passwordHash: string;
 	}
 }
+declare module "@/module/user/_query/find-user" {
+	export const findUser: (database: import("@/database/database").Database, id: string) => Promise<import("@/module/user/_type/user").User | undefined>;
+}
 declare module "@/module/user/user.schema" {
 	export type UserResponse = Omit<import("@/module/user/_type/user").User, "passwordHash">;
+}
+declare module "@/module/inquiry/_function/validate-inquiry-request" {
+	export const validateInquiryRequest: typeof import("./server/examples/route-keep-handlers-to-http/04-correct-3").validateInquiryRequest;
+}
+declare module "@/module/inquiry/_query/save-inquiry" {
+	export const saveInquiry: (database: import("@/database/database").Database, inquiry: {customerId: string; writerId: string; text: string; sentAt: Date}) => Promise<void>;
+}
+declare module "@/module/gift/_query/save-gift" {
+	export const saveGift: (database: import("@/database/database").Database, gift: {orderId: string; receiverId: string}) => Promise<void>;
+}
+declare module "@/module/gift/_query/count-gifts" {
+	export const countGifts: (database: import("@/database/database").Database, params: {receiverId: string}) => Promise<number>;
+}
+declare module "@/module/coupon/_constant/coupon" {
+	export const coupon_code_length_max: number;
 }
 declare module "@/module/coupon/_type/coupon" {
 	export interface Coupon {
@@ -1139,7 +1177,7 @@ declare module "@/module/stock/_function/validate-gift-set-packing" {
 		productIds: string[];
 		count: number;
 		stocks: (typeof import("@/database/table/stock.table").stockTable.$inferSelect)[];
-	}) => {readonly status: "accepted"} | {readonly status: "no-product"} | {readonly status: "not-enough-stock"};
+	}) => {readonly status: "accepted"} | {readonly status: "no_product"} | {readonly status: "not_enough_stock"};
 }
 declare module "@/module/payment/_type/payment-client" {
 	export interface PaymentClient {
@@ -1194,7 +1232,7 @@ declare module "@/module/order/_function/validate-order-receipt" {
 	export const validateOrderReceipt: (
 		order: import("@/module/order/_type/order").Order,
 		actor: import("@/module/session/_type/actor").Actor,
-	) => {readonly status: "accepted"} | {readonly status: "not-owner"} | {readonly status: "already-canceled"};
+	) => {readonly status: "accepted"} | {readonly status: "not_owner"} | {readonly status: "already_canceled"};
 }
 declare module "@/module/order/_query/find-order" {
 	export const findOrder: (database: import("@/database/database").Database, id: string) => Promise<import("@/module/order/_type/order").Order | undefined>;
@@ -1293,55 +1331,27 @@ interface ChangeOrderQuantityParams {
 	actor: import("@/module/session/_type/actor").Actor;
 }
 type PlaceOrderParams = Parameters<typeof import("@/module/order/_service/place-order").placeOrder>[2];
-type ApiOperation<Path extends string, Config extends {path: Path; access: "public" | "member" | "admin"} & Omit<import("@hono/zod-openapi").RouteConfig, "path" | "middleware">> =
-	ReturnType<typeof import("@/http/create-api-route").createApiRoute<Path, Config>>;
-type JsonContent<Body> = {description: string; content: {"application/json": {schema: import("@hono/zod-openapi").z.ZodType<Body>}}};
-declare const placeOrderOperation: ApiOperation<
-	"/orders",
-	{
-		method: "post";
-		path: "/orders";
-		access: "member";
-		request: {body: {required: true; content: {"application/json": {schema: typeof import("@/module/order/order.schema").placeOrderSchema}}}};
-		responses: {201: JsonContent<import("@/module/order/order.schema").OrderResponse>; 404: JsonContent<{code: string}>; 409: JsonContent<{code: string}>};
-	}
->;
-declare const cancelOrderOperation: ApiOperation<
-	"/orders/{id}",
-	{
-		method: "delete";
-		path: "/orders/{id}";
-		access: "member";
-		request: {params: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>};
-		responses: {204: {description: string}; 403: JsonContent<{code: string}>; 404: JsonContent<{code: string}>; 409: JsonContent<{code: string}>};
-	}
->;
-declare const endCouponOperation: ApiOperation<
-	"/coupons/{code}",
-	{
-		method: "delete";
-		path: "/coupons/{code}";
-		access: "admin";
-		request: {params: typeof couponParamSchema};
-		responses: {204: {description: string}; 404: JsonContent<{code: string}>};
-	}
->;
-declare const readUserOperation: ApiOperation<
-	"/users/{id}",
-	{
-		method: "get";
-		path: "/users/{id}";
-		access: "member";
-		request: {params: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>};
-		responses: {200: JsonContent<import("@/module/user/user.schema").UserResponse>; 404: JsonContent<{code: string}>};
-	}
->;
 declare const couponParamSchema: import("@hono/zod-openapi").z.ZodObject<{code: import("@hono/zod-openapi").z.ZodString}>;
-declare const apiErrorSchema: import("@hono/zod-openapi").z.ZodType<{code: string}>;
+declare const orderParamSchema: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>;
+declare const userParamSchema: import("@hono/zod-openapi").z.ZodObject<{id: import("@hono/zod-openapi").z.ZodString}>;
+declare const apiErrorSchema: typeof import("@/http/api-error.schema").apiErrorSchema;
+declare const placeOrderSchema: typeof import("@/module/order/order.schema").placeOrderSchema;
+declare const orderSchema: typeof import("@/module/order/order.schema").orderSchema;
+declare const payOrderSchema: typeof import("./server/examples/route-describe-every-field-with-an-example/02-correct").payOrderSchema;
+declare const userSchema: import("@hono/zod-openapi").z.ZodType<import("@/module/user/user.schema").UserResponse>;
+declare const sendInquirySchema: import("@hono/zod-openapi").z.ZodObject<{
+	text: import("@hono/zod-openapi").z.ZodString;
+	customerId: import("@hono/zod-openapi").z.ZodOptional<import("@hono/zod-openapi").z.ZodString>;
+}>;
+declare const sendInquiry: typeof import("./server/examples/route-keep-handlers-to-http/04-correct-2").sendInquiry;
+declare const payOrder: (
+	database: Database,
+	params: {id: string; couponCode?: string; pointAmount?: number; receiptEmail?: string; actor: import("@/module/session/_type/actor").Actor; now: Date},
+) => Promise<{status: "no_order"} | {status: "not_owner"} | {status: "already_canceled"} | {status: "already_paid"} | {status: "paid"}>;
 declare const readUser: (
 	database: Database,
 	params: {id: string; actor: import("@/module/session/_type/actor").Actor},
-) => Promise<{status: "no-user"} | {status: "found"; user: import("@/module/user/_type/user").User}>;
+) => Promise<{status: "no_user"} | {status: "found"; user: import("@/module/user/_type/user").User}>;
 declare const buildUserResponse: typeof import("./server/examples/route-declare-response-fields-one-by-one/02-correct-2").buildUserResponse;
 declare const buildOrderResponse: (order: import("@/module/order/_type/order").Order) => import("@/module/order/order.schema").OrderResponse;
 declare const sendOrderMail: typeof import("@/module/order/_service/send-order-mail").sendOrderMail;
@@ -1355,6 +1365,8 @@ declare const createApiRouter: typeof import("@/http/create-api-router").createA
 declare const createApiRoute: typeof import("@/http/create-api-route").createApiRoute;
 declare const getActor: typeof import("@/http/get-actor").getActor;
 declare const buildApiError: typeof import("@/http/build-api-error").buildApiError;
+declare const buildErrorContent: typeof import("@/http/build-error-content").buildErrorContent;
+declare const answerRefusal: typeof import("@/http/answer-refusal").answerRefusal;
 declare const createOrderRoute: typeof import("@/module/order/order.route").createOrderRoute;
 declare const createCouponRoute: typeof import("@/module/coupon/coupon.route").createCouponRoute;
 declare const cancelOrder: typeof import("@/module/order/_service/cancel-order").cancelOrder;

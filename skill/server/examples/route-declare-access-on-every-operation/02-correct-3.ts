@@ -24,7 +24,7 @@ export const requireAccess = (access: Access) =>
 	createMiddleware<ApiEnv>(async (context, next) => {
 		const role = context.get("actor")?.role;
 		if (access_roles[access].includes(role)) return next();
-		if (role === undefined) return context.json(buildApiError("no-session"), http_status.unauthorized);
+		if (role === undefined) return context.json(buildApiError("no_session"), http_status.unauthorized);
 
-		return context.json(buildApiError("no-permission"), http_status.forbidden);
+		return context.json(buildApiError("no_permission"), http_status.forbidden);
 	});

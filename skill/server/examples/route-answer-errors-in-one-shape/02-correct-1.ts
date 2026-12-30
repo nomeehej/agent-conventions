@@ -9,5 +9,5 @@ import type {ApiEnv} from "@/http/_type/api-env";
 export const createApiRouter = () =>
 	new OpenAPIHono<ApiEnv>({
 		// [!code ++]
-		defaultHook: (result, context) => (result.success ? undefined : context.json(buildApiError("invalid-request"), http_status.bad_request)),
+		defaultHook: (result, context) => (result.success ? undefined : context.json(buildApiError("invalid_request"), http_status.bad_request)),
 	});

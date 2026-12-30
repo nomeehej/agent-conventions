@@ -22,7 +22,7 @@ interface AttachOrderReceiptParams {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const attachOrderReceipt = async (database: Database, fileStore: FileStore, params: AttachOrderReceiptParams) => {
 	const found = await findOrder(database, params.id);
-	if (found === undefined) return {status: "no-order"} as const;
+	if (found === undefined) return {status: "no_order"} as const;
 
 	const upload = validateOrderReceipt(found, params.actor);
 	if (upload.status !== "accepted") return upload;
@@ -32,7 +32,7 @@ export const attachOrderReceipt = async (database: Database, fileStore: FileStor
 
 	return database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-		if (order === undefined) return {status: "no-order"} as const;
+		if (order === undefined) return {status: "no_order"} as const;
 
 		const attachment = validateOrderReceipt(order, params.actor);
 		if (attachment.status !== "accepted") return attachment;

@@ -37,10 +37,15 @@ flowchart LR
 
 | 대상 | 기준 |
 | --- | --- |
-| 이름 | `kebab-case`로 까닭을 적습니다. `no-order`, `not-owner`, `too-late`입니다. `error`, `failed`는 쓰지 않습니다 |
-| 성공 | 성공에도 이름을 붙입니다. `placed`, `canceled`입니다 |
-| 함께 보낼 값 | 같은 객체의 필드로 둡니다. `{status: "placed", order}`입니다 |
+| 거절의 이름 | 응답의 `code`로 나가는 오류 코드입니다. `snake_case`로 까닭을 적습니다. `no_order`, `not_owner`, `too_late`입니다. `error`, `failed`는 쓰지 않습니다 |
+| 거절의 문구에 표시할 값 | `values` 하나에 담습니다. `{status: "no_order", values: {order: params.id}}`입니다 |
+| 성공의 이름 | 성공에도 이름을 붙입니다. `placed`, `canceled`입니다 |
+| 성공과 함께 보낼 값 | 같은 객체의 필드로 둡니다. `{status: "placed", order}`입니다 |
 | 타입 | `as const`로 적고 반환 타입은 추론에 맡깁니다 |
+
+거절의 이름과 오류 코드가 같으면 핸들러가 이름을 짝짓지 않고 한 줄로 옮깁니다(`route-answer-errors-in-one-shape`).
+판단하는 function도 거절에는 같은 코드를 돌려줍니다.
+service는 HTTP 상태를 알지 못하므로 코드의 이름만 돌려줍니다.
 
 ### `catch`를 두는 자리
 
@@ -59,7 +64,7 @@ service에서 HTTP의 예외 클래스를 던지지 않습니다.
 
 <<< ../examples/service-return-refusals-and-throw-failures/01-incorrect.ts
 
-**Correct 1 (거절마다 이름을 돌려줘서 핸들러가 빠짐없이 옮깁니다):**
+**Correct 1 (거절마다 오류 코드를 돌려줘서 핸들러가 빠짐없이 옮깁니다):**
 
 <<< ../examples/service-return-refusals-and-throw-failures/02-correct-1.ts
 

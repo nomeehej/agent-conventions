@@ -12,7 +12,7 @@ import type {SiteFile} from "../src/site.js";
 //
 // inlineCode  코드 스팬입니다. 예로 적은 링크를 확인하지 않도록, 링크를 찾기 전에 제거합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const expectedRuleCount = 313;
+const expectedRuleCount = 317;
 const expectedSectionCount = 77;
 const expectedSkillCount = 9;
 const inlineCode = /(`+)(?!`).+?(?<!`)\1(?!`)/g;

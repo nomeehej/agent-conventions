@@ -3,13 +3,13 @@ export const changeOrderQuantity = (database: Database, params: ChangeOrderQuant
 	database.transaction(async (transaction) => {
 		// [!code ++]
 		const order = await lockOrder(transaction, params.id);
-		if (order === undefined) return {status: "no-order"} as const;
+		if (order === undefined) return {status: "no_order"} as const;
 
 		const change = validateOrderQuantityChange({order, actor: params.actor, quantity: params.quantity});
 		if (change.status !== "accepted") return change;
 
 		const stock = await saveStockChange(transaction, {productId: order.productId, change: change.stockChange});
-		if (stock === undefined) return {status: "not-enough-stock"} as const;
+		if (stock === undefined) return {status: "not_enough_stock"} as const;
 
 		await saveOrderQuantity(transaction, {id: order.id, quantity: params.quantity, total: change.total});
 

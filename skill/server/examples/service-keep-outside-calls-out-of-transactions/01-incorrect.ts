@@ -2,7 +2,7 @@
 export const attachOrderReceipt = (database: Database, fileStore: FileStore, params: AttachOrderReceiptParams) =>
 	database.transaction(async (transaction) => {
 		const order = await lockOrder(transaction, params.id);
-		if (order === undefined) return {status: "no-order"} as const;
+		if (order === undefined) return {status: "no_order"} as const;
 
 		const attachment = validateOrderReceipt(order, params.actor);
 		if (attachment.status !== "accepted") return attachment;

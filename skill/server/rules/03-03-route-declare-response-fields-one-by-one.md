@@ -7,7 +7,7 @@ appliesWhen:
   - DB에서 읽은 행을 응답으로 내보낼 때
   - 응답에 필드를 더하거나 뺄 때
   - 응답에 들어가는 표에 열을 더할 때
-reviewWith: route-keep-handlers-to-http
+reviewWith: route-keep-handlers-to-http, route-describe-every-field-with-an-example
 tags: route, response, security
 ---
 

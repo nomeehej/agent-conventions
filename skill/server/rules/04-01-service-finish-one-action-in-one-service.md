@@ -7,7 +7,9 @@ appliesWhen:
   - "`_service`에 함수를 만들거나 고칠 때"
   - 저장한 뒤 함께 해야 하는 일을 더할 때
   - 타이머나 스크립트가 이미 있는 동작을 부르게 될 때
-reviewWith: route-keep-handlers-to-http, service-keep-outside-calls-out-of-transactions
+reviewWith: >-
+  route-keep-handlers-to-http, service-keep-outside-calls-out-of-transactions,
+  service-order-the-body-by-read-save-follow-up-result
 tags: service
 ---
 
@@ -25,8 +27,10 @@ service 함수 하나는 업무 동작 하나를 처음부터 끝까지 맡습�
 | 대상을 찾고 잠금 | service가 query를 부릅니다 |
 | 되는지 판단 | service가 function을 부릅니다 |
 | 함께 바뀌는 표를 모두 씀 | 같은 트랜잭션에서 query를 부릅니다 |
-| 저장 뒤의 메일, 알림, 캐시 비우기 | 같은 service의 끝 |
+| 저장 뒤의 메일, 알림, 캐시 비우기 | 같은 service에서 커밋한 뒤 |
 | 결과의 이름 | `status`로 돌려줍니다 |
+
+본문에 적는 차례는 `service-order-the-body-by-read-save-follow-up-result`가 정합니다.
 
 ### service가 service를 부를 때
 

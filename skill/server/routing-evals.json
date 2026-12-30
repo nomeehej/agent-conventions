@@ -102,6 +102,7 @@
 					"service-return-refusals-and-throw-failures",
 					"service-open-transactions-only-in-services",
 					"service-take-the-database-first-and-now-in-params",
+					"service-order-the-body-by-read-save-follow-up-result",
 					"database-keep-queries-free-of-judgment",
 					"database-write-tables-from-the-owner-module"
 				],
@@ -217,6 +218,7 @@
 					"service-finish-one-action-in-one-service",
 					"service-return-refusals-and-throw-failures",
 					"service-keep-outside-calls-out-of-transactions",
+					"service-order-the-body-by-read-save-follow-up-result",
 					"entry-log-failures-once-at-the-edge"
 				],
 				"typescript": [],
@@ -243,7 +245,8 @@
 			],
 			"expectedSelected": {
 				"server": [
-					"route-validate-requests-with-schemas"
+					"route-validate-requests-with-schemas",
+					"route-describe-every-field-with-an-example"
 				],
 				"typescript": [
 					"naming-place-owner-constants-in-the-owner-constant-folder",
@@ -323,8 +326,115 @@
 			}
 		},
 		{
+			"id": "add-coupon-list-address",
+			"prompt": "쿠폰 route에 GET /coupons를 더한다. 이미 있는 service readCoupons를 부르고, 이미 있는 buildCouponResponse로 항목마다 옮겨 답한다. 관리자만 부른다. service와 스키마는 그대로다.",
+			"files": [
+				"src/module/coupon/coupon.route.ts"
+			],
+			"expectedSkills": [
+				"server",
+				"typescript",
+				"comment"
+			],
+			"expectedSelected": {
+				"server": [
+					"layer-divide-by-what-code-depends-on",
+					"route-keep-handlers-to-http",
+					"route-declare-response-fields-one-by-one",
+					"route-declare-access-on-every-operation",
+					"route-keep-each-contract-beside-its-handler",
+					"route-describe-each-operation-briefly"
+				],
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
+			}
+		},
+		{
+			"id": "move-contracts-into-openapi-calls",
+			"prompt": "주문 route 파일의 위쪽에 있는 계약 상수 둘을 지우고, 그 내용을 .openapi의 첫 인자로 옮긴다. path에는 app.ts가 붙이던 앞부분까지 적는다. 핸들러의 내용, 글, 응답은 그대로다.",
+			"files": [
+				"src/module/order/order.route.ts",
+				"src/app.ts"
+			],
+			"expectedSkills": [
+				"server",
+				"typescript",
+				"comment"
+			],
+			"expectedSelected": {
+				"server": [
+					"layer-divide-by-what-code-depends-on",
+					"layer-create-long-lived-objects-at-the-entry",
+					"route-keep-handlers-to-http",
+					"route-keep-each-contract-beside-its-handler",
+					"entry-assemble-in-app-and-start-in-main"
+				],
+				"typescript": [],
+				"comment": []
+			}
+		},
+		{
+			"id": "shorten-operation-description",
+			"prompt": "문의 전송 API의 description에 있는 여덟 문장 가운데 필드 하나의 조건을 적은 네 문장을 그 필드의 설명으로 옮긴다. summary는 명사구로 줄인다. 검사하는 조건과 동작은 그대로다.",
+			"files": [
+				"src/module/inquiry/inquiry.route.ts",
+				"src/module/inquiry/inquiry.schema.ts"
+			],
+			"expectedSkills": [
+				"server",
+				"typescript",
+				"comment"
+			],
+			"expectedSelected": {
+				"server": [
+					"route-describe-each-operation-briefly",
+					"route-describe-every-field-with-an-example"
+				],
+				"typescript": [],
+				"comment": []
+			}
+		},
+		{
+			"id": "move-caller-rule-into-function",
+			"prompt": "문의 핸들러가 관리자와 고객에 따라 customerId를 확인하는 if 둘을 이미 있는 function validateInquiryRequest로 옮긴다. sendInquiry가 그 function을 맨 앞에서 부르고 거절을 돌려주며, 핸들러는 거절을 한 줄로 옮긴다. 오류 코드와 HTTP 상태는 그대로다.",
+			"files": [
+				"src/module/inquiry/inquiry.route.ts",
+				"src/module/inquiry/_service/send-inquiry.ts",
+				"src/module/inquiry/_function/validate-inquiry-request.ts"
+			],
+			"expectedSkills": [
+				"server",
+				"typescript",
+				"comment"
+			],
+			"expectedSelected": {
+				"server": [
+					"layer-divide-by-what-code-depends-on",
+					"route-keep-handlers-to-http",
+					"route-answer-errors-in-one-shape",
+					"service-finish-one-action-in-one-service",
+					"service-return-refusals-and-throw-failures",
+					"service-order-the-body-by-read-save-follow-up-result"
+				],
+				"typescript": [],
+				"comment": [
+					"place-put-a-box-on-every-declaration",
+					"shape-lay-out-a-box-as-title-rows-and-tags",
+					"tag-write-facts-on-tag-lines",
+					"sentence-describe-behavior-and-screen-state",
+					"omission-leave-out-what-the-code-shows"
+				]
+			}
+		},
+		{
 			"id": "return-refusal-instead-of-throw",
-			"prompt": "수량을 바꾸는 service가 재고 부족일 때 NotEnoughStockError를 던진다. 던지는 대신 not-enough-stock을 돌려주고 핸들러가 409로 옮긴다. 판단하는 조건과 쓰는 순서는 그대로다.",
+			"prompt": "수량을 바꾸는 service가 재고 부족일 때 NotEnoughStockError를 던진다. 던지는 대신 not_enough_stock을 돌려주고 핸들러가 이미 계약에 있는 409로 옮긴다. 판단하는 조건과 쓰는 순서는 그대로다.",
 			"files": [
 				"src/module/order/_service/change-order-quantity.ts",
 				"src/module/order/order.route.ts"
@@ -366,7 +476,8 @@
 			"expectedSelected": {
 				"server": [
 					"service-finish-one-action-in-one-service",
-					"service-open-transactions-only-in-services"
+					"service-open-transactions-only-in-services",
+					"service-order-the-body-by-read-save-follow-up-result"
 				],
 				"typescript": [],
 				"comment": [
@@ -392,7 +503,8 @@
 			"expectedSelected": {
 				"server": [
 					"service-finish-one-action-in-one-service",
-					"service-keep-outside-calls-out-of-transactions"
+					"service-keep-outside-calls-out-of-transactions",
+					"service-order-the-body-by-read-save-follow-up-result"
 				],
 				"typescript": [],
 				"comment": [
@@ -517,6 +629,7 @@
 			"expectedSelected": {
 				"server": [
 					"service-finish-one-action-in-one-service",
+					"service-order-the-body-by-read-save-follow-up-result",
 					"database-keep-queries-free-of-judgment",
 					"database-write-tables-from-the-owner-module",
 					"database-guard-invariants-with-constraints",

@@ -1,13 +1,25 @@
 // src/module/order/order.route.ts
-const placeOrderOperation = createApiRoute({
-	method: "post",
-	path: "/orders",
-	access: "member",
-	// [!code error]
-	request: {body: {content: {"application/json": {schema: placeOrderSchema}}}},
-	responses: {
-		[http_status.created]: {description: "만든 주문", content: {"application/json": {schema: orderSchema}}},
-		[http_status.not_found]: {description: "없는 상품", content: {"application/json": {schema: apiErrorSchema}}},
-		[http_status.conflict]: {description: "재고 부족", content: {"application/json": {schema: apiErrorSchema}}},
-	},
-});
+export const createOrderRoute = (database: Database, mailSender: MailSender) =>
+	createApiRouter().openapi(
+		createApiRoute({
+			method: "post",
+			path: "/orders",
+			access: "member",
+			tags: ["order"],
+			summary: "주문 생성",
+			description: "상품을 주문하고 재고를 줄입니다. 주문한 사람에게 접수 메일을 보냅니다.",
+			// [!code error]
+			request: {body: {content: {"application/json": {schema: placeOrderSchema}}}},
+			responses: {
+				[http_status.created]: {description: "생성한 주문", content: {"application/json": {schema: orderSchema}}},
+				[http_status.not_found]: {description: "상품 없음", content: buildErrorContent(["no_product"])},
+				[http_status.conflict]: {description: "재고 부족", content: buildErrorContent(["not_enough_stock"])},
+			},
+		}),
+		async (context) => {
+			const result = await placeOrder(database, mailSender, {...context.req.valid("json"), actor: getActor(context), now: dayjs().toDate()});
+			if (result.status !== "placed") return answerRefusal(context, result);
+
+			return context.json(buildOrderResponse(result.order), http_status.created);
+		},
+	);

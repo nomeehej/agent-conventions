@@ -30,7 +30,7 @@ interface RedeemCouponParams {
 export const redeemCoupon = (database: Database, params: RedeemCouponParams) =>
 	database.transaction(async (transaction) => {
 		const coupon = await lockCoupon(transaction, params.code);
-		if (coupon === undefined) return {status: "no-coupon"} as const;
+		if (coupon === undefined) return {status: "no_coupon"} as const;
 
 		const validation = validateCouponRedemption({coupon, total: params.total, now: params.now});
 		if (validation.status !== "accepted") return validation;

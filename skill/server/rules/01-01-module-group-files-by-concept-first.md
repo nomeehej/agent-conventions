@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- |
 | `main.ts`, `app.ts` | 시작과 조립. `entry-assemble-in-app-and-start-in-main`이 정합니다 |
 | `module` | 모듈마다 폴더 하나 |
-| `http` | HTTP 프레임워크를 쓰면서 여러 모듈의 route가 함께 쓰는 것. 오류 응답의 스키마는 `http/api-error.schema.ts`, 타입은 `http/_type` |
+| `http` | HTTP 프레임워크를 쓰면서 여러 모듈의 route가 함께 쓰는 것. 오류 응답의 스키마는 `http/api-error.schema.ts`, 오류 코드의 목록은 `http/_constant`, 타입은 `http/_type` |
 | `database` | 연결, 표 정의(`table`), SQL 조각(`_sql`) |
 | `util` | 도메인의 말이 없는 순수 함수 |
 | `constant`, `type` | 프로젝트 전반의 상수와 계약 |

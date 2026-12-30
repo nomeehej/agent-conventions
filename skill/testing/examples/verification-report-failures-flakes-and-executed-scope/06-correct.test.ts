@@ -20,5 +20,5 @@ test.skipIf(!hasDocker && process.env.CI === undefined)("같은 쿠폰을 동시
 	const results = await Promise.all([redeemCoupon(server.database, params), redeemCoupon(server.database, params)]);
 
 	Then("하나만 성공합니다");
-	expect(results.map((result) => result.status).toSorted()).toStrictEqual(["already-redeemed", "redeemed"]);
+	expect(results.map((result) => result.status).toSorted()).toStrictEqual(["already_redeemed", "redeemed"]);
 });

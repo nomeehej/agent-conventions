@@ -15,8 +15,8 @@ interface OrderQuantityChangeParams {
 // @constraint  총 금액은 현재의 가격이 아니라 주문 시점의 단가로 계산합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const validateOrderQuantityChange = (params: OrderQuantityChangeParams) => {
-	if (params.order.owner !== params.actor.id) return {status: "not-owner"} as const;
-	if (params.order.status !== "placed") return {status: "not-changeable"} as const;
+	if (params.order.owner !== params.actor.id) return {status: "not_owner"} as const;
+	if (params.order.status !== "placed") return {status: "not_changeable"} as const;
 
 	const price = params.order.total / params.order.quantity;
 
