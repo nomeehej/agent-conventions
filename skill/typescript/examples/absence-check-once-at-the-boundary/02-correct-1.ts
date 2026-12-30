@@ -1,7 +1,7 @@
-// page/product-detail/_function/to-signed-tone.ts
+// page/product-detail/_function/get-signed-tone.ts
 
 // [!code ++]
-export const toSignedTone = (value: number): Tone => {
+export const getSignedTone = (value: number): Tone => {
 // [!code ++]
 	if (value === 0) return "neutral";
 

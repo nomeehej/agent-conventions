@@ -20,7 +20,7 @@ const mutationProductRemove = useProductRemove({
 			void navigate("/products");
 		},
 		onError: (error, _variables, _onMutateResult, _context) => {
-			setSubmitErrorMessage(toSubmitErrorMessage(error));
+			setSubmitErrorMessage(formatSubmitErrorMessage(error));
 		},
 	},
 });
@@ -48,7 +48,7 @@ const mutationProductRemove = useProductRemove({
 			void navigate("/products");
 		},
 		onError: (error, _variables, _onMutateResult, _context) => {
-			setSubmitErrorMessage(toSubmitErrorMessage(error));
+			setSubmitErrorMessage(formatSubmitErrorMessage(error));
 		},
 	},
 });

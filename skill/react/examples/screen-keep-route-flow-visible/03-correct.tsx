@@ -27,7 +27,7 @@ export const ProductListSection = () => {
 				});
 			},
 			onError: (error, _variables, _onMutateResult, _context) => {
-				setSaveErrorMessage(toSubmitErrorMessage(error));
+				setSaveErrorMessage(formatSubmitErrorMessage(error));
 			},
 		},
 	});

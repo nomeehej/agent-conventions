@@ -1,7 +1,7 @@
-// src/service/mock/mock-orders.ts
+// src/service/mock/make-orders.ts
 import { createOrderDto } from "@/service/__kubb/mock/order-dto";
 
-export const mockOrders = () => {
+export const makeOrders = () => {
 	// [!code ++]
 	const items = [createOrderDto({ id: "order-1", quantity: 1234, status: "open" })];
 

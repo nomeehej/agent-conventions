@@ -1649,6 +1649,54 @@ test("rule discipline requires numbered example pairs to match one Incorrect wit
 	assert.match(disciplineMessage(pairBody("Correct 1 (query)", "tsx")), /짝 번호 1의 1번째 블록 언어가 다르다\(ts:tsx\)/);
 });
 
+test("rule discipline refuses each verb that the naming rule forbids, and allows make only in a fixture or a mock", async () => {
+	const namingRule = await readFile(
+		path.join(packageDir, "skill/typescript/rules/03-09-functions-name-functions-by-what-comes-out.md"),
+		"utf8",
+	);
+	const forbiddenRows = namingRule.split("| 쓰지 않는 동사 | 대신 쓰는 동사 |\n| --- | --- |\n")[1].split("\n\n")[0].split("\n");
+	const forbiddenVerbs = forbiddenRows.flatMap((row) => [...row.split("|")[1].matchAll(/`([a-z]+)`/g)].map((match) => match[1]));
+	const verbMessage = (filePath: string, name: string): string => {
+		const document = createRoutingDocument();
+		(document.rules[0] as {body: string}).body = [
+			"## Observe State",
+			"",
+			"**Impact: MEDIUM (State impact.)**",
+			"",
+			"**Incorrect 1 (사본을 둡니다):**",
+			"",
+			"```ts",
+			"const bad = true;",
+			"```",
+			"",
+			"**Correct 1 (쿼리를 읽습니다):**",
+			"",
+			"```ts",
+			`// ${filePath}`,
+			`export const ${name} = () => rows;`,
+			"```",
+		].join("\n");
+
+		try {
+			assertRuleDiscipline(document);
+			return "";
+		} catch (error) {
+			return error instanceof Error ? error.message : String(error);
+		}
+	};
+
+	assert.equal(forbiddenVerbs.length, 21);
+
+	for (const verb of forbiddenVerbs) {
+		assert.match(verbMessage("src/order/orders.ts", `${verb}Orders`), new RegExp(`"${verb}"는 첫 동사로 쓰지 않는다`));
+	}
+
+	assert.doesNotMatch(verbMessage("test/_fixture/make-orders.ts", "makeOrders"), /첫 동사/);
+	assert.doesNotMatch(verbMessage("src/service/mock/make-orders.ts", "makeOrders"), /첫 동사/);
+	assert.match(verbMessage("test/_fixture/map-orders.ts", "mapOrders"), /첫 동사/);
+	assert.doesNotMatch(verbMessage("src/order/orders.ts", "calculateOrders"), /첫 동사/);
+});
+
 test("rule discipline blocks the countable sentence faults of CONTRIBUTING 3.5 outside code", () => {
 	const proseMessage = (prose: string, label = "사본을 둡니다", impactDescription = "State impact."): string => {
 		const document = createRoutingDocument();

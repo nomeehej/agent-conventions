@@ -6,7 +6,7 @@
 // [!code ++]
 // @constraint  취소된 주문은 마감이 임박한 경우에도 취소로 표시됩니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const chooseStatusLabel = (row: OrderRow): StatusLabel => {
+export const getStatusLabel = (row: OrderRow): StatusLabel => {
 	if (row.isCancelled) return "취소";
 	if (row.isDueSoon) return "임박";
 

@@ -1,4 +1,4 @@
-const toDueTexts = (row: OrderRow): string[] => {
+const buildDueTexts = (row: OrderRow): string[] => {
 // [!code error]
 	const isOverdue = row.dueDate < today;
 

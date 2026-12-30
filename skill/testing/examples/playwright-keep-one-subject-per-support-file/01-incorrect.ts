@@ -10,7 +10,7 @@ export const reportRow = (page: Page, reportName: string) => page
 export const periodFilter = (page: Page) => page.getByRole("combobox", { name: "기간", exact: true });
 
 // [!code error]
-export const selectDay = async (page: Page, day: string) => {
+export const setDay = async (page: Page, day: string) => {
 	await page.getByRole("button", { name: "날짜 선택", exact: true }).click();
 	await page
 		.getByRole("dialog", { name: "날짜 선택" })

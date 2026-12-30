@@ -2,7 +2,7 @@
 
 export const buildOrderSummary = (params: BuildOrderSummaryParams): OrderSummaryContent => {
 	return {
-		metrics: toComparisonRows(params),
+		metrics: buildComparisonRows(params),
 		statusGroups: buildStatusGroups(params),
 		stockCount: buildStockCard(params),
 	};

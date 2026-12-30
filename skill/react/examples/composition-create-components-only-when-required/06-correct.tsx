@@ -12,7 +12,7 @@ export const ProductTreeSection = () => {
 
 	const responseProductTreeSuspense = useProductTreeSuspense(
 		{},
-		{query: {select: (response) => ({categoryNodes: response.data.categoryNodes.map(toTreeData)})}},
+		{query: {select: (response) => ({categoryNodes: response.data.categoryNodes.map(buildTreeItem)})}},
 	);
 
 	const handleTreeSelectedItemsChange: TreeProps["onSelectedItemsChange"] = (itemId) => {

@@ -219,7 +219,7 @@
 			"id": "local-value-lookup",
 			"prompt": "replace a one-use toolbar variant lookup object with a conditional value at the call site; leave the prop contract, imports, and docs unchanged.",
 			"files": [
-				"src/chart/to-toolbar-variant.ts"
+				"src/chart/get-toolbar-variant.ts"
 			],
 			"expectedSkills": [
 				"typescript",
@@ -288,7 +288,7 @@
 			"id": "named-object-param",
 			"prompt": "change a function that destructures `BuildRequestUrlArgs` in the signature to accept `args` and read every field through `args.*`; no other contract/docs/import changes.",
 			"files": [
-				"src/http/to-request-url.ts"
+				"src/http/build-request-url.ts"
 			],
 			"expectedSkills": [
 				"typescript",
@@ -331,10 +331,10 @@
 		},
 		{
 			"id": "decide-once-and-guard-real-absence",
-			"prompt": "`product-detail-page.tsx` formats `averageRate` while building `ProductSummary` and `to-report-content.ts` formats the same field again; read the carried value instead, replace `...(isNil(stockCount) ? {} : {stockCount})` with a plain optional field, and drop the `isNil` check on the non-null `name` field. The internal display contract permits explicit undefined and no consumer distinguishes key presence; stockCount cannot be null.",
+			"prompt": "`product-detail-page.tsx` formats `averageRate` while building `ProductSummary` and `build-report-content.ts` formats the same field again; read the carried value instead, replace `...(isNil(stockCount) ? {} : {stockCount})` with a plain optional field, and drop the `isNil` check on the non-null `name` field. The internal display contract permits explicit undefined and no consumer distinguishes key presence; stockCount cannot be null.",
 			"files": [
 				"src/page/product-detail/product-detail-page.tsx",
-				"src/page/product-detail/_function/to-report-content.ts"
+				"src/page/product-detail/_function/build-report-content.ts"
 			],
 			"expectedSkills": [
 				"typescript",
@@ -351,10 +351,10 @@
 		},
 		{
 			"id": "check-absence-once-across-helpers",
-			"prompt": "`to-signed-tone.ts` and `format-signed-percent.ts` each re-check `isNil` and `Number.isFinite` on `changeRate` that `detail-page.tsx` already narrows in `select`; take `number` in the helpers, keep the single `isNotNil` check where the badge is rendered, and drop the repeated guards.",
+			"prompt": "`get-signed-tone.ts` and `format-signed-percent.ts` each re-check `isNil` and `Number.isFinite` on `changeRate` that `detail-page.tsx` already narrows in `select`; take `number` in the helpers, keep the single `isNotNil` check where the badge is rendered, and drop the repeated guards.",
 			"files": [
 				"src/page/detail/detail-page.tsx",
-				"src/page/detail/_function/to-signed-tone.ts",
+				"src/page/detail/_function/get-signed-tone.ts",
 				"src/page/detail/_function/format-signed-percent.ts"
 			],
 			"expectedSkills": [
@@ -540,9 +540,9 @@
 		},
 		{
 			"id": "one-line-return-branch",
-			"prompt": "collapse the `if` branches in `toStatusTone` whose body is only a `return` into one-line `if (…) return …;` statements; no other changes.",
+			"prompt": "collapse the `if` branches in `getStatusTone` whose body is only a `return` into one-line `if (…) return …;` statements; no other changes.",
 			"files": [
-				"src/product/to-status-tone.ts"
+				"src/product/get-status-tone.ts"
 			],
 			"expectedSkills": [
 				"typescript",

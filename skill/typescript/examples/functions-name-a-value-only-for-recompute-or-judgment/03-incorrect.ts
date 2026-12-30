@@ -1,4 +1,4 @@
-const toNextPage = (page: number): number => {
+const calculateNextPage = (page: number): number => {
 // [!code error]
 	const nextPage = page + 1;
 

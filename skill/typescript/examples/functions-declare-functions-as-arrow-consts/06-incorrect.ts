@@ -1,4 +1,4 @@
-export const toStatusTone = (status: ProductStatus): string => {
+export const getStatusTone = (status: ProductStatus): string => {
 	// [!code error]
 	if (status === "draft") {
 		return "muted";

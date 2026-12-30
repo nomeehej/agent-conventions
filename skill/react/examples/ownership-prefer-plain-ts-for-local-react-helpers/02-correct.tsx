@@ -5,7 +5,7 @@ export const MediaUploadPanel = (props: MediaUploadPanelProps) => {
 	const mutationMediaSave = useMediaSave({
 		mutation: {
 			onError: (error, _variables, _onMutateResult, _context) => {
-				setSaveErrorMessage(toSubmitErrorMessage(error));
+				setSaveErrorMessage(formatSubmitErrorMessage(error));
 			},
 		},
 	});

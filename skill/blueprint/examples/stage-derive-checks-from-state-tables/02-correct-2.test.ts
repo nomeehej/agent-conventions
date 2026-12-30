@@ -4,12 +4,12 @@ import { expect, test } from "@test/_fixture/test";
 
 import { createGetCouponsStatus200 } from "@/service/__kubb/mock/coupons/get-coupons";
 import { getCouponsHandler } from "@/service/__kubb/msw/coupons/get-coupons-handler";
-import { mockCoupons } from "@/service/mock/mock-coupons";
+import { makeCoupons } from "@/service/mock/make-coupons";
 
 // [!code ++]
 test("[CPL-012] 쿠폰이 없으면 안내와 초기화 버튼이 표시됩니다", { tag: ["@mid", "@negative"] }, async ({ mockApi, page }) => {
 	Given("서버가 빈 쿠폰 목록을 응답합니다");
-	mockApi.use(getCouponsHandler(createGetCouponsStatus200({ ...mockCoupons(), items: [], total: 0 })));
+	mockApi.use(getCouponsHandler(createGetCouponsStatus200({ ...makeCoupons(), items: [], total: 0 })));
 
 	When("쿠폰 목록에 진입합니다");
 	await page.goto("/coupons");

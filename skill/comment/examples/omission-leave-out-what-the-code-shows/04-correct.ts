@@ -5,4 +5,4 @@
 // [!code ++]
 // @constraint  소수가 포함된 수량은 서버에서 거부됩니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const toRequestQuantity = (quantity: number) => Math.round(quantity);
+export const roundRequestQuantity = (quantity: number) => Math.round(quantity);

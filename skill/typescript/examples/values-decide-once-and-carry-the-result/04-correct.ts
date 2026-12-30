@@ -1,6 +1,6 @@
 const comparisonSeries = seriesItems.map((series, seriesIndex) => ({
 	...series,
-	colorToken: toSeriesColorToken(series.role, seriesIndex),
+	colorToken: getSeriesColorToken(series.role, seriesIndex),
 }));
 
 const chartSeries = comparisonSeries.map((series) => ({

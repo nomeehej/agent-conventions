@@ -1,12 +1,14 @@
-// page/orders/_function/to-summary-rows.ts
+// page/orders/_function/build-summary-row.ts
 // [!code error]
-export const toSummaryRows = (params: ToSummaryRowsParams): SummaryRow[] => {
+export const buildSummaryRow = (params: BuildSummaryRowParams): SummaryRow => ({
 // [!code error]
-	return params.response.items.map((item) => ({id: item.id, label: item.name.trim() || params.emptyLabel}));
+	id: params.item.id,
 // [!code error]
-};
+	label: params.item.name.trim() || params.emptyLabel,
+// [!code error]
+});
 
-export interface ToSummaryRowsParams {
-	response: OrderSummaryResponse;
+export interface BuildSummaryRowParams {
+	item: OrderSummaryItem;
 	emptyLabel: string;
 }

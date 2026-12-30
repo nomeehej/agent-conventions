@@ -187,7 +187,7 @@ interface OrderSummary {
 	statusDescription: string;
 	totalAmount: Amount;
 }
-interface ChooseRowLabelParams {
+interface ResolveRowLabelParams {
 	label?: string;
 	rowLabel?: string;
 }
@@ -216,9 +216,6 @@ interface OrderSummaryItem {
 	id: string;
 	name: string;
 	code: string;
-}
-interface OrderSummaryResponse {
-	items: OrderSummaryItem[];
 }
 interface SummaryRow {
 	id: string;
@@ -626,17 +623,17 @@ declare const subscribeToProductChanges: {
 	(productId: string, onChange: (change: ProductChange) => void): () => void;
 };
 declare const subscribeToUserJoined: (onJoined: (userId: string) => void) => () => void;
-declare const toChartPoints: (counts: DailyCount[]) => ChartPoint[];
-declare const toProductRows: (response: ProductListResponseDTO) => ProductRow[];
+declare const buildChartPoint: (count: DailyCount) => ChartPoint;
+declare const buildProductRows: (response: ProductListResponseDTO) => ProductRow[];
 declare const buildSearchIndex: (products: Product[]) => SearchIndex;
-declare const toSubmitErrorMessage: (error: unknown) => string;
+declare const formatSubmitErrorMessage: (error: unknown) => string;
 declare const buildTableColumns: (columns: TableColumn[]) => TableColumn[];
 declare const formatTickTime: (index: number) => string;
-declare const toTreeData: (node: ProductCategoryNode) => TreeItem;
+declare const buildTreeItem: (node: ProductCategoryNode) => TreeItem;
 declare const toggleSelection: (id?: string) => void;
 declare const buildProductCreateRequest: (values: ProductFormValues) => ProductCreateRequest;
 declare const buildProductSaveRequest: (values: ProductFormValues, attachmentIds?: string[]) => ProductSaveRequest;
-declare const toSeriesColorToken: (role: string, index: number) => string;
+declare const getSeriesColorToken: (role: string, index: number) => string;
 declare const formatAmount: (amount: Amount) => string;
 declare const formatPercent: (rate: number | null) => string;
 declare const formatSignedPercent: (value: number) => string;
@@ -840,8 +837,8 @@ declare module "@/page/(main)/products/products-page" {
 declare module "@/page/root-frame" {
 	export const RootFrame: () => ReactElement;
 }
-declare module "@/page/product-detail/_function/to-summary" {
-	export const toSummary: (response: ApiResponse<ProductSummary>) => ProductSummary;
+declare module "@/page/product-detail/_function/get-product-summary" {
+	export const getProductSummary: (response: ApiResponse<ProductSummary>) => ProductSummary;
 }
 declare module "@/page/(main)/product-detail/product-detail-page" {
 	export const ProductDetailPage: () => ReactElement;
@@ -892,12 +889,12 @@ declare module "@/service/orders" {
 	}
 	export const getOrder: (id: string) => Promise<OrderDto>;
 }
-declare module "@/page/orders/_function/to-order-rows" {
+declare module "@/page/orders/_function/build-order-row" {
 	export interface OrderRow {
 		id: string;
 		quantityLabel: string;
 	}
-	export const toOrderRows: (orders: import("@/service/orders").OrderDto[]) => OrderRow[];
+	export const buildOrderRow: (order: import("@/service/orders").OrderDto) => OrderRow;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -941,8 +938,8 @@ declare module "@/service/__kubb/msw/orders/get-orders-handler" {
 declare module "@/service/__kubb/msw/handlers" {
 	export const handlers: import("msw").RequestHandler[];
 }
-declare module "@/service/mock/mock-orders" {
-	export const mockOrders: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct").mockOrders;
+declare module "@/service/mock/make-orders" {
+	export const makeOrders: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct").makeOrders;
 }
 declare module "@/service/__kubb/mock/coupons/get-coupons" {
 	export const createGetCouponsStatus200: (data?: Partial<import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200>) => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
@@ -950,8 +947,8 @@ declare module "@/service/__kubb/mock/coupons/get-coupons" {
 declare module "@/service/__kubb/msw/coupons/get-coupons-handler" {
 	export const getCouponsHandler: (data?: import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200 | import("msw").HttpResponseResolver) => import("msw").RequestHandler;
 }
-declare module "@/service/mock/mock-coupons" {
-	export const mockCoupons: () => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
+declare module "@/service/mock/make-coupons" {
+	export const makeCoupons: () => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
 }
 declare module "@/service/msw/orders/get-orders" {
 	export const getOrdersMockHandler: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/03-correct").getOrdersMockHandler;
@@ -1034,8 +1031,8 @@ declare module "@/http/_type/api-env" {
 		Variables: {actor: import("@/module/session/_type/actor").Actor | undefined};
 	}
 }
-declare module "@/http/to-api-error" {
-	export const toApiError: (code: string) => {code: string};
+declare module "@/http/build-api-error" {
+	export const buildApiError: (code: string) => {code: string};
 }
 declare module "@/http/get-actor" {
 	export const getActor: (context: import("hono").Context<import("@/http/_type/api-env").ApiEnv>) => import("@/module/session/_type/actor").Actor;
@@ -1345,8 +1342,8 @@ declare const readUser: (
 	database: Database,
 	params: {id: string; actor: import("@/module/session/_type/actor").Actor},
 ) => Promise<{status: "no-user"} | {status: "found"; user: import("@/module/user/_type/user").User}>;
-declare const toUserResponse: typeof import("./server/examples/route-declare-response-fields-one-by-one/02-correct-2").toUserResponse;
-declare const toOrderResponse: (order: import("@/module/order/_type/order").Order) => import("@/module/order/order.schema").OrderResponse;
+declare const buildUserResponse: typeof import("./server/examples/route-declare-response-fields-one-by-one/02-correct-2").buildUserResponse;
+declare const buildOrderResponse: (order: import("@/module/order/_type/order").Order) => import("@/module/order/order.schema").OrderResponse;
 declare const sendOrderMail: typeof import("@/module/order/_service/send-order-mail").sendOrderMail;
 declare const http_status: typeof import("@/constant/http-status").http_status;
 declare const HTTPException: typeof import("hono/http-exception").HTTPException;
@@ -1357,7 +1354,7 @@ declare const logError: typeof import("@/module/log/_service/log-error").logErro
 declare const createApiRouter: typeof import("@/http/create-api-router").createApiRouter;
 declare const createApiRoute: typeof import("@/http/create-api-route").createApiRoute;
 declare const getActor: typeof import("@/http/get-actor").getActor;
-declare const toApiError: typeof import("@/http/to-api-error").toApiError;
+declare const buildApiError: typeof import("@/http/build-api-error").buildApiError;
 declare const createOrderRoute: typeof import("@/module/order/order.route").createOrderRoute;
 declare const createCouponRoute: typeof import("@/module/coupon/coupon.route").createCouponRoute;
 declare const cancelOrder: typeof import("@/module/order/_service/cancel-order").cancelOrder;

@@ -7,11 +7,11 @@ export const createOrderRoute = (database: Database, mailSender: MailSender) =>
 			actor: getActor(context),
 			now: dayjs().toDate(),
 		});
-		if (result.status === "no-order") return context.json(toApiError(result.status), http_status.not_found);
-		if (result.status === "not-owner") return context.json(toApiError(result.status), http_status.forbidden);
-		if (result.status === "already-canceled") return context.json(toApiError(result.status), http_status.conflict);
-		if (result.status === "already-paid") return context.json(toApiError(result.status), http_status.conflict);
-		if (result.status === "too-late") return context.json(toApiError(result.status), http_status.conflict);
+		if (result.status === "no-order") return context.json(buildApiError(result.status), http_status.not_found);
+		if (result.status === "not-owner") return context.json(buildApiError(result.status), http_status.forbidden);
+		if (result.status === "already-canceled") return context.json(buildApiError(result.status), http_status.conflict);
+		if (result.status === "already-paid") return context.json(buildApiError(result.status), http_status.conflict);
+		if (result.status === "too-late") return context.json(buildApiError(result.status), http_status.conflict);
 
 		result.status satisfies "canceled";
 

@@ -22,7 +22,7 @@ tags: route, response, security
 
 | 보내려는 값 | 처리 |
 | --- | --- |
-| 표의 행 | `to<이름>Response` function이 필드를 하나씩 옮깁니다 |
+| 표의 행 | `build<이름>Response` function이 필드를 하나씩 옮깁니다 |
 | 행의 목록 | 항목마다 같은 function을 씁니다 |
 | 이미 응답의 모양으로 조립한 값 | 그대로 보냅니다 |
 | 행에서 몇 필드만 뺀 값(`omit`) | 쓰지 않습니다. 새 열이 자동으로 나갑니다 |

@@ -1,4 +1,4 @@
-const toOrderLine = (input: OrderLineInput): OrderLine => ({
+const buildOrderLine = (input: OrderLineInput): OrderLine => ({
 		id: input.product.id,
 		label: input.product.name,
 		amount: input.product.price * input.quantity,

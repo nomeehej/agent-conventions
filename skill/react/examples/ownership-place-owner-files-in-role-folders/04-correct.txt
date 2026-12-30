@@ -9,8 +9,8 @@ page/product-detail/
 ├── product-table-section.css
 # [!code ++]
 ├── _function/
-│   ├── to-review-rows.ts              표가 쓰고 테스트도 가져감
-│   └── to-review-rows.test.ts
+│   ├── build-review-row.ts            표가 쓰고 테스트도 가져감
+│   └── build-review-row.test.ts
 # [!code ++]
 └── _type/
     └── summary-content.ts             요약과 표가 함께 씀

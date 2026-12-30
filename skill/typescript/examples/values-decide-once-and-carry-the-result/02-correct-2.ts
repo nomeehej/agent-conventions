@@ -1,2 +1,2 @@
-// page/product-detail/_function/to-summary-rows.ts
+// page/product-detail/_function/build-summary-rows.ts
 const rows = [{id: "changeRate", value: productSummary.averageRate}];

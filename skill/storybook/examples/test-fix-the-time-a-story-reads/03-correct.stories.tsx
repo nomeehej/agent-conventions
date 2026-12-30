@@ -7,7 +7,7 @@ import { mockApi } from "@story/mock-api";
 import { OrderSummary } from "@/component/widget/order-summary/order-summary";
 import { createGetOrdersStatus200 } from "@/service/__kubb/mock/orders/get-orders";
 import { getOrdersHandler } from "@/service/__kubb/msw/orders/get-orders-handler";
-import { mockOrders } from "@/service/mock/mock-orders";
+import { makeOrders } from "@/service/mock/make-orders";
 
 const meta = {
 	title: "component/widget/order-summary",
@@ -29,7 +29,7 @@ export const FiveMinutesOld: Story = {
 		// [!code ++]
 		spyOn(Date, "now").mockReturnValue(new Date("2026-03-01T09:05:00+09:00").getTime()).mockName("");
 
-		mockApi.use(getOrdersHandler(createGetOrdersStatus200({ ...mockOrders(), updatedAt: "2026-03-01T09:00:00+09:00" })));
+		mockApi.use(getOrdersHandler(createGetOrdersStatus200({ ...makeOrders(), updatedAt: "2026-03-01T09:00:00+09:00" })));
 	},
 	play: async (context) => {
 		await expect(await context.canvas.findByText("5분 전 기준")).toBeVisible();

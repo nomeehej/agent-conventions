@@ -4,7 +4,7 @@
 
 | API | 응답 | 파일 |
 | --- | --- | --- |
-| `/api/coupons` | BE 전 = Kubb 생성기 기반, 여러 상태를 포함한 20건 | `mock-coupons.ts` |
+| `/api/coupons` | BE 전 = Kubb 생성기 기반, 여러 상태를 포함한 20건 | `make-coupons.ts` |
 
 **mock 사례**
 

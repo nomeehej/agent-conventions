@@ -1,4 +1,4 @@
-// page/product-detail/_function/resolve-status-tone.ts
-export const resolveStatusTone = (status: string) => {
+// page/product-detail/_function/to-status-tone.ts
+export const toStatusTone = (status: string) => {
 	// …
 };

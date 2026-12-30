@@ -1,15 +1,15 @@
-// src/page/orders/_function/to-order-rows.test.ts
+// src/page/orders/_function/build-order-row.test.ts
 import { expect, test, vi } from "vitest";
 
-import { toOrderRows } from "@/page/orders/_function/to-order-rows";
+import { buildOrderRow } from "@/page/orders/_function/build-order-row";
 
 // [!code error]
-vi.mock(import("@/page/orders/_function/to-order-rows"), () => ({
-	toOrderRows: vi.fn(() => [{ id: "order-1", quantityLabel: "2.00" }]),
+vi.mock(import("@/page/orders/_function/build-order-row"), () => ({
+	buildOrderRow: vi.fn(() => ({ id: "order-1", quantityLabel: "2.00" })),
 }));
 
 test("수량을 표시용 행으로 변환합니다", () => {
-	const rows = toOrderRows([{ id: "order-1", quantity: 2, status: "open" }]);
+	const row = buildOrderRow({ id: "order-1", quantity: 2, status: "open" });
 
-	expect(rows).toStrictEqual([{ id: "order-1", quantityLabel: "2.00" }]);
+	expect(row).toStrictEqual({ id: "order-1", quantityLabel: "2.00" });
 });

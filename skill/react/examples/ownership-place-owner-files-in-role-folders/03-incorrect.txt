@@ -10,4 +10,4 @@ page/product-detail/
 └── product-table-section/
     ├── product-table-section.tsx
     └── _function/
-        └── to-review-rows.ts
+        └── build-review-row.ts

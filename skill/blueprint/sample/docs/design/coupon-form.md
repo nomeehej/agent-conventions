@@ -378,7 +378,7 @@ flowchart LR
 
 | 규칙 | 내용 | 코드 |
 | --- | --- | --- |
-| 코드 변환 | 입력 중 소문자를 대문자로 변환. [code-uppercase](#code-uppercase) | `toCouponCode` |
+| 코드 변환 | 입력 중 소문자를 대문자로 변환. [code-uppercase](#code-uppercase) | `normalizeCouponCode` |
 | 저장 상태 | 초안 저장 = `draft`, 등록 = `active` | `getSaveStatus` |
 | 할인 값 단위 | `fixed` = `원`, `percent` = `%` | `getDiscountUnit` |
 

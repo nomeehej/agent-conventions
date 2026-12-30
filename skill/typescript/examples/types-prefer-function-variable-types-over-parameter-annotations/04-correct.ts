@@ -1,14 +1,14 @@
 // [!code ++]
-type ToRequest = (request: string) => string;
+type NormalizeRequest = (request: string) => string;
 
 // [!code ++]
-const toRequest: ToRequest = (request) => request.trim();
+const trimRequest: NormalizeRequest = (request) => request.trim();
 
 // [!code ++]
-const toSearchRequest: ToRequest = (request) => request.replaceAll(/\s+/g, " ").trim();
+const normalizeSearchRequest: NormalizeRequest = (request) => request.replaceAll(/\s+/g, " ").trim();
 
 // [!code ++]
-export const sendRequest = (request: string, toBody: ToRequest): Promise<void> => client.post("/requests", toBody(request));
+export const sendRequest = (request: string, normalizeRequest: NormalizeRequest): Promise<void> => client.post("/requests", normalizeRequest(request));
 
-sendRequest(" 초록 셔츠 ", toRequest);
-sendRequest(" 초록   셔츠 ", toSearchRequest);
+sendRequest(" 초록 셔츠 ", trimRequest);
+sendRequest(" 초록   셔츠 ", normalizeSearchRequest);

@@ -1,4 +1,4 @@
-// page/orders/_function/to-status-label.ts
+// page/orders/_function/get-status-label.ts
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 주문 상태의 문구 선택
@@ -6,7 +6,7 @@
 // @desc        주문의 취소 여부와 마감 임박 여부에 따라 목록에 표시되는 문구를 반환합니다.
 // @constraint  취소된 주문은 마감이 임박한 경우에도 취소로 표시됩니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const toStatusLabel = (order: OrderRow): StatusLabel => {
+export const getStatusLabel = (order: OrderRow): StatusLabel => {
 	if (order.isCancelled) return "취소";
 	if (order.isDueSoon) return "임박";
 

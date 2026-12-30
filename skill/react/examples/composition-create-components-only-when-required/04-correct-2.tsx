@@ -22,7 +22,7 @@ export const DeleteProductButton = (props: DeleteProductButtonProps) => {
 				void queryClient.invalidateQueries({queryKey: productSummaryQueryKey()});
 			},
 			onError: (error, _variables, _onMutateResult, _context) => {
-				setRemoveErrorMessage(toSubmitErrorMessage(error));
+				setRemoveErrorMessage(formatSubmitErrorMessage(error));
 			},
 		},
 	});

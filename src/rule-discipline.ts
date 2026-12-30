@@ -11,6 +11,7 @@ import type {LoadedSkillDocument, SkillRule} from "./types.js";
 // bannedTerms                쓰지 않는 말과 바꿀 말의 짝입니다.
 // objectLiteralMethod        객체의 축약형 메서드입니다. 이펙트에 전달하는 이름 있는 함수는 제외합니다.
 // emptyVerbDeclaration       직접 선언한 이름만 찾습니다. 외부 함수의 호출은 제외합니다.
+// fixturePath                `make`를 허용하는 fixture와 mock의 파일입니다.
 // lookupEmptyFallback        조회 바로 뒤에 허용하는 0과 빈 문자열입니다.
 // handRolledValueHelper      `.toSorted(`는 키로 적을 수 없는 비교에 사용하므로 제외합니다.
 // blockComment               줄 표기(`[!code …]`)만 있는 블록 주석은 제외합니다.
@@ -66,7 +67,9 @@ const josaPairs = [
 ] as const;
 const backtickedIdentifierJosa = /`([a-z][a-z0-9/-]{6,})`(이|가|은|는|을|를|과|와)(?![가-힣])/g;
 const objectLiteralMethod = /^\t+[a-z]\w*\((?!function\b)[^)]*\)\s*(?::\s*[^{]+?)?\s*\{\s*$/;
-const emptyVerbDeclaration = /^\s*(?:export\s+)?const\s+(make|process|manage|do|perform|execute)[A-Z]/;
+const emptyVerbDeclaration =
+	/^\s*(?:export\s+)?const\s+(make|process|manage|do|perform|execute|construct|assemble|compose|retrieve|obtain|convert|transform|map|compute|calc|choose|select|verify|guess|infer)[A-Z]/;
+const fixturePath = /^\/\/ \S*\/(?:_fixture|mock)\//;
 const relativeImport = /^\s*import\s[^"']*["']\.\.?\//;
 const objectDestructuringDeclaration = /^\s*(?:const|let|var)\s*\{/;
 const objectDestructuringParameter = /=\s*(?:async\s*)?\(\s*\{[^}]*\}\s*(?::|\))/;
@@ -281,7 +284,7 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 
 				const emptyVerb = emptyVerbDeclaration.exec(line);
 
-				if (emptyVerb !== null) {
+				if (emptyVerb !== null && !(emptyVerb[1] === "make" && fixturePath.test(block.code))) {
 					violations.push(`Correct 예제의 함수 이름은 결과를 말한다. "${emptyVerb[1]}"는 첫 동사로 쓰지 않는다: "${line.trim()}"`);
 				}
 

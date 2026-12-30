@@ -1,7 +1,7 @@
 # TypeScript 컨벤션 Rule Index
 
 - Skill: `typescript`
-- Routing digest: `sha256:132f18058a91ffbb8801a46f131aa515f5e1a774a3807c524400dae5ed04cff1`
+- Routing digest: `sha256:c67eab351738b9bb4dfa48638886fd17a6c3df350c87106a9a039a8f1402cb3b`
 
 ## Direct Companions
 

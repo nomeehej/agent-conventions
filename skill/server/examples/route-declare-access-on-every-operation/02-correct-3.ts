@@ -2,7 +2,7 @@
 import {createMiddleware} from "hono/factory";
 
 import {http_status} from "@/constant/http-status";
-import {toApiError} from "@/http/to-api-error";
+import {buildApiError} from "@/http/build-api-error";
 
 import type {Access} from "@/http/_type/access";
 import type {ApiEnv} from "@/http/_type/api-env";
@@ -24,7 +24,7 @@ export const requireAccess = (access: Access) =>
 	createMiddleware<ApiEnv>(async (context, next) => {
 		const role = context.get("actor")?.role;
 		if (access_roles[access].includes(role)) return next();
-		if (role === undefined) return context.json(toApiError("no-session"), http_status.unauthorized);
+		if (role === undefined) return context.json(buildApiError("no-session"), http_status.unauthorized);
 
-		return context.json(toApiError("no-permission"), http_status.forbidden);
+		return context.json(buildApiError("no-permission"), http_status.forbidden);
 	});

@@ -114,7 +114,7 @@
 			"id": "replace-cast-fixture-with-valid-input",
 			"prompt": "기존 order 변수의 {quantity:2} as OrderDto를 같은 이름의 유효한 id, quantity, status 입력과 satisfies OrderDto로 바꾼다. 타입과 가져오기는 이미 있으며 matcher는 그대로다.",
 			"files": [
-				"src/page/orders/_function/to-order-rows.test.ts"
+				"src/page/orders/_function/build-order-row.test.ts"
 			],
 			"expectedSkills": [
 				"testing",
@@ -194,9 +194,9 @@
 		},
 		{
 			"id": "remove-subject-module-mock",
-			"prompt": "검증 대상 toOrderRows 자체를 vi.mock으로 바꿨던 설정만 제거하고 실제 함수를 실행한다. 기존 input과 expect는 유지하며 이제 쓰지 않는 vi import를 지운다.",
+			"prompt": "검증 대상 buildOrderRow 자체를 vi.mock으로 바꿨던 설정만 제거하고 실제 함수를 실행한다. 기존 input과 expect는 유지하며 이제 쓰지 않는 vi import를 지운다.",
 			"files": [
-				"src/page/orders/_function/to-order-rows.test.ts"
+				"src/page/orders/_function/build-order-row.test.ts"
 			],
 			"expectedSkills": [
 				"testing",
@@ -675,7 +675,7 @@
 			"id": "compose-generated-normal-response",
 			"prompt": "이미 있는 Kubb DTO factory와 status200 factory를 연결해 정상 응답 builder의 본문과 handler 호출만 고친다. 화면이 읽는 ID, 수량, 상태, 건수와 날짜를 명시하고 기존 공유 handler 목록과 테스트 fixture는 유지한다. 새 타입, 이름, import, 제목과 시간 제어는 추가하지 않는다.",
 			"files": [
-				"src/service/mock/mock-orders.ts",
+				"src/service/mock/make-orders.ts",
 				"src/service/msw/orders/get-orders.ts"
 			],
 			"expectedSkills": [
@@ -741,7 +741,7 @@
 			"id": "keep-simple-fixture-independent-of-kubb",
 			"prompt": "기존 순수 함수 unit의 유효한 주문 입력에서 수량 필드 값만 2에서 3으로 바꾼다. 기존 matcher와 기대값도 이미 3에 맞춰져 있고 이름, 타입, import와 제목은 그대로다. 생성 API, network handler, story와 실행 선별을 변경하지 않는다.",
 			"files": [
-				"src/page/orders/_function/to-order-rows.test.ts"
+				"src/page/orders/_function/build-order-row.test.ts"
 			],
 			"expectedSkills": [
 				"testing",
@@ -799,9 +799,9 @@
 		},
 		{
 			"id": "strict-equal-is-not-a-baseline",
-			"prompt": "기존 toOrderRows unit의 toEqual 단언만 같은 기대 객체의 toStrictEqual로 바꾼다. 기대값, snapshot, 입력, 이름, 타입, import는 그대로다.",
+			"prompt": "기존 buildOrderRow unit의 toEqual 단언만 같은 기대 객체의 toStrictEqual로 바꾼다. 기대값, snapshot, 입력, 이름, 타입, import는 그대로다.",
 			"files": [
-				"src/page/orders/_function/to-order-rows.test.ts"
+				"src/page/orders/_function/build-order-row.test.ts"
 			],
 			"expectedSkills": [
 				"testing",

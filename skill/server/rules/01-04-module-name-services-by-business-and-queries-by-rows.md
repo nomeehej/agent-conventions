@@ -31,13 +31,15 @@ service는 사용자가 하는 일의 말로, query는 행에 하는 일의 말�
 | query, 잠그고 읽음 | `lock` | `lockOrder`, 여럿이면 `lockStocks` |
 
 function과 `http`의 동사는 `typescript/functions-name-functions-by-what-comes-out`을 따릅니다.
-하나를 옮기면 `to`, 모아서 만들면 `build`, 셈하면 `calculate`, 되는지 보면 `validate`나 `can`입니다.
+필드를 옮기거나 모아서 객체를 만들면 `build`, 셈하면 `calculate`, 되는지 보면 `validate`나 `can`입니다.
+`to`는 단위나 타입만 바꾸는 function에 씁니다.
 이 표는 그 규칙의 표에 서버의 두 층을 더한 것입니다.
+두 층에서는 같은 동사도 이 표의 뜻으로 씁니다.
 
 ### 유의 사항
 
 - service 이름에 query의 동사를 쓰지 않습니다. `saveOrder`가 두 층에 있으면 부르는 쪽이 규칙을 건너뛸 수 있습니다.
-- `update`, `handle`, `process`는 어느 층에도 쓰지 않습니다. 무엇이 바뀌는지 말하지 않습니다.
+- `update`, `handle`, `process`는 service와 query에 쓰지 않습니다. 무엇이 바뀌는지 말하지 않습니다.
 - 찾는 데 쓰는 ID는 이름에 넣지 않습니다. `findOrderById`가 아니라 `findOrder`입니다.
   행의 뜻을 바꾸는 조건은 넣습니다. `loadUnsentRefunds`입니다.
 

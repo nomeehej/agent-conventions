@@ -2,4 +2,4 @@ export const cellFormatterByValueType = {
 	text: (value: string): string => value.trim(),
 } as const;
 
-export const toProductIds = (products: Product[]): string[] => products.map((product) => product.id);
+export const filterDraftProducts = (products: Product[]): Product[] => products.filter((product) => product.status === "draft");

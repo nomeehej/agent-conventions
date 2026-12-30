@@ -10,6 +10,6 @@ const handleSaveButtonClick: MouseEventHandler<HTMLButtonElement> = async (_even
 
 		void navigate("/products");
 	} catch (error) {
-		setSubmitErrorMessage(toSubmitErrorMessage(error));
+		setSubmitErrorMessage(formatSubmitErrorMessage(error));
 	}
 };

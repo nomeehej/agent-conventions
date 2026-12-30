@@ -12,10 +12,10 @@ const endCouponOperation = createRoute({
 export const createCouponRoute = (database: Database) =>
 	createApiRouter().openapi(endCouponOperation, async (context) => {
 		// [!code error]
-		if (getActor(context).role !== "admin") return context.json(toApiError("no-permission"), http_status.forbidden);
+		if (getActor(context).role !== "admin") return context.json(buildApiError("no-permission"), http_status.forbidden);
 
 		const result = await endCoupon(database, {code: context.req.valid("param").code, now: dayjs().toDate()});
-		if (result.status === "no-coupon") return context.json(toApiError(result.status), http_status.not_found);
+		if (result.status === "no-coupon") return context.json(buildApiError(result.status), http_status.not_found);
 
 		result.status satisfies "ended";
 

@@ -1,5 +1,5 @@
 // [!code error]
-export const chooseStatusLabel = (row: OrderRow): StatusLabel => {
+export const getStatusLabel = (row: OrderRow): StatusLabel => {
 	if (row.isCancelled) return "취소";
 	if (row.isDueSoon) return "임박";
 

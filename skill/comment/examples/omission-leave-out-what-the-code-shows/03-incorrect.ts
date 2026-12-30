@@ -5,4 +5,4 @@
 // [!code error]
 // @constraint  2026년 10월에 서버가 정수만 받도록 변경되어, Claude가 반올림을 추가했습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const toRequestQuantity = (quantity: number) => Math.round(quantity);
+export const roundRequestQuantity = (quantity: number) => Math.round(quantity);

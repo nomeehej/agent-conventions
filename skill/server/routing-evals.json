@@ -263,7 +263,7 @@
 		},
 		{
 			"id": "stop-returning-user-row",
-			"prompt": "사용자 조회 핸들러가 표의 행을 그대로 응답으로 보낸다. 이미 있는 toUserResponse function을 거쳐 이름과 역할만 보내게 한다. 조회 service와 주소, 권한은 그대로다.",
+			"prompt": "사용자 조회 핸들러가 표의 행을 그대로 응답으로 보낸다. 이미 있는 buildUserResponse function을 거쳐 이름과 역할만 보내게 한다. 조회 service와 주소, 권한은 그대로다.",
 			"files": [
 				"src/module/user/user.route.ts"
 			],

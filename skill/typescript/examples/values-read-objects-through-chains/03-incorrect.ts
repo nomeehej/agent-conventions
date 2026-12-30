@@ -1,4 +1,4 @@
-const toOrderLine = ({product, quantity}: OrderLineInput): OrderLine => {
+const buildOrderLine = ({product, quantity}: OrderLineInput): OrderLine => {
 	const {name, price} = product;
 
 	return {

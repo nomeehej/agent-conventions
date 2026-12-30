@@ -20,12 +20,12 @@
 **Incorrect 1 (계약이 있어도 시그니처를 다시 적습니다):**
 
 ```ts
-interface UserFormatters {
-	toRoleLabel: (role: UserRole) => string;
-	toActiveLabel: (isActive: boolean) => string;
+interface UserLabels {
+	getRoleLabel: (role: UserRole) => string;
+	getActiveLabel: (isActive: boolean) => string;
 }
 
-const toRoleLabel = (role: UserRole): string => {
+const getRoleLabel = (role: UserRole): string => {
 	return role === "admin" ? "관리자" : "직원";
 };
 ```
@@ -33,12 +33,12 @@ const toRoleLabel = (role: UserRole): string => {
 **Correct 1 (이미 있는 계약에서 시그니처를 가져와 함수 전체에 타입을 붙입니다):**
 
 ```ts
-interface UserFormatters {
-	toRoleLabel: (role: UserRole) => string;
-	toActiveLabel: (isActive: boolean) => string;
+interface UserLabels {
+	getRoleLabel: (role: UserRole) => string;
+	getActiveLabel: (isActive: boolean) => string;
 }
 
-const toRoleLabel: UserFormatters["toRoleLabel"] = (role) => role === "admin" ? "관리자" : "직원";
+const getRoleLabel: UserLabels["getRoleLabel"] = (role) => role === "admin" ? "관리자" : "직원";
 ```
 
 > 나머지 예시와 예외는 [full rule](../rules/01-03-types-prefer-function-variable-types-over-parameter-annotations.md)에 있습니다.

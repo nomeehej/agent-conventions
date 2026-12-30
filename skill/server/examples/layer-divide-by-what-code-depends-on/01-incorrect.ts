@@ -20,7 +20,7 @@ export const createOrderRoute = (database: Database, mailSender: MailSender) =>
 
 			return http_status.no_content;
 		});
-		if (status !== http_status.no_content) return context.json(toApiError("not-canceled"), status);
+		if (status !== http_status.no_content) return context.json(buildApiError("not-canceled"), status);
 
 		await mailSender.send({to: actor.email, template: "order-canceled"});
 

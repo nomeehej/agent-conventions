@@ -564,7 +564,7 @@
 			"files": [
 				"src/component/widget/chart/chart-root.tsx",
 				"src/component/widget/chart/_hook/use-chart-instance.ts",
-				"src/component/widget/chart/_function/to-chart-option.ts"
+				"src/component/widget/chart/_function/build-chart-option.ts"
 			],
 			"expectedSkills": [
 				"react",
