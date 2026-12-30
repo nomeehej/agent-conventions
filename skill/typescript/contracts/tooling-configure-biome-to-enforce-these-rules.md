@@ -54,7 +54,9 @@ GritQL 검사 밖이기 때문입니다.
 명령은 프로젝트 루트에서 실행하는 `node <스킬 폴더>/check.mjs src` 하나입니다.
 `oxc-parser`를 개발 의존성으로 둡니다.
 문장이 끝나는 자리와 `if`가 보는 이름은 구문을 읽어야 알 수 있기 때문입니다.
-줄 너비는 `biome.json`의 `lineWidth`를 읽습니다.
+줄 너비는 `biome.json`에서 파일마다 읽습니다.
+`overrides`에 경로가 맞는 항목이 있으면 Biome처럼 `lineWidth`를 적은 마지막 항목의 값을 씁니다.
+`biome.jsonc`와 `extends`로 가져온 설정은 읽지 않으므로 `lineWidth`는 프로젝트의 `biome.json`에 적습니다.
 위반이 있으면 종료 코드가 1이라 커밋 훅이나 CI에 그대로 넣습니다.
 
 ### 지역 함수의 알림

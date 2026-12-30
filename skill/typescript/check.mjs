@@ -1,18 +1,21 @@
 import {existsSync, readdirSync, readFileSync, statSync} from "node:fs";
 import {createRequire} from "node:module";
-import {join, relative} from "node:path";
+import {join, relative, sep} from "node:path";
 import {pathToFileURL} from "node:url";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // if 검사의 상수
 //
 // default_line_width  `biome.json`에 `lineWidth`가 없는 경우, Biome이 사용하는 한 줄의 너비입니다.
+// glob_head           경로 패턴의 앞에서 지우는 `!`, `!!`, `./`입니다. Biome은 `!` 뒤의 `./`를 지우지 않습니다.
+// glob_token          Biome의 경로 패턴에서 정규식으로 바꾸는 부분입니다. Biome은 `?`와 `[…]`를 지원하지 않습니다.
 // wide_character      한글처럼 두 열을 차지하는 글자입니다.
 // exit_types          함수나 반복문을 끝내는 문장입니다. 이 문장으로 끝나는 if는 바로 위의 값에 붙여 씁니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const fail_code = 1;
 const default_line_width = 80;
-const line_width_setting = /"lineWidth":\s*(\d+)/;
+const glob_head = /^(?:!!?|(?:\.\/)+)/;
+const glob_token = /\\(.)|\{((?:\\.|[^{}\\])*)\}|\*\*\/|\*\*|\*|[.+?^$()|[\]{}]/g;
 const wide_character = /[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe6f\uff00-\uff60\uffe0-\uffe6]/g;
 const simple_types = /^(?:Expression|Return|Throw|Continue|Break)Statement$/;
 const block_types = new Set(["Program", "BlockStatement", "SwitchCase"]);
@@ -21,6 +24,7 @@ const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts)$/;
 const usage = "쓰는 법: node check.mjs [--notice] <파일이나 폴더>";
 const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
+const broken_config = "biome.json을 읽을 수 없습니다. Biome처럼 주석과 끝 쉼표가 없는 JSON만 읽습니다.";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 지역 함수의 알림에 쓰는 상수
@@ -52,15 +56,70 @@ const findParser = async () => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 한 줄의 너비 조회
+// 경로 패턴의 정규식 생성
 //
-// @desc  `biome.json`의 `lineWidth`를 읽어 한 줄에 들어가는 열의 수를 반환합니다.
+// @desc     Biome의 경로 패턴을 정규식의 글로 변환하며, `*`는 폴더 하나의 안에서, `**`는 여러 폴더에 걸쳐 일치합니다.
+// @example  ("src/{a,b}/**") → "src/(?:a|b)/.*"
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readLineWidth = () => {
-	const path = join(process.cwd(), "biome.json");
-	const setting = existsSync(path) ? line_width_setting.exec(readFileSync(path, "utf8")) : null;
+const buildGlobSource = (glob) =>
+	glob.replace(glob_token, (token, escaped, choices) => {
+		if (choices !== undefined) return `(?:${choices.split(",").map(buildGlobSource).join("|")})`;
+		if (token === "**/") return "(?:.*/)?";
+		if (token === "**") return ".*";
+		if (token === "*") return "[^/]*";
 
-	return setting === null ? default_line_width : Number(setting[1]);
+		return `\\${escaped ?? token}`;
+	});
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Biome 설정 조회
+//
+// @desc        프로젝트의 `biome.json`을 반환하며, 파일이 없는 경우 빈 설정을 반환합니다.
+// @constraint  Biome과 같이, 파일의 맨 앞에 있는 BOM은 허용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readBiomeConfig = () => {
+	const path = join(process.cwd(), "biome.json");
+	if (!existsSync(path)) return {};
+
+	try {
+		return JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+	} catch (error) {
+		throw new Error(broken_config, {cause: error});
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 줄 너비 설정의 목록 조회
+//
+// @desc        `biome.json`의 `lineWidth`와 `overrides`의 `lineWidth`를 적용할 경로의 패턴과 함께 적힌 순서대로 반환합니다.
+// @constraint  Biome과 같이, 한 항목에서는 `javascript.formatter`의 값이 `formatter`의 값보다 우선합니다.
+// @caution     `biome.jsonc`와 `extends`로 가져온 설정은 읽지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listWidthSettings = () => {
+	const config = readBiomeConfig();
+
+	return [{...config, includes: ["**"]}, ...(config.overrides ?? [])]
+		.map(({includes, formatter, javascript}) => ({
+			lineWidth: javascript?.formatter?.lineWidth ?? formatter?.lineWidth,
+			globs: (includes ?? []).map((glob) => ({
+				isExcluded: glob.startsWith("!"),
+				pattern: new RegExp(`^${buildGlobSource(glob.replace(glob_head, ""))}$`),
+			})),
+		}))
+		.filter(({lineWidth}) => lineWidth !== undefined && lineWidth !== null);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일에 적용되는 줄 너비의 판정
+//
+// @desc        파일의 경로에 맞는 설정 가운데 마지막 설정의 너비를 반환합니다.
+// @constraint  Biome과 같이, 한 설정에서는 경로에 마지막으로 맞은 패턴이 포함과 제외를 정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const resolveLineWidth = (path, widthSettings) => {
+	const name = relative(process.cwd(), path).split(sep).join("/");
+	const setting = widthSettings.findLast(({globs}) => globs.findLast(({pattern}) => pattern.test(name))?.isExcluded === false);
+
+	return setting?.lineWidth ?? default_line_width;
 };
 
 const isNode = (value) => value !== null && typeof value === "object";
@@ -445,8 +504,10 @@ const main = async () => {
 	}
 
 	const files = paths.flatMap(listFiles);
-	const lineWidth = readLineWidth();
-	const results = files.map((path) => checkSource(parser.parseSync, {path, source: readFileSync(path, "utf8"), lineWidth, isNoticed}));
+	const widthSettings = listWidthSettings();
+	const results = files.map((path) =>
+		checkSource(parser.parseSync, {path, source: readFileSync(path, "utf8"), lineWidth: resolveLineWidth(path, widthSettings), isNoticed}),
+	);
 
 	const violations = results.flatMap((result) => result.violations);
 	const notices = results.flatMap((result) => result.notices);

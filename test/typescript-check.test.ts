@@ -30,11 +30,11 @@ after(() => rmSync(workDir, {recursive: true, force: true}));
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 명령의 실행
 //
-// @desc     저장소의 루트에서 대상을 검사하며, 종료 코드와 출력을 반환합니다.
+// @desc     저장소의 루트나 전달된 폴더에서 대상을 검사하며, 종료 코드와 출력을 반환합니다.
 // @caution  폴더를 전달하면 TypeScript 파일만 확인하므로, JavaScript 예제가 포함되도록 파일을 하나씩 전달합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const runCheck = (targets: string[]): {status: number | null; output: string} => {
-	const result = spawnSync(process.execPath, [checkScript, ...targets], {cwd: repoDir, encoding: "utf8", timeout: checkTimeoutMs});
+const runCheck = (targets: string[], cwd = repoDir): {status: number | null; output: string} => {
+	const result = spawnSync(process.execPath, [checkScript, ...targets], {cwd, encoding: "utf8", timeout: checkTimeoutMs});
 
 	return {status: result.status, output: `${result.stdout}${result.stderr}`};
 };
@@ -236,6 +236,64 @@ test("an expression with thousands of terms is checked to its end, also for the 
 
 	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
 	assert.match(runCheck(["--notice", file]).output, /알림: 한 번만 쓰이는 지역 함수입니다\(buildText\).*\n알림 1개\n파일 1개, 위반 0개\n$/);
+});
+
+test("each file has the line width that Biome gives it, also by the overrides", () => {
+	const project = path.join(workDir, "project");
+	const query = "src/note/_query/find-note.ts";
+	const queryTest = "src/note/_query/find-note.test.ts";
+	const service = "src/note/_service/send-note.ts";
+	const route = "src/note/[id].ts";
+	const files = [query, queryTest, service, route];
+	const condition = Array.from({length: 7}, (_, index) => `item.isReady${index}`).join(" && ");
+
+	for (const file of files) {
+		mkdirSync(path.dirname(path.join(project, file)), {recursive: true});
+		writeFileSync(path.join(project, file), `export const run = (item: Item) => {\n\tif (${condition}) return item;\n};\n`);
+	}
+
+	const listNarrowFiles = (config: object, prefix = ""): string[] => {
+		writeFileSync(path.join(project, "biome.json"), `${prefix}${JSON.stringify(config)}`);
+		const {output} = runCheck(files, project);
+		assert.match(output, /파일 4개, 위반 \d개\n$/);
+
+		return files.filter((file) => output.includes(`${file}:2 `));
+	};
+
+	const buildOverride = (lineWidth: number, ...includes: string[]) => ({includes, formatter: {lineWidth}});
+	const base = {formatter: {lineWidth: 200}};
+	const narrowScript = {javascript: {formatter: {lineWidth: 100}}};
+
+	assert.deepEqual(listNarrowFiles(base), []);
+	assert.deepEqual(listNarrowFiles(base, "\uFEFF"), []);
+	assert.deepEqual(listNarrowFiles({}), files);
+	assert.deepEqual(listNarrowFiles({formatter: {lineWidth: 100}}), files);
+	assert.deepEqual(listNarrowFiles({json: {formatter: {lineWidth: 100}}, ...base}), []);
+	assert.deepEqual(listNarrowFiles({...base, ...narrowScript}), files);
+
+	const cases: {overrides: object[]; expected: string[]}[] = [
+		{overrides: [buildOverride(100, "src/*/_query/**", "!**/*.test.ts")], expected: [query]},
+		{overrides: [buildOverride(100, "**", "!!src/note/_query/**")], expected: [service, route]},
+		{overrides: [buildOverride(100, "./src/**/*.test.ts")], expected: [queryTest]},
+		{overrides: [buildOverride(100, "**/{_service,_type}/**")], expected: [service]},
+		{overrides: [buildOverride(100, "src/note/\\[id\\].ts")], expected: [route]},
+		{overrides: [buildOverride(100, "src/note/{\\[id\\],\\{id\\}}.ts")], expected: [route]},
+		{overrides: [buildOverride(100, "src/**"), buildOverride(200, "**/_query/**")], expected: [service, route]},
+		{overrides: [buildOverride(100, "src/**"), {includes: ["src/**"], linter: {enabled: true}}], expected: files},
+		{overrides: [{includes: ["**/_service/**"], ...narrowScript}], expected: [service]},
+		{overrides: [buildOverride(100, "!src/**"), buildOverride(100, "src/*.ts"), buildOverride(100, "src")], expected: []},
+		{overrides: [buildOverride(100, "src/note/_service/send.note.ts")], expected: []},
+	];
+
+	for (const {overrides, expected} of cases) {
+		assert.deepEqual(listNarrowFiles({...base, overrides}), expected, JSON.stringify(overrides));
+	}
+
+	writeFileSync(path.join(project, "biome.json"), "// 줄 너비\n{}");
+	const broken = runCheck(files, project);
+
+	assert.equal(broken.status, 1);
+	assert.match(broken.output, /biome\.json을 읽을 수 없습니다/);
 });
 
 test("the notices appear only with their option, and they keep the exit code and the last line", () => {
