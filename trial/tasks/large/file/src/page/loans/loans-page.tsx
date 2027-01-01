@@ -13,8 +13,10 @@ import "@/page/loans/loans-page.css";
 export const LoansPage = () => (
 	<main className={clsx("loansPage__root")}>
 		<h1 className={clsx("loansPage__title")}>대출</h1>
-		<Suspense fallback={<LoanListSkeleton />}>
-			<LoanListSection />
-		</Suspense>
+		<div className={clsx("loansPage__list")}>
+			<Suspense fallback={<LoanListSkeleton />}>
+				<LoanListSection />
+			</Suspense>
+		</div>
 	</main>
 );

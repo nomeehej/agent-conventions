@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import {clamp} from "es-toolkit";
 
 import type {Loan} from "@/type/loan";
 
@@ -19,4 +20,4 @@ export interface CalculateOverdueDaysParams {
 // @constraint  반납한 대출은 전달하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const calculateOverdueDays = (params: CalculateOverdueDaysParams): number =>
-	Math.max(0, dayjs(params.today).diff(dayjs(params.dueDate), "day"));
+	clamp(dayjs(params.today).diff(dayjs(params.dueDate), "day"), 0, Number.POSITIVE_INFINITY);

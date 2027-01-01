@@ -329,10 +329,14 @@ test("a relative path follows the folder that the shell moved to, and a denied c
 		{type: "assistant", message: {content: [call({id: "3", command: "cat /etc/hosts .claude/skills/a.md"})]}},
 		{type: "system", subtype: "permission_denied", tool_use_id: "3"},
 		{type: "user", message: {content: [reply({id: "3", content: "denied"})]}},
+		{type: "assistant", message: {content: [call({id: "4", command: "cd /work && ls"})]}},
+		{type: "system", subtype: "permission_denied", tool_use_id: "4"},
+		{type: "assistant", message: {content: [call({id: "5", command: "cat 07-02.md"})]}},
+		{type: "user", message: {content: [reply({id: "5", content: "6"})]}},
 	];
 	const usage = readSession({source: events.map((event) => JSON.stringify(event)).join("\n"), workDir: "/work"});
 
-	assert.equal(usage.conventionChars, "12".length + "345".length);
+	assert.equal(usage.conventionChars, "12".length + "345".length + "6".length);
 	assert.deepEqual(usage.outside, ["Bash ../../../../../x"]);
 });
 

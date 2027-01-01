@@ -22,3 +22,10 @@ export const loanSchema = z.object({
 	memberName: z.string().openapi({description: "빌린 회원의 이름", example: "한서윤"}),
 	dueDate: z.string().openapi({description: "반납일 [format: yyyy-mm-dd]", example: "2026-03-14"}),
 });
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 대출 응답의 타입
+//
+// @desc  응답을 만드는 function의 반환 타입입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export type LoanResponse = z.infer<typeof loanSchema>;

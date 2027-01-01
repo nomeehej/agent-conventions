@@ -42,7 +42,14 @@ const scaffold: Record<string, string> = {
 		undefined,
 		"\t",
 	)}\n`,
-	"biome.json": `${JSON.stringify({formatter: {indentStyle: "tab", indentWidth: 2, lineWidth: 140}}, undefined, "\t")}\n`,
+	"biome.json": `${JSON.stringify(
+		{
+			formatter: {indentStyle: "tab", indentWidth: 2, lineWidth: 140, bracketSpacing: false, expand: "never"},
+			assist: {actions: {source: {organizeImports: "off"}}},
+		},
+		undefined,
+		"\t",
+	)}\n`,
 	"tsconfig.json": `${JSON.stringify({compilerOptions: {jsx: "react-jsx", strict: true, paths: {"@/*": ["./src/*"]}}}, undefined, "\t")}\n`,
 };
 const skill_guide = `# 코딩 컨벤션

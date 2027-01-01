@@ -1,4 +1,4 @@
-import {ErrorBoundary as LibraryErrorBoundary} from "react-error-boundary";
+import {ErrorBoundary as ReactErrorBoundary} from "react-error-boundary";
 
 import type {ReactNode} from "react";
 
@@ -15,8 +15,8 @@ export interface ErrorBoundaryProps {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 오류 경계
 //
-// @desc  하위 트리의 렌더와 조회에서 발생한 오류를 받아 대체 화면을 표시합니다.
+// @desc  하위 트리의 렌더나 조회에서 오류가 발생한 경우, 대체 화면을 표시합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ErrorBoundary = (props: ErrorBoundaryProps) => (
-	<LibraryErrorBoundary fallback={props.fallback}>{props.children}</LibraryErrorBoundary>
+	<ReactErrorBoundary fallback={props.fallback}>{props.children}</ReactErrorBoundary>
 );

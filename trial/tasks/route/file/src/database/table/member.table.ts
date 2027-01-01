@@ -5,7 +5,4 @@ import {pgTable, text} from "drizzle-orm/pg-core";
 //
 // @desc  책을 빌리는 회원입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const memberTable = pgTable("member", {
-	id: text("id").primaryKey(),
-	name: text("name").notNull(),
-});
+export const memberTable = pgTable("member", {id: text("id").primaryKey(), name: text("name").notNull()});

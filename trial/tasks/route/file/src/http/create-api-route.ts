@@ -7,6 +7,17 @@ import type {RouteConfig} from "@hono/zod-openapi";
 import type {Actor} from "@/http/_type/actor";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 접근 검사의 상수
+//
+// access_roles  접근 범위마다 허용되는 역할입니다. undefined는 로그인하지 않은 상태입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const access_roles: Record<Access, readonly (Actor["role"] | undefined)[]> = {
+	public: [undefined, "member", "librarian"],
+	member: ["member", "librarian"],
+	librarian: ["librarian"],
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 접근 범위
 //
 // @desc  public은 누구나, member는 로그인한 사람, librarian은 사서가 부를 수 있는 주소입니다.
@@ -20,11 +31,11 @@ export type Access = "public" | "member" | "librarian";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const requireAccess = (access: Access) =>
 	createMiddleware<{Variables: {actor: Actor | undefined}}>(async (context, next) => {
-		const actor = context.get("actor");
-		if (access !== "public" && actor === undefined) return context.json({code: "no_session"}, http_status.unauthorized);
-		if (access === "librarian" && actor?.role !== "librarian") return context.json({code: "no_access"}, http_status.forbidden);
+		const role = context.get("actor")?.role;
+		if (access_roles[access].includes(role)) return next();
+		if (role === undefined) return context.json({code: "no_session"}, http_status.unauthorized);
 
-		await next();
+		return context.json({code: "no_access"}, http_status.forbidden);
 	});
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

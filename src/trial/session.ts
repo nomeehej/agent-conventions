@@ -314,7 +314,10 @@ export const readSession = (params: ReadSessionParams): RunUsage => {
 			.filter((block) => block.type === "tool_use")
 			.map((block) => ({...block, cwd: event.cwd})),
 	);
-	const placed = placeCalls(uses, params.workDir).filter((item) => !denied.has(item.call.id));
+	const placed = placeCalls(
+		uses.filter((use) => !denied.has(use.id)),
+		params.workDir,
+	);
 	const calls = new Map(placed.map((item) => [item.call.id, item]));
 
 	const results = blocks.filter((block) => block.type === "tool_result");

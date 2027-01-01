@@ -12,7 +12,7 @@ export const LoanListSection = () => {
 	const responseLoanListSuspense = useGetLoanListSuspense();
 
 	return (
-		<table className={clsx("loanListSection__table")}>
+		<table className={clsx("loanListSection__root")}>
 			<thead>
 				<tr>
 					<th className={clsx("loanListSection__headCell")}>책</th>

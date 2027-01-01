@@ -5,7 +5,4 @@ import {pgTable, text} from "drizzle-orm/pg-core";
 //
 // @desc  도서관이 가진 책입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const bookTable = pgTable("book", {
-	id: text("id").primaryKey(),
-	title: text("title").notNull(),
-});
+export const bookTable = pgTable("book", {id: text("id").primaryKey(), title: text("title").notNull()});

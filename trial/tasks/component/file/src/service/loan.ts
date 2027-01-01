@@ -14,7 +14,7 @@ export const loanSchema = z.object({id: z.string(), bookTitle: z.string(), dueDa
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출
 //
-// @desc  응답 계약에서 얻은 대출의 타입입니다.
+// @desc  회원의 대출 목록에서 항목 하나를 표시할 때 사용합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export type Loan = z.infer<typeof loanSchema>;
 
@@ -24,4 +24,7 @@ export type Loan = z.infer<typeof loanSchema>;
 // @desc  회원 한 명의 대출을 빌린 순서로 조회합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const useGetMemberLoanListSuspense = (memberId: string) =>
-	useSuspenseQuery({queryKey: ["member", memberId, "loans"], queryFn: () => request(`/members/${memberId}/loans`, z.array(loanSchema))});
+	useSuspenseQuery({
+		queryKey: ["member", memberId, "loans"],
+		queryFn: (_context) => request(`/members/${memberId}/loans`, z.array(loanSchema)),
+	});

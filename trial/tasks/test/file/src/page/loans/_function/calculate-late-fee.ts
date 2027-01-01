@@ -1,4 +1,5 @@
 import dayjs from "dayjs";
+import {clamp} from "es-toolkit";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 연체료의 상수
@@ -32,5 +33,5 @@ export const calculateLateFee = (params: LateFeeParams): number => {
 	const lateDays = dayjs(params.returnedAt ?? params.today).diff(dayjs(params.dueDate), "day");
 	if (lateDays <= late_fee_grace_days) return 0;
 
-	return Math.min((lateDays - late_fee_grace_days) * late_fee_per_day, late_fee_limit);
+	return clamp((lateDays - late_fee_grace_days) * late_fee_per_day, late_fee_limit);
 };

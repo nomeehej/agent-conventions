@@ -18,13 +18,6 @@ export const loanSchema = z.object({
 });
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 대출
-//
-// @desc  응답 계약에서 얻은 대출의 타입입니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-export type Loan = z.infer<typeof loanSchema>;
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출 목록의 응답 계약
 //
 // @desc  대출 목록 조회의 응답입니다.
@@ -36,4 +29,5 @@ export const loanListSchema = z.object({items: z.array(loanSchema)});
 //
 // @desc  대출을 반납일의 순서로 조회합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const useGetLoanListSuspense = () => useSuspenseQuery({queryKey: ["loans"], queryFn: () => request("/loans", loanListSchema)});
+export const useGetLoanListSuspense = () =>
+	useSuspenseQuery({queryKey: ["loans"], queryFn: (_context) => request("/loans", loanListSchema)});

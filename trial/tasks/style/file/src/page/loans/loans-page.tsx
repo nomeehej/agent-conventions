@@ -31,7 +31,7 @@ export const LoansPage = (props: LoansPageProps) => {
 			props.onReturn(loanId);
 
 	return (
-		<table className={clsx("loansPage__table")}>
+		<table className={clsx("loansPage__root")}>
 			<thead>
 				<tr>
 					<th className={clsx("loansPage__headCell")}>책</th>
