@@ -39,20 +39,6 @@ const compareEnglishText = (left: string, right: string): number => left.localeC
 export const escapeMarkdownText = (value: string): string => value.replace(/[\r\n]+/g, " ").replace(/([\\`*_[\]()<>!|])/g, "\\$1");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 코드 스팬을 유지하는 이스케이프
-//
-// @desc     줄바꿈을 공백으로 바꾸며, 코드 스팬 밖의 특수 문자만 이스케이프하여 반환합니다.
-// @example  ("`React.*` *굵게*") → "`React.*` \\*굵게\\*"
-// @example  ("[글]") → "\\[글\\]"
-// -----------------------------------------------------------------------------------------------------------------------------------------
-export const escapeMarkdownProse = (value: string): string =>
-	value
-		.replace(/[\r\n]+/g, " ")
-		.split(/(`[^`]*`)/)
-		.map((part, index) => (index % 2 === 1 ? part : part.replace(/([\\*_[\]()<>!|])/g, "\\$1")))
-		.join("");
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 코드 스팬의 생성
 //
 // @desc  값에 포함된 백틱보다 긴 백틱으로 값을 감싸 반환합니다.
@@ -107,7 +93,7 @@ const calculateRuleFileOrder = (rule: SkillRule): number => {
 export const sortRoutingTargets = (targets: string[]): string[] => [...targets].sort(compareRoutingText);
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 사이트에 표시할 섹션의 규칙 조회
+// 섹션의 규칙 조회
 //
 // @desc  섹션에 배정된 규칙을 번호, 제목, stable ID의 순서로 정렬하여 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -438,7 +424,7 @@ const assertDirectCompanions = (skillName: string, companions: SkillCompanion[])
 //
 // @desc        라우팅에 사용되는 모든 값을 정해진 순서의 JSON 문자열로 반환합니다.
 // @caution     이 문자열의 sha256이 `RULES_INDEX.md`의 Routing digest이므로, 필드나 순서를 바꾸면 모든 digest가 바뀝니다.
-// @constraint  titleKo는 사이트에서만 사용하므로 포함하지 않습니다.
+// @constraint  titleKo는 라우팅에 사용하지 않으므로 포함하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const createCanonicalRoutingSource = (args: CanonicalRoutingSourceArgs): string => {
 	const {document, sections, companions} = args;

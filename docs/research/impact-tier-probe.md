@@ -1,9 +1,6 @@
----
-name: Impact tier probe
-label: 2026-09-08 등급별 읽기 깊이 측정. 세션 기록으로 잰 규칙 읽기 방식
-group: Research
-order: 30
----
+# Impact tier probe
+
+2026-09-08 등급별 읽기 깊이 측정. 세션 기록으로 잰 규칙 읽기 방식
 
 `impact` 를 읽기 깊이로 재정의한 커밋 `4d7c012`, `3574e92` 가 실제 세션에서 어떻게 작동하는지 잰 기록입니다.
 측정은 `script/measure-skill-reads.py` 로 합니다. 옛 프로토콜의 기준선은 이미 남아 있는 project-a 세션 기록에서, 새 프로토콜은 읽기 전용 헤드리스 세션 한 건에서 뽑았습니다.

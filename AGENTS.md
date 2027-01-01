@@ -27,7 +27,7 @@
 사람용 문서는 [README.md](./README.md)와 [CONTRIBUTING.md](./CONTRIBUTING.md).
 규칙 산문의 문체, 낱말, `appliesWhen` 형태는 [CONTRIBUTING.md](./CONTRIBUTING.md) 3절을 따릅니다.
 `validate`가 막습니다.
-build tooling은 [content/public/tooling.md](./content/public/tooling.md).
+build tooling은 [docs/tooling.md](./docs/tooling.md).
 
 ---
 
@@ -84,7 +84,7 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 | `RULES_INDEX.md` | Generated compact index. |
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
-| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. build가 사이트에 복사합니다. |
+| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. |
 | `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
 
 사람이 직접 수정하는 정본은
@@ -92,7 +92,6 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 `routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `comment`, `typescript`)입니다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물입니다.
-사람용 전체 보기는 `content/` 사이트입니다.
 
 ---
 
@@ -108,8 +107,8 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 5. 생성물은 직접 편집하지 않습니다.
 6. `validate` → `build` → `check` 순서로 검증합니다.
 7. skill 인벤토리나 artifact 역할이 바뀌면 [README.md](./README.md),
-   [CONTRIBUTING.md](./CONTRIBUTING.md), [content/public/tooling.md](./content/public/tooling.md),
-   [content/public/usage.md](./content/public/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
+   [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
+   [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
 새 skill은 이미 정리된 `react`, `typescript`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
 
@@ -129,19 +128,9 @@ build tooling은 [content/public/tooling.md](./content/public/tooling.md).
 ```bash
 npm install            # 최초 1회
 npm run validate       # 정본 검사. 한 skill만: -- --skill=react
-npm run build          # RULES_INDEX, contracts, content/public/convention/ 생성
+npm run build          # RULES_INDEX, contracts 생성
 npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck, lint, test
-npm run dev              # build 후 사이트 dev 서버. 주소는 터미널에 찍힙니다
-npm run content:build    # 배포용. content/dist에 정적 HTML
-npm run content:preview  # content/dist의 공개 사이트 미리보기
 ```
-
-`content/`는 for-humanity가 읽는 사람용 문서 루트입니다.
-공개 문서는 `content/public/`, 설정은 루트 `for-humanity.config.ts`에 둡니다.
-홈의 정본은 루트 `README.md`입니다.
-`npm run sync:readme`가 사이트용 링크를 변환해 `content/README.md`를 생성합니다.
-`dev`와 `content:build`에서도 자동 실행하므로 홈은 직접 편집하지 않습니다.
-`content/public/convention/`과 정적 출력 `content/dist/`는 생성 폴더라 커밋하지 않습니다.
 
 buildable skill: `blueprint` `comment` `css` `figma` `react` `server` `storybook` `testing` `typescript`
 
@@ -169,7 +158,6 @@ buildable skill: `blueprint` `comment` `css` `figma` `react` `server` `storybook
 10. 커밋 메시지는 영어 제목 한 줄 뒤에 ` | aa`를 붙입니다.
     ascada 노드 작업이면 제목 앞에 노드 ID와 ` | `를 붙입니다. 예: `CODE-001 | Add form error rules | aa`
     본문과 트레일러는 쓰지 않습니다.
-    main에 push하면 문서 사이트가 배포됩니다.
 
 <!-- ascada:start -->
 ## ascada board

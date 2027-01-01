@@ -1,14 +1,11 @@
----
-name: Blueprint skill design
-label: 2026-10-27 설계 문서. 실무 프로젝트의 블루프린트 과정을 skill/blueprint 와 for-humanity 문서로 옮기는 설계
-group: Research
-order: 50
----
+# Blueprint skill design
 
-:::note[기록 시점]
-2026-10-27. 실무 프로젝트 구현이 끝나 가는 시점에 `.ignore/blueprint/` 일곱 문서와 README, 세션 기억, for-humanity 0.23.1 의 부품과 로드맵을 읽고 정한 설계입니다.
-대상 저장소는 셋입니다. 문서 도구 for-humanity, 스킬 저장소 agent-conventions, 그리고 이 과정을 처음 적용할 다음 프로젝트.
-:::
+2026-10-27 설계 문서. 실무 프로젝트의 블루프린트 과정을 skill/blueprint 와 for-humanity 문서로 옮기는 설계
+
+> **기록 시점**
+>
+> 2026-10-27. 실무 프로젝트 구현이 끝나 가는 시점에 `.ignore/blueprint/` 일곱 문서와 README, 세션 기억, for-humanity 0.23.1 의 부품과 로드맵을 읽고 정한 설계입니다.
+> 대상 저장소는 셋입니다. 문서 도구 for-humanity, 스킬 저장소 agent-conventions, 그리고 이 과정을 처음 적용할 다음 프로젝트.
 
 다음 프로젝트부터 팀이 같은 방식으로 화면을 설계하고 구현하기 위한 과정을 스킬로 만듭니다.
 그 프로젝트에서는 손으로 짠 HTML 문서 일곱 장으로 했고, 다음부터는 for-humanity 사이트로 합니다.
@@ -23,7 +20,7 @@ order: 50
 
 산출물은 셋입니다. for-humanity 파츠 셋, `skill/blueprint`, 다음 프로젝트의 첫 문서 네 장.
 
-::part[배경]
+# 배경
 
 ## 지금 블루프린트
 
@@ -61,7 +58,7 @@ order: 50
 
 로드맵은 "별도 Blueprint 문서 타입을 추가하지 않는다" 와 "질문 대화상자, 역참조, 의존성 자동 집계는 데이터 모델이 필요한 별도 후보" 로 적혀 있습니다. 이 설계는 그 선을 지킵니다. 로드맵 7번 Writing skill 의 자리를 이 스킬이 채웁니다.
 
-::part[문서 체계]
+# 문서 체계
 
 ## 문서 네 종류
 
@@ -165,7 +162,7 @@ BE 가 아직 안 준 것은 지금 spec 위 mock 으로 먼저 가고, 들어�
 
 배지 종류는 프로젝트의 `for-humanity.config.ts` 의 `status` 로 묶습니다. 링크와 제목 안의 문구는 배지가 되지 않으므로 Blocked 뒤의 질문 번호는 링크 칩으로 따로 섭니다.
 
-::part[스킬]
+# 스킬
 
 ## 자리와 이름
 
@@ -285,7 +282,7 @@ Figma 파일을 재료로 읽을 때만 `convention-figma` 를 켭니다. 나머
 - 루트 `README.md`, `CONTRIBUTING.md`, `content/public/tooling.md`, `AGENTS.md` 의 skill 목록에 `blueprint` 를 더합니다.
 - `lint:examples` 는 `.md` 를 건너뜁니다. 추가 설정은 없습니다.
 
-::part[for-humanity]
+# for-humanity
 
 ## 파츠 셋
 
@@ -316,7 +313,7 @@ Figma 파일을 재료로 읽을 때만 `convention-figma` 를 켭니다. 나머
 `for-humanity init` 으로 `docs:dev`, `docs:build`, `docs:preview` 와 `.gitignore` 를 받습니다. 호스팅은 프로젝트가 정합니다. 사내 정적 호스트면 `content/dist` 만 올립니다.
 사이트 주소는 `overview.md` 에 적습니다. `.ignore/` 에는 토큰 같은 비밀만 남습니다.
 
-::part[진행]
+# 진행
 
 ## 순서
 

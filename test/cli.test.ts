@@ -17,7 +17,6 @@ const repoDir = path.resolve(currentDir, "..");
 const packageDir = repoDir;
 const _repositoryAgentsPath = path.join(repoDir, "AGENTS.md");
 const _repositoryReadmePath = path.join(repoDir, "README.md");
-const _packageReadmePath = path.join(repoDir, "content", "public", "tooling.md");
 const reactIndexPath = path.join(repoDir, "skill/react/RULES_INDEX.md");
 const npmCommand = process.platform === "win32" ? "npm.cmd" : "npm";
 const packageBinDir = path.join(packageDir, "node_modules/.bin");
@@ -350,14 +349,14 @@ test("build script regenerates RULES_INDEX.md for the react skill", async () => 
 	assert.doesNotMatch(indexSource, /TypeScript Convention Base/);
 });
 
-test("build script regenerates every buildable skill and the site", () => {
+test("build script regenerates every buildable skill", () => {
 	const result = runPackageCommand(["--prefix", packageDir, "run", "build"]);
 
 	assert.equal(result.status, 0, result.stderr);
 	assert.match(result.stdout, /Wrote RULES_INDEX\.md/);
 });
 
-test("build CLI renders a fixture skill root without touching the repository site", async () => {
+test("build CLI renders a fixture skill root", async () => {
 	const temporaryDir = await mkdtemp(path.join(tmpdir(), "agent-conventions-build-cli-"));
 	const skillRootDir = path.join(temporaryDir, "skill");
 
@@ -371,7 +370,6 @@ test("build CLI renders a fixture skill root without touching the repository sit
 		assert.equal(result.status, 0, result.stderr);
 		assert.equal((result.stdout.match(/Wrote RULES_INDEX\.md/g) ?? []).length, 1, result.stdout);
 		assert.match(result.stdout, /Wrote contracts \(1\)/);
-		assert.doesNotMatch(result.stdout, /Wrote site/);
 	} finally {
 		await rm(temporaryDir, {recursive: true, force: true});
 	}

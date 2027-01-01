@@ -1,7 +1,7 @@
 # 규칙 고치기
 
 `skill/` 아래 컨벤션 규칙을 수정, 추가하는 기여자용.
-컨벤션을 쓰기만 한다면 [적용 방법](./content/public/usage.md).
+컨벤션을 쓰기만 한다면 [적용 방법](./docs/usage.md).
 
 가장 흔한 사고는 생성물을 직접 고치는 것입니다.
 규칙 정본은 `rules/*.md`입니다.
@@ -32,14 +32,14 @@
 ```text
 skill/react/
   SKILL.md            에이전트 라우터. 변경 판정 후 규칙 선택
-  metadata.json       버전, 개요, 사이트 글머리, companion 활성화 계약
+  metadata.json       버전, 개요, companion 활성화 계약
   rules/
     _sections.md      섹션 순서, Impact, 설명. 괄호 안이 파일명 prefix
     _template.md      새 규칙 템플릿
     NN-MM-*.md        규칙 정본. 번호는 사람용 탐색 표지고 규칙 ID에는 안 들어갑니다
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
-  sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖이고 build가 사이트에 복사합니다
+  sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖입니다
   check.mjs           검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 로드 경로 밖입니다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
@@ -49,7 +49,6 @@ skill/react/
 `SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `comment`와 `typescript`에는 `check.mjs`가 더해집니다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘입니다.
-사람이 읽는 전체 보기는 `content/` 사이트입니다.
 직접 고치면 `check:generated`가 실패합니다.
 고친 내용은 다음 build에서 사라집니다.
 
@@ -86,14 +85,12 @@ skill/react/
   라벨 다음 줄에 `<<< ../examples/<규칙 ID>/01-incorrect.tsx`로 불러옵니다.
   파일 이름은 `NN-incorrect.tsx`, `NN-correct.css`처럼 예제 순번과 종류입니다.
   한 라벨에 블록이 둘 이상이면 `NN-correct-1.tsx`, `NN-correct-2.css`입니다.
-  `validate`, `build`, 사이트가 전부 같은 `<<<` 문법을 읽습니다.
+  `validate`와 `build`가 같은 `<<<` 문법을 읽습니다.
   에이전트 산출물에는 코드 펜스로 들어갑니다.
-  사이트에서는 for-humanity가 파일을 불러옵니다.
 - 핵심 줄은 파일 안에서 Shiki 줄 표기로 가리킵니다.
   표시할 줄 바로 앞에 `// [!code error]`(Incorrect), `// [!code ++]`(Correct) 주석 줄을 둡니다.
   CSS는 `/* [!code error] */`, 텍스트는 `# [!code error]`.
-  사이트에서는 그 줄이 진하게 칠해집니다.
-  주석은 사이트에서 사라지고 에이전트 산출물에서는 지워집니다.
+  주석은 에이전트 산출물에서 지워집니다.
   짝을 처음 만들 때는 서로 다른 줄에 표기를 두고 뜻이 없는 줄은 뺍니다.
 - 한 쌍은 한 변수만 바꿉니다.
   `Incorrect`와 `Correct`는 그 규칙이 정하는 것 하나만 달라야 독자가 무엇이 규칙인지 짚습니다.
@@ -116,7 +113,6 @@ skill/react/
   Correct가 파일 여럿으로 나뉘면 블록이 Incorrect보다 많아도 됩니다.
   파일마다 예제 파일을 두고 `<<<` 줄을 잇습니다.
 - 판단 순서나 방향을 그림으로 보일 때는 첫 `Incorrect` 앞 산문에 `mermaid` 펜스를 둡니다.
-  사이트가 흐름도로 그립니다.
   에이전트는 원문을 읽습니다.
   산문에 둘 수 있는 펜스는 `mermaid`뿐입니다.
   도식은 두 종류만 씁니다.
@@ -128,7 +124,6 @@ skill/react/
   판단은 `q1{"안쪽 요소가<br>하나인가?"}`, 결과는 `r1("이름으로 하나씩 전달")`입니다.
   갈래는 `-- 예 -->`, `-- 아니요 -->`로 잇고 결과로 끝나는 갈래를 판단 바로 옆에 두어 이른 반환처럼 읽히게 합니다.
   색, 굵기 같은 꾸밈은 두지 않습니다.
-  사이트는 자체 호스팅 Mermaid 12로 브라우저에서 SVG를 렌더링합니다.
   긴 라벨은 `<br>`로 두 줄로 나눕니다.
   폭이 본문보다 넓어지면 가로 스크롤이 생깁니다.
   라벨에 괄호 `()`를 넣지 않습니다.
@@ -170,7 +165,7 @@ skill/react/
 - 라벨 괄호 안 문장에는 코드에 보이는 내용만 적습니다.
   규칙 문장을 되풀이하지 않습니다.
 - 라벨 괄호 안 문장은 규범 산문과 같은 합쇼체로 씁니다.
-  사이트에서 예시 제목으로 서는 자리라 명사 종결이 섞이면 목록이 끊겨 읽힙니다.
+  예시 제목으로 서는 자리라 명사 종결이 섞이면 목록이 끊겨 읽힙니다.
   `validate`가 모든 예시 제목이 `~니다`로 끝나는지 검사합니다.
 - 모든 규칙은 최소 한 시나리오에서 걸려야 합니다.
 - 문단은 문장 단위로 끊고 120칸을 넘기지 않습니다.
@@ -213,10 +208,10 @@ tags: tag1, tag2
 
 | 키 | 필수 | 의미 |
 | --- | --- | --- |
-| `title` | 필수 | 영어. 사이트 헤딩과 앵커 슬러그의 기반. 바꾸면 링크가 깨집니다 |
-| `titleKo` | 필수 | 한국어. 사이트의 규칙 헤딩과 목차에 노출됩니다 |
+| `title` | 필수 | 영어 제목 |
+| `titleKo` | 필수 | 한국어 제목 |
 | `impact` | 필수 | `CRITICAL`, `HIGH`, `MEDIUM`. 사람에게는 중요도, 에이전트에게는 읽는 범위입니다. `CRITICAL`, `HIGH`는 contract에 원문 링크만 실어 설명과 예제를 전부 읽게 합니다(`CRITICAL`은 마무리 때 다시 대조). `MEDIUM`은 contract에 규범과 첫 `Incorrect`, `Correct` 짝을 싣습니다 |
-| `impactDescription` | 필수 | 한국어 영향도 설명. 본문 `**Impact:**` 줄과 일치해야 하고 `contracts/*.md`로 나갑니다. 사이트에는 등급 없이 규칙 머리의 요지로 나갑니다 |
+| `impactDescription` | 필수 | 한국어 영향도 설명. 본문 `**Impact:**` 줄과 일치해야 하고 `contracts/*.md`로 나갑니다 |
 | `appliesWhen` | 필수 | `- ` 조건 항목 리스트 또는 한 줄 스칼라. 항목이면 라우팅 문장은 이어 붙여 자동 생성됩니다. 라우팅 문장은 한 줄 160자 |
 | `requiresSelected` | 선택 | 걸리면 target도 반드시 함께 적용 |
 | `reviewWith` | 선택 | 자동 선택이 아니라 다시 판정하라는 재평가 힌트 |
@@ -238,18 +233,17 @@ titleKo: JSX 안 로직의 이름 붙인 핸들러 분리
 한국어 문장은 yoonmoon 플러그인의 `proofread`로 맞춤법을, `humanize`로 어색한 표현을, `restyle`로 문체를 점검합니다.
 제안은 기술적 의미와 합쇼체를 유지하는 범위에서 적용합니다.
 한국어 문장은 문서와 코드 주석 모두 합쇼체(`~합니다`, `~입니다`)로 씁니다.
-규칙 본문, `_sections.md`, `metadata.json`, `SKILL.md`, `AGENTS.md`, `content/`의 문서, 예제와 저장소 코드의 주석이 모두 해당합니다.
+규칙 본문, `_sections.md`, `metadata.json`, `SKILL.md`, `AGENTS.md`, `docs/`의 문서, 예제와 저장소 코드의 주석이 모두 해당합니다.
 제목, 표 칸, 목록의 이름처럼 명사구로 쓰는 자리는 명사구로 둡니다.
 `~한다`, `~이다`로 끝나는 문장은 `test/tone.test.ts`가 막습니다.
-루트 `README.md`와 여기서 생성하는 사이트 홈은 영어로 프로젝트 목적과 구성을 설명합니다.
-설치와 적용 절차는 [Usage](./content/public/usage.md)에 둡니다.
+루트 `README.md`는 영어로 프로젝트 목적과 구성을 설명합니다.
+설치와 적용 절차는 [Usage](./docs/usage.md)에 둡니다.
 코드 주석의 위치, 모양, 문장은 [skill/comment](./skill/comment/SKILL.md)를 따릅니다.
 `appliesWhen`의 `~할 때`, `~경우`만 예외입니다.
 이는 문체가 아니라 라우팅 문장을 만드는 규칙이라
 `validate`가 강제합니다.
 
 `appliesWhen`은 에이전트의 인덱스와 계약에만 나갑니다.
-사람용 사이트에는 싣지 않습니다.
 걸리는 조건은 `~할 때`로 끝맺습니다.
 걸리지 않는 조건은 `제외:`로 시작해 `~경우`로 끝맺습니다.
 조건이 둘이면 항목도 둘로 나눕니다.
@@ -271,10 +265,7 @@ titleKo: JSX 안 로직의 이름 붙인 핸들러 분리
 **Description:** …
 ```
 
-`**Lead:**`는 사이트 섹션 페이지의 제목 아래 글머리이자 사이드바 설명입니다.
-그 섹션이 다루는 주제를 쉼표로 이은 명사구 한 줄로 씁니다.
-`Lead`가 없으면 사이트가 Description 첫 문장을 대신 씁니다.
-skill 개요 페이지의 글머리는 `metadata.json`의 `lead`입니다.
+`**Lead:**`는 섹션이 다루는 주제를 쉼표로 이은 명사구 한 줄입니다.
 
 ### 3.1 appliesWhen 작성 기준
 
@@ -397,7 +388,6 @@ API 이름과 코드 식별자도 그대로 둡니다.
 조건이나 예외를 지우거나 문장을 한 줄에 몰아넣어 줄이지 않습니다.
 압축한 뒤에도 독립된 판단이 남으면 [4절](#4-배치-기준)에 따라 규칙을 분리합니다.
 
-사이트는 표, 코드 블록, `mermaid` 흐름도를 렌더링합니다.
 규칙 본문의 표는 `contracts/*.md`에도 남습니다.
 `MEDIUM`은 첫 `Incorrect`, `Correct` 짝까지 실립니다.
 `CRITICAL`, `HIGH`의 contract는 원문 링크만 담습니다.
@@ -453,7 +443,6 @@ API 이름과 코드 식별자도 그대로 둡니다.
 테스트 범위, 기대값, 격리, mock, 기준값과 실행 결과 규칙은 `testing`에 둡니다.
 Figma 파일의 구성과 읽기, 코드로 옮기는 규칙은 `figma`, Storybook 설정과 story 파일, design 링크 규칙은 `storybook`에 둡니다.
 설계서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증 규칙은 `blueprint`에 둡니다.
-`server`와 `testing`은 사이트의 Coding에 속합니다.
 Vitest와 Playwright 전용 규칙도 해당 섹션에서 좁혀 읽습니다.
 generic TypeScript 규칙은 `skill/typescript`가 정본입니다.
 테스트 전용 예외도 그 규칙에서 정합니다.
@@ -482,36 +471,15 @@ UI를 바꾸면 이벤트, 키보드 조작, 렌더링 조건을 함께 확인�
 npm install            # 최초 1회
 
 npm run validate       # 정본 검사. 한 skill만: -- --skill=react
-npm run build          # RULES_INDEX, contracts, content/public/convention/ 생성
+npm run build          # RULES_INDEX, contracts 생성
 npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck, lint, test
 ```
 
 `npm install`이 `.githooks`를 git 훅 경로로 등록합니다.
 커밋 전에 `check:generated`가 돌아 생성물이 정본과 어긋나면 커밋이 막힙니다.
 
-```bash
-npm run dev              # build 후 사이트 dev 서버. 주소는 터미널에 찍힙니다
-npm run content:build    # 배포용. content/dist에 정적 HTML
-npm run content:preview  # content/dist의 공개 사이트 미리보기
-```
-
-`content/`는 [for-humanity](https://github.com/nomeehej/for-humanity)가 읽는 사람용 문서 루트입니다.
-홈은 `content/README.md`, 공개 문서는 `content/public/`, 설정은 루트 `for-humanity.config.ts`에 둡니다.
-홈의 정본은 루트 `README.md`입니다.
-`npm run sync:readme`가 본문을 유지하고 링크와 이미지 경로를 사이트 기준으로 변환해 `content/README.md`를 생성합니다.
-`dev`와 `content:build`에서도 동기화합니다.
-`content/README.md`는 직접 편집하지 않습니다.
-설정, `content/public/research/`, `content/private/research/`, `content/public/tooling.md`는 손으로 씁니다.
-`content/private/`는 `dev`에서만 보이고 사이트 빌드에서 빠집니다.
-저장소에는 남습니다.
-규칙 페이지는 `content/public/convention/`에 생성하고 커밋하지 않습니다.
-skill 하나가 개요 한 장, 섹션 하나가 한 장입니다.
-규칙은 그 페이지의 `##` 헤딩입니다.
-`dev` 서버를 켜 두면 고친 규칙이 바로 보입니다.
-`build`가 `content/public/convention/`도 다시 쓰기 때문입니다.
-
 `skill/<name>` 안에서 작업하면 `npm --prefix ../..`로 바꿉니다.
-자세한 script 설명은 [content/public/tooling.md](./content/public/tooling.md).
+자세한 script 설명은 [docs/tooling.md](./docs/tooling.md).
 
 ---
 
@@ -519,12 +487,12 @@ skill 하나가 개요 한 장, 섹션 하나가 한 장입니다.
 
 | 변경 | 갱신 대상 |
 | --- | --- |
-| skill 추가, 제거 | [README.md](./README.md)의 skill 표, [AGENTS.md](./AGENTS.md)의 목록, 이 문서 1절의 skill 수, [content/public/usage.md](./content/public/usage.md)의 적용 예시와 함께 읽는 스킬, [content/public/tooling.md](./content/public/tooling.md)의 로딩 표, `src/site.ts`의 skill 배치, `for-humanity.config.ts`와 `package.json`의 설명 |
-| 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [content/public/usage.md](./content/public/usage.md), [content/public/tooling.md](./content/public/tooling.md)의 로딩 표 |
-| 문서 인벤토리, 명령 변경 | [content/public/tooling.md](./content/public/tooling.md) |
-| `skill/blueprint/sample/` 문서 추가, 이동 | `src/site.ts`의 `samplePages`. 설계서가 바뀌면 `test/sample.test.ts`가 `check.mjs`를 돌립니다 |
+| skill 추가, 제거 | [README.md](./README.md)의 skill 표, [AGENTS.md](./AGENTS.md)의 목록, 이 문서 1절의 skill 수, [docs/usage.md](./docs/usage.md)의 적용 예시와 함께 읽는 스킬, [docs/tooling.md](./docs/tooling.md)의 로딩 표, `package.json`의 설명 |
+| 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [docs/usage.md](./docs/usage.md), [docs/tooling.md](./docs/tooling.md)의 로딩 표 |
+| 문서 인벤토리, 명령 변경 | [docs/tooling.md](./docs/tooling.md) |
+| `skill/blueprint/sample/` 설계서 추가, 이동 | `test/sample.test.ts`의 `designFiles`. 설계서가 바뀌면 같은 테스트가 `check.mjs`를 돌립니다 |
 | `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01의 기준 표, 03-03의 후보, 07-01의 검사 설명, `test/typescript-check.test.ts` |
 | `skill/comment/check.mjs`의 검사 추가, 변경 | comment 09-01의 검사 표와 그 검사가 보는 규칙, `test/comment-check.test.ts` |
-| `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [content/public/tooling.md](./content/public/tooling.md)의 훅 표 |
+| `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [docs/tooling.md](./docs/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).

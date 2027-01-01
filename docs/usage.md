@@ -1,11 +1,6 @@
----
-name: Usage
-label: 스킬 연결과 프로젝트 적용 방법
-group: Development
-order: 5
----
+# Usage
 
-스킬 연결과 프로젝트 적용, 로컬 문서 확인 방법을 정리합니다.
+스킬 연결과 프로젝트 적용 방법을 정리합니다.
 
 ## 스킬 연결
 
@@ -44,22 +39,6 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 프로젝트에는 작업을 담당하는 스킬을 지정합니다.
 함께 필요한 스킬은 각 스킬의 companion 선언에 따라 활성화됩니다.
 
-## 규칙 읽기
-
-[문서 사이트](https://agent-conventions.nomeehej.dev/)에서 스킬을 선택하면 개요와 전체 규칙 표가 나옵니다.
-섹션 페이지에서는 한 줄 요지, 판정 기준, 잘못된 예와 올바른 예, 관련 규칙을 함께 볼 수 있습니다.
-규칙 번호는 원문 파일 번호와 같아 사이트와 소스를 맞춰 찾을 수 있습니다.
-
-로컬에서 보려면 Node.js 22.12.0 이상에서 실행합니다.
-
-```sh
-npm install
-npm run dev
-```
-
-[localhost:4322](http://localhost:4322/)에서 확인합니다.
-사이트는 [for-humanity](https://github.com/nomeehej/for-humanity)로 만듭니다.
-
 ## 함께 읽는 스킬
 
 - TypeScript와 CSS 작업은 Comment를 항상 함께 읽습니다.
@@ -72,34 +51,34 @@ npm run dev
 - 테스트에서 CSS를 단언하거나 locator를 쓴 것만으로는 React, CSS를 활성화하지 않습니다.
 - Blueprint는 Figma를 근거 자료로 읽을 때 Figma를, 설계서에서 테스트 케이스를 뽑을 때 Testing을 함께 활성화합니다.
 
-테스트 규칙은 [Testing](convention/testing.md)에서 읽습니다.
+테스트 규칙은 [Testing](../skill/testing/SKILL.md)에서 읽습니다.
 테스트 추가 여부와 IA 번호, 케이스 ID, 제목 언어, 결과서 형식은 프로젝트 계약을 따릅니다.
 
 ## 테스트를 작성하는 흐름
 
-1. [범위와 배치](convention/testing/01-scope.md)에서 사례가 시작하는 것에 따라 unit, component, integration, 앱 E2E의 층을 정합니다.
+1. [범위와 배치](../skill/testing/rules/01-02-scope-assign-a-primary-layer-and-check-wiring.md)에서 사례가 시작하는 것에 따라 unit, component, integration, 앱 E2E의 층을 정합니다.
    smoke는 배포한 산출물의 대표 진입, sanity는 변경점과 인접 흐름의 선별입니다.
    둘은 테스트 층과 구분합니다.
-2. [시나리오와 기대값](convention/testing/02-case.md)에서 조건, 행동, 결과를 문장으로 먼저 적습니다.
+2. [시나리오와 기대값](../skill/testing/rules/02-01-case-describe-one-observable-behavior.md)에서 조건, 행동, 결과를 문장으로 먼저 적습니다.
    integration과 E2E는 그 문장을 `Given`, `When`, `Then` 함수에 넘깁니다.
    함수 파일이 없으면 같은 절의 예제를 러너에 맞게 복사합니다.
    설정, handler, story 선언에는 단계를 두지 않습니다.
    같은 절의 표로 층마다 남기는 사례를 정합니다.
    기존 사례는 남김, 합침, 내림, 지움으로 판정하고 지우기 전에 증거를 적습니다.
-3. [데이터와 격리](convention/testing/03-data.md)에서 화면이 읽는 값, 참조 관계, 날짜를 명시합니다.
+3. [데이터와 격리](../skill/testing/rules/03-01-data-build-small-valid-typed-fixtures.md)에서 화면이 읽는 값, 참조 관계, 날짜를 명시합니다.
    Kubb faker를 써도 관찰되는 값은 직접 덮고 seed를 기본 작성 절차로 요구하지 않습니다.
-4. [네트워크 경계](convention/testing/06-network.md)의 생성 DTO와 faker → 소유 builder → endpoint handler 순서로 조립합니다.
+4. [네트워크 경계](../skill/testing/rules/06-04-network-compose-generated-contracts-through-owned-builders.md)의 생성 DTO와 faker → 소유 builder → endpoint handler 순서로 조립합니다.
    공유 registry를 브라우저 worker와 Node bridge에 연결하고 spec에는 사례의 차이만 둡니다.
-5. 부품 하나의 상태는 [컴포넌트 테스트](convention/testing/09-component.md)에서 확인합니다.
+5. 부품 하나의 상태는 [컴포넌트 테스트](../skill/testing/rules/09-01-component-assert-the-state-each-action-reaches.md)에서 확인합니다.
    조작이 만든 상태는 같은 사례에서 단언하고 접근성 위반은 실패로 둡니다.
    기본 도구는 실제 브라우저에서 실행하는 Vitest와 Testing Library입니다.
-   흉내 낸 DOM에서 실행하면 [그 환경이 계산하는 결과만](convention/testing/04-vitest.md) 단언합니다.
-   Storybook의 story로 테스트하는 프로젝트는 [story 테스트](convention/storybook/06-test.md)를 따릅니다.
-6. 서버의 엔드포인트는 [서버와 API 테스트](convention/testing/10-server.md)에서 프로세스 안에 앱과 실제 DB를 올립니다.
+   흉내 낸 DOM에서 실행하면 [그 환경이 계산하는 결과만](../skill/testing/rules/04-03-vitest-assert-only-what-a-simulated-dom-computes.md) 단언합니다.
+   Storybook의 story로 테스트하는 프로젝트는 [story 테스트](../skill/storybook/rules/06-01-test-run-every-story-as-a-test.md)를 따릅니다.
+6. 서버의 엔드포인트는 [서버와 API 테스트](../skill/testing/rules/10-01-server-call-the-app-in-process.md)에서 프로세스 안에 앱과 실제 DB를 올립니다.
    사례는 처리 분기마다 하나씩 둡니다.
    응답, 남은 상태, 밖으로 나간 호출을 확인합니다.
 7. 구역의 상태 조합은 integration에, 실제 앱 진입과 화면 연결은 E2E에 둡니다.
-   수집 목록과 실제 실행을 구분하고 [검증과 결과 보고](convention/testing/08-verification.md)에 실행 범위를 남깁니다.
+   수집 목록과 실제 실행을 구분하고 [검증과 결과 보고](../skill/testing/rules/08-02-verification-report-failures-flakes-and-executed-scope.md)에 실행 범위를 남깁니다.
 
 생성 파일의 이름과 결과서 파서는 프로젝트 계약을 사용합니다.
 네트워크 예제의 소유 builder, registry와 fixture는 같은 주문 계약으로 연결됩니다.

@@ -11,11 +11,11 @@ import {test} from "node:test";
 // politeFinalConsonant  받침 ㅂ의 번호입니다. "합니다"는 허용하며, "아니다"는 위반으로 처리합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const rootUrl = new URL("../", import.meta.url);
-const directories = ["skill", "content", "src", "script", "test", "hooks", ".githooks"];
+const directories = ["skill", "docs", "src", "script", "test", "hooks", ".githooks"];
 const documentFile = /\.(?:md|markdown|txt)$/;
 const codeFile = /\.(?:[cm]?[jt]sx?|css|sh|py|grit)$|^(?:hooks|\.githooks)\/[^.]+$/;
 const metadataFile = /\/metadata\.json$/;
-const generatedFile = /(?:^|\/)node_modules\/|^content\/(?:public\/convention|dist)\//;
+const generatedFile = /(?:^|\/)node_modules\//;
 const lineComment = /(?:^[^"'`]*|[;,{}()[\]]\s+)(?<=^|\s)(?:\/\/|#)\s(.*)$/;
 const blockComment = /\/\*+\s?(.*?)(?:\*\/|$)/;
 const quotedText = /`[^`]*`|"[^"]*"|“[^”]*”/g;

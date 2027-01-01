@@ -9,15 +9,13 @@ import type {CliArgs, PackagePaths, SkillPaths} from "./types.js";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 저장소의 경로
 //
-// repoDir        `package.json`이 저장소의 루트에 있으므로 packageDir과 같습니다.
-// siteOutputDir  커밋하지 않는 생성물의 폴더입니다.
+// repoDir  `package.json`이 저장소의 루트에 있으므로 packageDir과 같습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const packageDir = path.resolve(currentDir, "..");
 const repoDir = packageDir;
 const skillRootDir = path.join(repoDir, "skill");
 export const packagePaths: PackagePaths = {currentDir, packageDir, repoDir, skillRootDir};
-export const siteOutputDir = path.join(repoDir, "content", "public", "convention");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬 루트의 확인

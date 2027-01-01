@@ -1,17 +1,14 @@
----
-name: Progressive loading
-label: 설계 배경, 측정, 검증, 한계
-group: Research
-order: 10
----
+# Progressive loading
+
+설계 배경, 측정, 검증, 한계
 
 agent-conventions, 2026-07-21 → 07-27, 43 commits
 
-:::note[기록 시점]
-2026년 7월 작업을 그대로 옮긴 기록입니다. 당시 생성 핸드북 이름은 `AGENTS.md`였습니다. 지금은 핸드북을 만들지 않습니다.
-`convention-audit` skill은 이후 없앴습니다. 측정 스크립트와 평가 디렉터리는 저장소에서 지워 git 이력에만 있습니다.
-현재 구조는 저장소 README와 [Tooling](../tooling.md)을 봅니다.
-:::
+> **기록 시점**
+>
+> 2026년 7월 작업을 그대로 옮긴 기록입니다. 당시 생성 핸드북 이름은 `AGENTS.md`였습니다. 지금은 핸드북을 만들지 않습니다.
+> `convention-audit` skill은 이후 없앴습니다. 측정 스크립트와 평가 디렉터리는 저장소에서 지워 git 이력에만 있습니다.
+> 현재 구조는 저장소 README와 [Tooling](../tooling.md)을 봅니다.
 
 React, TypeScript, CSS 컨벤션을 매 작업마다 전체 핸드북으로 주입하던 구조를,
 router → index → 선택된 계약 경로로 바꾼 기록입니다.
@@ -214,7 +211,7 @@ v18에서 해당 시나리오 두 trial 모두 exact match로 통과했습니다
 
 - [Progressive loading design](progressive-loading-design.md):
   설계 원칙, 산출물 구조, 범위와 범위 밖을 다룬 415줄 문서입니다.
-  이 사이트에 남긴 유일한 원문입니다.
+  이 저장소에 남긴 유일한 원문입니다.
 - 구현 계획과 skill별 라우팅 오라클(Appendix A~D, 1,149줄), v17, v18 평가 기록,
   채택되지 않은 v3~v16 시도(34 디렉터리, 2,097 파일)는 저장소에서 지웠습니다.
   2026-07-21 → 07-27 사이의 커밋 이력에서 읽을 수 있습니다.

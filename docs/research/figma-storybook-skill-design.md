@@ -1,16 +1,13 @@
----
-name: Figma Storybook skill design
-label: 2026-11-11 설계 문서. Figma 라이브러리 → Storybook → 컴포넌트 테스트를 skill 로 잇는 설계
-group: Research
-order: 51
----
+# Figma Storybook skill design
 
-:::note[기록 시점]
-2026-11-11. `sk-ax-gas-pp-storybook` 의 `.ignore/storybook-figma/`(README, CONVENTIONS v2.8, BRIEF, 도구 스크립트), Storybook 설정과 story 파일 54개, `test/` gallery, 이 저장소의 `figma`, `testing` skill, Figma 공식 `figma-generate-library` skill 을 읽고 정한 설계입니다.
-Figma 파일 `SK-AX-GAS-PP-STORYBOOK`(`9tSd5yJsR0WIdPt4QPfzXp`)은 MCP 로 페이지 목록, `❖ button`, `❖ date-picker` 의 메타데이터와 스크린샷을 직접 확인했습니다.
-Storybook, Vitest, Figma 사실은 같은 날 공식 문서에서 확인했습니다(Storybook 10.6.7, Vitest 5.1.0).
-첫 판 뒤 사용자 의견으로 Figma skill 을 하나로 합쳤고, 컴포넌트 테스트 러너는 샘플 story 로 실측해 정했습니다.
-:::
+2026-11-11 설계 문서. Figma 라이브러리 → Storybook → 컴포넌트 테스트를 skill 로 잇는 설계
+
+> **기록 시점**
+>
+> 2026-11-11. `sk-ax-gas-pp-storybook` 의 `.ignore/storybook-figma/`(README, CONVENTIONS v2.8, BRIEF, 도구 스크립트), Storybook 설정과 story 파일 54개, `test/` gallery, 이 저장소의 `figma`, `testing` skill, Figma 공식 `figma-generate-library` skill 을 읽고 정한 설계입니다.
+> Figma 파일 `SK-AX-GAS-PP-STORYBOOK`(`9tSd5yJsR0WIdPt4QPfzXp`)은 MCP 로 페이지 목록, `❖ button`, `❖ date-picker` 의 메타데이터와 스크린샷을 직접 확인했습니다.
+> Storybook, Vitest, Figma 사실은 같은 날 공식 문서에서 확인했습니다(Storybook 10.6.7, Vitest 5.1.0).
+> 첫 판 뒤 사용자 의견으로 Figma skill 을 하나로 합쳤고, 컴포넌트 테스트 러너는 샘플 story 로 실측해 정했습니다.
 
 다음 프로젝트에서 GUI실과 Figma 에서 부품을 먼저 잡고, 코드와 Storybook 이 Figma 를 따라가고, story 가 곧 컴포넌트 테스트가 되게 하는 규칙을 skill 로 만듭니다.
 재료는 샘플 저장소에서 연습한 Figma 규칙 v2.8 과 도구, Storybook story 입니다.
@@ -76,7 +73,7 @@ flowchart TD
 | 샘플 Storybook | 10.6.5, `addon-designs`, story 파일 54(ui 42, widget 12), design 링크, 부모 문맥 CSS | 테스트 실행 없음. play 16개는 상태 재현만 하고 `expect` 는 0개. 접근성 검사 없음 |
 | 샘플 ui, widget | 서버 데이터는 화면이 읽어 props 로 넘깁니다. query 훅, fetch 호출 0 | |
 
-::part[figma]
+# figma
 
 ## 자리와 이름
 
@@ -160,7 +157,7 @@ flowchart TD
 
 같은 것. 변수 scope 지정(ALL_SCOPES 금지), Web 코드 문법, semantic 의 primitive 별칭, 아이콘은 INSTANCE_SWAP, `use_figma` 차례 실행.
 
-::part[storybook]
+# storybook
 
 ## 자리와 이름
 
@@ -210,7 +207,7 @@ flowchart TD
 S05-01 은 Storybook 문서와 갈립니다. Storybook 은 story 설명을 JSDoc 으로 쓰라고 권하지만, 이 저장소는 `//` 상자만 쓰고 문서 페이지를 만들지 않습니다.
 설명 페이지가 필요해지면 `parameters.docs.description` 문자열로 답니다.
 
-::part[testing]
+# testing
 
 ## 컴포넌트 테스트 판단
 
@@ -281,7 +278,7 @@ Storybook 의 Playwright 기반 test-runner(Jest + Playwright)는 Vitest addon �
 
 `testing` 은 `storybook` 을 켜지 않습니다. play 를 고치는 일은 story 파일을 고치는 일이라 `storybook` 이 먼저 켜지고 `testing` 을 부릅니다.
 
-::part[구현]
+# 구현
 
 ## 예제
 

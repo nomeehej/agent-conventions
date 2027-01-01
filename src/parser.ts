@@ -157,28 +157,6 @@ export const parseSections = (source: string): SkillSection[] => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 제목의 서식 제거
-//
-// @desc     굵게와 기울임의 기호를 제거하고 공백을 한 칸으로 줄이며, 코드 스팬은 그대로 유지합니다.
-// @example  ("**굵게** `a*b*` 제목") → "굵게 `a*b*` 제목"
-// @example  ("  제목   둘 ") → "제목 둘"
-// -----------------------------------------------------------------------------------------------------------------------------------------
-export const normalizeHeadingTitle = (value: string): string => {
-	const codeSpans: string[] = [];
-	const placeholderSource = value.replace(/`[^`]+`/g, (match) => {
-		codeSpans.push(match);
-		return `@@CODE_SPAN_${codeSpans.length - 1}@@`;
-	});
-	const normalized = placeholderSource
-		.replace(/\*\*([^*]+)\*\*/g, "$1")
-		.replace(/\*([^*]+)\*/g, "$1")
-		.replace(/\s+/g, " ")
-		.trim();
-
-	return normalized.replace(/@@CODE_SPAN_(\d+)@@/g, (_, rawIndex: string) => codeSpans[Number(rawIndex)] ?? "");
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬의 메타데이터 조회
 //
 // @desc     `metadata.json`을 읽어 반환하며, 최상위 값이 객체가 아닌 경우 오류를 발생시킵니다.

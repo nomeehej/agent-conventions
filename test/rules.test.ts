@@ -10,7 +10,6 @@ import {parseFrontmatter, parseSections, readSkillDocument, readSkillRules} from
 import {parseRuleBody} from "../src/rule-body.js";
 import {filterRulesForSection} from "../src/routing.js";
 import {validateRoutingEvalManifests} from "../src/routing-evals.js";
-import {generateSiteFiles} from "../src/site.js";
 import {inlineSnippets} from "../src/snippets.js";
 import type {LoadedSkillDocument} from "../src/types.js";
 
@@ -381,18 +380,11 @@ test("every rule and section in the repository carries a Korean title", async ()
 	}
 });
 
-test("every rule carries a stable number that matches its file number and the site heading", async () => {
+test("every rule carries a stable number that matches its file number", async () => {
 	const documents = await readProgressiveDocuments();
 	const react = documents.find((document) => document.skillName === "react");
 
 	assert.ok(react, "expected react skill");
-
-	const siteFiles = await generateSiteFiles();
-	const siteNumbers = new Set(
-		siteFiles
-			.filter((file) => file.path.startsWith("react/"))
-			.flatMap((file) => [...file.content.matchAll(/^## (\d+\.\d+) /gm)].map((match) => match[1])),
-	);
 
 	for (const section of react.sections) {
 		filterRulesForSection(section, react.rules).forEach((rule, index) => {
@@ -400,12 +392,11 @@ test("every rule carries a stable number that matches its file number and the si
 			const fileNumber = rule.fileName.replace(/^(\d+)-(\d+)-.*$/, (_, major, minor) => `${Number(major)}.${Number(minor)}`);
 
 			assert.equal(fileNumber, number, `${rule.fileName} number should match its file prefix`);
-			assert.ok(siteNumbers.has(number), `${rule.fileName} number ${number} is missing from the site`);
 		});
 	}
 });
 
-test("every mermaid fence renders as a character grid that fits the site body", async () => {
+test("every mermaid fence renders as a character grid that fits the width limit", async () => {
 	const reports = await checkDiagrams();
 
 	assert.ok(reports.length > 0, "규칙에 mermaid 흐름도가 하나도 없다");

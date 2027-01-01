@@ -4,7 +4,6 @@ import test from "node:test";
 
 import {buildSkillPaths, isBuildableSkill} from "../src/config.js";
 import {readSkillDocument} from "../src/parser.js";
-import {generateSiteFiles} from "../src/site.js";
 import {assertRemovedApparatusStaysGone, assertRouterProtocol, assertRouterShape, splitFrontmatter} from "./helpers/router-contract.js";
 
 test("Server is discoverable with TypeScript as its only companion and the shared router protocol", async () => {
@@ -18,16 +17,6 @@ test("Server is discoverable with TypeScript as its only companion and the share
 	assertRouterProtocol(body);
 	assertRemovedApparatusStaysGone(body);
 	assert.deepEqual(document.metadata.companions, [{skill: "typescript", mode: "required"}]);
-});
-
-test("Server renders under Coding with section links", async () => {
-	const files = await generateSiteFiles();
-	const overview = files.find((file) => file.path === "server.md");
-
-	assert.ok(overview);
-	assert.match(overview.content, /^group: Coding$/m);
-	assert.match(overview.content, /server\/01-module\.md/);
-	assert.match(overview.content, /server\/07-tooling\.md/);
 });
 
 test("Every server example names its path on the first line", async () => {

@@ -20,8 +20,6 @@ import type {LoadedSkillDocument, SkillMetadata, SkillPaths} from "./types.js";
 // 본문에 적힌 규칙 ID의 형식
 //
 // proseRuleReferencePattern  `query.select`와 같은 코드를 제외하도록, 하이픈이 세 개 이상인 이름만 찾습니다.
-//
-// @constraint  `site.ts`의 ruleReferencePattern과 같아야 합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const proseRuleReferencePattern = /`((?:[a-z][a-z0-9]*\/)?[a-z][a-z0-9]*(?:-[a-z0-9]+){3,})`/g;
 
@@ -43,7 +41,7 @@ interface AssertProseRuleReferencesArgs {
 // 본문에 적힌 규칙 참조의 확인
 //
 // @desc        본문에서 없는 규칙이나 상위 스킬의 규칙을 가리키는 경우, 오류를 발생시킵니다.
-// @constraint  없는 규칙의 ID는 사이트에서 코드로만 표시되어 확인하기 어려우므로, 검증에서 오류로 처리합니다.
+// @constraint  없는 규칙의 ID는 읽는 사람이 찾을 수 없으므로, 검증에서 오류로 처리합니다.
 // @constraint  tooling 규칙에는 도구의 규칙 이름이 많이 인용되므로, 스킬의 이름이 있는 참조만 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const assertProseRuleReferences = (args: AssertProseRuleReferencesArgs): void => {

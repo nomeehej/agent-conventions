@@ -9,8 +9,6 @@ import path from "node:path";
 // notationOnlyLinePattern   줄 표기만 있는 줄입니다. 에이전트가 읽는 생성물에서는 줄 전체를 삭제합니다.
 // notationSuffixPattern     코드 뒤에 있는 줄 표기입니다. 에이전트가 읽는 생성물에서는 표기만 삭제합니다.
 // fenceLanguageByExtension  코드 펜스의 언어가 확장자와 다른 경우만 포함합니다.
-//
-// @constraint  snippetLinePattern은 for-humanity의 `<<<` 문법과 일치해야 합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const snippetLinePattern = /^<<<\s+(\S+?)(?:#([\w-]+))?(?:\s+(.+?))?\s*$/;
 const regionLinePattern = /^\s*\S*\s*#(?:end)?region\s+[\w-]+/;

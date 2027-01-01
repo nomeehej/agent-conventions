@@ -26,7 +26,6 @@ const checkedCode = [
 	"src",
 	"script",
 	"test",
-	"for-humanity.config.ts",
 	"skill/examples.d.ts",
 	"skill/stylelint.config.mjs",
 	"skill/incorrect.stylelint.config.mjs",
