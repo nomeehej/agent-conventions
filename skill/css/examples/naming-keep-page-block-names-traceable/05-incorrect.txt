@@ -1,3 +1,0 @@
-overviewSection__root                           <- product-detail 화면의 기존 부품
-# [!code error]
-productsProductTableOverviewSection__root       <- products 화면의 새 부품

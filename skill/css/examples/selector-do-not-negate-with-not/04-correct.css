@@ -1,7 +1,0 @@
-.productsPage__cardButton {
-	cursor: pointer;
-
-	&:disabled {
-		cursor: default;
-	}
-}

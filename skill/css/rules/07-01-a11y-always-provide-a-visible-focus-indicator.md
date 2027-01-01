@@ -1,22 +1,15 @@
 ---
-title: Always Provide a Visible Focus Indicator
-titleKo: 눈에 보이는 포커스 표시 유지
-impact: HIGH
-impactDescription: 포커스 위치를 형태로 구분해 키보드 사용자가 현재 위치를 알 수 있습니다
-appliesWhen:
-  - `outline`, `:focus`, `:focus-visible` 스타일을 추가, 수정할 때
-  - 상호작용 요소의 기본 포커스 링을 덮어쓸 때
-  - 강제 색상 모드에서 포커스 표시가 사라져 스타일을 보완할 때
-reviewWith: selector-nest-dom-state-in-the-owning-block
-tags: accessibility, focus, interaction
+layer: full
+readWhen: 강제 색상 모드나 대비 기준을 맞춰야 할 때
 ---
 
-## Always Provide a Visible Focus Indicator
+# 눈에 보이는 포커스 표시 유지
 
-**Impact: HIGH (포커스 위치를 형태로 구분해 키보드 사용자가 현재 위치를 알 수 있습니다)**
-
-포커스 표시를 유지하고 `outline: none`을 쓸 때는 대체 스타일을 함께 제공합니다.
-표시는 수정자 안에만 두지 않고 **기본 블록의 `:focus-visible`**로 선언합니다.
+`outline: none`은 대체 표시 없이 쓰지 않고, 표시는 기본 블록의 `:focus-visible`에 색뿐 아니라 형태(`outline`, 링,
+테두리 두께)를 바꿔 선언합니다.
+인접 배경과 3:1 이상인 2px 외곽선이 기본이며, `--focused` 수정자로 대체하지 않습니다.
+`box-shadow` 링에는 투명한 `outline`이나 `forced-colors`의 시스템 색 외곽선을 함께 두고, `forced-color-adjust: none`은
+쓰지 않습니다.
 
 | 확인 항목 | 기준 |
 | --- | --- |
@@ -38,24 +31,79 @@ tags: accessibility, focus, interaction
 
 **Incorrect 1 (포커스 링을 제거하고 대체를 두지 않습니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/01-incorrect.css
+```css
+.button__root {
+	border: 1px solid #d9d9d9;
+
+	&:focus {
+		outline: none;
+	}
+}
+```
 
 **Correct 1 (`:focus-visible`에 형태가 바뀌는 표시를 기본 블록에 둡니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/02-correct.css
+```css
+.button__root {
+	border: 1px solid #d9d9d9;
+
+	&:focus-visible {
+		outline: 2px solid #1677ff;
+		outline-offset: 2px;
+	}
+}
+```
 
 **Incorrect 2 (그림자 링만 두고 외곽선을 없애면 강제 색상 모드에서 표시가 사라집니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/03-incorrect.css
+```css
+.input__field {
+	border: 1px solid #d9d9d9;
+
+	&:focus-visible {
+		outline: none;
+		outline-offset: 2px;
+		border-color: #1677ff;
+		box-shadow: 0 0 0 3px #1677ff;
+	}
+}
+```
 
 **Correct 2 (그림자 링에 투명한 외곽선을 함께 두어 강제 색상 모드에서도 표시를 남깁니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/04-correct.css
+```css
+.input__field {
+	border: 1px solid #d9d9d9;
+
+	&:focus-visible {
+		outline: 2px solid transparent;
+		outline-offset: 2px;
+		border-color: #1677ff;
+		box-shadow: 0 0 0 3px #1677ff;
+	}
+}
+```
 
 **Incorrect 3 (포커스 표시를 수정자 안에만 둡니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/05-incorrect.css
+```css
+.input__field--invalid {
+	&:focus-visible {
+		outline: 2px solid #1677ff;
+		outline-offset: 2px;
+	}
+}
+```
 
 **Correct 3 (포커스 표시는 기본 블록에 둡니다):**
 
-<<< ../examples/a11y-always-provide-a-visible-focus-indicator/06-correct.css
+```css
+.input__field {
+	border: 1px solid #d9d9d9;
+
+	&:focus-visible {
+		outline: 2px solid #1677ff;
+		outline-offset: 2px;
+	}
+}
+```

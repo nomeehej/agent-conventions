@@ -1,21 +1,13 @@
 ---
-title: Limit Nesting to One Level and Write the Rest Inline
-titleKo: 선택자 중첩의 한 겹 제한
-impact: MEDIUM
-impactDescription: 선택자 경로가 여러 중첩 블록에 흩어지지 않습니다
-appliesWhen:
-  - 중첩 `{}` 블록을 추가하거나 기존 블록을 펼치거나 합칠 때
-  - `&`로 조건이나 가상 요소를 붙일 때
-reviewWith: >-
-  selector-use-classes-instead-of-element-selectors, selector-declare-each-class-in-one-block
-tags: selector, nesting, ampersand
+layer: brief
+checkedBy: Stylelint(중첩의 깊이, `&`로 시작)
 ---
 
-## Limit Nesting to One Level and Write the Rest Inline
+# 선택자 중첩의 한 겹 제한
 
-**Impact: MEDIUM (선택자 경로가 여러 중첩 블록에 흩어지지 않습니다)**
+중첩 블록은 한 겹만 열고 그 선택자는 `&`로 시작하며 `&`는 한 번만 씁니다(at-rule 블록은 세지 않음).
+더 깊은 경로는 `&:hover .productsPage__sortIcon::before`처럼 같은 줄에 이어 씁니다.
 
-선택자 블록 중첩은 **한 겹**까지, `&`는 **한 선택자에 한 번**만 씁니다.
 두 겹 이상 중첩하면 `.card__root .card__list .card__item` 같은 경로가 여러 블록에 흩어지기 때문입니다.
 중첩 깊이는 `{}`로 셉니다.
 `@media`, `@supports`, `@container` 같은 at-rule 블록은 제외합니다.
@@ -38,16 +30,56 @@ tags: selector, nesting, ampersand
 
 **Incorrect 1 (다른 요소의 가상 요소를 `&`로 다시 엽니다):**
 
-<<< ../examples/selector-limit-nesting-block-depth/01-incorrect.css
+```css
+.productsPage__sortButton {
+	&:hover .productsPage__sortIcon {
+		&::before {
+			border-color: #9fadc7;
+		}
+	}
+}
+```
 
 **Correct 1 (`&`는 한 번만 쓰고 그다음 경로는 같은 줄에 이어 씁니다):**
 
-<<< ../examples/selector-limit-nesting-block-depth/02-correct.css
+```css
+.productsPage__sortIcon {
+	&::before {
+		border: 2px solid #ced4da;
+	}
+}
+
+.productsPage__sortButton {
+	&.MuiButtonBase-root {
+		display: inline-flex;
+	}
+
+	&:hover .productsPage__sortIcon::before {
+		border-color: #9fadc7;
+	}
+}
+```
 
 **Incorrect 2 (중첩을 두 겹 이상 열어 실제 선택자를 숨깁니다):**
 
-<<< ../examples/selector-limit-nesting-block-depth/03-incorrect.css
+```css
+.productsPage__sortButton {
+	&.MuiButtonBase-root {
+		&:hover {
+			.productsPage__sortIcon {
+				border-color: #9fadc7;
+			}
+		}
+	}
+}
+```
 
 **Correct 2 (외부 라이브러리 경로도 깊이와 무관하게 한 줄로 씁니다):**
 
-<<< ../examples/selector-limit-nesting-block-depth/04-correct.css
+```css
+.orderTable__root {
+	& .MuiTableHead-root > .MuiTableRow-root > .MuiTableCell-root {
+		border-bottom: 2px solid #d9d9d9;
+	}
+}
+```

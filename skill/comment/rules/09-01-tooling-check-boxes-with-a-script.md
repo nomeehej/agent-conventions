@@ -1,29 +1,23 @@
 ---
-title: Check Boxes With a Script
-titleKo: 상자를 검사하는 스크립트
-impact: MEDIUM
-impactDescription: 리뷰에서는 문장과 내용만 확인합니다
-appliesWhen:
-  - 프로젝트에 이 스킬을 처음 적용할 때
-  - 주석 검사를 커밋 훅이나 CI에 추가할 때
-tags: tooling, comments
+layer: full
+readWhen: 검사를 커밋 훅이나 CI에 넣거나 스크립트가 보는 항목을 확인할 때
 ---
 
-## Check Boxes With a Script
+# 상자를 검사하는 스크립트
 
-**Impact: MEDIUM (리뷰에서는 문장과 내용만 확인합니다)**
+`node <스킬 폴더>/check.mjs src`가 상자의 위치와 모양을 검사하고, `--fix`가 선, 열, 빈 줄, 태그의 차례, CSS의 오른쪽
+끝을 맞춥니다.
+사람은 문장과 내용을 확인합니다.
+스크립트는 프로젝트에 복사하지 않고, `oxc-parser`를 개발 의존성으로 둡니다.
 
-상자의 위치와 모양은 이 스킬 폴더의 `check.mjs`로 검사합니다.
-사람은 문장과 내용만 확인합니다.
-
-### 구성
+## 구성
 
 | 명령 | 하는 일 |
 | --- | --- |
 | `node <스킬 폴더>/check.mjs src` | 위반을 출력하고, 위반이 있으면 종료 코드 1을 반환합니다 |
 | `node <스킬 폴더>/check.mjs --fix src` | 선의 길이, 열, 빈 줄, 태그의 차례, CSS의 오른쪽 끝을 맞춥니다 |
 
-### 판단 기준
+## 판단 기준
 
 | 확인하는 내용 | 확인하는 곳 |
 | --- | --- |
@@ -38,7 +32,7 @@ tags: tooling, comments
 | 상자가 없는 구획에서 선언한 이름, 상자 하나에 섞인 두 구획, 구획이 하나뿐인 service의 상자 | 리뷰 |
 | 적지 않아도 되는 내용, 빠진 구역과 주의 사항 | 리뷰 |
 
-### 유의 사항
+## 유의 사항
 
 - `oxc-parser`를 개발 의존성으로 설치합니다.
 - 탭의 너비는 `biome.json`의 `indentWidth`를 읽습니다. 없으면 2열로 계산합니다.
@@ -49,4 +43,14 @@ tags: tooling, comments
 
 **Correct (검사와 자동 고침을 스크립트로 등록합니다):**
 
-<<< ../examples/tooling-check-boxes-with-a-script/01-correct.json
+```json
+{
+	"scripts": {
+		"comment:lint": "node ~/.agents/skills/conventions/comment/check.mjs src",
+		"comment:fix": "node ~/.agents/skills/conventions/comment/check.mjs --fix src"
+	},
+	"devDependencies": {
+		"oxc-parser": "^0.127.0"
+	}
+}
+```

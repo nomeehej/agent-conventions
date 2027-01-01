@@ -1,26 +1,18 @@
 ---
-title: Keep Layout Intent Explicit
-titleKo: 레이아웃 기준과 역할의 명시
-impact: MEDIUM
-impactDescription: 조상 DOM을 찾아보지 않고 `sticky`, `fixed`의 기준과 각 요소의 배치 역할을 파악합니다
-appliesWhen:
-  - `sticky`, `fixed`를 추가, 변경할 때
-  - 로딩 대체 화면의 컨테이너나 높이를 정할 때
-  - 제외: 같은 요소를 기본과 수정자로 나누면서 기존 `display`, 여백 선언을 값 그대로 옮기는 경우
-reviewWith: values-declare-stacking-layers-as-tokens
-tags: layout, comments, sticky
+layer: brief
 ---
 
-## Keep Layout Intent Explicit
+# 레이아웃 기준과 역할의 명시
 
-**Impact: MEDIUM (조상 DOM을 찾아보지 않고 `sticky`, `fixed`의 기준과 각 요소의 배치 역할을 파악합니다)**
+`z-index`는 층 토큰을 쓰고, 뷰포트가 아닌 기준의 `sticky`, `fixed`는 기준 컨테이너를 파일 상자의 이름 줄에 적습니다.
+로딩 대체 화면은 실제 내용과 같은 컨테이너 클래스 안에 넣어 높이를 함께 받습니다.
 
 레이아웃의 기준과 역할은 클래스 이름과 선언에서 드러나야 합니다.
-크기 고정 여부는 `layout-reach-for-intrinsic-sizing-before-breakpoints`를 따릅니다.
+크기 고정 여부는 6.4를 따릅니다.
 
 | 선언이나 요소 | 요구 사항 | 이유 |
 | --- | --- | --- |
-| `z-index` | 숫자 대신 층 토큰을 씁니다. 목록과 쌓임 맥락은 `values-declare-stacking-layers-as-tokens`를 따릅니다 | 토큰 이름으로 쌓임 순서를 읽습니다 |
+| `z-index` | 숫자 대신 층 토큰을 씁니다. 목록과 쌓임 맥락은 5.3을 따릅니다 | 토큰 이름으로 쌓임 순서를 읽습니다 |
 | `sticky`, `fixed` | 기준이 뷰포트가 아닐 때만 기준 컨테이너를 파일 상자의 이름 줄에 적습니다 | 조상 조건은 해당 선언만으로 알 수 없습니다 |
 | 로딩 대체 화면 | 실제 내용과 같은 컨테이너 클래스 안에 넣습니다 | 대체 화면에만 높이를 주면 교체 시 그 높이가 사라져 레이아웃이 튈 수 있습니다 |
 
@@ -34,20 +26,66 @@ tags: layout, comments, sticky
 
 **Incorrect 1 (층 숫자를 직접 적고 기준 컨테이너 설명이 없습니다):**
 
-<<< ../examples/layout-keep-layout-intent-explicit/01-incorrect.css
+```css
+.productDetailPage__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 9999;
+}
+```
 
 **Correct 1 (기준 컨테이너와 의도를 드러냅니다):**
 
-<<< ../examples/layout-keep-layout-intent-explicit/02-correct.css
+```css
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 상품 상세의 스타일                                                                                                                     */
+/*                                                                                                                                        */
+/* productDetailPage__toolbar  뷰포트가 아니라 productDetailPage__content의 스크롤을 기준으로 고정됩니다.                                 */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.productDetailPage__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: var(--app-z-index-sticky);
+}
+
+.productDetailPage__content {
+	display: grid;
+	min-height: 0;
+	overflow-y: auto;
+}
+```
 
 **Incorrect 2 (로딩 대체 화면에만 높이를 따로 적습니다):**
 
-<<< ../examples/layout-keep-layout-intent-explicit/03-incorrect-1.tsx
+```tsx
+<Suspense fallback={<LineChartSkeleton className={clsx("productDetailPage__chartSkeleton")} />}>
+	<ProductDetailChartSection />
+</Suspense>
+```
 
-<<< ../examples/layout-keep-layout-intent-explicit/03-incorrect-2.css
+```css
+.productDetailPage__chartSkeleton {
+	height: 320px;
+}
+```
 
 **Correct 2 (대체 화면을 실제 내용과 같은 컨테이너 클래스 안에 넣습니다):**
 
-<<< ../examples/layout-keep-layout-intent-explicit/04-correct-1.tsx
+```tsx
+<div className={clsx("productDetailPage__chart")}>
+	<Suspense fallback={<LineChartSkeleton />}>
+		<ProductDetailChartSection />
+	</Suspense>
+</div>
+```
 
-<<< ../examples/layout-keep-layout-intent-explicit/04-correct-2.css
+```css
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 상품 상세의 스타일                                                                                                                     */
+/*                                                                                                                                        */
+/* productDetailPage__chart  로딩 화면과 차트에 같은 최소 높이가 적용됩니다.                                                              */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.productDetailPage__chart {
+	min-height: 320px;
+}
+```

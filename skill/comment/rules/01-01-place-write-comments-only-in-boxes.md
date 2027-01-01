@@ -1,29 +1,20 @@
 ---
-title: Write Comments Only in Boxes
-titleKo: 상자에만 쓰는 주석
-impact: HIGH
-impactDescription: 코드 줄과 주석이 섞이지 않고 설명이 선언마다 한곳에 모입니다
-appliesWhen:
-  - 코드에 주석을 추가하거나 옮길 때
-  - 함수 본문, 객체의 속성, JSX 안의 주석을 고칠 때
-  - 제외: 린트와 컴파일러의 지시만 쓰는 경우
-requiresSelected: shape-lay-out-a-box-as-title-rows-and-tags
-reviewWith: place-put-a-box-on-every-declaration
-tags: comments, boxes
+layer: brief
+checkedBy: `check.mjs`(상자 밖의 주석)
 ---
 
-## Write Comments Only in Boxes
+# 상자에만 쓰는 주석
 
-**Impact: HIGH (코드 줄과 주석이 섞이지 않고 설명이 선언마다 한곳에 모입니다)**
+주석은 상자에만 쓰고, 본문, 필드, 속성, JSX 안의 설명은 그 위 상자의 줄로 옮깁니다.
+도구의 지시와 라이선스 고지는 예외이고, 외부에서 가져온 파일과 생성된 파일에는 상자를 더하지 않습니다.
 
-주석은 상자에만 씁니다.
 코드 줄 사이에 주석이 있으면 설명을 찾으려고 본문을 모두 읽어야 하기 때문입니다.
 
 | 위치 | 주석 |
 | --- | --- |
 | 함수, 컴포넌트, 훅, 타입, 상수 묶음의 바로 위 | 상자를 둡니다 |
-| 컴포넌트와 훅의 본문 | 구획마다 상자를 하나씩 둡니다. `place-put-one-box-on-each-component-section`이 정합니다 |
-| 트랜잭션이 있고 본문이 30줄 이상인 service의 본문 | 구획마다 상자를 하나씩 둡니다. `place-put-one-box-on-each-service-section`이 정합니다 |
+| 컴포넌트와 훅의 본문 | 구획마다 상자를 하나씩 둡니다. 1.4가 정합니다 |
+| 트랜잭션이 있고 본문이 30줄 이상인 service의 본문 | 구획마다 상자를 하나씩 둡니다. 1.5가 정합니다 |
 | 그 밖의 함수 본문의 문장 사이 | 두지 않습니다. 함수의 상자에 `@caution`이나 `@constraint`로 적습니다 |
 | 타입의 필드, 객체의 속성 사이 | 두지 않습니다. 선언의 상자에 이름 줄이나 태그 줄로 적습니다 |
 | JSX 안 | 두지 않습니다. 화면 구획의 상자에 이름 줄로 적습니다 |
@@ -36,24 +27,104 @@ tags: comments, boxes
 
 **Incorrect 1 (주의할 사실을 본문의 문장 사이에 적습니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 첨부 파일이 포함된 상품 저장
+//
+// @desc  첨부 파일을 업로드한 후 상품을 저장하며, 저장된 상품을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const saveProductWithFiles = async (formValues: ProductFormValues, files: File[]) => {
+	// 업로드와 저장을 동시에 실행하면, 저장 요청에서 파일의 ID가 누락됩니다.
+	const attachmentIds = await uploadAttachments(files);
+
+	// 같은 이름의 상품이 있는 경우, 저장 요청이 거부됩니다.
+	return saveProduct(buildProductSaveRequest(formValues, attachmentIds));
+};
+```
 
 **Correct 1 (같은 사실을 함수의 상자에 태그로 적습니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 첨부 파일이 포함된 상품 저장
+//
+// @desc        첨부 파일을 업로드한 후 상품을 저장하며, 저장된 상품을 반환합니다.
+// @constraint  같은 이름의 상품이 있는 경우, 저장 요청이 거부됩니다.
+// @caution     업로드와 저장을 동시에 실행하면, 저장 요청에서 파일의 ID가 누락됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const saveProductWithFiles = async (formValues: ProductFormValues, files: File[]) => {
+	const attachmentIds = await uploadAttachments(files);
+
+	return saveProduct(buildProductSaveRequest(formValues, attachmentIds));
+};
+```
 
 **Incorrect 2 (타입의 필드 사이에 설명을 적습니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/03-incorrect.ts
+```ts
+export interface ProductListQuery {
+	// 조회할 상품의 상태입니다. 값이 없는 경우, 전체 상태가 조회됩니다.
+	status?: ProductStatus;
+	// 조회할 페이지의 번호입니다. 첫 번째 페이지는 1입니다.
+	page: number;
+}
+```
 
 **Correct 2 (타입의 상자에 필드마다 한 줄을 적습니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/04-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 목록 조회의 파라미터
+//
+// status  조회할 상품의 상태입니다. 값이 없는 경우, 전체 상태가 조회됩니다.
+// page    조회할 페이지의 번호입니다. 첫 번째 페이지는 1입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface ProductListQuery {
+	status?: ProductStatus;
+	page: number;
+}
+```
 
 **Incorrect 3 (화면의 구역을 JSX 안에서 설명합니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/05-incorrect.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 페이지
+//
+// @desc  상품의 검색 조건과 목록을 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const ProductsPage = () => {
+	return (
+		<section className={clsx("productsPage__root")}>
+			{/* 선택된 상품의 일괄 작업 영역입니다. 스크롤 중에도 최상단에 고정됩니다. */}
+			<ProductBulkActionBar />
+			{/* 검색 조건에 맞는 상품의 목록입니다. 조회에 실패한 경우, 페이지의 오류 화면이 대신 표시됩니다. */}
+			<ProductListSection />
+		</section>
+	);
+};
+```
 
 **Correct 3 (`return` 위의 상자에 구역마다 한 줄을 적습니다):**
 
-<<< ../examples/place-write-comments-only-in-boxes/06-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 페이지
+//
+// @desc  상품의 검색 조건과 목록을 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const ProductsPage = () => {
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 상품 페이지의 화면 구성
+	//
+	// ProductBulkActionBar  선택된 상품의 일괄 작업 영역입니다. 스크롤 중에도 최상단에 고정됩니다.
+	// ProductListSection    검색 조건에 맞는 상품의 목록입니다. 조회에 실패한 경우, 페이지의 오류 화면이 대신 표시됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	return (
+		<section className={clsx("productsPage__root")}>
+			<ProductBulkActionBar />
+			<ProductListSection />
+		</section>
+	);
+};
+```

@@ -1,20 +1,16 @@
 ---
-title: Do Not Negate With `:not()`
-titleKo: 선택자의 `:not()` 사용 제한
-impact: MEDIUM
-impactDescription: 기본 모습을 기본 블록에 두어 부정 조건을 따로 해석하지 않게 합니다
-appliesWhen:
-  - 선택자에 `:not()`을 넣으려 할 때
-  - 기존 `:not()` 조건을 없애거나 긍정 조건으로 바꿀 때
-reviewWith: selector-use-pseudo-classes-for-dom-owned-states
-tags: selector, state, negation
+layer: brief
+checkedBy: Stylelint(`:not()`의 사용)
 ---
 
-## Do Not Negate With `:not()`
+# 선택자의 `:not()` 사용 제한
 
-**Impact: MEDIUM (기본 모습을 기본 블록에 두어 부정 조건을 따로 해석하지 않게 합니다)**
+`:not()` 대신 기본 모습은 기본 블록에 두고 상태 블록(`&:disabled`)이 덮으며, 조상 수정자가 바꾸던 자손의 모습은 자손
+수정자로 옮깁니다.
+hover와 함께 쓴 부정은 네이티브 폼 컨트롤만 `&:enabled:hover`로 바꾸고, 다른 요소는 상태 조합을 확인해 속성을
+되돌립니다.
 
-`:not()`을 쓰지 않고 기본 모습은 기본 블록에, 상태가 켜진 모습은 상태 블록에 둡니다.
+기본 모습은 기본 블록에, 상태가 켜진 모습은 상태 블록에 둡니다.
 부정 조건을 없앨 때도 **상태별 결과를 보존합니다.**
 
 | 기존 형태 | 변경 방법 |
@@ -25,24 +21,54 @@ tags: selector, state, negation
 | 조상 수정자가 자손의 모습을 바꿈 | 자손 수정자로 옮깁니다. 선택 여부 각각에서 hover와 포커스 결과도 확인합니다 |
 
 앱 상태는 각 요소의 수정자로 표현하고 조상에서 다시 읽지 않습니다.
-DOM 상태와 앱 상태의 구분은 `selector-use-pseudo-classes-for-dom-owned-states`를 따릅니다.
-직접 쓰지 않는 마크업의 `:not()`은 `selector-use-classes-instead-of-element-selectors`의 예외의 지시를 따릅니다.
+DOM 상태와 앱 상태의 구분은 4.5를 따릅니다.
+직접 쓰지 않는 마크업의 `:not()`은 4.2의 예외의 지시를 따릅니다.
 
 참고: [MDN: :not()의 명시도와 일치 범위](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:not),
 [MDN: :enabled](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:enabled).
 
 **Incorrect 1 (활성 버튼의 hover를 부정 조건으로 표현합니다):**
 
-<<< ../examples/selector-do-not-negate-with-not/01-incorrect.css
+```css
+.productsPage__cardButton {
+	&:not(:disabled):hover {
+		background: #f5f5f5;
+	}
+}
+```
 
 **Correct 1 (네이티브 버튼의 활성 상태를 긍정 조건으로 표현합니다):**
 
-<<< ../examples/selector-do-not-negate-with-not/02-correct.css
+```css
+.productsPage__cardButton {
+	&:enabled:hover {
+		background: #f5f5f5;
+	}
+}
+```
 
 **Incorrect 2 (DOM 상태를 `:not()`으로 뒤집어 기본 모습을 상태 블록에 넣습니다):**
 
-<<< ../examples/selector-do-not-negate-with-not/03-incorrect.css
+```css
+.productsPage__cardButton {
+	&:not(:disabled) {
+		cursor: pointer;
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+}
+```
 
 **Correct 2 (DOM 상태도 기본을 먼저 두고 그 상태만 덮습니다):**
 
-<<< ../examples/selector-do-not-negate-with-not/04-correct.css
+```css
+.productsPage__cardButton {
+	cursor: pointer;
+
+	&:disabled {
+		cursor: default;
+	}
+}
+```

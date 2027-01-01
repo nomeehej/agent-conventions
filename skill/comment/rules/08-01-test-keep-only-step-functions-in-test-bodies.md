@@ -1,21 +1,14 @@
 ---
-title: Keep Only Step Functions in Test Bodies
-titleKo: 주석이 없는 테스트의 본문
-impact: MEDIUM
-impactDescription: 테스트의 단계가 코드와 실행 보고서에 같은 문장으로 남습니다
-appliesWhen:
-  - 테스트의 본문에 주석을 추가하거나 고칠 때
-  - 테스트의 지원 파일에 함수나 상수를 추가할 때
-requiresSelected: place-write-comments-only-in-boxes
-tags: comments, tests
+layer: brief
+checkedBy: `check.mjs`(본문의 주석, 테스트 위의 상자)
 ---
 
-## Keep Only Step Functions in Test Bodies
+# 주석이 없는 테스트의 본문
 
-**Impact: MEDIUM (테스트의 단계가 코드와 실행 보고서에 같은 문장으로 남습니다)**
+테스트의 본문과 `test`, `describe` 위에는 주석과 상자를 두지 않고, 단계는 `Given`, `When`, `Then` 함수로 적습니다.
+테스트 데이터, 모의 서버, 도우미 함수와 제약이 있는 `test.use` 설정에는 상자를 둡니다.
 
-테스트의 본문에는 주석을 두지 않습니다.
-준비, 실행, 확인의 단계는 `Given`, `When`, `Then` 함수로 적습니다.
+확인하는 동작은 테스트의 이름에 적습니다.
 
 | 파일 | 주석 |
 | --- | --- |
@@ -28,12 +21,57 @@ tags: comments, tests
 
 **Incorrect 1 (시작하는 상태를 주석으로 적습니다):**
 
-<<< ../examples/test-keep-only-step-functions-in-test-bodies/01-incorrect.test.ts
+```ts
+import {Given, Then, When} from "@test/_fixture/scenario";
+import {expect, test} from "@test/_fixture/test";
+
+test("배송 정보의 제목을 클릭하면 내용이 표시됩니다", async ({page}) => {
+	// 배송 정보가 접힌 주문 페이지에서 시작합니다.
+	await page.goto("/orders/order-1");
+
+	When("배송 정보의 제목을 클릭합니다");
+	await page.getByRole("button", {name: "배송 정보"}).click();
+
+	Then("배송 정보의 내용이 표시됩니다");
+	await expect(page.getByRole("region", {name: "배송 정보"})).toBeVisible();
+});
+```
 
 **Correct 1 (시작하는 상태를 `Given`으로 적습니다):**
 
-<<< ../examples/test-keep-only-step-functions-in-test-bodies/02-correct.test.ts
+```ts
+import {Given, Then, When} from "@test/_fixture/scenario";
+import {expect, test} from "@test/_fixture/test";
+
+test("배송 정보의 제목을 클릭하면 내용이 표시됩니다", async ({page}) => {
+	Given("배송 정보가 접힌 주문 페이지가 열려 있습니다");
+	await page.goto("/orders/order-1");
+
+	When("배송 정보의 제목을 클릭합니다");
+	await page.getByRole("button", {name: "배송 정보"}).click();
+
+	Then("배송 정보의 내용이 표시됩니다");
+	await expect(page.getByRole("region", {name: "배송 정보"})).toBeVisible();
+});
+```
 
 **Correct (테스트 데이터를 만드는 함수에는 상자를 둡니다):**
 
-<<< ../examples/test-keep-only-step-functions-in-test-bodies/03-correct.ts
+```ts
+// test/_fixture/make-pending-order.ts
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 결제 대기 주문 생성
+//
+// @desc  상품 한 개가 포함된 결제 대기 상태의 주문을 생성하여 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const makePendingOrder = (): Order => ({
+	id: "order-1",
+	status: "pending",
+	total: 12_000,
+	orderedAt: "2026-06-30T09:00:00Z",
+	ownerId: "user-1",
+	lines: [{id: "line-1", label: "머그컵", amount: 12_000}],
+	overdueLineIds: [],
+});
+```

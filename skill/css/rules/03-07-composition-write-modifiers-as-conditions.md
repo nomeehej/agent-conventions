@@ -1,22 +1,14 @@
 ---
-title: Write Modifiers as Conditions Instead of Assembling Class Names
-titleKo: 수정자의 조건식 표기와 클래스 이름 조립 금지
-impact: HIGH
-impactDescription: 클래스 이름이 코드에 문자열로 남아 CSS와 사용처를 한 번의 검색으로 함께 고칩니다
-appliesWhen:
-  - 값이나 `variant` 프롭으로 수정자를 선택하는 `className`을 추가, 변경할 때
-  - 클래스 이름에 값을 끼워 넣는 템플릿 리터럴을 추가, 변경할 때
-  - 제외: 불리언 하나로 수정자가 붙거나 빠지는 경우
-reviewWith: >-
-  composition-compose-classes-with-clsx, typescript/values-avoid-lookup-tables-for-simple-choices
-tags: clsx, className, modifiers
+layer: brief
 ---
 
-## Write Modifiers as Conditions Instead of Assembling Class Names
+# 수정자의 조건식 표기와 클래스 이름 조립 금지
 
-**Impact: HIGH (클래스 이름이 코드에 문자열로 남아 CSS와 사용처를 한 번의 검색으로 함께 고칩니다)**
+수정자는 `tone === "positive" && "productsPage__rate--positive"`처럼 조건과 완성된 문자열로 값마다 한 줄씩 적고, 값을
+끼워 이름을 조립하지 않습니다.
+CSS에 수정자가 있는 값만 요소마다 나열합니다.
+`MuiButtonProps["variant"]` 같은 라이브러리의 값은 수정자로 만들지 않고 라이브러리에 넘깁니다.
 
-수정자는 조건과 완성된 클래스 문자열로 적습니다.
 값을 끼워 이름을 조립하면 CSS와 사용처를 같은 문자열로 검색할 수 없습니다.
 
 | 상황 | 작성 방법 |
@@ -30,39 +22,146 @@ tags: clsx, className, modifiers
 수정자는 요소마다 적습니다.
 요소 클래스 하나로 그 요소의 모양을 모두 알 수 있습니다.
 CSS에도 결합자가 필요 없습니다.
-수정자를 붙일 수 있는지는 `composition-do-not-build-structural-variants-with-modifiers`가 정합니다.
+수정자를 붙일 수 있는지는 3.2가 정합니다.
 
 참고: [clsx 문서: 조건부 className 조립](https://github.com/lukeed/clsx#usage),
 [Tailwind 문서: 클래스 이름을 동적으로 만들지 않습니다](https://tailwindcss.com/docs/detecting-classes-in-source-files).
 
 **Incorrect 1 (클래스 이름을 값으로 조립합니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/01-incorrect.tsx
+```tsx
+export interface TooltipProps {
+	variant?: "fit" | "plain";
+	children: ReactNode;
+}
+
+export const Tooltip = (props: TooltipProps) => (
+	<div className={clsx("tooltip__root", props.variant && `tooltip__root--${props.variant}`)}>
+		{props.children}
+	</div>
+);
+```
 
 **Correct 1 (값마다 한 줄로 나열합니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/02-correct.tsx
+```tsx
+export interface TooltipProps {
+	variant?: "fit" | "plain";
+	children: ReactNode;
+}
+
+export const Tooltip = (props: TooltipProps) => (
+	<div
+		className={clsx(
+			"tooltip__root",
+			props.variant === "fit" && "tooltip__root--fit",
+			props.variant === "plain" && "tooltip__root--plain",
+		)}
+	>
+		{props.children}
+	</div>
+);
+```
 
 **Incorrect 2 (라이브러리가 정하는 값으로 수정자를 만듭니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/03-incorrect.tsx
+```tsx
+export interface ButtonProps {
+	variant?: MuiButtonProps["variant"];
+	className?: string;
+}
+
+export const Button = (props: ButtonProps) => <MuiButton className={clsx("button__root", `button__root--${props.variant}`, props.className)} />;
+```
 
 **Correct 2 (라이브러리가 정하는 값은 수정자로 만들지 않고 그대로 넘깁니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/04-correct.tsx
+```tsx
+export interface ButtonProps {
+	variant?: MuiButtonProps["variant"];
+	className?: string;
+}
+
+export const Button = (props: ButtonProps) => <MuiButton className={clsx("button__root", props.className)} variant={props.variant} />;
+```
 
 **Incorrect 3 (수정자가 없는 값까지 조립해 CSS에 없는 클래스를 붙입니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/05-incorrect-1.tsx
+```tsx
+type Tone = "positive" | "negative" | "neutral" | "unknown";
 
-<<< ../examples/composition-write-modifiers-as-conditions/05-incorrect-2.css
+<span className={clsx("productsPage__changeRate", `productsPage__changeRate--${tone}`)}>{formatAmount(amount)}</span>;
+```
+
+```css
+.productsPage__changeRate--positive {
+	color: var(--app-color-rise);
+}
+
+.productsPage__changeRate--negative {
+	color: var(--app-color-fall);
+}
+```
 
 **Correct 3 (CSS에 수정자가 있는 두 값만 적고 나머지는 기본 모습을 씁니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/06-correct-1.tsx
+```tsx
+<span
+	className={clsx(
+		"productsPage__changeRate",
+		tone === "positive" && "productsPage__changeRate--positive",
+		tone === "negative" && "productsPage__changeRate--negative",
+	)}
+>
+	{formatAmount(amount)}
+</span>;
+```
 
-<<< ../examples/composition-write-modifiers-as-conditions/06-correct-2.css
+```css
+.productsPage__changeRate--positive {
+	color: var(--app-color-rise);
+}
+
+.productsPage__changeRate--negative {
+	color: var(--app-color-fall);
+}
+```
 
 **Correct (같은 값이 요소 셋의 수정자를 정하면 요소마다 나열을 반복합니다):**
 
-<<< ../examples/composition-write-modifiers-as-conditions/07-correct.tsx
+```tsx
+export interface UserCardProps {
+	role: "owner" | "member";
+	label: string;
+	description: string;
+}
+
+export const UserCard = (props: UserCardProps) => (
+		<div
+			className={clsx(
+				"userCard__root",
+				props.role === "owner" && "userCard__root--owner",
+				props.role === "member" && "userCard__root--member",
+			)}
+		>
+			<span
+				className={clsx(
+					"userCard__title",
+					props.role === "owner" && "userCard__title--owner",
+					props.role === "member" && "userCard__title--member",
+				)}
+			>
+				{props.label}
+			</span>
+			<p
+				className={clsx(
+					"userCard__description",
+					props.role === "owner" && "userCard__description--owner",
+					props.role === "member" && "userCard__description--member",
+				)}
+			>
+				{props.description}
+			</p>
+		</div>
+	);
+```

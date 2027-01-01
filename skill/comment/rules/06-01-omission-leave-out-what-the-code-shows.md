@@ -1,19 +1,15 @@
 ---
-title: Leave Out What the Code Shows
-titleKo: 코드로 알 수 있는 내용의 생략
-impact: HIGH
-impactDescription: 남은 줄이 모두 코드에 없는 사실입니다
-appliesWhen:
-  - 주석에 적을 내용을 정하거나 이미 있는 주석을 검토할 때
-  - 주석이 설명하는 코드를 고칠 때
-tags: comments
+layer: full
+readWhen: 어떤 내용을 적을지 뺄지 애매할 때
 ---
 
-## Leave Out What the Code Shows
+# 코드로 알 수 있는 내용의 생략
 
-**Impact: HIGH (남은 줄이 모두 코드에 없는 사실입니다)**
+프레임워크의 동작, 코드에 보이는 조건과 단계와 API 경로, 바뀐 경위, 작성자와 모델, 이름을 옮긴 말(제목 제외)은 적지
+않되, CSS 클래스의 구성을 설명하는 크기와 간격은 적을 수 있습니다.
+개발자가 주석 없이 잘못 고칠 사실은 `@caution`에, 빈 값의 뜻, 비슷한 이름의 차이, 호출 시점은 이름 줄에 적습니다.
+코드를 고치면 그 상자가 아직 맞는지 확인합니다.
 
-코드와 프레임워크의 지식으로 알 수 있는 내용은 적지 않습니다.
 읽을 필요가 없는 줄이 섞이면 주의할 사실을 놓치기 때문입니다.
 
 | 내용 | 처리 |
@@ -33,24 +29,97 @@ tags: comments
 
 **Incorrect 1 (코드에 있는 조건과 라이브러리의 동작을 적습니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 초안 저장
+//
+// @desc        첨부 파일을 업로드한 후 상품을 저장하며, 저장된 상품을 반환합니다.
+// @constraint  이름이 빈 문자열인 경우, 저장하지 않고 종료합니다.
+// @caution     invalidateQueries를 호출하면, 표시 중인 조회가 다시 실행됩니다.
+// @caution     저장하기 전에 캐시를 무효화하면, 이전 목록이 다시 캐시에 저장됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const submitProductDraft = async (draft: ProductDraft) => {
+	if (draft.name.trim() === "") return;
+
+	const attachmentIds = await uploadAttachments(draft.attachments);
+	const savedProduct = await saveProduct({name: draft.name, attachmentIds});
+
+	await queryClient.invalidateQueries({queryKey: productListQueryKey()});
+
+	return savedProduct;
+};
+```
 
 **Correct 1 (호출 순서를 바꾸면 깨지는 사실만 남깁니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 초안 저장
+//
+// @desc     첨부 파일을 업로드한 후 상품을 저장하며, 저장된 상품을 반환합니다.
+// @caution  저장하기 전에 캐시를 무효화하면, 이전 목록이 다시 캐시에 저장됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const submitProductDraft = async (draft: ProductDraft) => {
+	if (draft.name.trim() === "") return;
+
+	const attachmentIds = await uploadAttachments(draft.attachments);
+	const savedProduct = await saveProduct({name: draft.name, attachmentIds});
+
+	await queryClient.invalidateQueries({queryKey: productListQueryKey()});
+
+	return savedProduct;
+};
+```
 
 **Incorrect 2 (바뀐 경위와 작성한 모델을 적습니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/03-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 요청 수량 변환
+//
+// @desc        수량을 저장 요청에 전달할 정수로 반올림하여 반환합니다.
+// @constraint  2026년 10월에 서버가 정수만 받도록 변경되어, Claude가 반올림을 추가했습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const roundRequestQuantity = (quantity: number) => Math.round(quantity);
+```
 
 **Correct 2 (지금 지켜야 하는 조건을 적습니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/04-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 요청 수량 변환
+//
+// @desc        수량을 저장 요청에 전달할 정수로 반올림하여 반환합니다.
+// @constraint  소수가 포함된 수량은 서버에서 거부됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const roundRequestQuantity = (quantity: number) => Math.round(quantity);
+```
 
 **Incorrect 3 (필드의 이름을 옮긴 말을 적습니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/05-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 검색 조건
+//
+// keyword  검색어입니다.
+// status   조회할 주문의 상태입니다. 값이 없는 경우, 취소된 주문은 제외됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface OrderSearchCondition {
+	keyword: string;
+	status?: OrderStatus;
+}
+```
 
 **Correct 3 (이름으로 알 수 없는 필드만 적습니다):**
 
-<<< ../examples/omission-leave-out-what-the-code-shows/06-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 검색 조건
+//
+// status  조회할 주문의 상태입니다. 값이 없는 경우, 취소된 주문은 제외됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface OrderSearchCondition {
+	keyword: string;
+	status?: OrderStatus;
+}
+```

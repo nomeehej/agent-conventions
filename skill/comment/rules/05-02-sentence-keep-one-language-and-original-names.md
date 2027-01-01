@@ -1,22 +1,13 @@
 ---
-title: Keep One Language and Original Names
-titleKo: 주석의 언어와 이름 표기
-impact: MEDIUM
-impactDescription: 한 저장소의 주석을 한 언어로 읽고 이름을 그대로 검색합니다
-appliesWhen:
-  - 주석의 언어를 정하거나 번역할 때
-  - 주석에 화면, 버튼, 상태 문구, 코드의 이름을 적을 때
-requiresSelected: sentence-describe-behavior-and-screen-state
-tags: comments, sentences
+layer: brief
 ---
 
-## Keep One Language and Original Names
+# 주석의 언어와 이름 표기
 
-**Impact: MEDIUM (한 저장소의 주석을 한 언어로 읽고 이름을 그대로 검색합니다)**
-
-주석의 언어는 프로젝트의 `AGENTS.md`가 정합니다.
-정하지 않았으면 한국어로 씁니다.
-한 저장소의 주석은 한 언어로 씁니다.
+언어는 프로젝트의 `AGENTS.md`를 따르고 없으면 한국어이며, 저장소에서 하나만 씁니다.
+화면과 기능의 이름은 그 언어로, 버튼과 상태 문구는 화면의 글자 그대로, 코드의 이름은 원문대로, 기술 용어는 통용되는
+말로 적습니다.
+영어 주석도 상자의 모양과 태그가 같고, 현재형 문장에 마침표를 찍으며 제목은 첫 글자만 대문자로 적습니다.
 
 | 이름 | 표기 | 예 |
 | --- | --- | --- |
@@ -30,12 +21,42 @@ tags: comments, sentences
 
 **Incorrect 1 (화면 이름은 영어로, 버튼의 글자는 번역해서 적습니다):**
 
-<<< ../examples/sentence-keep-one-language-and-original-names/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 목록 새로고침
+//
+// @desc     상품 목록의 캐시를 무효화하여 표시 중인 목록을 다시 조회합니다.
+// @caution  Settings 페이지의 지금 동기화 버튼과 auto sync에서 동시에 호출될 수 있습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const refreshProductList = () => queryClient.invalidateQueries({queryKey: productListQueryKey()});
+```
 
 **Correct 1 (화면 이름은 한국어로, 버튼의 글자는 그대로 적습니다):**
 
-<<< ../examples/sentence-keep-one-language-and-original-names/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 목록 새로고침
+//
+// @desc     상품 목록의 캐시를 무효화하여 표시 중인 목록을 다시 조회합니다.
+// @caution  설정 페이지의 Sync now 버튼과 자동 동기화에서 동시에 호출될 수 있습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const refreshProductList = () => queryClient.invalidateQueries({queryKey: productListQueryKey()});
+```
 
 **Correct (영어로 쓰는 프로젝트도 같은 상자를 씁니다):**
 
-<<< ../examples/sentence-keep-one-language-and-original-names/03-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Product stock
+//
+// onHand     Units in the warehouse, including the reserved ones.
+// available  Units that can be sold now.
+//
+// @caution  A missing value means that the stock of this product is not tracked.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface ProductStock {
+	productId: string;
+	onHand?: number;
+	available?: number;
+}
+```

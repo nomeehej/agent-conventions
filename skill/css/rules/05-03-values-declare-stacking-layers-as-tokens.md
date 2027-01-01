@@ -1,23 +1,19 @@
 ---
-title: Declare Stacking Layers as Tokens in One Place
-titleKo: `z-index` 층의 토큰 파일 선언
-impact: MEDIUM
-impactDescription: 층 순서를 한 파일에서 확인하고 `z-index` 숫자를 임의로 늘리지 않습니다
-appliesWhen:
-  - `z-index`를 새로 넣거나 값을 바꿀 때
-  - 겹쳐 뜨는 요소를 추가할 때
-reviewWith: layout-keep-layout-intent-explicit, values-tokenize-repeated-visual-values
-tags: values, layering
+layer: full
+readWhen: 요소가 가려지거나 층을 새로 더할 때
 ---
 
-## Declare Stacking Layers as Tokens in One Place
+# `z-index` 층의 토큰 파일 선언
 
-**Impact: MEDIUM (층 순서를 한 파일에서 확인하고 `z-index` 숫자를 임의로 늘리지 않습니다)**
+`z-index`에는 전역 토큰 파일의 층만 씁니다: `--app-z-index-base`(일반), `-sticky`(헤더, 툴바), `-overlay`(모달,
+드로어, 백드롭), `-popper`(툴팁, 드롭다운, 알림).
+숫자를 직접 쓰거나 `+1` 하지 않으며, 가려지면 층 분류와 조상의 쌓임 맥락을 먼저 확인합니다.
+MUI가 그리는 모달, 드로어, 툴팁, 스낵바에는 `theme.zIndex`를 씁니다.
 
 층은 전역 토큰 파일에 한 번 선언하고 `z-index`에서는 토큰 이름만 씁니다.
-숫자를 직접 쓰거나 사용처에서 층 사이 값을 만들지 않습니다.
+사용처에서 층 사이 값을 만들지 않습니다.
 
-### 구성
+## 구성
 
 | 토큰 | 값 | 용도 |
 | --- | --- | --- |
@@ -33,7 +29,7 @@ MUI가 그리는 모달, 드로어, 툴팁, 스낵바에는 `theme.zIndex`를 �
 층 토큰은 우리가 직접 그리는 요소에만 씁니다.
 우리 요소가 MUI 층과 겹쳐야 하면 토큰 값을 `theme.zIndex`와 맞춥니다.
 
-### 쌓임 맥락
+## 쌓임 맥락
 
 **층 순서는 같은 쌓임 맥락 안에서만 성립합니다.**
 조상의 맥락이 바깥 `sticky`보다 아래면 내부 `popper`의 숫자를 올려도 그 위로 나오지 못합니다.
@@ -47,7 +43,7 @@ MUI가 그리는 모달, 드로어, 툴팁, 스낵바에는 `theme.zIndex`를 �
 
 `fixed`와 `sticky`는 그 자체로 새 쌓임 맥락을 만듭니다.
 
-### 가려졌을 때 확인 순서
+## 가려졌을 때 확인 순서
 
 요소가 가려졌으면 숫자를 올리기 전에 아래 순서로 확인합니다.
 
@@ -70,8 +66,40 @@ MUI가 그리는 모달, 드로어, 툴팁, 스낵바에는 `theme.zIndex`를 �
 
 **Incorrect 1 (숫자를 직접 쓰고 다른 요소보다 하나씩 올립니다):**
 
-<<< ../examples/values-declare-stacking-layers-as-tokens/01-incorrect.css
+```css
+/* src/page/products/products-page.css */
+.productsPage__toolbar {
+	position: sticky;
+	z-index: 10;
+}
+
+/* src/component/widget/product-filter/product-filter.css */
+.productFilter__dropdown {
+	position: absolute;
+	z-index: 11;
+}
+```
 
 **Correct 1 (층 토큰만 씁니다):**
 
-<<< ../examples/values-declare-stacking-layers-as-tokens/02-correct.css
+```css
+/* src/style/token.css */
+:root {
+	--app-z-index-base: 0;
+	--app-z-index-sticky: 100;
+	--app-z-index-overlay: 200;
+	--app-z-index-popper: 300;
+}
+
+/* src/page/products/products-page.css */
+.productsPage__toolbar {
+	position: sticky;
+	z-index: var(--app-z-index-sticky);
+}
+
+/* src/component/widget/product-filter/product-filter.css */
+.productFilter__dropdown {
+	position: absolute;
+	z-index: var(--app-z-index-popper);
+}
+```

@@ -1,21 +1,14 @@
 ---
-title: Put One Box at the Top of a CSS File
-titleKo: CSS 파일 최상단의 상자
-impact: HIGH
-impactDescription: 스타일 규칙이 끊기지 않고 클래스의 설명이 한곳에 모입니다
-appliesWhen:
-  - CSS 파일에 주석을 추가하거나 바꿀 때
-  - CSS 파일의 클래스를 추가, 삭제하거나 이름을 바꿀 때
-requiresSelected: shape-lay-out-a-box-as-title-rows-and-tags, shape-write-one-name-on-one-row
-tags: comments, css
+layer: brief
+checkedBy: `check.mjs`(상자 밖의 주석, 있는 상자의 위치와 오른쪽 끝, 적힌 이름의 존재와 차례)
 ---
 
-## Put One Box at the Top of a CSS File
+# CSS 파일 최상단의 상자
 
-**Impact: HIGH (스타일 규칙이 끊기지 않고 클래스의 설명이 한곳에 모입니다)**
-
-CSS 파일마다 최상단에 상자 하나를 두고 클래스마다 한 줄을 적습니다.
-규칙 사이에는 주석을 두지 않습니다.
+CSS는 파일 맨 위의 상자 하나(줄마다 `/* */`)에 클래스마다 위치와 구성(필요하면 크기와 간격)을 한 줄씩 점 없이 파일의
+차례로 적고, 도구의 지시 말고는 규칙 사이에 주석을 두지 않습니다.
+함께 바꿀 클래스와 파일은 `@caution`에 적고, 이름 줄이 하나도 없는 파일은 `@desc`에 쓰는 곳을 적습니다.
+stylelint는 `comment-no-empty`를 끄고 `comment-empty-line-before`의 `ignore`에 `"after-comment"`를 넣습니다.
 
 | 부분 | 기준 |
 | --- | --- |
@@ -38,16 +31,66 @@ CSS 파일마다 최상단에 상자 하나를 두고 클래스마다 한 줄을
 
 **Incorrect 1 (규칙마다 바로 위에 주석을 둡니다):**
 
-<<< ../examples/css-put-one-box-at-the-top-of-the-file/01-incorrect.css
+```css
+/* 분류 트리와 상품 표의 2열 배치입니다. 분류 이름이 줄바꿈되지 않는 최소 너비가 220px입니다. */
+.productsPage__layout {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+}
+
+/* 스크롤 중에도 최상단에 고정됩니다. 함께 고정되는 표의 머리글보다 위에 표시되어야 합니다. */
+.productsPage__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: var(--app-z-index-sticky);
+}
+```
 
 **Correct 1 (최상단의 상자에 클래스마다 한 줄을 적습니다):**
 
-<<< ../examples/css-put-one-box-at-the-top-of-the-file/02-correct.css
+```css
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 상품 페이지의 스타일                                                                                                                   */
+/*                                                                                                                                        */
+/* productsPage__layout   분류 트리와 상품 표의 2열 배치입니다. 분류 이름이 줄바꿈되지 않는 최소 너비가 220px입니다.                      */
+/* productsPage__toolbar  스크롤 중에도 최상단에 고정됩니다. 함께 고정되는 표의 머리글보다 위에 표시되어야 합니다.                        */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.productsPage__layout {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+}
+
+.productsPage__toolbar {
+	position: sticky;
+	top: 0;
+	z-index: var(--app-z-index-sticky);
+}
+```
 
 **Incorrect 2 (여러 줄을 주석 하나로 묶습니다):**
 
-<<< ../examples/css-put-one-box-at-the-top-of-the-file/03-incorrect.css
+```css
+/* ----------------------------------------------------------------
+ * 상품 표의 스타일
+ *
+ * productsPage__table  열이 가려지지 않는 최소 너비가 780px입니다.
+ * ---------------------------------------------------------------- */
+.productsPage__table {
+	overflow-x: auto;
+	min-width: 780px;
+}
+```
 
 **Correct 2 (줄마다 닫고 오른쪽 끝을 맞춥니다):**
 
-<<< ../examples/css-put-one-box-at-the-top-of-the-file/04-correct.css
+```css
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 상품 표의 스타일                                                                                                                       */
+/*                                                                                                                                        */
+/* productsPage__table  열이 가려지지 않는 최소 너비가 780px입니다.                                                                       */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.productsPage__table {
+	overflow-x: auto;
+	min-width: 780px;
+}
+```

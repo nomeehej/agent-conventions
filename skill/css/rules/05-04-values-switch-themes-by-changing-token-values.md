@@ -1,22 +1,13 @@
 ---
-title: Switch Themes by Changing Token Values
-titleKo: 토큰 값만 바꾸는 테마 전환
-impact: HIGH
-impactDescription: 테마 분기가 한 파일에만 있어 색을 하나 더할 때 파일 여러 개를 열지 않습니다
-appliesWhen:
-  - 다크 모드나 테마 전환을 넣을 때
-  - 컴포넌트 CSS에 `prefers-color-scheme`이나 `[data-theme]`를 쓰려 할 때
-  - 그림자나 `color-scheme`처럼 테마마다 달라지는 값을 추가, 변경할 때
-reviewWith: values-fall-back-only-outside-core-tokens, values-tokenize-repeated-visual-values, values-name-tokens-by-purpose
-tags: values, theme
+layer: brief
 ---
 
-## Switch Themes by Changing Token Values
+# 토큰 값만 바꾸는 테마 전환
 
-**Impact: HIGH (테마 분기가 한 파일에만 있어 색을 하나 더할 때 파일 여러 개를 열지 않습니다)**
-
-테마는 **토큰 파일에서 값만** 바꿉니다.
-컴포넌트 CSS에는 `prefers-color-scheme`이나 `[data-theme]` 분기를 두지 않습니다.
+테마는 토큰 파일에서 값만 바꾸고 컴포넌트 CSS에는 `prefers-color-scheme`, `[data-theme]` 분기를 두지 않습니다.
+시스템 설정의 `@media` 뒤에 `:root[data-theme]` 블록을 두고 `color-scheme`을 선언하며, 색과 `box-shadow`는 테마마다
+값을 정합니다.
+다크 모드를 지원하지 않기로 했으면 일부 화면에만 넣지 않습니다.
 
 ```mermaid
 flowchart LR
@@ -34,24 +25,91 @@ flowchart LR
 
 그림자도 테마별로 조정합니다.
 어두운 배경에서는 검은 그림자가 보이지 않기 때문입니다.
-색과 그림자 토큰화는 `values-tokenize-repeated-visual-values`의 한 파일 예외보다 우선합니다.
-토큰 이름은 `values-name-tokens-by-purpose`를 따릅니다.
+색과 그림자 토큰화는 5.2의 한 파일 예외보다 우선합니다.
+토큰 이름은 5.5를 따릅니다.
 
 참고: [web.dev: 다크 모드 스타일시트 구조](https://web.dev/articles/prefers-color-scheme#stylesheet_architecture),
 [MDN: color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme).
 
 **Incorrect 1 (컴포넌트 파일에서 테마를 분기합니다):**
 
-<<< ../examples/values-switch-themes-by-changing-token-values/01-incorrect.css
+```css
+/* src/page/products/products-page.css */
+.productsPage__panel {
+	background-color: var(--app-color-surface);
+
+	@media (prefers-color-scheme: dark) {
+		background-color: #1f2225;
+	}
+}
+```
 
 **Correct 1 (컴포넌트는 토큰만 씁니다):**
 
-<<< ../examples/values-switch-themes-by-changing-token-values/02-correct.css
+```css
+/* src/page/products/products-page.css */
+.productsPage__panel {
+	background-color: var(--app-color-surface);
+	color: var(--app-color-text-primary);
+	border: 1px solid var(--app-color-border);
+	box-shadow: var(--app-shadow-panel);
+}
+```
 
 **Incorrect 2 (그림자를 직접 적어 어두운 배경에서 사라집니다):**
 
-<<< ../examples/values-switch-themes-by-changing-token-values/03-incorrect.css
+```css
+/* src/page/products/products-page.css */
+.productsPage__panel {
+	box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+```
 
 **Correct 2 (토큰 파일에서 값을 바꾸고 사용자 테마를 시스템 설정보다 우선합니다):**
 
-<<< ../examples/values-switch-themes-by-changing-token-values/04-correct.css
+```css
+/* src/style/token.css */
+
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 테마의 토큰                                                                                                                            */
+/*                                                                                                                                        */
+/* @constraint  data-theme이 지정된 경우, 시스템 설정 대신 지정된 테마가 적용됩니다.                                                      */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+:root {
+	color-scheme: light;
+
+	--app-color-surface: #fff;
+	--app-color-text-primary: #212529;
+	--app-color-border: #dee2e6;
+	--app-shadow-panel: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		color-scheme: dark;
+
+		--app-color-surface: #1f2225;
+		--app-color-text-primary: #e9ecef;
+		--app-color-border: #3a3f44;
+		--app-shadow-panel: 0 1px 3px rgb(0 0 0 / 60%);
+	}
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+
+	--app-color-surface: #fff;
+	--app-color-text-primary: #212529;
+	--app-color-border: #dee2e6;
+	--app-shadow-panel: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	--app-color-surface: #1f2225;
+	--app-color-text-primary: #e9ecef;
+	--app-color-border: #3a3f44;
+	--app-shadow-panel: 0 1px 3px rgb(0 0 0 / 60%);
+}
+```

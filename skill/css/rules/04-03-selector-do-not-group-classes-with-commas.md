@@ -1,34 +1,26 @@
 ---
-title: Do Not Group Classes With Commas to Share Declarations
-titleKo: 공통 선언을 위한 클래스 쉼표 묶음 금지
-impact: MEDIUM
-impactDescription: 공통 선언도 각 클래스에 두어 전체 스타일을 한 곳에서 읽습니다
-appliesWhen:
-  - 여러 클래스가 같은 선언을 반복해 `,`로 묶으려 할 때
-  - 한 대상에 진입 조건을 둘 이상 추가할 때
-reviewWith: >-
-  selector-declare-each-class-in-one-block, values-tokenize-repeated-visual-values
-tags: selector, duplication, maintainability
+layer: brief
+checkedBy: Stylelint(묶은 선택자의 단독 재선언만)
 ---
 
-## Do Not Group Classes With Commas to Share Declarations
+# 공통 선언을 위한 클래스 쉼표 묶음 금지
 
-**Impact: MEDIUM (공통 선언도 각 클래스에 두어 전체 스타일을 한 곳에서 읽습니다)**
+공통 선언을 위해 클래스를 `,`나 `:is()`로 묶지 않고, 중복되어도 각 블록에 모두 적습니다.
+한 대상의 진입 조건이 여럿이어도 조건마다 블록을 엽니다.
 
-공통 선언을 공유하려고 여러 클래스를 `,`로 묶지 않습니다.
-중복되더라도 각 클래스 블록에 선언을 모두 적어 한 클래스의 스타일을 한 곳에서 읽게 합니다.
+각 클래스 블록에 선언을 모두 적으면 한 클래스의 스타일을 한 곳에서 읽습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 형태 | 처리 |
 | --- | --- |
 | 여러 클래스가 같은 선언을 씀 | 각 블록에 반복합니다. 목록을 따로 관리하지 않습니다 |
 | 한 대상에 진입 조건이 여럿임 | 조건마다 블록을 엽니다. `,`나 `:is()`로 묶지 않습니다 |
-| 값을 지역 변수로 빼서 공유함 | `values-tokenize-repeated-visual-values` 규칙에 따라 금지합니다 |
+| 값을 지역 변수로 빼서 공유함 | 5.2 규칙에 따라 금지합니다 |
 | `@media`나 `@supports` 안에서 같은 클래스를 재선언함 | 이 규칙의 대상이 아닙니다 |
 | 전역 스타일시트의 `*`, `*::before`, `*::after` 묶음 | 이 규칙의 대상이 아닙니다. 클래스가 아니기 때문입니다 |
 
-### 기계 검사 범위
+## 기계 검사 범위
 
 | 검사 대상 | 담당 |
 | --- | --- |
@@ -40,16 +32,60 @@ tags: selector, duplication, maintainability
 
 **Incorrect 1 (`,`로 공통 선언을 묶고 아래에서 일부만 다시 엽니다):**
 
-<<< ../examples/selector-do-not-group-classes-with-commas/01-incorrect.css
+```css
+.productsPage__badge--draft,
+.productsPage__badge--active,
+.productsPage__badge--hidden {
+	width: 24px;
+	height: 24px;
+}
+
+.productsPage__badge--hidden {
+	background: rgb(140 152 160 / 12%);
+}
+```
 
 **Correct 1 (각 클래스에 자기 선언이 전부 있습니다):**
 
-<<< ../examples/selector-do-not-group-classes-with-commas/02-correct.css
+```css
+.productsPage__badge--draft {
+	width: 24px;
+	height: 24px;
+}
+
+.productsPage__badge--active {
+	width: 24px;
+	height: 24px;
+}
+
+.productsPage__badge--hidden {
+	width: 24px;
+	height: 24px;
+	background: rgb(140 152 160 / 12%);
+}
+```
 
 **Incorrect 2 (한 대상의 진입 조건을 `,`로 나열합니다):**
 
-<<< ../examples/selector-do-not-group-classes-with-commas/03-incorrect.css
+```css
+.productsPage__sortButton {
+	&:hover .productsPage__sortIcon,
+	&.Mui-focusVisible .productsPage__sortIcon {
+		border-color: #9fadc7;
+	}
+}
+```
 
 **Correct 2 (진입 조건마다 블록을 따로 열고 선언을 그대로 씁니다):**
 
-<<< ../examples/selector-do-not-group-classes-with-commas/04-correct.css
+```css
+.productsPage__sortButton {
+	&:hover .productsPage__sortIcon {
+		border-color: #9fadc7;
+	}
+
+	&.Mui-focusVisible .productsPage__sortIcon {
+		border-color: #9fadc7;
+	}
+}
+```

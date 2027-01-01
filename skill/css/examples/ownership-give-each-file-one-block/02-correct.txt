@@ -1,6 +1,0 @@
-/* products route */
-productsPage__header
-
-/* orders route */
-# [!code ++]
-ordersPage__header

@@ -1,7 +1,0 @@
-.productsPage__sortButton {
-/* [!code error] */
-	&:hover .productsPage__sortIcon,
-	&.Mui-focusVisible .productsPage__sortIcon {
-		border-color: #9fadc7;
-	}
-}

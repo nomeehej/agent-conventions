@@ -1,6 +1,0 @@
-/* page/product-detail/product-detail-page.css */
-/* [!code ++] */
-.productDetailPage__chartCard {
-	grid-area: chart;
-	margin-block-end: 16px;
-}

@@ -1,23 +1,18 @@
 ---
-title: Declare Core Tokens Once and Fall Back Everywhere Else
-titleKo: 공통 토큰 밖 `var()`의 대체값
-impact: HIGH
-impactDescription: 공통 토큰 수정 위치를 하나로 유지하고 대체값 중복을 막습니다
-appliesWhen:
-  - `var(--*)`를 새로 쓰거나 변수 이름이나 대체값을 바꿀 때
-  - 공통 토큰 목록에 항목을 넣거나 뺄 때
-reviewWith: values-tokenize-repeated-visual-values
-tags: variables, fallbacks, tokens
+layer: brief
 ---
 
-## Declare Core Tokens Once and Fall Back Everywhere Else
+# 공통 토큰 밖 `var()`의 대체값
 
-**Impact: HIGH (공통 토큰 수정 위치를 하나로 유지하고 대체값 중복을 막습니다)**
+공통 토큰 목록(`:root`, 전역 테마 파일)에 있는 변수는 `var()`에 대체값 없이 쓰고, 목록에 없는 변수(라이브러리 변수,
+실행 중 주입 값)에는 대체값을 붙입니다.
+목록 밖의 같은 변수를 여러 파일이 쓰면 우리 토큰에 대체값을 한 번 적고 사용처는 그 토큰을 씁니다.
+이 규칙 때문에 요청에 없는 CSS 변수를 만들지 않습니다.
 
 항상 주입되는 **공통 토큰 목록**을 `:root`나 전역 테마 스타일시트 한 곳에 선언합니다.
 `var()`에 대체값을 붙일지는 그 목록과 대조해 정합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -36,7 +31,7 @@ flowchart LR
 예전 값을 여러 곳에서 관리하는 문제도 생깁니다.
 이 규칙을 적용하려고 요청에 없는 CSS 변수를 만들지는 않습니다.
 
-### 대체값이 쓰이는 때
+## 대체값이 쓰이는 때
 
 대체값은 변수의 **계산값을 사용할 수 없을 때** 적용됩니다.
 정상 주입된 토큰 값이 대체값보다 우선합니다.
@@ -52,16 +47,46 @@ flowchart LR
 
 **Incorrect 1 (공통 토큰에 대체값을 붙여 값을 두 곳에 둡니다):**
 
-<<< ../examples/values-fall-back-only-outside-core-tokens/01-incorrect.css
+```css
+/* src/page/orders/order-filter-dialog.css */
+.orderFilterDialog__panel {
+	gap: var(--app-space-inline, 12px);
+	color: var(--app-color-text-primary, #212529);
+}
+```
 
 **Correct 1 (공통 토큰 목록에 있는 변수는 대체값 없이 씁니다):**
 
-<<< ../examples/values-fall-back-only-outside-core-tokens/02-correct.css
+```css
+/* src/style/token.css */
+:root {
+	--app-space-inline: 12px;
+	--app-color-text-primary: #212529;
+}
+
+/* src/page/orders/order-filter-dialog.css */
+.orderFilterDialog__panel {
+	gap: var(--app-space-inline);
+	color: var(--app-color-text-primary);
+}
+```
 
 **Incorrect 2 (주입이 보장되지 않는 변수를 대체값 없이 씁니다):**
 
-<<< ../examples/values-fall-back-only-outside-core-tokens/03-incorrect.css
+```css
+.orderFilterDialog__collapse {
+	& .MuiAccordion-root {
+		border-radius: var(--mui-shape-borderRadius);
+	}
+}
+```
 
 **Correct 2 (목록에 없는 변수에는 대체값을 붙입니다):**
 
-<<< ../examples/values-fall-back-only-outside-core-tokens/04-correct.css
+```css
+.orderFilterDialog__collapse {
+	& .MuiAccordion-root {
+		border-radius: var(--mui-shape-borderRadius, 10px);
+	}
+}
+```

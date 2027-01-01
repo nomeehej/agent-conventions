@@ -1,7 +1,0 @@
-.ordersPage__summary {
-	margin-block-start: 16px;
-}
-
-.ordersPage__summary--critical {
-	color: var(--app-color-text-danger);
-}

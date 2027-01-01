@@ -1,4 +1,0 @@
-.ordersPage__virtualRow {
-	position: absolute;
-	transform: translateY(var(--ordersPage-rowOffset, 0));
-}

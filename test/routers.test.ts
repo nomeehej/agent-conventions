@@ -56,33 +56,35 @@ test("every generated index lists exactly the local rules in canonical order wit
 	}
 });
 
-test("TypeScript SKILL.md lists every rule, with the checked rules last, within the size that survives compaction", async () => {
-	const skillPaths = buildSkillPaths("typescript");
-	const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
-	const {body} = splitFrontmatter(source);
-	const fileNames = await readSkillRuleFileNames(skillPaths);
-	const listed = [...body.matchAll(/^\*\*(\d+)\.(\d+)\*\* /gm)].map(([, section = "", order = ""]) => `${section}.${order}`);
-	const numbers = fileNames.map((fileName) => fileName.split("-", 2).map(Number).join("."));
-	const checkedStart = body.indexOf("## 검사가 보는 규칙");
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 두 층 스킬의 상수
+//
+// layeredMentions  스킬마다 `SKILL.md`의 본문에 있어야 하는 글입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const layeredMentions: Record<string, string[]> = {
+	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.mjs"],
+	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
+	typescript: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
+};
 
-	assert.deepEqual([...listed].sort(), [...numbers].sort());
-	assert.ok(body.indexOf("## 마무리 확인") < body.indexOf("## 판단하는 규칙"));
-	assert.ok(body.indexOf("## 판단하는 규칙") < checkedStart);
-	assert.ok(checkedStart <= maxSkillBodyChars, `${checkedStart} characters before the checked rules`);
-	assert.equal(body.includes("검사: ") && body.slice(0, checkedStart).includes("\n검사: "), false);
-	assertMentions(body, ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"], "typescript SKILL.md");
-});
+for (const [skillName, mentions] of Object.entries(layeredMentions)) {
+	test(`${skillName} SKILL.md lists every rule, with the checked rules last, within the size that survives compaction`, async () => {
+		const skillPaths = buildSkillPaths(skillName);
+		const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
+		const {body} = splitFrontmatter(source);
+		const fileNames = await readSkillRuleFileNames(skillPaths);
+		const listed = [...body.matchAll(/^\*\*(\d+)\.(\d+)\*\* /gm)].map(([, section = "", order = ""]) => `${section}.${order}`);
+		const numbers = fileNames.map((fileName) => fileName.split("-", 2).map(Number).join("."));
+		const checkedStart = body.indexOf("## 검사가 보는 규칙");
 
-test("Comment SKILL.md is a compact router at the lowest layer", async () => {
-	const source = await readFile(buildSkillPaths("comment").skillEntrypointPath, "utf8");
-	const {body} = splitFrontmatter(source);
-
-	assertRouterShape(source, "convention-comment");
-	assertRouterProtocol(body);
-	assertRemovedApparatusStaysGone(body);
-
-	assertMentions(extractSection(body, 1), ["companion"], "comment 1절");
-});
+		assert.deepEqual([...listed].sort(), [...numbers].sort());
+		assert.ok(body.indexOf("## 마무리 확인") < body.indexOf("## 판단하는 규칙"));
+		assert.ok(body.indexOf("## 판단하는 규칙") < checkedStart);
+		assert.ok(checkedStart <= maxSkillBodyChars, `${checkedStart} characters before the checked rules`);
+		assert.equal(body.includes("검사: ") && body.slice(0, checkedStart).includes("\n검사: "), false);
+		assertMentions(body, mentions, `${skillName} SKILL.md`);
+	});
+}
 
 test("React SKILL.md is a compact router with required TypeScript and conditional CSS", async () => {
 	const source = await readFile(buildSkillPaths("react").skillEntrypointPath, "utf8");
@@ -99,18 +101,4 @@ test("React SKILL.md is a compact router with required TypeScript and conditiona
 	assert.equal(isNegated(blockContaining(reactScope, "`convention-css`")), true, "react 1절: css 미적용 조건이 없다");
 
 	assertMentions(extractSection(body, 2), ["SKILL.md", "RULES_INDEX.md"], "react 2절");
-});
-
-test("CSS SKILL.md is a compact router with companion boundaries", async () => {
-	const source = await readFile(buildSkillPaths("css").skillEntrypointPath, "utf8");
-	const {body} = splitFrontmatter(source);
-
-	assertRouterShape(source, "convention-css");
-	assertRouterProtocol(body);
-	assertRemovedApparatusStaysGone(body);
-
-	const cssScope = extractSection(body, 1);
-
-	assertMentions(cssScope, ["`convention-react`", "`convention-typescript`", "`convention-comment`", "순수 CSS"], "css 1절");
-	assert.equal(isNegated(blockContaining(cssScope, "순수 CSS")), true, "css 1절: 순수 CSS 예외가 없다");
 });

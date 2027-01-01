@@ -1,6 +1,0 @@
-.productsPage__cardButton {
-/* [!code ++] */
-	&:enabled:hover {
-		background: #f5f5f5;
-	}
-}

@@ -1,3 +1,0 @@
-/* page/product-detail/chart-card.css */
-# [!code error]
-productDetailPage__chartCard

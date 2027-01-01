@@ -1,20 +1,16 @@
 ---
-title: Use Pseudo-classes for DOM-owned States
-titleKo: DOM 상태의 가상 클래스와 앱 상태의 수정자 구분
-impact: HIGH
-impactDescription: DOM 상태와 앱 상태를 구분해 같은 상태를 중복 표현하지 않습니다
-appliesWhen:
-  - `:hover`, `:visited`, `:focus*`, `:disabled`, `:checked`를 추가, 수정할 때
-  - 조상의 DOM 상태가 자손 스타일에 영향을 줄 때
-requiresSelected: selector-nest-dom-state-in-the-owning-block
-tags: pseudo-classes, state, interaction
+layer: brief
+checkedBy: Stylelint(`aria-*` 속성 선택자)
 ---
 
-## Use Pseudo-classes for DOM-owned States
+# DOM 상태의 가상 클래스와 앱 상태의 수정자 구분
 
-**Impact: HIGH (DOM 상태와 앱 상태를 구분해 같은 상태를 중복 표현하지 않습니다)**
+브라우저의 상태(`:hover`, `:focus-visible`, `:disabled`, `:checked`, `:active`)는 가상 클래스로 쓰고 `--disabled`,
+`--checked`로 복제하지 않습니다.
+앱의 상태(selected, active, error, expanded)는 `aria-*`, `data-*` 선택자가 아니라 `--수정자`로 쓰며, `aria-disabled`만
+있는 요소의 비활성 모습도 앱의 수정자를 씁니다.
+라이브러리 DOM의 상태는 그 라이브러리의 클래스(`Mui-selected`)로 잡고, 마크업의 `aria-*`는 유지합니다.
 
-네이티브 DOM 기능이 표현하는 상태는 가상 클래스로, 앱이 정하는 상태는 수정자 클래스로 씁니다.
 앱이 `disabled`나 `checked`를 제어해도 같은 상태의 수정자를 추가하지 않습니다.
 
 | 상태 | 스타일 표현 | 주의점 |
@@ -30,8 +26,8 @@ tags: pseudo-classes, state, interaction
 `aria-*`는 마크업에 유지합니다.
 접근성 계약이기 때문입니다.
 접근성 속성과 수정자가 함께 필요하면 같은 값에서 계산합니다.
-가상 클래스의 위치는 `selector-nest-dom-state-in-the-owning-block`,
-`:not()` 금지는 `selector-do-not-negate-with-not`을 따릅니다.
+가상 클래스의 위치는 4.6,
+`:not()` 금지는 4.7을 따릅니다.
 
 참고: [MUI 문서: 가상 클래스와 상태 클래스](https://mui.com/material-ui/customization/how-to-customize/#state-classes),
 [MDN aria-disabled](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-disabled),
@@ -39,28 +35,92 @@ tags: pseudo-classes, state, interaction
 
 **Incorrect 1 (앱이 정하는 상태를 `data-*` 속성 선택자로 잡습니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/01-incorrect.css
+```css
+.productsPage__row {
+	&[data-expanded="true"] {
+		background: #f5f5f5;
+	}
+}
+```
 
 **Correct 1 (앱이 정하는 상태는 수정자 클래스로 씁니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/02-correct.css
+```css
+.productsPage__row--expanded {
+	background: #f5f5f5;
+}
+```
 
 **Incorrect 2 (같은 상태를 속성과 수정자 두 표기로 씁니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/03-incorrect.css
+```css
+.productsPage__card--selected {
+	border-color: #1677ff;
+}
+
+.productsPage__card[aria-pressed="true"] {
+	box-shadow: 0 0 0 1px #1677ff;
+}
+```
 
 **Correct 2 (두 표기를 수정자 하나로 모읍니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/04-correct.css
+```css
+.productsPage__card--selected {
+	border-color: #1677ff;
+	box-shadow: 0 0 0 1px #1677ff;
+}
+```
 
 **Incorrect 3 (앱 상태를 속성 선택자로 잡고 DOM 상태를 수정자로 만듭니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/05-incorrect-1.tsx
+```tsx
+<button
+	type="button"
+	aria-pressed={isSelected}
+	className={clsx("productsPage__card", isDisabled && "productsPage__card--disabled")}
+>
+	{product.name}
+</button>
+```
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/05-incorrect-2.css
+```css
+.productsPage__card {
+	border: 1px solid #d9d9d9;
+
+	&[aria-pressed="true"] {
+		border-color: #1677ff;
+	}
+}
+
+.productsPage__card--disabled {
+	opacity: 0.5;
+}
+```
 
 **Correct 3 (`aria-*`는 마크업에 두고 앱 상태는 수정자로, DOM 상태는 가상 클래스로 씁니다):**
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/06-correct-1.tsx
+```tsx
+<button
+	type="button"
+	aria-pressed={isSelected}
+	disabled={isDisabled}
+	className={clsx("productsPage__card", isSelected && "productsPage__card--selected")}
+>
+	{product.name}
+</button>
+```
 
-<<< ../examples/selector-use-pseudo-classes-for-dom-owned-states/06-correct-2.css
+```css
+.productsPage__card {
+	border: 1px solid #d9d9d9;
+
+	&:disabled {
+		opacity: 0.5;
+	}
+}
+
+.productsPage__card--selected {
+	border-color: #1677ff;
+}
+```

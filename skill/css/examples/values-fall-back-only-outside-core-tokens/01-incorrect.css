@@ -1,7 +1,0 @@
-/* src/page/orders/order-filter-dialog.css */
-.orderFilterDialog__panel {
-/* [!code error] */
-	gap: var(--app-space-inline, 12px);
-/* [!code error] */
-	color: var(--app-color-text-primary, #212529);
-}

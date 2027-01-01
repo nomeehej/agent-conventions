@@ -1,21 +1,16 @@
 ---
-title: Describe Behavior and Screen State
-titleKo: 동작과 화면 상태를 적는 문장
-impact: HIGH
-impactDescription: 주석을 다시 해석하지 않고 한 번에 읽습니다
-appliesWhen:
-  - 주석의 문장을 추가, 수정, 번역하거나 검토할 때
-tags: comments, sentences
+layer: full
+readWhen: 사물이나 유저가 행위자인 문장을 고치거나 바꿔 쓸 낱말을 찾을 때
 ---
 
-## Describe Behavior and Screen State
+# 동작과 화면 상태를 적는 문장
 
-**Impact: HIGH (주석을 다시 해석하지 않고 한 번에 읽습니다)**
+함수는 `[기준]에 따라 [동작]하며, [결과]를 반환합니다`처럼 동사로, 화면은 유저의 행동 대신 상태를 `[조건]인 경우`로,
+나타나는 것은 `표시됩니다`처럼 피동으로 적습니다.
+합쇼체에 마침표를 찍고, 사물 행위자, 비유, 의인화, 줄인 말 없이 개발 문서의 낱말(최하단, 페이지)을 씁니다.
+도구는 문장을 못 보므로 소리 내어 읽고 고칩니다.
 
-주석은 개발 문서의 문장으로 씁니다.
-함수는 하는 일을 동사로 적고, 화면은 상태를 조건으로 적습니다.
-
-### 구성
+## 구성
 
 | 내용 | 문장의 꼴 |
 | --- | --- |
@@ -24,7 +19,7 @@ tags: comments, sentences
 | 화면에 나타나는 것 | 피동으로 적습니다. 예: 표시됩니다, 전달됩니다, 포함됩니다 |
 | 제목 | 선언의 이름을 한국어로 옮긴 명사. 예: 노트 전송, 열린 세션 조회 |
 
-### 판단 기준
+## 판단 기준
 
 | 기준 | 쓰지 않는 문장 | 쓰는 문장 |
 | --- | --- | --- |
@@ -39,16 +34,80 @@ tags: comments, sentences
 
 **Incorrect 1 (유저를 행위자로 쓰고 화면의 상태를 비유로 적습니다):**
 
-<<< ../examples/sentence-describe-behavior-and-screen-state/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 새 메시지 추적 훅
+//
+// @desc        유저가 바닥을 보고 있으면 새 메시지를 따라가 줍니다.
+// @constraint  위쪽을 읽는 유저는 방해하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useNewestMessageFollow = (listRef: RefObject<HTMLElement | null>, messageCount: number) => {
+	const isAtBottomRef = useRef(true);
+
+	const handleListScroll = () => {
+		const list = listRef.current;
+		if (list === null) return;
+
+		isAtBottomRef.current = list.scrollTop + list.clientHeight >= list.scrollHeight;
+	};
+
+	useEffect(function scrollToNewestMessage() {
+		if (messageCount > 0 && isAtBottomRef.current) listRef.current?.scrollTo({top: listRef.current.scrollHeight});
+	}, [listRef, messageCount]);
+
+	return handleListScroll;
+};
+```
 
 **Correct 1 (화면의 상태를 조건으로 적습니다):**
 
-<<< ../examples/sentence-describe-behavior-and-screen-state/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 새 메시지 추적 훅
+//
+// @desc        스크롤이 최하단인 경우, 새로운 메시지가 추가될 때마다 최하단으로 스크롤합니다.
+// @constraint  스크롤이 최하단이 아닌 경우, 현재의 스크롤 위치를 유지합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useNewestMessageFollow = (listRef: RefObject<HTMLElement | null>, messageCount: number) => {
+	const isAtBottomRef = useRef(true);
+
+	const handleListScroll = () => {
+		const list = listRef.current;
+		if (list === null) return;
+
+		isAtBottomRef.current = list.scrollTop + list.clientHeight >= list.scrollHeight;
+	};
+
+	useEffect(function scrollToNewestMessage() {
+		if (messageCount > 0 && isAtBottomRef.current) listRef.current?.scrollTo({top: listRef.current.scrollHeight});
+	}, [listRef, messageCount]);
+
+	return handleListScroll;
+};
+```
 
 **Incorrect 2 (셀을 행위자로 쓰고 하는 일을 말하지 않습니다):**
 
-<<< ../examples/sentence-describe-behavior-and-screen-state/03-incorrect.ts
+```ts
+import {formatQuantity} from "@/util/number/format-quantity";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 재고 셀의 값 생성
+//
+// @desc  셀이 보여 줄 글과 원래 수를 함께 줍니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const buildStockCell = (row: ProductRow) => ({text: formatQuantity(row.stock), amount: row.stock});
+```
 
 **Correct 2 (변환과 반환하는 값을 동사로 적습니다):**
 
-<<< ../examples/sentence-describe-behavior-and-screen-state/04-correct.ts
+```ts
+import {formatQuantity} from "@/util/number/format-quantity";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 재고 셀의 값 생성
+//
+// @desc  재고를 표시용 문자열로 변환하며, 정렬에 사용할 원래의 수를 함께 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const buildStockCell = (row: ProductRow) => ({text: formatQuantity(row.stock), amount: row.stock});
+```

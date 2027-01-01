@@ -1,9 +1,0 @@
-/* [!code error] */
-/* src/page/products/products-page.css */
-@media (prefers-reduced-motion: reduce) {
-/* [!code error] */
-	.productsPage__panel {
-/* [!code error] */
-		animation-duration: 0s;
-	}
-}

@@ -1,17 +1,14 @@
 ---
-title: Keep Page Block Names Traceable to Their Screen
-titleKo: 화면이 소유한 블록 이름의 화면 이름 표시
-impact: MEDIUM
-impactDescription: 클래스 이름에서 해당 화면을 추적할 수 있습니다
-appliesWhen:
-  - `page` 아래 CSS 파일의 블록 이름을 새로 짓거나 바꿀 때
-  - 같은 이름 컴포넌트가 여러 소유자에 생겨 블록 이름을 구분해야 할 때
-tags: page, traceability
+layer: full
+readWhen: 라우트 프레임의 블록 이름을 짓거나 블록 이름이 충돌해 덧붙일 때
 ---
 
-## Keep Page Block Names Traceable to Their Screen
+# 화면이 소유한 블록 이름의 화면 이름 표시
 
-**Impact: MEDIUM (클래스 이름에서 해당 화면을 추적할 수 있습니다)**
+라우트 진입 파일의 블록은 라우트 폴더 이름에 `Page`를 붙이고(`orders/`는 `ordersPage`, `orders/:id`는 역할로
+`orderDetailPage`), 화면 안의 컴포넌트는 자기 이름만 씁니다.
+블록 이름이 충돌하면 새로 만드는 쪽만 자기 화면의 세그먼트를 앞에 붙입니다.
+블록 이름에는 `shell`, `content` 같은 낱말과 경로에 없는 줄임말을 쓰지 않습니다.
 
 `page` 아래 CSS 파일의 블록 이름은 어느 화면의 것인지 추적할 수 있게 짓습니다.
 어떤 파일이 화면 소유인지는 활성화된 프레임워크 규약이 정합니다.
@@ -41,24 +38,44 @@ flowchart LR
 
 **Incorrect 1 (화면 이름이 아닌 블록 이름을 씁니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/01-incorrect.txt
+```text
+shellPage__body     <- 역할 낱말이라 어느 화면인지 안 나옴
+docPage__content    <- 라우트에 없는 줄임말
+xPage__root         <- 되짚을 이름이 없음
+```
 
 **Correct 1 (라우트 진입 파일에는 라우트 세그먼트에 `Page`를 붙여 씁니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/02-correct.txt
+```text
+ordersPage__root         <- orders 화면
+orderDetailPage__body    <- order-detail 화면
+settingsPage__body       <- settings 화면
+```
 
 **Incorrect 2 (충돌이 없는데도 부모 블록 이름을 미리 붙입니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/03-incorrect.txt
+```text
+productDetailProductTableOverviewSection__root  <- product-detail 화면의 부품
+productDetailProductTableSummaryBand__root      <- product-detail 화면의 부품
+```
 
 **Correct 2 (화면 안의 컴포넌트는 자기 블록 이름만 씁니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/04-correct.txt
+```text
+overviewSection__root  <- product-detail 화면의 부품
+summaryBand__root      <- product-detail 화면의 부품
+```
 
 **Incorrect 3 (충돌을 피하려고 새 쪽 블록 이름에 상위 경로 전체를 붙입니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/05-incorrect.txt
+```text
+overviewSection__root                           <- product-detail 화면의 기존 부품
+productsProductTableOverviewSection__root       <- products 화면의 새 부품
+```
 
 **Correct 3 (새로 만드는 쪽에만 자기 화면 이름을 최소로 덧붙입니다):**
 
-<<< ../examples/naming-keep-page-block-names-traceable/06-correct.txt
+```text
+overviewSection__root                           <- product-detail 화면의 기존 부품
+productsOverviewSection__root                   <- products 화면의 새 부품
+```

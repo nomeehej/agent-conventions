@@ -1,22 +1,18 @@
 ---
-title: Namespace Keyframes and Respect Reduced Motion
-titleKo: `@keyframes` 이름의 소유자 표시와 움직임 감소 설정 처리
-impact: CRITICAL
-impactDescription: 전역 애니메이션 이름 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다
-appliesWhen:
-  - `@keyframes` 이름이나 애니메이션 지속 시간, 지연 시간, 이징을 선언하거나 바꿀 때
-  - `animation`, `transition`, `prefers-reduced-motion` 동작을 추가, 변경할 때
-reviewWith: values-tokenize-repeated-visual-values, tooling-configure-stylelint-to-enforce-these-rules
-tags: values, motion
+layer: full
+readWhen: 전역 움직임 감소 블록을 만들거나 예외를 둘 때
+checkedBy: Stylelint(이름, `!important`)
 ---
 
-## Namespace Keyframes and Respect Reduced Motion
+# `@keyframes` 이름의 소유자 표시와 움직임 감소 설정 처리
 
-**Impact: CRITICAL (전역 애니메이션 이름 충돌을 막고 움직임에 민감한 사용자의 설정을 따릅니다)**
+`@keyframes` 이름은 `productsPage__fadeIn` 같은 `블록__동작`이고, 시간과 이징은 토큰이며 `transform`, `opacity`를
+움직입니다.
+움직임 감소는 전역 스타일시트 한 곳에서 `animation`, `transition`을 `0.01ms`, 지연 `0s`로 줄이고 컴포넌트 파일에서
+되살리지 않으며, `!important`는 전역 스타일시트에만 씁니다.
+요소의 완료를 `transitionend`에만 맡기지 않습니다.
 
-`@keyframes`에는 소유자 이름을 붙이고 움직임 감소 설정은 전역 스타일시트 한 곳에서 처리합니다.
-
-### 이름과 토큰
+## 이름과 토큰
 
 일반 CSS의 `@keyframes`는 파일로 격리되지 않습니다.
 같은 이름이 있으면 문서 순서상 뒤의 정의가 적용됩니다.
@@ -26,16 +22,16 @@ tags: values, motion
 | `@keyframes` 이름 | `<블록 이름>__<동작>`으로 씁니다. 예: `productsPage__fadeIn` |
 | 지속 시간과 이징 | 한 파일에서 한 번만 써도 토큰으로 둡니다. 예: `var(--app-motion-duration-fast)` |
 
-지속 시간과 이징 토큰은 `values-tokenize-repeated-visual-values`의 예외입니다.
+지속 시간과 이징 토큰은 5.2의 예외입니다.
 
-### 도구 설정과 속성
+## 도구 설정과 속성
 
 | 도구 설정과 속성 선택 | 기준 |
 | --- | --- |
 | 이름 검사 | `stylelint-config-standard`의 kebab-case 기본값을 `keyframes-name-pattern`으로 바꿉니다 |
 | 애니메이션 속성 | `transform`과 `opacity`를 씁니다. `width`나 `top`은 매 프레임 레이아웃을 다시 계산합니다 |
 
-### 움직임 감소 처리
+## 움직임 감소 처리
 
 **움직임 감소 요청이 오면 기본으로 전역에서 `animation`과 `transition`을 함께 차단합니다.**
 
@@ -55,16 +51,57 @@ tags: values, motion
 
 **Incorrect 1 (전역 이름을 겹치게 쓰고 시간을 직접 적습니다):**
 
-<<< ../examples/a11y-namespace-keyframes-and-respect-reduced-motion/01-incorrect.css
+```css
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
+.productsPage__panel {
+	animation: fadeIn 200ms ease-out;
+}
+```
 
 **Correct 1 (소유자를 붙인 이름과 토큰을 씁니다):**
 
-<<< ../examples/a11y-namespace-keyframes-and-respect-reduced-motion/02-correct.css
+```css
+@keyframes productsPage__fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
+.productsPage__panel {
+	animation: productsPage__fadeIn var(--app-motion-duration-fast) var(--app-motion-easing-out);
+}
+```
 
 **Incorrect 2 (컴포넌트 파일마다 따로 끄고 지속 시간을 `0`으로 둡니다):**
 
-<<< ../examples/a11y-namespace-keyframes-and-respect-reduced-motion/03-incorrect.css
+```css
+/* src/page/products/products-page.css */
+@media (prefers-reduced-motion: reduce) {
+	.productsPage__panel {
+		animation-duration: 0s;
+	}
+}
+```
 
 **Correct 2 (전역 스타일시트에서 한 번 처리합니다):**
 
-<<< ../examples/a11y-namespace-keyframes-and-respect-reduced-motion/04-correct.css
+```css
+/* src/style/motion.css */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
+}
+```

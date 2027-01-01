@@ -1,3 +1,0 @@
-card__wrapper
-card__box
-card__body--gap12

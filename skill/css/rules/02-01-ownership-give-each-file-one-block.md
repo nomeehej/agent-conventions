@@ -1,21 +1,14 @@
 ---
-title: Give Each CSS File Its Own Block
-titleKo: CSS 파일별 고유한 블록 이름 하나
-impact: CRITICAL
-impactDescription: 파일마다 네임스페이스를 구분해 전역 클래스 충돌을 막습니다
-appliesWhen:
-  - 새 블록 이름을 짓거나 기존 블록 이름을 복사하거나 바꿀 때
-  - 부품에 CSS 파일을 새로 만들면서 부모 블록 이름을 그대로 쓸 때
-  - 컴포넌트를 합쳐 CSS 파일 하나에 블록이 여럿 생길 때
-tags: namespace, ownership, uniqueness
+layer: brief
+checkedBy: `hooks/check-critical-rules.sh`(블록 이름의 중복)
 ---
 
-## Give Each CSS File Its Own Block
+# CSS 파일별 고유한 블록 이름 하나
 
-**Impact: CRITICAL (파일마다 네임스페이스를 구분해 전역 클래스 충돌을 막습니다)**
-
-CSS 파일마다 고유한 블록 이름을 하나씩 씁니다.
-같은 블록 이름을 여러 파일에서 나누어 쓰지 않습니다.
+CSS 파일마다 고유한 블록 이름 하나를 쓰고 두 파일이 같은 블록을 나눠 쓰지 않으며, 새 블록은 먼저 `<블록>__`을
+검색합니다.
+자기 CSS 파일이 있는 컴포넌트는 자기 블록을 쓰고, 부모의 블록을 쓸 스타일은 부모 CSS 파일에 둡니다.
+컴포넌트를 합치면 블록 하나로 다시 짓고 옛 블록은 그 요소로 바꿉니다.
 
 | 상황 | 처리 |
 | --- | --- |
@@ -29,24 +22,52 @@ CSS 파일마다 고유한 블록 이름을 하나씩 씁니다.
 
 **Incorrect 1 (이미 다른 소유자가 쓰는 블록 이름을 재사용합니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/01-incorrect.txt
+```text
+/* products route */
+productsPage__header
+
+/* orders route */
+productsPage__header
+```
 
 **Correct 1 (소유자가 다르면 블록 이름을 따로 짓습니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/02-correct.txt
+```text
+/* products route */
+productsPage__header
+
+/* orders route */
+ordersPage__header
+```
 
 **Incorrect 2 (부품의 CSS 파일이 부모 블록 이름을 그대로 씁니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/03-incorrect.txt
+```text
+/* page/product-detail/chart-card.css */
+productDetailPage__chartCard
+```
 
 **Correct 2 (자기 CSS 파일이 있는 컴포넌트는 자기 블록 이름을 씁니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/04-correct.txt
+```text
+/* page/product-detail/chart-card.css */
+chartCard__root
+```
 
 **Incorrect 3 (컴포넌트를 합치고도 옛 블록 이름을 한 파일에 그대로 둡니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/05-incorrect.txt
+```text
+/* page/product-detail/product-detail-page.css, chart-card 컴포넌트를 합친 뒤 */
+productDetailPage__root
+chartCard__root         <- 합치기 전 chart-card.css의 블록이 그대로 남음
+chartCard__caption
+```
 
 **Correct 3 (합친 컴포넌트의 블록 이름 하나로 다시 짓고 옛 블록은 그 요소로 바꿉니다):**
 
-<<< ../examples/ownership-give-each-file-one-block/06-correct.txt
+```text
+/* page/product-detail/product-detail-page.css, chart-card 컴포넌트를 합친 뒤 */
+productDetailPage__root
+productDetailPage__chart            <- 옛 chartCard__root
+productDetailPage__chartCaption     <- 옛 chartCard__caption
+```

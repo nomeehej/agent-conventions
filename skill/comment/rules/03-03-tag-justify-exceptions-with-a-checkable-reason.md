@@ -1,22 +1,14 @@
 ---
-title: Justify Exceptions With a Checkable Reason
-titleKo: 확인할 수 있는 예외의 근거
-impact: MEDIUM
-impactDescription: 예외에 근거가 있는지 코드에서 바로 확인합니다
-appliesWhen:
-  - 규칙이 허용한 예외를 코드에 남길 때
-  - 이미 있는 `@exception`의 내용을 바꿀 때
-requiresSelected: tag-write-facts-on-tag-lines
-tags: comments, tags
+layer: brief
 ---
 
-## Justify Exceptions With a Checkable Reason
+# 확인할 수 있는 예외의 근거
 
-**Impact: MEDIUM (예외에 근거가 있는지 코드에서 바로 확인합니다)**
-
-규칙이 허용한 예외는 그 선언의 상자에 `@exception`으로 적습니다.
-근거는 다른 사람이 확인할 수 있는 사실이어야 합니다.
-“성능을 위해”, “안전하게”, “필요해서”는 확인할 수 없으므로 근거가 되지 않습니다.
+허용된 예외는 그 함수나 컴포넌트의 상자(구획 상자가 있으면 그 구획)에 `@exception`으로, API나 변수의 이름을 넣어
+적습니다.
+근거는 API의 동작, 측정한 수치, 제품의 결정처럼 남이 확인할 수 있는 사실이어야 하며, “성능을 위해”, “안전하게”,
+“필요해서”는 근거가 아닙니다.
+린트를 끄는 이유는 `// biome-ignore 규칙: 이유`처럼 도구의 형식으로 적습니다.
 
 | 근거 | 적는 내용 |
 | --- | --- |
@@ -33,20 +25,71 @@ tags: comments, tags
 
 **Incorrect 1 (확인할 수 없는 말을 근거로 적습니다):**
 
-<<< ../examples/tag-justify-exceptions-with-a-checkable-reason/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 표의 열 구성 훅
+//
+// @desc       조회된 열의 정의를 상품 표의 열로 변환하여 반환합니다.
+// @exception  성능을 위해 useMemo를 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useProductTableColumns = (columns: TableColumn[]) => useMemo(() => buildTableColumns(columns), [columns]);
+```
 
 **Correct 1 (외부 패키지의 동작을 근거로 적습니다):**
 
-<<< ../examples/tag-justify-exceptions-with-a-checkable-reason/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 표의 열 구성 훅
+//
+// @desc       조회된 열의 정의를 상품 표의 열로 변환하여 반환합니다.
+// @exception  columns의 참조가 변경되면 MUI Data Grid의 열 너비와 순서가 초기화되므로, useMemo로 참조를 유지합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useProductTableColumns = (columns: TableColumn[]) => useMemo(() => buildTableColumns(columns), [columns]);
+```
 
 **Incorrect 2 (무엇을 측정했는지 알 수 없습니다):**
 
-<<< ../examples/tag-justify-exceptions-with-a-checkable-reason/03-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 검색 훅
+//
+// @desc       검색어가 포함된 주문만 선택하여 반환합니다.
+// @exception  불필요한 계산을 막기 위해 useMemo를 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useFilteredOrderRows = (rows: OrderRow[], keyword: string) =>
+	useMemo(() => rows.filter((row) => matchRow(row, keyword)), [keyword, rows]);
+```
 
 **Correct 2 (측정한 대상과 수치를 적습니다):**
 
-<<< ../examples/tag-justify-exceptions-with-a-checkable-reason/04-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 검색 훅
+//
+// @desc       검색어가 포함된 주문만 선택하여 반환합니다.
+// @exception  주문 5,000건의 필터링에 120ms가 소요되어, 검색어나 주문이 변경된 경우에만 다시 계산합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const useFilteredOrderRows = (rows: OrderRow[], keyword: string) =>
+	useMemo(() => rows.filter((row) => matchRow(row, keyword)), [keyword, rows]);
+```
 
 **Correct (JSX의 예외를 컴포넌트의 상자에 적습니다):**
 
-<<< ../examples/tag-justify-exceptions-with-a-checkable-reason/05-correct.tsx
+```tsx
+interface OrderDateFilterProps {
+	value: string;
+	onChange: (value: string) => void;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 날짜 필터
+//
+// @desc       주문을 조회할 날짜의 입력을 표시합니다.
+// @exception  LegacyDatePicker에는 className을 전달할 수 없으므로, 배치용 div로 감쌉니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const OrderDateFilter = (props: OrderDateFilterProps) => (
+	<div className={clsx("orderDateFilter__root")}>
+		<LegacyDatePicker value={props.value} onChange={props.onChange} />
+	</div>
+);
+```

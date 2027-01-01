@@ -1,24 +1,19 @@
 ---
-title: Put One Box on Each Component Section
-titleKo: 컴포넌트의 구획마다 두는 상자 하나
-impact: HIGH
-impactDescription: 상태, 조회, 핸들러, 화면을 구획마다 한 번에 읽습니다
-appliesWhen:
-  - 컴포넌트나 훅 안의 상태, ref, 조회, 핸들러, 이펙트를 추가하거나 바꿀 때
-  - `return`이 표시하는 화면의 구역을 추가하거나 바꿀 때
-requiresSelected: place-write-comments-only-in-boxes, shape-write-one-name-on-one-row
-tags: comments, boxes, components
+layer: brief
+checkedBy: `check.mjs`(상자의 수, 상자가 있는 구획끼리의 이름, 이름의 차례)
 ---
 
-## Put One Box on Each Component Section
+# 컴포넌트의 구획마다 두는 상자 하나
 
-**Impact: HIGH (상태, 조회, 핸들러, 화면을 구획마다 한 번에 읽습니다)**
+컴포넌트와 훅의 본문은 상태, 조회, 조회 결과, 핸들러(이펙트 포함), 화면 구획마다 첫 선언(화면은 `return`) 위에
+`주문 목록의 상태` 꼴의 상자를 하나씩, 다섯까지 둡니다.
+그 구획에서 선언한 이름만 적고, 화면의 상자는 JSX만 읽는 값 다음에 컴포넌트나 클래스 이름으로 구역을 적습니다.
+외부 값(번역, 라우터, 클라이언트), 이름만으로 설명되는 구획, 설명할 값 없이 구역이 하나인 화면에는 두지 않고, 한
+구획에 둘이 필요하면 컴포넌트를 나눕니다.
 
-컴포넌트와 훅의 본문은 구획마다 상자를 하나씩, 다섯까지 둡니다.
 훅과 핸들러마다 상자를 두면 본문의 흐름이 끊기기 때문입니다.
-상자는 구획의 첫 선언 바로 위에 두고, 그 구획에서 선언한 이름만 적습니다.
 
-### 구성
+## 구성
 
 | 구획 | 제목의 예 | 이름 줄 |
 | --- | --- | --- |
@@ -31,7 +26,7 @@ tags: comments, boxes, components
 
 화면의 구역은 컴포넌트나 클래스의 이름으로 적습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 조건 | 처리 |
 | --- | --- |
@@ -39,21 +34,206 @@ tags: comments, boxes, components
 | 설명할 값과 함수가 없고 구역이 하나뿐인 화면인 경우 | 화면 구성 상자를 두지 않습니다 |
 | 구획 하나에 상자가 둘 이상 필요한 경우 | 컴포넌트를 나눕니다 |
 
-- 컴포넌트가 하는 일은 선언 위의 상자에 적습니다. `place-put-a-box-on-every-declaration`이 정합니다.
+- 컴포넌트가 하는 일은 선언 위의 상자에 적습니다. 1.2가 정합니다.
 - 핸들러의 주의할 사실은 핸들러 상자의 `@caution`에 적습니다.
 
 **Incorrect 1 (상태와 ref에 상자를 따로 두어 구획 하나에 상자가 둘입니다):**
 
-<<< ../examples/place-put-one-box-on-each-component-section/01-incorrect.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 목록 패널
+//
+// @desc  조회된 주문을 표로 표시하며, 선택된 주문이 있는 경우 선택 해제 버튼을 함께 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const OrderListPanel = () => {
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 선택된 주문
+	//
+	// selectedRows  표에서 선택된 주문입니다. 페이지가 변경되어도 선택이 유지됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const [selectedRows, setSelectedRows] = useState<OrderRow[]>([]);
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 표의 요소
+	//
+	// tableRef  표를 감싸는 요소입니다. 선택 해제 버튼이 사라진 경우, 포커스가 이 요소로 이동됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const tableRef = useRef<HTMLDivElement>(null);
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 조회
+	//
+	// responseUnpaidCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const responseOrderListSuspense = useGetOrderListSuspense();
+	const responseUnpaidCount = useGetUnpaidOrderCount();
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 핸들러
+	//
+	// handleClearButtonClick  선택을 모두 해제하고, 포커스를 표로 이동합니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const handleClearButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		setSelectedRows([]);
+		tableRef.current?.focus();
+	};
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 화면 구성
+	//
+	// orderListPanel__unpaid  표의 위에 표시되는 결제 대기 주문의 수입니다.
+	// Button                  선택된 주문이 있는 경우 표시되는 선택 해제 버튼입니다.
+	// orderListPanel__table   창의 너비가 표보다 좁은 경우, 이 영역만 가로로 스크롤됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	return (
+		<section className={clsx("orderListPanel__root")}>
+			{responseUnpaidCount.isSuccess && (
+				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidCount.data.count}건</p>
+			)}
+			{selectedRows.length > 0 && <Button onClick={handleClearButtonClick}>선택 해제</Button>}
+			<div ref={tableRef} className={clsx("orderListPanel__table")} tabIndex={-1}>
+				<Table rows={responseOrderListSuspense.data.items} onRowSelect={setSelectedRows} />
+			</div>
+		</section>
+	);
+};
+```
 
 **Correct 1 (구획마다 상자 하나를 두고 이름마다 한 줄을 적습니다):**
 
-<<< ../examples/place-put-one-box-on-each-component-section/02-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 목록 패널
+//
+// @desc  조회된 주문을 표로 표시하며, 선택된 주문이 있는 경우 선택 해제 버튼을 함께 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const OrderListPanel = () => {
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 상태
+	//
+	// selectedRows  표에서 선택된 주문입니다. 페이지가 변경되어도 선택이 유지됩니다.
+	// tableRef      표를 감싸는 요소입니다. 선택 해제 버튼이 사라진 경우, 포커스가 이 요소로 이동됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const [selectedRows, setSelectedRows] = useState<OrderRow[]>([]);
+	const tableRef = useRef<HTMLDivElement>(null);
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 조회
+	//
+	// responseUnpaidCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const responseOrderListSuspense = useGetOrderListSuspense();
+	const responseUnpaidCount = useGetUnpaidOrderCount();
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 핸들러
+	//
+	// handleClearButtonClick  선택을 모두 해제하고, 포커스를 표로 이동합니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const handleClearButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		setSelectedRows([]);
+		tableRef.current?.focus();
+	};
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 주문 목록의 화면 구성
+	//
+	// orderListPanel__unpaid  표의 위에 표시되는 결제 대기 주문의 수입니다.
+	// Button                  선택된 주문이 있는 경우 표시되는 선택 해제 버튼입니다.
+	// orderListPanel__table   창의 너비가 표보다 좁은 경우, 이 영역만 가로로 스크롤됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	return (
+		<section className={clsx("orderListPanel__root")}>
+			{responseUnpaidCount.isSuccess && (
+				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidCount.data.count}건</p>
+			)}
+			{selectedRows.length > 0 && <Button onClick={handleClearButtonClick}>선택 해제</Button>}
+			<div ref={tableRef} className={clsx("orderListPanel__table")} tabIndex={-1}>
+				<Table rows={responseOrderListSuspense.data.items} onRowSelect={setSelectedRows} />
+			</div>
+		</section>
+	);
+};
+```
 
 **Incorrect 2 (조회의 상자에 상태와 조회 결과의 이름을 함께 적습니다):**
 
-<<< ../examples/place-put-one-box-on-each-component-section/03-incorrect.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 마감이 임박한 주문의 선택 영역
+//
+// @desc  마감이 임박한 주문을 한 번에 선택하는 버튼과 주문의 표를 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const DueSoonOrderSection = () => {
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 임박한 주문의 조회
+	//
+	// selectedRows               표에서 선택된 주문입니다. 페이지가 변경되어도 선택이 유지됩니다.
+	// responseOrderListSuspense  취소된 주문을 포함한 전체 주문입니다.
+	// dueSoonRows                마감이 임박한 주문입니다. 취소된 주문은 제외됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const [selectedRows, setSelectedRows] = useState<OrderRow[]>([]);
+	const responseOrderListSuspense = useGetOrderListSuspense();
+	const dueSoonRows = responseOrderListSuspense.data.items.filter((row) => row.isDueSoon && !row.isCancelled);
+
+	const handleDueSoonButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		setSelectedRows(dueSoonRows);
+	};
+
+	return (
+		<section className={clsx("dueSoonOrderSection__root")}>
+			<Button disabled={dueSoonRows.length === 0} onClick={handleDueSoonButtonClick}>
+				임박한 주문 선택
+			</Button>
+			<p>{selectedRows.length}건 선택됨</p>
+			<Table rows={responseOrderListSuspense.data.items} />
+		</section>
+	);
+};
+```
 
 **Correct 2 (구획마다 그 구획에서 선언한 이름만 적습니다):**
 
-<<< ../examples/place-put-one-box-on-each-component-section/04-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 마감이 임박한 주문의 선택 영역
+//
+// @desc  마감이 임박한 주문을 한 번에 선택하는 버튼과 주문의 표를 표시합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const DueSoonOrderSection = () => {
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 임박한 주문의 상태
+	//
+	// selectedRows  표에서 선택된 주문입니다. 페이지가 변경되어도 선택이 유지됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const [selectedRows, setSelectedRows] = useState<OrderRow[]>([]);
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 임박한 주문의 조회
+	//
+	// responseOrderListSuspense  취소된 주문을 포함한 전체 주문입니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const responseOrderListSuspense = useGetOrderListSuspense();
+
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	// 임박한 주문의 조회 결과
+	//
+	// dueSoonRows  마감이 임박한 주문입니다. 취소된 주문은 제외됩니다.
+	// ---------------------------------------------------------------------------------------------------------------------------------------
+	const dueSoonRows = responseOrderListSuspense.data.items.filter((row) => row.isDueSoon && !row.isCancelled);
+
+	const handleDueSoonButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		setSelectedRows(dueSoonRows);
+	};
+
+	return (
+		<section className={clsx("dueSoonOrderSection__root")}>
+			<Button disabled={dueSoonRows.length === 0} onClick={handleDueSoonButtonClick}>
+				임박한 주문 선택
+			</Button>
+			<p>{selectedRows.length}건 선택됨</p>
+			<Table rows={responseOrderListSuspense.data.items} />
+		</section>
+	);
+};
+```

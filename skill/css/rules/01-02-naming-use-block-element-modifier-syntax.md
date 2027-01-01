@@ -1,21 +1,15 @@
 ---
-title: Use Block, Element, and Modifier Syntax
-titleKo: 클래스 이름의 BEM 형식 `블록__요소--수정자`
-impact: HIGH
-impactDescription: 클래스 이름에서 소유자와 역할을 확인할 수 있습니다
-appliesWhen:
-  - 일반 CSS에서 프로젝트가 소유한 클래스를 새로 만들 때
-  - 클래스 이름의 블록, 요소, 수정자 구분자나 대소문자 표기를 바꿀 때
-tags: naming, class-grammar, ownership, bem
+layer: brief
+checkedBy: Stylelint(`selector-class-pattern`, 문법만)
 ---
 
-## Use Block, Element, and Modifier Syntax
+# 클래스 이름의 BEM 형식 `블록__요소--수정자`
 
-**Impact: HIGH (클래스 이름에서 소유자와 역할을 확인할 수 있습니다)**
+클래스는 `블록__요소[--수정자]`이고 낱말은 camelCase로 잇습니다: `ordersPage__sidebarTitle--active`.
+블록은 CSS 파일이 있는 소유자의 이름이고 바깥 요소는 `root`이며, 블록 이름만의 클래스(`.card`)는 만들지 않습니다.
+블록 이름에 `ui`, `wg`, `pg` 같은 레이어 이름을 넣지 않습니다.
 
-클래스 이름은 BEM 문법 `<block>__<element>[--<modifier>]`로 씁니다.
-
-### 구성
+## 구성
 
 다른 규칙에서도 아래 한국어 이름을 씁니다.
 
@@ -27,7 +21,7 @@ tags: naming, class-grammar, ownership, bem
 
 CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블록 이름"으로 부릅니다.
 
-### BEM 관례와의 차이
+## BEM 관례와의 차이
 
 흔히 쓰는 BEM 표기와는 두 군데가 다릅니다.
 
@@ -40,11 +34,11 @@ CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블
 `.table`, `.card`처럼 블록 이름만 쓴 클래스가 생기지 않기 때문입니다.
 `table__`로 검색하면 한 소유자의 클래스를 모두 찾을 수 있습니다.
 
-### 유의 사항
+## 유의 사항
 
 블록 이름에는 `ui`, `wg`, `pg` 같은 레이어 이름을 넣지 않습니다.
 레이어는 파일이 놓인 폴더로 드러납니다.
-수정자 허용 범위는 `composition-do-not-build-structural-variants-with-modifiers`가 정합니다.
+수정자 허용 범위는 3.2가 정합니다.
 기계 검사는 이 문법을 정규식으로 등록한 `selector-class-pattern`이 담당합니다.
 
 참고: [BEM 문서: 대체 표기](https://bem.info/en/methodology/naming-convention/#alternative-naming-schemes),
@@ -53,8 +47,28 @@ CSS의 `{}` 블록과 헷갈리지 않도록 다른 규칙은 BEM 블록을 "블
 
 **Incorrect 1 (블록 이름에 레이어 이름을 넣고 블록에 바로 수정자를 달고 낱말을 snake_case와 kebab-case로 잇습니다):**
 
-<<< ../examples/naming-use-block-element-modifier-syntax/01-incorrect.txt
+```text
+uiButton__root
+button--primary
+tag_list__root
+tagList__list-item
+site_header__root
+siteHeader__brand-link
+product_detail_page__root
+productDetailPage__main-content
+productDetailPage__main--route_active
+```
 
 **Correct 1 (바깥 요소도 `__root`로 쓰고 블록 이름, 요소, 수정자를 모두 camelCase로 씁니다):**
 
-<<< ../examples/naming-use-block-element-modifier-syntax/02-correct.txt
+```text
+button__root
+button__root--primary
+tagList__root
+tagList__listItem
+siteHeader__root
+siteHeader__brandLink
+productDetailPage__root
+productDetailPage__mainContent
+productDetailPage__main--routeActive
+```
