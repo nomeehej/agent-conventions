@@ -6,6 +6,7 @@ import type {LoadedSkillDocument, SkillRule} from "./types.js";
 // check                  도구가 전부 확인하는 규칙입니다. `SKILL.md`에 한 줄만 적습니다.
 // brief                  요지로 판단하는 규칙입니다.
 // full                   조건에 맞는 경우 원문을 읽고 판단하는 규칙입니다.
+// gistLanguages          요지 아래의 짧은 예로 읽는 코드 블록의 언어입니다.
 // listStartMarker        `SKILL.md`에서 빌드가 규칙 목록을 채우기 시작하는 표시입니다.
 // listEndMarker          규칙 목록이 끝나는 표시입니다.
 // checkedSectionHeading  검사가 보는 규칙의 제목입니다. 압축 뒤에 잘려도 되도록 마지막에 둡니다.
@@ -13,6 +14,7 @@ import type {LoadedSkillDocument, SkillRule} from "./types.js";
 // ruleNumberPattern      글에 적은 규칙의 번호이며, 앞의 낱말은 다른 스킬의 이름일 수 있습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const ruleLayers = ["check", "brief", "full"] as const;
+export const gistLanguages: ReadonlySet<string> = new Set(["ts", "tsx", "css", "sql", "json", "html"]);
 export const listStartMarker = "<!-- rules:start -->";
 export const listEndMarker = "<!-- rules:end -->";
 export const checkedSectionHeading = "## 검사가 보는 규칙";
@@ -24,7 +26,7 @@ const ruleNumberPattern = /(?<![\w.])(?:([a-z]+) )?(\d{1,2}\.\d{1,2})(?!\w|\.\d)
 // 규칙의 요지
 //
 // lines    제목 아래 첫 문단의 줄입니다.
-// example  첫 문단 바로 아래의 `ts`, `tsx` 코드 블록입니다.
+// example  첫 문단 바로 아래의 코드 블록입니다. 언어는 gistLanguages 가운데 하나입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface RuleGist {
 	lines: string[];
@@ -64,7 +66,7 @@ export const parseEntrypointCompanions = (source: string): string[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 요지의 추출
 //
-// @desc  제목 아래 첫 문단과, 그 문단 바로 아래에 있는 `ts`, `tsx` 코드 블록을 반환합니다.
+// @desc  제목 아래 첫 문단과, 그 문단 바로 아래에 있는 짧은 예의 코드 블록을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const parseRuleGist = (body: string): RuleGist => {
 	const lines = body.split("\n");
@@ -84,8 +86,8 @@ export const parseRuleGist = (body: string): RuleGist => {
 		index += 1;
 	}
 
-	const lang = /^```(tsx?)$/.exec(lines[index] ?? "")?.[1];
-	if (lang === undefined) return {lines: gist};
+	const lang = /^```([a-z]+)$/.exec(lines[index] ?? "")?.[1] ?? "";
+	if (!gistLanguages.has(lang)) return {lines: gist};
 
 	const end = lines.indexOf("```", index + 1);
 

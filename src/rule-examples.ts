@@ -3,6 +3,7 @@ import path from "node:path";
 
 import {buildSkillPaths, isLayeredSkill, listSkillNames} from "./config.js";
 import {toRuleStableId} from "./dependencies.js";
+import {gistLanguages} from "./layers.js";
 import {readSkillRuleFileNames} from "./parser.js";
 
 const examplePattern = /^\*\*(Incorrect|Correct)\b/;
@@ -23,7 +24,7 @@ export interface RuleExampleFile {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 코드 블록의 추출
 //
-// @desc  예시의 순서로 번호를 붙인 코드 블록을 반환하며, 첫 예시보다 앞의 `ts`, `tsx` 블록은 번호 `00`의 바른 예로 반환합니다.
+// @desc  예시의 순서로 번호를 붙인 코드 블록을 반환하며, 첫 예시보다 앞에 있는 짧은 예의 언어 블록은 번호 `00`의 바른 예로 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampleFile[] => {
 	const lines = source.split("\n");
@@ -41,7 +42,7 @@ export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampl
 		const end = lines.findIndex((line, position) => position > index && line.trimEnd() === marker);
 		if (end < 0) throw new Error(`${ruleId}: the code block opened at line ${index + 1} is not closed.`);
 
-		if (groups.length > 1 || lang === "ts" || lang === "tsx") {
+		if (groups.length > 1 || gistLanguages.has(lang)) {
 			groups.at(-1)?.blocks.push({lang, code: `${lines.slice(index + 1, end).join("\n")}\n`, line: index + 2});
 		}
 

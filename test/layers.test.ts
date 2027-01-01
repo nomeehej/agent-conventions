@@ -139,6 +139,22 @@ test("the companions of a layered skill are the skills its companion section nam
 	assert.deepEqual(parseEntrypointCompanions(source), ["comment"]);
 });
 
+test("the code block under the gist may be a style, query, data or markup block", () => {
+	for (const lang of ["css", "sql", "json", "html"]) {
+		const source = `# 표본\n\n요지입니다.\n\n\`\`\`${lang}\nfixture\n\`\`\`\n`;
+
+		assert.deepEqual(parseRuleGist(source).example, {lang, code: "fixture"});
+		assert.deepEqual(listRuleExampleFiles(source, "naming-fixture"), [
+			{filePath: `naming-fixture/00-correct.${lang}`, code: "fixture\n", line: 6},
+		]);
+	}
+
+	const diagram = "# 표본\n\n요지입니다.\n\n```mermaid\nflowchart LR\n```\n";
+
+	assert.equal(parseRuleGist(diagram).example, undefined);
+	assert.deepEqual(listRuleExampleFiles(diagram, "naming-fixture"), []);
+});
+
 test("code blocks are numbered by example, and the one under the gist is the correct example 00", () => {
 	assert.deepEqual(
 		listRuleExampleFiles(body, "naming-fixture").map((example) => [example.filePath, example.line]),
