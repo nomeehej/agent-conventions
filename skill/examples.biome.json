@@ -26,7 +26,7 @@
 			"!**/runtime-place-error-boundaries-by-blast-radius/02-correct.tsx",
 			"!**/state-calculate-derived-values-during-render/02-correct.tsx",
 			"!**/absence-do-not-guard-what-types-guarantee/04-correct.ts",
-			"!**/absence-check-once-at-the-boundary/04-correct.tsx"
+			"!**/absence-check-once-at-the-boundary/03-correct.tsx"
 		]
 	},
 	"overrides": [

@@ -1,24 +1,19 @@
 ---
-title: Decide Once and Carry the Result
-titleKo: 반복 판정 대신 판정 결과의 데이터 전달
-impact: HIGH
-impactDescription: 같은 판정을 반복하지 않고 사용처가 전달된 결과를 사용합니다
-appliesWhen:
-  - 한 소유자 안에서 같은 입력에 같은 판정, 정규화, 포맷을 두 자리 이상에서 할 때
-  - 포맷하거나 정리한 값을 사용처에서 다시 파싱하거나 정리할 때
-  - 한 소유자 안의 두 함수가 같은 판정 함수를 부르게 되어 공유 보조를 만들려 할 때
-reviewWith: functions-extract-helpers-only-when-the-boundary-is-real, absence-resolve-defaults-at-the-boundary
-tags: values, boundaries
+layer: brief
 ---
 
-## Decide Once and Carry the Result
+# 반복 판정 대신 판정 결과의 데이터 전달
 
-**Impact: HIGH (같은 판정을 반복하지 않고 사용처가 전달된 결과를 사용합니다)**
+같은 판정, 정규화, 포맷은 값이 들어오는 경계에서 한 번 해 필드로 전달합니다.
+사용처는 다시 하거나 공유 보조 함수로 빼지 않고 그 필드를 읽습니다.
+외부 응답과 DTO는 바꾸지 않고, 소유자가 둘이면 3.6을 따릅니다.
 
-값이 들어오는 경계에서 한 번 판정하고 결과를 데이터 필드로 전달합니다.
-사용처는 같은 판정 함수를 다시 호출하거나 공유 보조 함수로 추출하지 않고 그 필드를 읽습니다.
+```ts
+const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
+```
+
 이 규칙은 경계 하나가 먹이는 한 소유자 안의 사용처에만 적용합니다.
-소유자 둘이 같은 계산을 쓰면 `functions-promote-owner-free-functions-to-root-util`을 따릅니다.
+소유자 둘이 같은 계산을 쓰면 3.6을 따릅니다.
 
 | 반복되는 처리 | 변경 |
 | --- | --- |
@@ -34,20 +29,52 @@ tags: values, boundaries
 
 **Incorrect 1 (경계에서 포맷한 값을 사용처가 다시 파싱해 포맷합니다):**
 
-<<< ../examples/values-decide-once-and-carry-the-result/01-incorrect-1.ts
+```ts
+// page/product-detail/product-detail-page.tsx
+const productSummary = {averageRate: formatPercent(responseProductSummarySuspense.data.changeRate)};
+```
 
-<<< ../examples/values-decide-once-and-carry-the-result/01-incorrect-2.ts
+```ts
+// page/product-detail/_function/build-summary-rows.ts
+const rows = [{id: "changeRate", value: formatPercent(productSummary.averageRate)}];
+```
 
 **Correct 1 (경계에서 한 번 포맷하면 사용처는 전달된 값을 그대로 씁니다):**
 
-<<< ../examples/values-decide-once-and-carry-the-result/02-correct-1.ts
+```ts
+// page/product-detail/product-detail-page.tsx
+const productSummary = {averageRate: formatPercent(responseProductSummarySuspense.data.changeRate)};
+```
 
-<<< ../examples/values-decide-once-and-carry-the-result/02-correct-2.ts
+```ts
+// page/product-detail/_function/build-summary-rows.ts
+const rows = [{id: "changeRate", value: productSummary.averageRate}];
+```
 
 **Incorrect 2 (같은 색 판정을 범례와 차트 둘에서 하고 폴백으로 한 번 더 합니다):**
 
-<<< ../examples/values-decide-once-and-carry-the-result/03-incorrect.ts
+```ts
+const legendSeries = seriesItems.map((series, seriesIndex) => ({
+	id: series.id,
+	colorToken: getSeriesColorToken(series.role, seriesIndex),
+}));
+
+const chartSeries = seriesItems.map((series, index) => ({
+	id: series.id,
+	colorToken: colorTokenById.get(series.id) ?? getSeriesColorToken(series.role, index),
+}));
+```
 
 **Correct 2 (경계에서 한 번 정해 항목에 담으면 차트는 읽기만 합니다):**
 
-<<< ../examples/values-decide-once-and-carry-the-result/04-correct.ts
+```ts
+const comparisonSeries = seriesItems.map((series, seriesIndex) => ({
+	...series,
+	colorToken: getSeriesColorToken(series.role, seriesIndex),
+}));
+
+const chartSeries = comparisonSeries.map((series) => ({
+	id: series.id,
+	colorToken: series.colorToken,
+}));
+```

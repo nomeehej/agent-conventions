@@ -1501,3 +1501,15 @@ declare module "@/component/ui/search-input/search-input" {
 declare module "@/component/widget/user-card/user-card" {
 	export const UserCard: (props: UserCardProps) => ReactElement;
 }
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙의 요지 아래에 있는 짧은 예가 쓰는 이름
+//
+// RowActions  목록의 행에 대한 동작입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface RowActions {
+	onSelect: (row: Row) => void;
+}
+declare const openRow: (id: string) => void;
+declare const orders: Order[];
+declare const getOrderTone: (order: Order) => string;

@@ -9,6 +9,8 @@
 라우터, 메타데이터, 라우팅 오라클도 직접 수정하는 입력입니다.
 역할은 1절에 정리했습니다.
 
+`typescript`는 두 층 구조라 아래 1.1절을 따릅니다.
+
 ---
 
 ## 목차
@@ -46,7 +48,7 @@ skill/react/
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `comment`와 `typescript`에는 `check.mjs`가 더해집니다.
+`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `comment`에는 `check.mjs`가 더해집니다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘입니다.
 직접 고치면 `check:generated`가 실패합니다.
@@ -54,9 +56,72 @@ skill/react/
 
 `react`, `typescript`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint` 아홉 가지를 지원합니다.
 
+### 1.1 두 층 스킬
+
+```text
+skill/typescript/
+  SKILL.md            앞부분은 손으로 쓰고, 표시 사이의 규칙 목록은 build가 채웁니다
+  rules/NN-MM-*.md    규칙 정본. 요지, 기준, 예제의 코드가 한 파일에 있습니다
+  check.mjs           검사 스크립트
+  RULES_INDEX.md      모든 요지가 SKILL.md에 있다는 안내 한 줄
+```
+
+`SKILL.md`의 앞부분은 범위와 용어, 함께 여는 스킬, 마무리 확인의 순서입니다.
+마무리 확인의 질문은 7개까지입니다.
+검사가 보는 규칙 앞까지는 7,000자를 넘지 않게 합니다.
+
+규칙 파일의 틀은 다음과 같습니다.
+
+````markdown
+---
+layer: full
+readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
+---
+
+# 한국어 제목
+
+요지를 한 문장에서 세 문장으로 씁니다.
+
+```ts
+// 글만으로 모양이 떠오르지 않는 규칙에만 두는 짧은 바른 예
+```
+
+기준의 표와 예외를 씁니다.
+
+**Incorrect 1 (무엇이 문제인지 `~합니다`로):**
+
+```ts
+```
+
+**Correct 1 (무엇이 좋아졌는지 `~합니다`로):**
+
+```ts
+```
+````
+
+| 키 | 필수 | 설명 |
+| --- | --- | --- |
+| `layer` | 필수 | `check`는 도구가 전부 확인하는 규칙, `brief`와 `full`은 판단이 남는 규칙입니다. `full`은 상황에 따라 원문을 읽습니다 |
+| `readWhen` | `full`만 | 원문을 읽을 상황 |
+| `checkedBy` | `check`는 필수 | 지금 확인하는 도구. `brief`, `full`에 적으면 일부만 확인한다는 뜻입니다 |
+
+`SKILL.md`의 목록은 `checkedBy`가 없는 규칙, 있는 규칙, `layer: check` 규칙의 차례입니다.
+`check` 규칙은 요지의 첫 줄과 도구만 적습니다.
+
+제목은 `# ` 한 줄이며, 번호의 앞자리는 섹션이고 파일명의 첫 낱말이 prefix입니다.
+다른 규칙은 `3.8`처럼 번호로 가리키고 다른 스킬은 `comment 4.1`처럼 스킬 이름을 앞에 적습니다.
+`validate`가 없는 번호와 위 계층의 번호를 막습니다.
+잘못된 예와 바른 예는 두 쌍까지 두고, 셋째부터는 다른 예외를 보여 주는 경우에만 둡니다.
+`npm run lint:examples`와 `npm run typecheck:examples`는 코드 블록을 임시 폴더에 꺼내 확인합니다.
+3절의 `appliesWhen`, 시나리오, `**Impact:**` 항목은 두 층 스킬에 없습니다.
+요지 아래의 짧은 예는 산문의 코드 블록이어도 되며, 계층은 `SKILL.md`의 `함께 여는 스킬`이 정합니다.
+
 ---
 
 ## 2. 규칙 추가 절차
+
+두 층 스킬은 1.1의 틀로 `rules/*.md` 하나를 만들고 build합니다.
+아래 절차는 나머지 skill에 적용합니다.
 
 1. `rules/_sections.md`에서 섹션을 정합니다.
    제목 괄호 안이 파일명 prefix입니다.
@@ -471,7 +536,7 @@ UI를 바꾸면 이벤트, 키보드 조작, 렌더링 조건을 함께 확인�
 npm install            # 최초 1회
 
 npm run validate       # 정본 검사. 한 skill만: -- --skill=react
-npm run build          # RULES_INDEX, contracts 생성
+npm run build          # RULES_INDEX, contracts, 두 층 skill의 SKILL.md 생성
 npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck, lint, test
 ```
 

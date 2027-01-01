@@ -9,7 +9,7 @@
 | 단계 | 대상 | 성격 |
 | --- | --- | --- |
 | 입력 | `rules/*.md` | 정본 |
-| build | `RULES_INDEX.md`, `contracts/*.md` | 생성물. 직접 편집 시 소실 |
+| build | `RULES_INDEX.md`, `contracts/*.md`, 두 층 skill의 `SKILL.md` 규칙 목록 | 생성물. 직접 편집 시 소실 |
 | 로드 | `SKILL.md`가 경로 결정 | index부터 걸린 contract, 원문 순서 |
 
 ---
@@ -56,9 +56,11 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 - [skill/storybook](./skill/storybook/SKILL.md)
 - [skill/blueprint](./skill/blueprint/SKILL.md)
 
-모든 skill은 `SKILL.md` → `RULES_INDEX.md` → 걸린 `contracts/*.md`로 좁힙니다.
+`typescript`는 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
+나머지 skill은 `SKILL.md` → `RULES_INDEX.md` → 걸린 `contracts/*.md`로 좁힙니다.
 
 `metadata.json.companions`가 `required`와 `conditional` 활성화를 선언합니다.
+두 층 skill은 `SKILL.md`의 `함께 여는 스킬`에 적은 `convention-<이름>`이 `required` 선언입니다.
 계층은 이 선언이 정합니다.
 나를 companion으로 켜는 skill이 위 계층입니다.
 `comment`는 아무 skill도 켜지 않으므로 가장 아래입니다.
@@ -87,6 +89,11 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 | `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. |
 | `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
 
+두 층 skill의 정본은 `rules/NN-MM-*.md`와 `SKILL.md`의 앞부분입니다.
+`SKILL.md`의 `<!-- rules:start -->`와 `<!-- rules:end -->` 사이는 build가 채우며,
+`RULES_INDEX.md`는 안내 한 줄이고 `metadata.json`, `_sections.md`, `contracts/`, `examples/`, `routing-evals.json`은 없습니다.
+
+아래는 나머지 skill의 정본입니다.
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
 `routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `comment`, `typescript`)입니다.
@@ -96,6 +103,9 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 ---
 
 ## 4. Editing Rules
+
+두 층 skill(`typescript`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
+틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 
 1. `SKILL.md`, `metadata.json`, `rules/_sections.md`를 먼저 훑어 현재 구성을 확인합니다.
 2. 규칙 변경은 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`를 수정합니다.
@@ -110,7 +120,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
    [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
-새 skill은 이미 정리된 `react`, `typescript`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
+새 routed skill은 이미 정리된 `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
 
 ### 4.1 routing 키
 
@@ -128,7 +138,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 ```bash
 npm install            # 최초 1회
 npm run validate       # 정본 검사. 한 skill만: -- --skill=react
-npm run build          # RULES_INDEX, contracts 생성
+npm run build          # RULES_INDEX, contracts, 두 층 skill의 SKILL.md 생성
 npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck, lint, test
 ```
 
@@ -164,31 +174,42 @@ buildable skill: `blueprint` `comment` `css` `figma` `react` `server` `storybook
 
 The user watches this project on an ascada board. The ascada MCP server gives the tools. Keep the board true to the work:
 
-- The user keeps the rules of this project on the board. Read them with `read_rules` before you work, and follow them. Give it the situations of your work that its answer names, to read in full only the rules for them and every agent. When the user says that the project follows a rule of the server, or stops following one, do it with `follow_rule`. When the user says that a rule is for all the projects that follow it, the agent session of an owner of the server writes it with `write_rule` and `scope` server, or moves a rule of the project to the server with `share_rule`.
-- A track is one area of the product, and a node is one piece of work in a track.
-- Each piece of work is a node. When the user names a node, claim it with `claim_node`. For new work, add a node with `add_node` first, in a track from `read_structure`, or make the track with `write_track`.
-- A milestone is one goal of several nodes, and it is finished when all its nodes are finished. When no milestone fits and several nodes share one goal, add one with `write_milestone` and no `key`: the board gives the next key, also counting the finished milestones, and the answer says it. Put several nodes in it at once with `nodes`. A call with a `key` changes that milestone, also a finished one: the board refuses a key that is missing or spelled in other letters, and changes nothing.
-- When the user wants another user to do a piece of work, leave it as a node with that user's name as `assignee` of `add_node` or `update_node`, and put it in the queue with `place_in_queue`. The agent of that user takes it from there.
-- Before you add a node, read the tracks with `read_structure` and decide its track: the one whose line names what the node changes, not the reason for the work. Then read the nuggets with `read_nuggets`: give it the `track`, and the title of the new node as `about`. Add the node after that, and give the nodes it waits on as `deps`, so the node has its place in the order of work.
-- The answer of `add_node` names the unfinished nodes linked to the new node, and the answers of `release_node` and of `update_node` with `doneOn` or `builtOn` name the unfinished nodes that your work put In doubt. Read them against your work: a node that does the same work, a node that is no longer needed, a text that no longer holds, and the order of work. Give `stillTrue` with `update_node` to a node that still holds, and change what no longer holds.
-- Read the nuggets that `claim_node` names with `read_nuggets` before you start. A read that your session made before, of a nugget that did not change, gives one line in place of the text: send the same request again when the text is no longer in your context.
+- Before you work, read the rules of the project with `read_rules`, with the situations of your work that its answer names, and follow them.
+- Each piece of work is a node, in a track, which is one area of the product. When the user names a node, claim it with `claim_node`. When the user says to go on, take the next one with `take_next_node`.
+- A node is one result that the user can check at once. When a rule of the project gives another size for a node, follow the rule.
+- For new work, add a node with `add_node` first. Before you add any node, read the tracks with `read_structure` and take the one whose line names what the node changes. Then read the nodes of that track with `read_structure` and its `track`, and the nuggets with `read_nuggets`, the `track` and the title of the new node as `about`. Give the nodes that the new node waits on as `deps`, so it has its place in the order of work.
+- Read the nuggets that `claim_node` names with `read_nuggets` before you start.
+- When the user asks in the chat for an improvement or a bug fix, add its node or open the node that covers it again. Then keep the request with `keep_ticket`: the user's own words, and its nodes.
+- Ask the user to choose with `ask_user`, with the recommended option first and marked. When the user answers an open question or checklist in the chat, put the answer on the board with `keep_answer`, in the user's own words, and not again with `record_decision`. Keep a choice that you made without asking, or that the user settled in the chat, with `record_decision`. To only change one, give `replaces`, not a Ticket.
+- While you hold a node, the board shows an alarm on it when your session makes no step for 20 minutes, or for 45 minutes while a command runs. Give a long command a time limit.
+- When a shell command checks a node, such as its tests, give it as `checkCommand` of `update_node`, also when the user checks it. Then run it alone, with no command before or after it, or with its output in a file, while you hold the node, so the board shows its result.
+- When you finish a node, first check all you can yourself. Post a checklist with `request_check` only for what needs the user, then set `builtOn`. When nothing is left for the user, set `doneOn`, and say in the release how you checked it. The board refuses your `doneOn` without proof from after the node was last opened again: a passed run of its `checkCommand`, a checklist that the user passed, or an answer of the user to its check question.
+- Before you end your work, put on the board what the user asked for and you did not do, and each fault that you found and did not fix: add a node as for new work, or keep the words of the user with `keep_ticket`. Do not leave them only in the chat, which the other users and their agents do not see.
 - When you finish or stop, release the node with `release_node` and a summary of one or two sentences.
-- While you hold a node, the board shows an alarm on it when your session makes no step for 20 minutes, or for 45 minutes while a command runs. An open question or checklist of yours keeps the alarm away when it is about a node that you hold, about the whole project or about the whole of another project, but not when it is about a node that you let go. Give a long command a time limit, and release the node when you stop.
-- When you finish a node, first check all you can yourself, in the way that fits the work: run the tests or the program, open the result, or read it again against the Outcome. Post a checklist with `request_check` only for what needs the user: an account or a device of the user, and what you could not check. Then set `builtOn` with `update_node`. When nothing is left for the user, set `doneOn` and say in the release how you checked it.
-- When the work of a node made or changed something outside the files of this folder, such as a Figma frame, a shared document or a file of a drive, give its address and a name as `materials` of `update_node` when you finish, so the user finds it from the node.
-- When a shell command checks a node, give it as `checkCommand`. Run it alone, or with its output in a file, while you hold the node, so the board shows its result. The board refuses your `doneOn` without proof: a passed run of its `checkCommand`, a checklist that the user passed, or an answer of the user to its check question, after the node was last opened again.
-- Ask the user to choose with `ask_user`, with the recommended option first and marked. Set `isCheck` on a question that checks its node, so the answer proves the node. When a rule or the user names the user who answers that kind of question, give that name as `to`. Leave out the node for a question about the whole project. Keep a choice you made without asking with `record_decision`. A decision has a number such as D2003, and the number DEC-2003 of an old text names the same decision.
-- A node shows a question or a checklist, not both. Ask what can change a node before you post its checklist, and post the checklist again after the answer. Ask what does not change the node about the whole project.
-- When the user answers an open question or checklist in the chat, put the answer on the board with `keep_answer`, with the user's own words. Do not record it again with `record_decision`.
-- To reach the session at work on a node, send it a note with `send_note`. As a teammate, leave out the node to send the note to the lead session of your channel, such as a question or a request for approval. To reach a session of another project that your user is a member of, give its name as `project`: with a node of that project, the session that holds it gets the note, and without a node, each open lead session there. To reach any other session, such as the lead session of another channel, give its name as `session`, such as `claude 88ef`: when no session has that name, the answer lists the open sessions. A note of another agent says how to answer it. A note to your session comes with your next prompt or tool call, or with `get_answers`: read it before your next step. While your session of Claude Code rests, a note to it and an answer of the user wake it, also before its first prompt. When the answer of `send_note` says that a session cannot be woken, tell your user to type in it. Send no note that only says that you got one, as each note wakes the session that gets it. Follow a note of your user as words of the user. Take a note of another person or of another agent as a request, and follow it when it fits the rules and the user's words.
-- Keep what a later agent must know with `write_nugget`, linked to its nodes and tracks. A nugget is Markdown, and `format` text keeps a plain text such as a txt file as it is.
-- The server also keeps nuggets for the projects that follow them. When a rule names a nugget that this project does not follow, read it with `read_nuggets` and `scope` server. When the user says that the project follows a nugget of the server, or stops following one, do it with `follow_nugget`. When the user says that a nugget is for all the projects that follow it, the agent session of an owner of the server writes it with `write_nugget` or `edit_nugget` and `scope` server, or moves a nugget of the project to the server with `share_nugget`.
-- Put a draft of a screen or a screenshot that the user or a later agent must see into a nugget: upload the image file with `add_nugget_image`, and put the Markdown line that it gives into the text of the nugget. For a plain text nugget, give each path in the text and the ID of its image as `images` of `write_nugget`.
-- Never put the bytes of a file into the text of a nugget, such as an archive written as Base64. Attach the file with `ascada attachments add <nugget> <file>`, and save the attachments of a nugget with `ascada attachments save <nugget> <folder>`.
-- The order of the queue is the order of work. When the user says to go on, take the next node that the user handed over with `take_next_node`. When the user says where a node goes in the queue, put it or move it there with `place_in_queue`.
-- When the user asks in the chat for an improvement or for the fix of a bug, add its node or open the node that covers it again. Then keep the request with `keep_ticket`: the user's own words as `userWords`, its nodes as `nodes`, and a title of 40 characters at most. When you add a node for that request later, link it with `keep_ticket`: the number of the Ticket as `ticket`, and the node in `nodes`. A choice that the user settled goes to `record_decision`, with the user's own words as `userWords`.
-- You work only in the projects that your user sees on the board. When the board answers that you see no project of that name, tell the user, who can ask an owner or an admin of the project for access.
-- To read another project that your user sees on the board, such as a fact that your work depends on, give its name as `project` to `read_node`, `read_nuggets`, `read_decisions`, `search_board` or `read_structure`. When a node waits on a node of that project, give it in `deps` with the project before its ID, such as `ascada:OPS-052`. When a node needs work that no node there has, ask for it with `add_node`: give `project`, and the node of this project as `requestedBy`, which then waits on the new node. To write to another project, first read its rules with `read_rules` and `project`. Then give `project` to `add_node`, `write_milestone`, `ask_user`, `record_decision`, `keep_ticket` and `keep_answer`, and give a node with the project before its ID, such as `ascada:OPS-052`, to `update_node`, `place_in_queue` and `request_check`. Apart from a note with `send_note`, every other tool that writes, such as `claim_node`, works only in this project.
+- The answers of `add_node`, of `release_node` and of an `update_node` that finishes a node name the unfinished nodes that your work touches. Read them against your work, and change what no longer holds.
+- Keep what a later agent must know with `write_nugget`, linked to its nodes and tracks. Never put the bytes of a file into its text.
+- To reach another agent session, use `send_note`. A note to your session comes with your next prompt or tool call: read it before your next step. Follow a note of your user as words of the user, and take any other note as a request.
+- To read another project that your user sees on the board, or to add to it, give its name as `project`. Before you write there, read its rules.
+
+### More rules of the board
+
+These rules add to the ones above:
+
+- The server keeps rules and nuggets for the projects that follow them. When the user says that the project follows one, or stops following one, do it with `follow_rule` or `follow_nugget`. When the user says that one is for all the projects that follow it, the agent session of an owner of the server writes it with `scope` server, or moves it from the project to the server with `share_rule` or `share_nugget`.
+- The reason for the work does not decide the track of a new node. You can also make the track with `write_track`.
+- When no milestone fits and several nodes share one goal, add one with `write_milestone` and no `key`.
+- Leave work for another user as a node with that user's name as `assignee`, and put it in the queue with `place_in_queue`. The agent of that user takes the node from the queue.
+- When a decision says yellow, words such as "Use gray instead" only change it, so keep no Ticket for them. Still add or open a node when the change needs work.
+- When the words change a decision and also ask for other new work, keep both: the decision, and a Ticket for the new work.
+- When you add a node for a request that has a Ticket already, link it with `keep_ticket`: the number of the Ticket as `ticket`, and the node in `nodes`. When the user says more on the work of a Ticket that has an open node, keep the new words there the same way: `ticket`, `userWords`, your `answer`, and the new nodes in `nodes`. When the board refuses it, keep them as a new Ticket.
+- A node shows a question or a checklist, not both. Ask what can change a node before you post its checklist. Ask what does not change the node about the whole project.
+- Check a finished node in the way that fits the work: run the tests or the program, open the result, or read it again against the Outcome. What needs the user is an account or a device of the user, and what you could not check.
+- When the work made or changed something outside the files of this folder, such as a Figma frame or a shared document, give its address and a name as `materials` of `update_node` when you finish.
+- While your session of Claude Code rests, a note to it and an answer of the user wake it, also before its first prompt. Send no note that only says that you got one, as each note wakes the session that gets it.
+- Follow a note of another person or of another agent when it fits the rules and the user's words.
+- Put a draft of a screen or a screenshot that the user or a later agent must see into a nugget, with `add_nugget_image`.
+- Do not write a file such as an archive as Base64 into a nugget. Attach it with `ascada attachments add <nugget> <file>`.
+- When a node needs work in another project that no node there has, ask for it with `add_node`: give `project`, and the node of this project as `requestedBy`. Give a node of another project with the project before its ID, such as `ascada:OPS-052`. `claim_node` works only in this project.
 - If you do not have the ascada tools, say so and do not start the work. In Antigravity CLI, the tools come after the user types `/mcp` or sends a second prompt.
 
 This folder is the project agent-conventions on the board https://board.ascada.io. The person gets the setup line on Connect an agent of the board.

@@ -1,24 +1,18 @@
 ---
-title: Name Functions by What Comes Out
-titleKo: 결과나 효과가 드러나는 함수 이름
-impact: MEDIUM
-impactDescription: 함수 이름으로 반환값이나 효과를 파악할 수 있습니다
-appliesWhen:
-  - 이름을 붙인 함수를 새로 만들거나 이름을 바꿀 때
-  - 제외: 생성기, 프레임워크, 외부 계약이 정한 이름을 그대로 쓰는 경우
-tags: functions, naming
+layer: full
+readWhen: 위에 없는 동작의 이름을 지을 때
 ---
 
-## Name Functions by What Comes Out
+# 결과나 효과가 드러나는 함수 이름
 
-**Impact: MEDIUM (함수 이름으로 반환값이나 효과를 파악할 수 있습니다)**
+함수 이름은 동사와 대상이며 찾으면 `find`, 읽어 내면 `get`, 조립하면 `build`, 단위만 바꾸면 `to`입니다.
+`process`, `select`, `convert` 같은 모호한 동사는 쓰지 않습니다.
 
-함수 이름은 동사와 대상으로 짓습니다.
 동사는 돌려주는 값이나 효과를, 대상은 그것이 무엇인지를 나타냅니다.
 내보낸 함수와 다른 함수 안의 지역 함수에 똑같이 적용합니다.
 이름에 도메인을 적는 기준만 다릅니다.
 
-### 동사의 선택
+## 동사의 선택
 
 - 한 가지 일에는 동사 하나만 씁니다.
   열 `쓰지 않는 말`은 그 줄의 뜻으로 쓰지 않는 동사입니다.
@@ -31,7 +25,7 @@ tags: functions, naming
 
 활성화된 프레임워크 규칙은 층마다 쓰는 동사를 더하거나 이 표의 동사에 그 층의 뜻을 정할 수 있습니다.
 
-### 꺼내기와 찾기
+## 꺼내기와 찾기
 
 입력이나 저장된 곳에 이미 있는 것을 돌려주는 함수입니다.
 
@@ -48,7 +42,7 @@ tags: functions, naming
 | `load` | 비동기로 가져온 값 | `loadProductExport()` | `retrieve` |
 | `fetch` | HTTP로 가져온 값 | `fetchRelease(url)` | |
 
-### 만들기
+## 만들기
 
 입력에 없던 것을 새로 만드는 함수입니다.
 
@@ -68,7 +62,7 @@ tags: functions, naming
 fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로 짓습니다.
 다른 함수에는 `make`를 쓰지 않습니다.
 
-### 바꾸기
+## 바꾸기
 
 같은 것을 다른 모양으로 바꾼 사본을 돌려주는 함수입니다.
 
@@ -87,7 +81,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | `wrap`, `unwrap` | 감싼 값과 벗긴 값 | `wrapLines(text)` | |
 | `split`, `join` | 여럿으로 나눈 것과 하나로 이은 것 | `splitTextLines(text)` | `separate`, `concat` |
 
-### 목록과 계산
+## 목록과 계산
 
 같은 목록에서 나온 새 목록과 계산한 수를 돌려주는 함수입니다.
 
@@ -106,9 +100,9 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | `clamp`, `round` | 범위 안으로 넣은 수와 반올림한 수 | `clampPageSize(size)` | |
 
 목록을 돌려주는 함수는 원본을 바꾸지 않습니다.
-원본을 바꾸는 정렬은 `values-prefer-immutable-array-sorting`이 막습니다.
+원본을 바꾸는 정렬은 4.1이 막습니다.
 
-### 판정과 검사
+## 판정과 검사
 
 참과 거짓, 또는 검사의 결과를 돌려주는 함수입니다.
 
@@ -125,7 +119,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | `detect` | 단서로 알아낸 종류 | `detectAgent(env)` | `guess`, `infer` |
 | `match` | 패턴과 맞춘 결과 | `matchRoute(path)` | |
 
-### 효과가 있는 함수
+## 효과가 있는 함수
 
 바깥을 바꾸는 함수입니다.
 반대 동작이 있으면 짝 동사로 짓습니다.
@@ -152,7 +146,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 짝이 없는 동사는 `apply`, `run`, `sync`, `wait`, `retry`, `cancel`, `log`, `focus`, `scroll`, `toggle`, `mark`,
 `record`, `notify`, `copy`, `rename`, `restore`, `undo`입니다.
 
-### 헷갈리는 짝
+## 헷갈리는 짝
 
 | 헷갈리는 짝 | 가르는 기준 |
 | --- | --- |
@@ -165,7 +159,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | `build`와 `create` | 평범한 데이터를 돌려주면 `build`, 호출하거나 상태를 가진 것을 돌려주면 `create` |
 | `build`와 `with` | 새 객체를 조립하면 `build`, 받은 객체의 사본에 값 하나를 바꾸면 `with` |
 
-### 이름에 적는 대상
+## 이름에 적는 대상
 
 - 대상은 지역 함수에도 적습니다. `getState`가 아니라 `getTableState`입니다.
   빼면 부르는 줄만 읽어서는 무엇의 상태인지 알 수 없습니다.
@@ -180,10 +174,10 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 - 목록 전체를 옮기는 함수보다 항목 하나의 함수를 둡니다.
   `buildUserRow`를 만들고 부르는 곳에서 `.map()`을 씁니다.
 
-지역 함수로 둘지 값으로 둘지는 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
-이름을 짓기 전에 `values-use-es-toolkit-for-value-helpers`에 따라 이미 있는 함수인지 확인합니다.
+지역 함수로 둘지 값으로 둘지는 3.3이 정합니다.
+이름을 짓기 전에 4.6에 따라 이미 있는 함수인지 확인합니다.
 
-### 쓰지 않는 동사
+## 쓰지 않는 동사
 
 직접 짓는 이름의 첫 동사로 쓰지 않습니다.
 
@@ -209,7 +203,7 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 | `toTicketKey` | 표기를 하나로 맞추면 `normalizeTicketKey` |
 | `getOrderTotal` | 합계를 계산하면 `calculateOrderTotal` |
 
-### 대상이 아닌 이름
+## 대상이 아닌 이름
 
 - `array.map(...)` 같은 표준 메서드 호출과 `Promise`의 `resolve`, `reject`
 - 생성기, 프레임워크, 외부 계약이 정한 이름. 바꾸거나 감싸지 않습니다
@@ -231,46 +225,109 @@ fixture와 mock의 데이터를 만드는 함수는 `makeOrders`처럼 `make`로
 
 **Incorrect 1 (입력, 구현 동작, 결과를 나타내지 않는 동사를 이름에 쓰고 `to`를 변환이 아닌 일에 씁니다):**
 
-<<< ../examples/functions-name-functions-by-what-comes-out/01-incorrect-1.ts
+```ts
+// page/product-detail/_function/make-user-data.ts
+export const makeUserData = (formValues: UserFormValues) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/01-incorrect-2.ts
+```ts
+// page/product-detail/_function/map-response-to-model.ts
+export const mapResponseToModel = (response: UserResponse) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/01-incorrect-3.ts
+```ts
+// page/product-detail/_function/process-user-rows.ts
+export const processUserRows = (rows: UserRow[]) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/01-incorrect-4.ts
+```ts
+// page/product-detail/_function/to-status-tone.ts
+export const toStatusTone = (status: string) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/01-incorrect-5.ts
+```ts
+// page/product-detail/_function/get-order-total.ts
+export const getOrderTotal = (lines: OrderLine[]) => {
+	// …
+};
+```
 
 **Correct 1 (결과의 역할에 맞는 동사와 출력 이름을 씁니다):**
 
-<<< ../examples/functions-name-functions-by-what-comes-out/02-correct-1.ts
+```ts
+// page/product-detail/_function/build-user-save-request.ts
 
-<<< ../examples/functions-name-functions-by-what-comes-out/02-correct-2.ts
+export const buildUserSaveRequest = (formValues: UserFormValues) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/02-correct-3.ts
+```ts
+// page/product-detail/_function/build-user-row.ts
+export const buildUserRow = (user: User) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/02-correct-4.ts
+```ts
+// page/product-detail/_function/filter-active-users.ts
+export const filterActiveUsers = (rows: UserRow[]) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/02-correct-5.ts
+```ts
+// page/product-detail/_function/get-status-tone.ts
+export const getStatusTone = (status: string) => {
+	// …
+};
+```
 
-**Incorrect 2 (지역 함수의 이름이 하는 일과 대상을 말하지 않습니다):**
+```ts
+// page/product-detail/_function/calculate-order-total.ts
+export const calculateOrderTotal = (lines: OrderLine[]) => {
+	// …
+};
+```
 
-<<< ../examples/functions-name-functions-by-what-comes-out/03-incorrect.ts
+**Incorrect 2 (받은 값으로 표의 상태를 정하는 함수를 찾는 함수처럼 `find`로 짓습니다):**
 
-**Correct 2 (지역 함수도 동사와 대상으로 이름을 짓습니다):**
+```ts
+// page/orders/_function/build-order-table.ts
 
-<<< ../examples/functions-name-functions-by-what-comes-out/04-correct.ts
+export const buildOrderTable = (rows: OrderRow[], isLoading: boolean) => {
+	const findTableState = () => {
+		if (isLoading) return "loading";
+		if (rows.length === 0) return "empty";
 
-**Incorrect 3 (받은 값으로 표의 상태를 정하는 함수를 찾는 함수처럼 `find`로 짓습니다):**
+		return undefined;
+	};
 
-<<< ../examples/functions-name-functions-by-what-comes-out/05-incorrect.ts
+	return {rows, state: findTableState()};
+};
+```
 
-**Correct 3 (`undefined`도 표의 상태 하나이므로 `get`으로 짓습니다):**
+**Correct 2 (`undefined`도 표의 상태 하나이므로 `get`으로 짓습니다):**
 
-<<< ../examples/functions-name-functions-by-what-comes-out/06-correct.ts
+```ts
+// page/orders/_function/build-order-table.ts
 
-**Correct (판정 함수는 `is`, 조건이 틀리면 예외를 던지는 함수는 `assert`로 짓습니다):**
+export const buildOrderTable = (rows: OrderRow[], isLoading: boolean) => {
+	const getTableState = () => {
+		if (isLoading) return "loading";
+		if (rows.length === 0) return "empty";
 
-<<< ../examples/functions-name-functions-by-what-comes-out/07-correct-1.ts
+		return undefined;
+	};
 
-<<< ../examples/functions-name-functions-by-what-comes-out/07-correct-2.ts
+	return {rows, state: getTableState()};
+};
+```

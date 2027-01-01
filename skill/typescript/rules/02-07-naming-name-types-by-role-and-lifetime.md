@@ -1,24 +1,17 @@
 ---
-title: Name Types by Role and Lifetime
-titleKo: 값의 역할과 수명 기반 타입 이름
-impact: HIGH
-impactDescription: 이름만 읽고 값이 무엇이며 어느 시점에 존재하는지 구분할 수 있습니다
-appliesWhen:
-  - 타입, `interface`나 그 파일의 이름을 새로 만들거나 바꿀 때
-  - 타입을 소유자 폴더 안과 밖 사이에서 옮기며 이름을 바꿀 때
-  - 제외: 외부, 생성된 계약 이름을 그대로 쓰는 경우
-reviewWith: naming-use-consistent-file-and-symbol-naming
-tags: naming, types, ownership
+layer: full
+readWhen: `Draft`, `Snapshot` 같은 역할어를 붙일 때
 ---
 
-## Name Types by Role and Lifetime
+# 값의 역할과 수명 기반 타입 이름
 
-**Impact: HIGH (이름만 읽고 값이 무엇이며 어느 시점에 존재하는지 구분할 수 있습니다)**
+타입 이름은 값의 역할과 수명을 나타내고 폴더가 알려 주는 도메인은 반복하지 않습니다.
+`VM`, `ViewModel`, 막연한 `Model`은 쓰지 않습니다.
 
 값의 역할과 수명을 판단한 뒤 의미를 더하는 역할어만 붙입니다.
 도메인 명사로 충분하면 `ChartPoint`, `TableRow`처럼 씁니다.
 
-### 역할어 선택
+## 역할어 선택
 
 | 역할어 | 사용하는 때 |
 | --- | --- |
@@ -42,7 +35,7 @@ tags: naming, types, ownership
 역할어 둘 이상이 맞으면 더 좁은 쪽(`Draft`, `Snapshot`, `Payload`)을 선택합니다.
 그래도 갈리면 역할어 없이 도메인 명사만 씁니다.
 
-### 대상별 이름 기준
+## 대상별 이름 기준
 
 | 이름을 정할 대상 | 기준 |
 | --- | --- |
@@ -59,8 +52,24 @@ tags: naming, types, ownership
 
 **Incorrect 1 (소유자와 막연한 화면 계약 접미사를 반복합니다):**
 
-<<< ../examples/naming-name-types-by-role-and-lifetime/01-incorrect.ts
+```ts
+interface OrderViewModel {
+	rows: OrderRow[];
+	filters: OrderFilters;
+}
+
+const orderVM: OrderViewModel = response.data;
+```
 
 **Correct 1 (한 조회 시점에 고정된 값이라는 역할을 이름에 표시합니다):**
 
-<<< ../examples/naming-name-types-by-role-and-lifetime/02-correct.ts
+```ts
+// page/orders/_type/summary-snapshot.ts
+
+interface SummarySnapshot {
+	rows: OrderRow[];
+	filters: OrderFilters;
+}
+
+const summarySnapshot: SummarySnapshot = responseOrderSummarySuspense.data;
+```

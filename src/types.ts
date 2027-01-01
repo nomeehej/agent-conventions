@@ -69,6 +69,7 @@ export interface SkillCompanion {
 // abstract    스킬의 개요 본문입니다.
 // lead        스킬의 개요를 여는 명사구입니다.
 // references  참고 자료의 주소입니다.
+// layered     두 층 스킬인 경우 참입니다. `metadata.json` 없이 `SKILL.md`의 표시로 정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface SkillMetadata {
 	title: string;
@@ -79,6 +80,7 @@ export interface SkillMetadata {
 	lead?: string;
 	references?: string[];
 	companions?: SkillCompanion[];
+	layered?: boolean;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -123,6 +125,9 @@ export interface SkillSection {
 // reviewWith            함께 선택하지 않고 다시 검토만 하는 규칙의 ID입니다.
 // body                  `<<<` 줄을 예제의 코드로 바꾼 본문입니다.
 // source                `<<<` 줄이 남아 있는 원문입니다.
+// layer                 에이전트가 규칙을 읽는 방법입니다. `check`, `brief`, `full` 가운데 하나입니다.
+// checkedBy             규칙을 지금 확인하는 도구입니다.
+// readWhen              `full` 층의 규칙에서 원문을 읽을 조건입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface SkillRule {
 	fileName: string;
@@ -139,6 +144,9 @@ export interface SkillRule {
 	reviewWith: string[];
 	body: string;
 	source: string;
+	layer?: string;
+	checkedBy?: string;
+	readWhen?: string;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

@@ -1,19 +1,11 @@
 ---
-title: Order Declarations Top Down
-titleKo: 파일 안 선언의 배치 순서
-impact: HIGH
-impactDescription: 파일을 열면 내보낸 계약과 대표 함수가 위쪽에 보이고 초기화 순서 오류가 생기지 않습니다
-appliesWhen:
-  - `.ts` 파일에 선언을 추가하거나 선언 자리를 옮길 때
-  - 내보낸 계약 타입이나 한 파일만 쓰는 상수를 내보낸 함수보다 아래에 두려 할 때
-  - 함수 본문 안에 지역 함수를 추가하거나 옮길 때
-  - 제외: React 컴포넌트 본문 안 선언 자리를 바꾸는 경우
-tags: functions, ordering
+layer: brief
 ---
 
-## Order Declarations Top Down
+# 파일 안 선언의 배치 순서
 
-**Impact: HIGH (파일을 열면 내보낸 계약과 대표 함수가 위쪽에 보이고 초기화 순서 오류가 생기지 않습니다)**
+파일은 import, 한 파일용 상수, 내보낸 타입, 대표 함수, 즉시 계산하는 선언 순서입니다.
+지역 함수는 처음 부르는 줄보다 위에 둡니다.
 
 내보낸 계약과 대표 함수를 위쪽에서 보여 주되 모듈 초기화에 필요한 선언 순서를 지킵니다.
 선언은 파일 위에서 아래로 다음 순서로 놓습니다.
@@ -35,16 +27,49 @@ flowchart LR
 
 **Incorrect 1 (내보낸 계약 타입이 함수 아래에 있어 시그니처를 읽으려면 파일을 끝까지 내려가야 합니다):**
 
-<<< ../examples/functions-order-declarations-top-down/01-incorrect.ts
+```ts
+// page/orders/_function/build-summary-row.ts
+export const buildSummaryRow = (params: BuildSummaryRowParams): SummaryRow => ({
+	id: params.item.id,
+	label: params.item.name.trim() || params.emptyLabel,
+});
+
+export interface BuildSummaryRowParams {
+	item: OrderSummaryItem;
+	emptyLabel: string;
+}
+```
 
 **Correct 1 (내보낸 계약 타입을 먼저 두고 그 계약을 받는 함수를 바로 아래에 둡니다):**
 
-<<< ../examples/functions-order-declarations-top-down/02-correct.ts
+```ts
+// page/orders/_function/build-summary-row.ts
+
+export interface BuildSummaryRowParams {
+	item: OrderSummaryItem;
+	emptyLabel: string;
+}
+
+export const buildSummaryRow = (params: BuildSummaryRowParams): SummaryRow => ({
+	id: params.item.id,
+	label: params.item.name.trim() || params.emptyLabel,
+});
+```
 
 **Incorrect 2 (모듈을 불러올 때 계산되는 선언이 자기가 부르는 선언보다 위에 있습니다):**
 
-<<< ../examples/functions-order-declarations-top-down/03-incorrect.ts
+```ts
+const selectedLocaleSupported = isSupportedLocale(selectedLocale);
+
+export const isSupportedLocale = (locale: string): boolean => {
+	return locale_supported_values.includes(locale);
+};
+```
 
 **Correct 2 (모듈을 불러올 때 계산되는 선언은 자기가 부르는 선언 뒤에 둡니다):**
 
-<<< ../examples/functions-order-declarations-top-down/04-correct.ts
+```ts
+export const isSupportedLocale = (locale: string): boolean => locale_supported_values.includes(locale);
+
+const selectedLocaleSupported = isSupportedLocale(selectedLocale);
+```

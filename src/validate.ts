@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import path from "node:path";
 
 import {buildSkillPaths, isBuildableSkill, listSkillNames} from "./config.js";
@@ -9,12 +10,20 @@ import {
 	parseDependencyDeclaration,
 } from "./dependencies.js";
 import type {DependencyDeclaration} from "./dependencies.js";
+import {
+	assertRuleLayers,
+	checkedSectionHeading,
+	listStartMarker,
+	listUnknownRuleNumbers,
+	maxSkillBodyChars,
+	toRuleNumber,
+} from "./layers.js";
 import {readSkillDocument, readSkillRuleFileNames} from "./parser.js";
 import {assertProgressiveSkillEntrypoint} from "./progressive.js";
 import {assertRuleDiscipline} from "./rule-discipline.js";
 import {validateRoutingEvalManifest} from "./routing-evals.js";
 import {generateRuleContractMarkdown} from "./routing.js";
-import type {LoadedSkillDocument, SkillMetadata, SkillPaths} from "./types.js";
+import type {LoadedSkillDocument, SkillMetadata, SkillPaths, SkillRule} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 본문에 적힌 규칙 ID의 형식
@@ -130,6 +139,70 @@ const validateMetadata = (skillName: string, metadata: SkillMetadata): Dependenc
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 라우팅 항목의 확인
+//
+// @desc  옛 구조 규칙의 등급, 태그, 적용 조건, 다른 규칙의 참조를 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertRoutingMetadata = (skillName: string, rule: SkillRule): void => {
+	const ruleId = toRuleStableId(rule.fileName);
+
+	if (!rule.impact) throw new Error(`${skillName}: ${rule.fileName} is missing frontmatter key "impact".`);
+	if (!rule.impactDescription) throw new Error(`${skillName}: ${rule.fileName} is missing frontmatter key "impactDescription".`);
+	if (rule.tags.length === 0) throw new Error(`${skillName}: ${rule.fileName} is missing frontmatter key "tags".`);
+
+	assertValidRoutingIdentifier(ruleId, `${skillName}: ${rule.fileName} stable ID`);
+	assertValidRoutingIdentifier(rule.prefix, `${skillName}: ${rule.fileName} section prefix`);
+
+	for (const tag of rule.tags) {
+		assertValidRoutingIdentifier(tag, `${skillName}: ${rule.fileName} tag`);
+	}
+
+	for (const reviewTarget of rule.reviewWith) {
+		assertValidRuleTarget(reviewTarget, `${skillName}: ${rule.fileName}`, "reviewWith");
+	}
+
+	for (const requiredTarget of rule.requiresSelected) {
+		assertValidRuleTarget(requiredTarget, `${skillName}: ${rule.fileName}`, "requiresSelected");
+	}
+
+	assertRoutingCondition(rule.appliesWhen, `${skillName}: ${rule.fileName} appliesWhen`);
+	generateRuleContractMarkdown(rule);
+
+	if (new Set(rule.reviewWith).size !== rule.reviewWith.length) {
+		throw new Error(`${skillName}: ${rule.fileName} reviewWith must not contain duplicates.`);
+	}
+	if (new Set(rule.requiresSelected).size !== rule.requiresSelected.length) {
+		throw new Error(`${skillName}: ${rule.fileName} requiresSelected must not contain duplicates.`);
+	}
+	if (rule.reviewWith.includes(ruleId) || rule.requiresSelected.includes(ruleId)) {
+		throw new Error(`${skillName}: ${rule.fileName} routing targets must not reference the rule itself.`);
+	}
+
+	const overlappingTargets = rule.requiresSelected.filter((target) => rule.reviewWith.includes(target));
+	if (overlappingTargets.length > 0) {
+		throw new Error(
+			`${skillName}: ${rule.fileName} targets must not appear in both requiresSelected and reviewWith: ${overlappingTargets.join(", ")}.`,
+		);
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// `SKILL.md`의 크기 확인
+//
+// @desc  압축 뒤에 다시 들어오는 앞부분에 판단하는 규칙이 모두 들어가지 않는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertEntrypointSize = async (skillPaths: SkillPaths): Promise<void> => {
+	const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
+	const body = source.replace(/^---\n[\s\S]*?\n---\n/, "");
+	const judgedLength = body.indexOf(checkedSectionHeading);
+	if (judgedLength > maxSkillBodyChars) {
+		throw new Error(
+			`${skillPaths.skillName}: SKILL.md puts ${judgedLength} characters before the checked rules, over ${maxSkillBodyChars}.`,
+		);
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬 하나의 확인
 //
 // @desc        companion을 제외한 스킬의 메타데이터, 섹션, 규칙을 확인하며, 읽은 문서와 규칙의 수를 반환합니다.
@@ -140,8 +213,12 @@ const validateLocalSkill = async (skillPaths: SkillPaths): Promise<LocalValidati
 	const document = await readSkillDocument(skillPaths);
 	const {metadata, rules, sections} = document;
 	const ruleFileNames = await readSkillRuleFileNames(skillPaths);
-	const dependencies = validateMetadata(skillPaths.skillName, metadata);
+	const dependencies = metadata.layered
+		? parseDependencyDeclaration(skillPaths.skillName, metadata)
+		: validateMetadata(skillPaths.skillName, metadata);
 	await assertProgressiveSkillEntrypoint(skillPaths, document);
+	assertRuleLayers(document);
+	if (metadata.layered) await assertEntrypointSize(skillPaths);
 
 	if (sections.length === 0) throw new Error(`${skillPaths.skillName}: rules/_sections.md must define at least one section.`);
 
@@ -158,51 +235,11 @@ const validateLocalSkill = async (skillPaths: SkillPaths): Promise<LocalValidati
 	const validPrefixes = new Set(sections.map((section) => section.prefix));
 
 	for (const rule of rules) {
-		const ruleId = toRuleStableId(rule.fileName);
-
 		if (!validPrefixes.has(rule.prefix)) throw new Error(`${skillPaths.skillName}: unknown prefix "${rule.prefix}" in ${rule.fileName}.`);
 		if (!rule.title) throw new Error(`${skillPaths.skillName}: ${rule.fileName} is missing frontmatter key "title".`);
 		if (!rule.titleKo) throw new Error(`${skillPaths.skillName}: ${rule.fileName} is missing frontmatter key "titleKo".`);
-		if (!rule.impact) throw new Error(`${skillPaths.skillName}: ${rule.fileName} is missing frontmatter key "impact".`);
-		if (!rule.impactDescription) {
-			throw new Error(`${skillPaths.skillName}: ${rule.fileName} is missing frontmatter key "impactDescription".`);
-		}
-		if (rule.tags.length === 0) throw new Error(`${skillPaths.skillName}: ${rule.fileName} is missing frontmatter key "tags".`);
 
-		assertValidRoutingIdentifier(ruleId, `${skillPaths.skillName}: ${rule.fileName} stable ID`);
-		assertValidRoutingIdentifier(rule.prefix, `${skillPaths.skillName}: ${rule.fileName} section prefix`);
-
-		for (const tag of rule.tags) {
-			assertValidRoutingIdentifier(tag, `${skillPaths.skillName}: ${rule.fileName} tag`);
-		}
-
-		for (const reviewTarget of rule.reviewWith) {
-			assertValidRuleTarget(reviewTarget, `${skillPaths.skillName}: ${rule.fileName}`, "reviewWith");
-		}
-
-		for (const requiredTarget of rule.requiresSelected) {
-			assertValidRuleTarget(requiredTarget, `${skillPaths.skillName}: ${rule.fileName}`, "requiresSelected");
-		}
-
-		assertRoutingCondition(rule.appliesWhen, `${skillPaths.skillName}: ${rule.fileName} appliesWhen`);
-		generateRuleContractMarkdown(rule);
-
-		if (new Set(rule.reviewWith).size !== rule.reviewWith.length) {
-			throw new Error(`${skillPaths.skillName}: ${rule.fileName} reviewWith must not contain duplicates.`);
-		}
-		if (new Set(rule.requiresSelected).size !== rule.requiresSelected.length) {
-			throw new Error(`${skillPaths.skillName}: ${rule.fileName} requiresSelected must not contain duplicates.`);
-		}
-		if (rule.reviewWith.includes(ruleId) || rule.requiresSelected.includes(ruleId)) {
-			throw new Error(`${skillPaths.skillName}: ${rule.fileName} routing targets must not reference the rule itself.`);
-		}
-
-		const overlappingTargets = rule.requiresSelected.filter((target) => rule.reviewWith.includes(target));
-		if (overlappingTargets.length > 0) {
-			throw new Error(
-				`${skillPaths.skillName}: ${rule.fileName} targets must not appear in both requiresSelected and reviewWith: ${overlappingTargets.join(", ")}.`,
-			);
-		}
+		if (!metadata.layered) assertRoutingMetadata(skillPaths.skillName, rule);
 		if (!rule.body.includes("**Correct")) {
 			throw new Error(`${skillPaths.skillName}: ${rule.fileName} must contain at least one Correct section.`);
 		}
@@ -382,6 +419,44 @@ const validateRoutingTargets = (
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 번호로 가리킨 규칙의 확인
+//
+// @desc  두 층 스킬의 `SKILL.md` 앞부분과 규칙에 없는 번호나 위 계층의 번호가 있는 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertRuleNumbers = async (
+	skillPaths: SkillPaths,
+	document: LoadedSkillDocument,
+	skillsAbove: ReadonlySet<string>,
+): Promise<void> => {
+	const skillRootDir = path.dirname(skillPaths.skillDir);
+	const skillNames = new Set<string>();
+	const knownNumbers = new Set<string>();
+
+	for (const skillName of await listSkillNames(skillRootDir)) {
+		if (!(await isBuildableSkill(skillName, skillRootDir))) continue;
+
+		skillNames.add(skillName);
+
+		for (const fileName of await readSkillRuleFileNames(buildSkillPaths(skillName, skillRootDir))) {
+			if (!skillsAbove.has(skillName)) knownNumbers.add(`${skillName} ${toRuleNumber(fileName)}`);
+		}
+	}
+
+	const entrypoint = await readFile(skillPaths.skillEntrypointPath, "utf8");
+	const head = entrypoint.split(listStartMarker)[0] ?? "";
+	const sources = [
+		{name: "SKILL.md", source: head.replace(/^---\n[\s\S]*?\n---\n/, "")},
+		...document.rules.map((rule) => ({name: rule.fileName, source: rule.body})),
+	];
+	const unknown = sources.flatMap(({name, source}) =>
+		listUnknownRuleNumbers({source, skillName: document.skillName, skillNames, knownNumbers}).map((number) => `${name}: ${number}`),
+	);
+	if (unknown.length > 0) {
+		throw new Error(`${document.skillName}: unknown rule number, or a number of an upper layer:\n  ${unknown.join("\n  ")}`);
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬의 검증
 //
 // @desc  스킬의 구조, 참조, 문장, 라우팅 매니페스트를 확인하며, 위반이 있는 경우 오류를 발생시킵니다.
@@ -397,9 +472,10 @@ export const validateSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const allRules = await collectAllRuleIds(skillRootDir);
 	const skillsAbove = await collectSkillsAbove(skillPaths.skillName, skillRootDir);
 	assertProseRuleReferences({document: rootResult.document, knownIds: allRules.ids, knownPrefixes: allRules.prefixes, skillsAbove});
+	if (rootResult.document.metadata.layered) await assertRuleNumbers(skillPaths, rootResult.document, skillsAbove);
 	assertRuleDiscipline(rootResult.document);
 
-	await validateRoutingEvalManifest(skillPaths);
+	if (!rootResult.document.metadata.layered) await validateRoutingEvalManifest(skillPaths);
 
 	const dependencyCount = rootResult.dependencies.skillNames.length;
 	const dependencySummary = dependencyCount > 0 ? ` plus ${dependencyCount} companion skill(s)` : "";

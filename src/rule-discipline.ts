@@ -1,3 +1,4 @@
+import {parseRuleGist} from "./layers.js";
 import {parseRuleBody} from "./rule-body.js";
 import type {RuleExample} from "./rule-body.js";
 import type {LoadedSkillDocument, SkillRule} from "./types.js";
@@ -123,6 +124,18 @@ const displayWidth = (text: string): number => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 요지의 예를 예시로 변환
+//
+// @desc  두 층 스킬의 요지 아래 코드가 Correct 예제와 같은 기준을 지키도록, 예시로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listGistExamples = (rule: SkillRule): RuleExample[] => {
+	const example = rule.layer === undefined ? undefined : parseRuleGist(rule.body).example;
+	if (example === undefined) return [];
+
+	return [{kind: "correct", label: "", blocks: [example]}];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 하나의 위반 조회
 //
 // @desc        규칙의 산문, 적용 조건, 예시의 짝, 코드를 확인하며, 위반마다 문구를 반환합니다.
@@ -227,7 +240,7 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 		phase = 2;
 	});
 
-	for (const example of parsed.examples) {
+	for (const example of [...parsed.examples, ...listGistExamples(rule)]) {
 		for (const block of example.blocks) {
 			if (tabIndentedFenceLanguages.has(block.lang)) {
 				const spaceIndented = block.code.split("\n").filter((line) => line.startsWith(" ") && !/^ \*/.test(line));
@@ -321,6 +334,7 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 		...(rule.appliesWhenBullets ?? [rule.appliesWhen]),
 		...parsed.prose.flatMap((node) => (node.type === "line" ? [node.text] : [])),
 		...parsed.examples.map((example) => example.label),
+		rule.readWhen,
 	].filter((text) => text !== undefined);
 
 	for (const sentence of sentences) {
@@ -337,10 +351,10 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 쓰지 않는 말을 찾을 글의 조회
 //
-// @desc  규칙의 한국어 제목, Impact 설명, 적용 조건, 본문을 이은 글을 반환합니다.
+// @desc  규칙의 한국어 제목, Impact 설명, 적용 조건, 본문, 원문을 읽을 조건을 이은 글을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const searchableText = (rule: SkillRule): string =>
-	[rule.titleKo, rule.impactDescription, ...(rule.appliesWhenBullets ?? []), rule.body].join("\n");
+	[rule.titleKo, rule.impactDescription, ...(rule.appliesWhenBullets ?? []), rule.body, rule.readWhen].join("\n");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 조사가 다른 식별자의 조회

@@ -1,9 +1,10 @@
 import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 
-import {assertRealSkillDirectory, buildSkillPaths, isBuildableSkill} from "./config.js";
+import {assertRealSkillDirectory, buildSkillPaths, isBuildableSkill, isLayeredSkill} from "./config.js";
 import {assertMetadataObject, toRuleStableId, parseDependencyDeclaration} from "./dependencies.js";
 import {assertProgressiveSkillEntrypoint} from "./progressive.js";
+import {parseEntrypointCompanions} from "./layers.js";
 import {inlineSnippets} from "./snippets.js";
 import type {LoadedSkillDocument, SkillMetadata, SkillPaths, SkillRule, SkillSection} from "./types.js";
 
@@ -24,6 +25,9 @@ const allowedRuleFrontmatterKeys = new Set([
 	"requiredOnCompletion",
 	"reviewWith",
 	"tags",
+	"layer",
+	"checkedBy",
+	"readWhen",
 ]);
 const blockListCapableFrontmatterKeys = new Set(["appliesWhen"]);
 const foldedScalarMarker = /^\s*>-?\s*$/;
@@ -208,12 +212,13 @@ export const readSkillRules = async (skillPaths: SkillPaths): Promise<SkillRule[
 		}
 
 		const prefix = toRuleStableId(ruleFileName).split("-")[0];
+		const heading = frontmatter.layer === undefined ? "" : (/^# (.+)$/m.exec(body)?.[1] ?? "");
 
 		rules.push({
 			fileName: ruleFileName,
 			prefix,
-			title: frontmatter.title ?? "",
-			titleKo: frontmatter.titleKo ?? "",
+			title: frontmatter.title ?? heading,
+			titleKo: frontmatter.titleKo ?? heading,
 			impact: frontmatter.impact ?? "",
 			impactDescription: frontmatter.impactDescription ?? "",
 			tags: splitScalarList(frontmatter.tags),
@@ -223,6 +228,9 @@ export const readSkillRules = async (skillPaths: SkillPaths): Promise<SkillRule[
 			reviewWith: splitScalarList(frontmatter.reviewWith),
 			body,
 			source: rawBody,
+			layer: frontmatter.layer,
+			checkedBy: frontmatter.checkedBy,
+			readWhen: frontmatter.readWhen,
 		});
 	}
 
@@ -255,18 +263,45 @@ const splitScalarList = (value: string | undefined): string[] =>
 		.filter(Boolean);
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 두 층 스킬의 메타데이터
+//
+// @desc  `metadata.json` 대신 `SKILL.md`의 앞부분에서 함께 여는 스킬을 읽어 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readLayeredMetadata = async (skillPaths: SkillPaths): Promise<SkillMetadata> => {
+	const entrypoint = await readFile(skillPaths.skillEntrypointPath, "utf8");
+	const companions = parseEntrypointCompanions(entrypoint).map((skill) => ({skill, mode: "required" as const}));
+
+	return {title: skillPaths.skillName, version: "", organization: "", abstract: "", companions, layered: true};
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 두 층 스킬의 섹션
+//
+// @desc  `_sections.md` 대신 규칙 파일명의 번호와 prefix로 만든 섹션을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listLayeredSections = (rules: SkillRule[]): SkillSection[] => {
+	const orders = new Map(rules.map((rule) => [rule.prefix, Number(rule.fileName.split("-")[0])]));
+
+	return [...orders]
+		.map(([prefix, order]) => ({order, title: prefix, titleKo: prefix, lead: "", prefix, impact: "", description: ""}))
+		.sort((left, right) => left.order - right.order);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬 문서의 조회
 //
 // @desc  스킬의 메타데이터, 섹션, 규칙을 읽어 반환하며, companion의 문서는 포함하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const readSkillDocument = async (skillPaths: SkillPaths): Promise<LoadedSkillDocument> => {
 	await assertRealSkillDirectory(skillPaths);
+	const layered = await isLayeredSkill(skillPaths);
+	const rules = await readSkillRules(skillPaths);
 
 	return {
 		skillName: skillPaths.skillName,
-		metadata: await readSkillMetadata(skillPaths),
-		sections: await readSkillSections(skillPaths),
-		rules: await readSkillRules(skillPaths),
+		metadata: layered ? await readLayeredMetadata(skillPaths) : await readSkillMetadata(skillPaths),
+		sections: layered ? listLayeredSections(rules) : await readSkillSections(skillPaths),
+		rules,
 	};
 };
 

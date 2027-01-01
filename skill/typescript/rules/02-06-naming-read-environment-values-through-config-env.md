@@ -1,26 +1,22 @@
 ---
-title: Read Environment Values Through `config/env.ts`
-titleKo: `config/env.ts`를 거치는 환경 값 읽기
-impact: HIGH
-impactDescription: 환경마다 달라지는 값이 쓰는 파일로 흩어지지 않고 한 파일에서 읽힙니다
-appliesWhen:
-  - `import.meta.env`나 `process.env`를 읽는 코드를 추가, 이동할 때
-  - 환경마다 달라지는 값이나 기능 플래그를 새로 들여올 때
-reviewWith: >-
-  naming-place-project-constants-in-the-root-constant-folder,
-  absence-expose-optional-values-instead-of-silent-fallbacks
-tags: naming, config
+layer: brief
 ---
 
-## Read Environment Values Through `config/env.ts`
+# `config/env.ts`를 거치는 환경 값 읽기
 
-**Impact: HIGH (환경마다 달라지는 값이 쓰는 파일로 흩어지지 않고 한 파일에서 읽힙니다)**
+환경 값은 `config/env.ts`에서만 읽어 `env_` 상수로 내보내고 플래그는 `config/feature.ts`에 둡니다.
+없는 키를 리터럴로 덮지 않고, 비밀값은 클라이언트에 노출되는 접두사로 읽지 않습니다.
 
-환경 값은 루트 `config/env.ts`에서만 읽고 `env_` 상수로 내보냅니다.
+```ts
+if (!import.meta.env.VITE_API_URL) throw new Error("VITE_API_URL");
+
+export const env_api_url = import.meta.env.VITE_API_URL;
+```
+
 다른 파일은 그 이름을 씁니다.
 `import.meta.env`와 `process.env`는 직접 읽지 않습니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -33,11 +29,11 @@ flowchart LR
 `config`는 루트에만 둡니다.
 배포 환경은 프로젝트 단위이기 때문입니다.
 
-### 읽을 때 확인 사항
+## 읽을 때 확인 사항
 
 | 확인 사항 | 처리 |
 | --- | --- |
-| 키가 없음 | 리터럴로 덮지 않고 `absence-expose-optional-values-instead-of-silent-fallbacks`에 따라 드러냅니다 |
+| 키가 없음 | 리터럴로 덮지 않고 5.1에 따라 드러냅니다 |
 | `VITE_` 등 외부 접두사 | 읽는 자리에서 내부 이름으로 바꿔 앱 안에 퍼지지 않게 합니다 |
 | 비밀값 | 클라이언트에 노출되는 접두사로 읽지 않습니다. 그 접두사로 읽은 값은 브라우저에서 보입니다 |
 
@@ -47,12 +43,28 @@ flowchart LR
 
 **Incorrect 1 (쓰는 파일마다 직접 읽고 없을 때 리터럴로 덮습니다):**
 
-<<< ../examples/naming-read-environment-values-through-config-env/01-incorrect-1.ts
+```ts
+// service/product-client.ts
+const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
+```
 
-<<< ../examples/naming-read-environment-values-through-config-env/01-incorrect-2.ts
+```ts
+// service/order-export-client.ts
+const orderExportBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3000";
+```
 
 **Correct 1 (`config/env.ts`가 한 번 읽고 없으면 드러냅니다):**
 
-<<< ../examples/naming-read-environment-values-through-config-env/02-correct-1.ts
+```ts
+// config/env.ts
+if (!import.meta.env.VITE_API_BASE_URL) throw new MissingEnvironmentValueError("VITE_API_BASE_URL");
 
-<<< ../examples/naming-read-environment-values-through-config-env/02-correct-2.ts
+export const env_api_base_url = import.meta.env.VITE_API_BASE_URL;
+```
+
+```ts
+// service/product-client.ts
+import {env_api_base_url} from "@/config/env";
+
+const productClient = createClient({baseUrl: env_api_base_url});
+```

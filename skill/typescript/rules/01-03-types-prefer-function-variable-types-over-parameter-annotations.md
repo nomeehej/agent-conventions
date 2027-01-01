@@ -1,21 +1,15 @@
 ---
-title: Prefer Function Variable Types Over Parameter Annotations
-titleKo: 매개변수별 표기 대신 함수 변수 타입 지정
-impact: MEDIUM
-impactDescription: 호출 계약을 한곳에서 읽고 같은 시그니처를 반복 선언하지 않습니다
-appliesWhen:
-  - 기존 호출 계약을 이름 붙인 함수나 공용 함수 구현에 다시 쓸 때
-  - 같은 자리에 꽂히는 여러 구현이 시그니처를 함께 쓰도록 바꿀 때
-  - 제외: 타입 표기 없이 문맥으로 추론되는 일회성 인라인 콜백인 경우
-reviewWith: types-mark-unused-parameters-with-underscore
-tags: types
+layer: brief
 ---
 
-## Prefer Function Variable Types Over Parameter Annotations
+# 매개변수별 표기 대신 함수 변수 타입 지정
 
-**Impact: MEDIUM (호출 계약을 한곳에서 읽고 같은 시그니처를 반복 선언하지 않습니다)**
+기존 호출 계약이 있거나 바꿔 꽂히는 구현이 둘 이상이면 함수 변수에 타입을 붙입니다.
+그 밖에는 매개변수 타입을 직접 적습니다.
 
-기존 호출 계약이 있으면 매개변수와 반환 타입을 반복하지 않고 함수를 담는 변수에 붙입니다.
+```ts
+const openSelectedRow: RowActions["onSelect"] = (row) => openRow(row.id);
+```
 
 | 상황 | 타입 표기 |
 | --- | --- |
@@ -25,23 +19,65 @@ tags: types
 | 맞는 계약이 없고 구현이 하나뿐이거나, 시그니처가 우연히 같을 뿐 바꿔 꽂히지 않음 | 매개변수 타입을 직접 적습니다. 별칭을 새로 만들지 않습니다 |
 
 문맥으로 추론되는 일회성 인라인 콜백은 대상이 아닙니다.
-쓰지 않는 계약 매개변수는 `types-mark-unused-parameters-with-underscore`에 따라 남깁니다.
+쓰지 않는 계약 매개변수는 1.4에 따라 남깁니다.
 
 참고: [React 문서: DOM 이벤트 타입 붙이기](https://react.dev/learn/typescript#typing-dom-events),
 [TS 핸드북: 함수 타입 표현식](https://www.typescriptlang.org/docs/handbook/2/functions.html#function-type-expressions).
 
 **Incorrect 1 (계약이 있어도 시그니처를 다시 적습니다):**
 
-<<< ../examples/types-prefer-function-variable-types-over-parameter-annotations/01-incorrect.ts
+```ts
+interface UserLabels {
+	getRoleLabel: (role: UserRole) => string;
+	getActiveLabel: (isActive: boolean) => string;
+}
+
+const getRoleLabel = (role: UserRole): string => {
+	return role === "admin" ? "관리자" : "직원";
+};
+```
 
 **Correct 1 (이미 있는 계약에서 시그니처를 가져와 함수 전체에 타입을 붙입니다):**
 
-<<< ../examples/types-prefer-function-variable-types-over-parameter-annotations/02-correct.ts
+```ts
+interface UserLabels {
+	getRoleLabel: (role: UserRole) => string;
+	getActiveLabel: (isActive: boolean) => string;
+}
+
+const getRoleLabel: UserLabels["getRoleLabel"] = (role) => role === "admin" ? "관리자" : "직원";
+```
 
 **Incorrect 2 (같은 자리에 꽂히는 구현마다 매개변수와 반환 타입을 다시 적습니다):**
 
-<<< ../examples/types-prefer-function-variable-types-over-parameter-annotations/03-incorrect.ts
+```ts
+const trimRequest = (request: string): string => {
+	return request.trim();
+};
+
+const normalizeSearchRequest = (request: string): string => {
+	return request.replaceAll(/\s+/g, " ").trim();
+};
+
+export const sendRequest = (request: string, normalizeRequest: (request: string) => string): Promise<void> => {
+	return client.post("/requests", normalizeRequest(request));
+};
+
+sendRequest(" 초록 셔츠 ", trimRequest);
+sendRequest(" 초록   셔츠 ", normalizeSearchRequest);
+```
 
 **Correct 2 (같은 자리에 바꿔 꽂히는 구현이 둘 이상이면 함수 타입 별칭을 선언합니다):**
 
-<<< ../examples/types-prefer-function-variable-types-over-parameter-annotations/04-correct.ts
+```ts
+type NormalizeRequest = (request: string) => string;
+
+const trimRequest: NormalizeRequest = (request) => request.trim();
+
+const normalizeSearchRequest: NormalizeRequest = (request) => request.replaceAll(/\s+/g, " ").trim();
+
+export const sendRequest = (request: string, normalizeRequest: NormalizeRequest): Promise<void> => client.post("/requests", normalizeRequest(request));
+
+sendRequest(" 초록 셔츠 ", trimRequest);
+sendRequest(" 초록   셔츠 ", normalizeSearchRequest);
+```

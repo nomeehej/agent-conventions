@@ -1,26 +1,15 @@
 ---
-title: Declare Functions as Arrow Consts
-titleKo: 함수의 `const` 화살표 선언
-impact: MEDIUM
-impactDescription: 함수 선언과 본문 형식을 통일해 변경 범위를 줄이고 선언 순서를 확인하기 쉽게 합니다
-appliesWhen:
-  - 이름을 지어 선언하는 함수를 새로 만들거나 선언이나 본문 형태를 바꿀 때
-  - 객체에 담는 함수를 쓰거나 바꿀 때
-  - `if`의 본문이나 그 앞뒤 빈 줄을 쓰거나 바꿀 때
-  - 제외: 인라인 콜백이나 커링의 바깥 화살표인 경우
-  - 제외: 클래스 메서드, 제너레이터, 오버로드 선언인 경우
-reviewWith: functions-use-named-object-params-for-complex-signatures
-tags: functions, declarations
+layer: brief
+checkedBy: Biome(식 본문), `check.mjs`(`if`의 형식과 빈 줄)
 ---
 
-## Declare Functions as Arrow Consts
+# 함수의 `const` 화살표 선언
 
-**Impact: MEDIUM (함수 선언과 본문 형식을 통일해 변경 범위를 줄이고 선언 순서를 확인하기 쉽게 합니다)**
+함수는 `function`이나 메서드 축약형 대신 `const` 화살표로 쓰고 한 문장짜리 `if`는 중괄호 없이 한 줄에 씁니다.
+클래스 메서드, 제너레이터, 오버로드, 이름이 필요한 프레임워크 콜백은 예외입니다.
+`this`가 필요한 함수는 상자에 `@exception`을 적고 그대로 둡니다.
 
-이름 붙인 함수는 `const` 화살표로 선언합니다.
-객체에 담는 함수도 화살표로 씁니다.
-
-### 선언과 본문 형식
+## 선언과 본문 형식
 
 본문이 값을 돌려주는 식 하나뿐이면 중괄호와 `return` 없이 식 본문으로 씁니다.
 문장이 있으면 블록으로 열고 값을 반환할 때 `return`을 적습니다.
@@ -36,7 +25,7 @@ tags: functions, declarations
 | 제너레이터 | `function*` 문법을 씁니다 |
 | 오버로드 | `function` 선언을 허용합니다. 호출 시그니처 타입을 `const`에 붙일 수 있으면 그쪽을 씁니다 |
 
-### `function` 선언을 쓰지 않는 이유
+## `function` 선언을 쓰지 않는 이유
 
 변수와 눈으로 구분하려고 함수만 `function`으로 선언하지 않습니다.
 역할은 `handle` 접두사나 동사로 시작하는 이름이 드러냅니다.
@@ -47,7 +36,7 @@ tags: functions, declarations
 | 훅이나 래퍼가 돌려주는 함수 | 결과를 `const`로 받아야 해서 한 본문에 두 형식이 섞입니다 |
 | 타입 좁히기 | `function` 선언은 선언보다 먼저 부를 수 있어 바깥 `const`에서 `undefined`를 뺀 결과가 본문 안에서 풀립니다. 화살표 `const` 안에서는 유지됩니다 |
 
-### 분기 본문
+## 분기 본문
 
 `if`의 본문이 문장 하나이고 `if`와 함께 한 줄에 들어가면 중괄호 없이 씁니다.
 `return`, `throw`, 함수 호출이 모두 같습니다.
@@ -62,7 +51,7 @@ tags: functions, declarations
 
 한 줄의 너비는 프로젝트 포매터가 그 파일에 적용하는 `lineWidth`입니다.
 
-### 빠져나가는 `if`와 빈 줄
+## 빠져나가는 `if`와 빈 줄
 
 `else` 없이 `return`, `throw`, `continue`, `break`로 끝나는 `if`는 바로 위에서 만든 값에 붙여 씁니다.
 값을 만들고 확인하는 두 문장이 한 단계이므로, 빈 줄은 다음 단계가 시작하는 곳에만 둡니다.
@@ -76,9 +65,9 @@ tags: functions, declarations
 | 선언한 문장과 그 값을 보지 않는 `if` | 하나. `if`가 보는 값의 선언 바로 아래로 옮길 수 있으면 옮깁니다 |
 
 두 문장 사이에 도구의 지시가 있으면 이 기준을 적용하지 않습니다.
-분기의 형식과 이 빈 줄은 `tooling-configure-biome-to-enforce-these-rules`의 `check.mjs`가 검사합니다.
+분기의 형식과 이 빈 줄은 7.1의 `check.mjs`가 검사합니다.
 
-### `this`를 쓰는 함수
+## `this`를 쓰는 함수
 
 **`this`를 쓰는 함수는 기계적으로 치환하지 않습니다.**
 축약 메서드의 `this`는 호출 방식에 따라 달라집니다.
@@ -92,36 +81,76 @@ tags: functions, declarations
 
 **Incorrect 1 (이름 붙인 함수를 `function`으로 선언합니다):**
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/01-incorrect.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 제목의 공백 정리
+//
+// @desc     검색어와 비교할 수 있도록 연속된 공백을 한 칸으로 줄이며, 앞뒤의 공백을 제거한 제목을 반환합니다.
+// @example  ("  초록   셔츠 ") → "초록 셔츠"
+// @example  ("초록\n셔츠") → "초록 셔츠"
+// @example  ("   ") → ""
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export function normalizeTitle(rawTitle: string): string {
+	return rawTitle.trim().replace(/\s+/g, " ");
+}
+```
 
 **Correct 1 (같은 함수를 `const` 화살표와 식 본문으로 선언합니다):**
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/02-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 제목의 공백 정리
+//
+// @desc     검색어와 비교할 수 있도록 연속된 공백을 한 칸으로 줄이며, 앞뒤의 공백을 제거한 제목을 반환합니다.
+// @example  ("  초록   셔츠 ") → "초록 셔츠"
+// @example  ("초록\n셔츠") → "초록 셔츠"
+// @example  ("   ") → ""
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const normalizeTitle = (rawTitle: string): string => rawTitle.trim().replace(/\s+/g, " ");
+```
 
-**Incorrect 2 (객체 속성의 함수를 메서드 축약형으로 씁니다):**
+**Incorrect 2 (값을 만든 문장과 확인하는 `if`를 떼어 줄마다 빈 줄이 생깁니다):**
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/03-incorrect.ts
+```ts
+export const readStoredFilter = (storageKey: string): ProductFilter | undefined => {
+	const stored = localStorage.getItem(storageKey);
 
-**Correct 2 (객체 속성의 함수는 화살표, 인라인 콜백은 한 줄로 씁니다):**
+	if (stored === null) return undefined;
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/04-correct.ts
+	const parsed: unknown = JSON.parse(stored);
 
-**Incorrect 3 (한 줄에 들어가는 분기를 중괄호 블록으로 엽니다):**
+	if (!isProductFilter(parsed)) return undefined;
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/06-incorrect.ts
+	return parsed;
+};
+```
 
-**Correct 3 (한 줄에 들어가는 분기는 중괄호 없이 이어 씁니다):**
+**Correct 2 (값과 확인을 붙이고 다음 단계 앞에만 빈 줄을 둡니다):**
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/07-correct.ts
+```ts
+export const readStoredFilter = (storageKey: string): ProductFilter | undefined => {
+	const stored = localStorage.getItem(storageKey);
+	if (stored === null) return undefined;
 
-**Incorrect 4 (값을 만든 문장과 확인하는 `if`를 떼어 줄마다 빈 줄이 생깁니다):**
+	const parsed: unknown = JSON.parse(stored);
+	if (!isProductFilter(parsed)) return undefined;
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/08-incorrect.ts
-
-**Correct 4 (값과 확인을 붙이고 다음 단계 앞에만 빈 줄을 둡니다):**
-
-<<< ../examples/functions-declare-functions-as-arrow-consts/09-correct.ts
+	return parsed;
+};
+```
 
 **Correct (클래스 메서드와 제너레이터는 그대로 둡니다):**
 
-<<< ../examples/functions-declare-functions-as-arrow-consts/05-correct.ts
+```ts
+export class ProductCursor {
+	private buffer: Product[] = [];
+
+	*pages(): Generator<Product[]> {
+		yield this.buffer;
+	}
+
+	reset(): void {
+		this.buffer = [];
+	}
+}
+```

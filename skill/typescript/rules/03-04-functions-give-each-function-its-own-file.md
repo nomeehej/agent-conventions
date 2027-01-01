@@ -1,26 +1,17 @@
 ---
-title: Give Each Support Function Its Own File
-titleKo: 부르는 대표 함수 수에 따른 보조 함수 배치
-impact: HIGH
-impactDescription: 대표 함수 하나의 흐름을 그 함수 안에서 읽고 여럿이 쓰는 함수는 자기 파일에서 찾습니다
-appliesWhen:
-  - 이름 붙인 보조 함수를 대표 함수 안에 둘지 파일로 뺄지 정할 때
-  - `helper.ts`, `helpers.ts`, `utils.ts` 같은 파일을 만들거나 거기에 함수를 더할 때
-  - 보조를 부르는 대표 함수가 늘거나 줄 때
-  - 보조 함수만 따로 테스트하려 할 때
-requiresSelected: functions-extract-helpers-only-when-the-boundary-is-real
-reviewWith: functions-promote-owner-free-functions-to-root-util, functions-order-declarations-top-down
-tags: functions, boundaries
+layer: full
+readWhen: 보조 함수를 테스트하거나 파일로 옮길 때
 ---
 
-## Give Each Support Function Its Own File
+# 부르는 대표 함수 수에 따른 보조 함수 배치
 
-**Impact: HIGH (대표 함수 하나의 흐름을 그 함수 안에서 읽고 여럿이 쓰는 함수는 자기 파일에서 찾습니다)**
+대표 함수 하나만 부르는 보조는 대표 안 지역 함수로, 둘 이상이 부르면 `_function/`의 자기 파일로 둡니다.
+`helpers.ts`는 만들지 않습니다.
 
 이름을 붙인 보조 함수는 루트 `util`로 올릴 계산인지 먼저 보고 부르는 대표 함수의 수로 자리를 정합니다.
-보조 함수에 이름을 붙일지는 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
+보조 함수에 이름을 붙일지는 3.3이 정합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -31,7 +22,7 @@ flowchart LR
 
 | 보조 함수 | 자리 |
 | --- | --- |
-| 소유자를 지워도 남고 받는 값의 종류로 폴더 이름을 지을 수 있는 계산 | 루트 `util`입니다. `functions-promote-owner-free-functions-to-root-util`을 따릅니다 |
+| 소유자를 지워도 남고 받는 값의 종류로 폴더 이름을 지을 수 있는 계산 | 루트 `util`입니다. 3.6을 따릅니다 |
 | 대표 하나만 부름 | 대표 안 지역 `const` 함수로 두고 처음 부르는 줄보다 위에서 정의합니다. 테스트가 직접 가져가는 함수는 아래 `테스트가 확인하는 함수` 절을 따릅니다 |
 | 같은 소유자의 대표 둘 이상이 부름 | `_function/<보조>.ts`에 내보낸 함수로 둡니다 |
 | 활성화된 프레임워크 규칙이 다른 층으로 나눔 | 보조가 아니라 그 층의 대표입니다. 부르는 대표가 하나여도 그 층의 자기 파일에 둡니다 |
@@ -40,7 +31,7 @@ flowchart LR
 하나로 줄면 남은 대표 안의 지역 함수로 되돌립니다.
 다른 소유자가 `_function` 파일을 가져올 수 있는지는 활성화된 프레임워크 규칙이 정합니다.
 
-### 테스트가 확인하는 함수
+## 테스트가 확인하는 함수
 
 테스트 파일은 부르는 대표로 세지 않습니다.
 테스트가 가져가는 것은 대표입니다.
@@ -48,7 +39,7 @@ flowchart LR
 대표가 부르는 보조는 테스트하려고 파일로 빼지 않고 대표의 테스트 입력으로 덮습니다.
 대표의 입력으로 닿지 않는 보조의 분기는 지금 쓰이지 않는 코드입니다.
 
-### 파일 배치 규범
+## 파일 배치 규범
 
 | 배치 대상 | 규범 |
 | --- | --- |
@@ -63,34 +54,41 @@ flowchart LR
 [Angular: 막연한 파일 이름 금지](https://angular.dev/style-guide#match-file-names-to-the-typescript-identifier-within),
 [John Carmack: Inlined Code](https://number-none.com/blow/john_carmack_on_inlined_code.html).
 
-**Incorrect 1 (여러 보조를 모은 파일에서 내보낸 함수가 세 단계로 이어집니다):**
+**Incorrect 1 (대표 함수 하나만 부르는 보조를 대표 파일 최상위의 비공개 `const`로 둡니다):**
 
-<<< ../examples/functions-give-each-function-its-own-file/01-incorrect.ts
+```txt
+page/product-detail/_function/
+├── build-product-overview.ts
+│     buildProductOverview   내보낸 함수
+│     buildTrendChart        파일 최상위 비공개 const. buildProductOverview가 차트 둘에서 부름
+│     buildTrendPoints          파일 최상위 비공개 const. buildTrendChart가 두 자리에서 부름
+└── build-product-filter-request.ts
+```
 
-**Correct 1 (소유자 아래 대표 함수 하나에 파일 하나를 둡니다):**
+**Correct 1 (대표 함수 하나만 부르는 보조는 대표 안 지역 함수로 둡니다):**
 
-<<< ../examples/functions-give-each-function-its-own-file/02-correct.ts
+```txt
+page/product-detail/_function/
+├── build-product-overview.ts
+│     buildProductOverview   내보낸 함수
+│       buildTrendPoints        본문 첫머리의 지역 함수. buildTrendChart가 두 자리에서 부름
+│       buildTrendChart      그 아래 지역 함수. 차트 둘에서 부름
+└── build-product-filter-request.ts
+```
 
-**Incorrect 2 (대표 함수 하나만 부르는 보조를 대표 파일 최상위의 비공개 `const`로 둡니다):**
+**Incorrect 2 (대표 하나만 부르는 보조를 테스트하려고 자기 파일로 뺍니다):**
 
-<<< ../examples/functions-give-each-function-its-own-file/03-incorrect.txt
+```txt
+page/product-detail/_function/
+├── build-product-overview.ts
+├── build-trend-chart.ts            buildProductOverview만 부름. 테스트하려고 뺌
+└── build-trend-chart.test.ts
+```
 
-**Correct 2 (대표 함수 하나만 부르는 보조는 대표 안 지역 함수로 둡니다):**
+**Correct 2 (보조는 대표 안에 두고 대표의 테스트 입력으로 덮습니다):**
 
-<<< ../examples/functions-give-each-function-its-own-file/04-correct.txt
-
-**Incorrect 3 (대표 함수 하나만 부르는 보조를 `_function`의 자기 파일로 뺍니다):**
-
-<<< ../examples/functions-give-each-function-its-own-file/05-incorrect.txt
-
-**Correct 3 (두 대표가 부르게 된 뒤에 `_function`의 자기 파일로 뺍니다):**
-
-<<< ../examples/functions-give-each-function-its-own-file/06-correct.txt
-
-**Incorrect 4 (대표 하나만 부르는 보조를 테스트하려고 자기 파일로 뺍니다):**
-
-<<< ../examples/functions-give-each-function-its-own-file/07-incorrect.txt
-
-**Correct 4 (보조는 대표 안에 두고 대표의 테스트 입력으로 덮습니다):**
-
-<<< ../examples/functions-give-each-function-its-own-file/08-correct.txt
+```txt
+page/product-detail/_function/
+├── build-product-overview.ts       buildTrendChart는 본문 안 지역 함수
+└── build-product-overview.test.ts  추세 차트도 buildProductOverview 입력으로 확인
+```

@@ -436,7 +436,9 @@ export const validateRoutingEvalManifests = async (skillRootDir: string = packag
 	for (const skillName of await listSkillNames(skillRootDir)) {
 		if (!(await isBuildableSkill(skillName, skillRootDir))) continue;
 
-		skillDocuments.set(skillName, await readSkillDocument(buildSkillPaths(skillName, skillRootDir)));
+		const document = await readSkillDocument(buildSkillPaths(skillName, skillRootDir));
+
+		if (!document.metadata.layered) skillDocuments.set(skillName, document);
 	}
 
 	const scenarioOwners = new Map<string, string>();

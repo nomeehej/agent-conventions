@@ -1,26 +1,17 @@
 ---
-title: Derive Subsets With Indexed Access Instead of `Pick`
-titleKo: `Pick` 대신 인덱스 접근을 쓰는 부분집합 타입 파생
-impact: HIGH
-impactDescription: 뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다
-appliesWhen:
-  - 기존 타입의 일부 필드만 담는 형태를 선언, 변경할 때
-  - `Pick`, `Omit`, `Partial`, `Required`, `Extract`, `NonNullable`을 쓸 때
-  - 제외: 필드 이름, 타입, 선택 여부가 모두 같아 기존 타입을 그대로 참조하는 경우
-reviewWith: types-reuse-existing-contracts-before-new-types, comment/place-put-a-box-on-every-declaration
-tags: types
+layer: full
+readWhen: 원본의 필드 추가를 따라야 하거나 필드 값을 좁혀 받을 때
 ---
 
-## Derive Subsets With Indexed Access Instead of `Pick`
+# `Pick` 대신 인덱스 접근을 쓰는 부분집합 타입 파생
 
-**Impact: HIGH (뽑은 필드의 이름, 출처, 선택 여부를 선언에서 바로 읽을 수 있습니다)**
+기존 타입의 일부 필드는 `Pick` 대신 `interface`에 `원본["필드"]`로 적고 `?`, `readonly`를 직접 붙입니다.
 
-기존 계약의 일부 필드는 `interface`에 `원본["필드"]`로 적고 `Pick`은 쓰지 않습니다.
 `Pick`은 선언에서 필드와 그 `?`, `readonly`가 보이지 않습니다.
 뽑은 필드가 타입 인자 안의 문자열로만 남기 때문입니다.
 필드 선언으로 검색해도 걸리지 않습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 원본에 필드가 추가될 때 | 선언 방식 | 예 |
 | --- | --- | --- |
@@ -33,9 +24,9 @@ tags: types
 원본에서 필드 이름을 바꾸거나 지울 때는 그 이름을 뺀 `Omit`을 검색해 함께 고칩니다.
 `ReturnType`, `Parameters`, `Awaited`는 대상이 아닙니다.
 필드를 뽑는 연산이 아니기 때문입니다.
-계약 전체를 재사용할지는 `types-reuse-existing-contracts-before-new-types`가 정합니다.
+계약 전체를 재사용할지는 1.1이 정합니다.
 
-### 값을 좁혀 받는 방식
+## 값을 좁혀 받는 방식
 
 값을 좁히거나 필수로 바꿀 때도 원시 타입을 다시 적지 않고 원본에서 파생해 출처를 남깁니다.
 
@@ -45,7 +36,7 @@ tags: types
 | 원본이 비워 두는 필드를 필수로 받음 | `NonNullable<원본["필드"]>` | `align: NonNullable<TableCellProps["align"]>` |
 | 유니언 계약 중 한 갈래만 받음 | `Extract<원본, 판별 필드>` | `Extract<TextFieldProps, { variant?: "outlined" }>` |
 
-### 선택, 읽기 전용 보존
+## 선택, 읽기 전용 보존
 
 | 보존할 계약 | 적는 법 |
 | --- | --- |
@@ -59,32 +50,40 @@ tags: types
 
 **Incorrect 1 (`Pick`으로 뽑으면 필드와 선택 여부가 선언에 보이지 않습니다):**
 
-<<< ../examples/types-derive-subsets-with-indexed-access/01-incorrect.ts
+```ts
+interface UserRecord {
+	readonly id: string;
+	name?: string;
+	email: string;
+}
+
+type UserPreview = Pick<UserRecord, "id" | "name">;
+```
 
 **Correct 1 (필드마다 출처를 인덱스 접근으로 가져오고 `?`, `readonly`를 직접 적습니다):**
 
-<<< ../examples/types-derive-subsets-with-indexed-access/02-correct.ts
+```ts
+interface UserPreview {
+	readonly id: UserRecord["id"];
+	name?: UserRecord["name"];
+}
+```
 
-**Incorrect 2 (인덱스 접근으로 옮기면서 선택 여부와 읽기 전용 속성을 누락합니다):**
+**Incorrect 2 (원본의 필드 추가를 따라가야 하는 형태를 인덱스 접근으로 닫아 새 필드를 놓칩니다):**
 
-<<< ../examples/types-derive-subsets-with-indexed-access/03-incorrect.ts
+```ts
+interface ExportRequestBody {
+	format: GeneratedExportRequest["format"];
+}
+```
 
-**Correct 2 (여러 계약에서 필드를 모으고 `?`, `readonly`를 직접 적습니다):**
+**Correct 2 (원본의 필드 추가를 따라가야 하는 형태는 `Omit`으로 뺍니다):**
 
-<<< ../examples/types-derive-subsets-with-indexed-access/04-correct.ts
-
-**Incorrect 3 (원본의 필드 추가를 따라가야 하는 형태를 인덱스 접근으로 닫아 새 필드를 놓칩니다):**
-
-<<< ../examples/types-derive-subsets-with-indexed-access/05-incorrect.ts
-
-**Correct 3 (원본의 필드 추가를 따라가야 하는 형태는 `Omit`으로 뺍니다):**
-
-<<< ../examples/types-derive-subsets-with-indexed-access/06-correct.ts
-
-**Incorrect 4 (좁힌 값을 원시 타입으로 다시 적어 원본과의 연결이 사라집니다):**
-
-<<< ../examples/types-derive-subsets-with-indexed-access/07-incorrect.ts
-
-**Correct 4 (원본 필드를 `NonNullable`, `Extract`로 파생해 출처와 좁힘을 함께 남깁니다):**
-
-<<< ../examples/types-derive-subsets-with-indexed-access/08-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 내보내기 요청의 본문
+//
+// @constraint  requestedAt은 서버에서 기록되므로, 요청에 포함하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+type ExportRequestBody = Omit<GeneratedExportRequest, "requestedAt">;
+```

@@ -1,5 +1,0 @@
-page/product-detail/_function/
-├── build-product-overview.ts
-# [!code error]
-├── build-trend-chart.ts            buildProductOverview만 부름. 테스트하려고 뺌
-└── build-trend-chart.test.ts

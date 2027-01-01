@@ -254,9 +254,14 @@ test("inlineSnippets widens the fence around a Markdown example that holds its o
 	}
 });
 
-test("every rule loads its examples from files and no rule keeps an example fence inline", async () => {
+test("a routed rule loads its examples from files and a layered rule keeps them inline", async () => {
 	for (const document of await readProgressiveDocuments()) {
 		for (const rule of document.rules) {
+			if (document.metadata.layered) {
+				assert.equal(/^<<< /m.test(rule.source), false, `${document.skillName}/${rule.fileName} still loads an example file`);
+				continue;
+			}
+
 			const afterFirstLabel = rule.source
 				.split(/^\*\*(?:Incorrect|Correct)/m)
 				.slice(1)

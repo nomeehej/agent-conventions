@@ -1,26 +1,13 @@
 ---
-title: Resolve Defaults Once at the Boundary
-titleKo: 경계에서 한 번 채우는 기본값
-impact: HIGH
-impactDescription: 기본값이 선언 한 곳에 남아 아래쪽 코드에서 `??`가 되풀이되지 않습니다
-appliesWhen:
-  - 선택 값의 기본값을 어디서 채울지 정할 때
-  - 같은 선택 값에 `??` 기본값 해소가 둘 이상의 사용처에 흩어질 때
-  - search 스키마, 응답 매핑, 쿼리 `select`에 기본값 채움을 추가, 변경할 때
-reviewWith: >-
-  absence-expose-optional-values-instead-of-silent-fallbacks,
-  functions-name-a-value-only-for-recompute-or-judgment,
-  values-read-objects-through-chains
-tags: absence
+layer: full
+readWhen: 같은 기본값을 둘 이상이 읽거나 경계에서 채우지 못할 때
 ---
 
-## Resolve Defaults Once at the Boundary
+# 경계에서 한 번 채우는 기본값
 
-**Impact: HIGH (기본값이 선언 한 곳에 남아 아래쪽 코드에서 `??`가 되풀이되지 않습니다)**
+기본값은 필요할 때만, 값이 들어오는 경계에서 한 번 채웁니다.
 
-기본값은 필요한지 먼저 확인하고 필요하면 값이 들어오는 경계에서 한 번 채웁니다.
-
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -36,7 +23,7 @@ flowchart LR
 | 3. 경계에서 처리할 수 없는가 | 사용처에 `fetchProducts({pageSize: query.pageSize ?? pagination_default_page_size})`처럼 적습니다 |
 | 4. 같은 기본값을 둘 이상의 사용처가 읽는가 | `pageSize` 대신 `effectivePageSize`처럼 정한 결과임을 드러내는 이름으로 한 번 받습니다. 사용처가 하나면 그대로 적습니다 |
 
-### 없음의 출처별 처리
+## 없음의 출처별 처리
 
 없음은 값마다 한 번 처리합니다.
 경계는 없음이 어디서 왔는지에 따라 정합니다.
@@ -49,42 +36,48 @@ flowchart LR
 | search 파라미터, 폼 입력 | 파서 | `.withDefault(선언된 상수)`나 파싱 함수가 채웁니다 |
 | 선택 프롭, 옵션 객체 | 그 컴포넌트나 함수 | 여러 함수가 같은 프롭을 읽으면 진입점에서 한 번 채워 넘깁니다 |
 | `Map.get`, 인덱스 접근, `at`, `find` | 조회한 자리 | 빈 값이나 선언된 이름으로 채웁니다 |
-| 채울 값이 없는 없음 | 렌더하는 자리 | `absence-check-once-at-the-boundary`에 따라 한 번 분기합니다 |
+| 채울 값이 없는 없음 | 렌더하는 자리 | 5.4에 따라 한 번 분기합니다 |
 
 소비처가 배열을 요구하면 경계의 `select`가 `[]`로 채웁니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `absence-expose-optional-values-instead-of-silent-fallbacks`: 기본값 표현
-- `functions-name-a-value-only-for-recompute-or-judgment`: 채운 기본값에 이름을 붙일지 정하는 기준
+- 5.1: 기본값 표현
+- 3.8: 채운 기본값에 이름을 붙일지 정하는 기준
 
 참고: [nuqs 문서: 기본값(Default values)](https://nuqs.dev/docs/basic-usage#default-values),
 [Alexis King: Parse, don't validate](https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/).
 
 **Incorrect 1 (없어도 되는 값에 기본값을 채웁니다):**
 
-<<< ../examples/absence-resolve-defaults-at-the-boundary/01-incorrect.ts
+```ts
+const productIds = (responseProductSearch.data.rows ?? []).map((row) => row.id);
+const isCompact = (variant ?? "default") === "compact";
+```
 
 **Correct 1 (그대로 비교하면 기본값이 필요 없습니다):**
 
-<<< ../examples/absence-resolve-defaults-at-the-boundary/02-correct.ts
+```ts
+const productIds = responseProductSearch.data.rows?.map((row) => row.id);
+const isCompact = variant === "compact";
+```
 
 **Incorrect 2 (같은 기본값을 사용처마다 다시 채웁니다):**
 
-<<< ../examples/absence-resolve-defaults-at-the-boundary/03-incorrect.ts
+```ts
+fetchProducts({pageSize: query.pageSize ?? pagination_default_page_size});
+setVisibleRowCount(query.pageSize ?? pagination_default_page_size);
+```
 
 **Correct 2 (값이 들어오는 경계에서 한 번 채워 이후 코드에서 기본값을 반복하지 않습니다):**
 
-<<< ../examples/absence-resolve-defaults-at-the-boundary/04-correct.ts
+```ts
+const urlParsers = {
+	pageSize: parseAsInteger.withDefault(pagination_default_page_size),
+};
 
-**Correct (응답의 없는 목록은 `select`에서 한 번 채워 아래에서는 필수 값으로 읽습니다):**
+const [query] = useQueryStates(urlParsers);
 
-<<< ../examples/absence-resolve-defaults-at-the-boundary/07-correct.ts
-
-**Correct (경계에서 못 하고 사용처가 하나면 쓰는 자리에 그대로 적습니다):**
-
-<<< ../examples/absence-resolve-defaults-at-the-boundary/05-correct.ts
-
-**Correct (경계에서 못 하고 사용처가 둘 이상이면 정한 결과임이 드러나는 이름으로 한 번 받습니다):**
-
-<<< ../examples/absence-resolve-defaults-at-the-boundary/06-correct.ts
+fetchProducts({pageSize: query.pageSize});
+setVisibleRowCount(query.pageSize);
+```

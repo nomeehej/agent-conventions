@@ -1,8 +1,9 @@
-import {mkdir} from "node:fs/promises";
+import {mkdir, readFile} from "node:fs/promises";
 import path from "node:path";
 
 import {parseDependencyDeclaration} from "./dependencies.js";
 import {readGeneratedDirectoryFileNames, replaceGeneratedFiles} from "./generated-files.js";
+import {renderSkillEntrypoint} from "./layers.js";
 import {readResolvedSkillDocuments} from "./parser.js";
 import {generateRuleContractMarkdown, generateRulesIndexMarkdown, toRuleId} from "./routing.js";
 import type {SkillPaths} from "./types.js";
@@ -17,6 +18,14 @@ export const buildSkill = async (skillPaths: SkillPaths): Promise<void> => {
 	const documents = await readResolvedSkillDocuments(skillPaths);
 	const rootDocument = documents.find((document) => document.skillName === skillPaths.skillName);
 	if (!rootDocument) throw new Error(`Failed to resolve root skill document for "${skillPaths.skillName}".`);
+	if (rootDocument.metadata.layered) {
+		const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
+		const content = renderSkillEntrypoint(source, rootDocument.rules);
+
+		await replaceGeneratedFiles([{targetPath: skillPaths.skillEntrypointPath, content}]);
+		console.log(`Wrote ${path.relative(skillPaths.skillDir, skillPaths.skillEntrypointPath)}`);
+		return;
+	}
 
 	const dependencies = parseDependencyDeclaration(rootDocument.skillName, rootDocument.metadata);
 	const rulesIndexMarkdown = generateRulesIndexMarkdown(rootDocument, dependencies.companions);

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import test, {after} from "node:test";
 import {fileURLToPath} from "node:url";
 
+import {writeRuleExamples} from "../src/rule-examples.js";
 import {toFenceBody} from "../src/snippets.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -73,14 +74,18 @@ const innerBox = (...rows: string[]): string[] =>
 const type = ["type Row = {", "\tonHand?: number;", "\tavailable?: number;", "};"];
 const desc = "@desc  재고를 반환합니다.";
 
-test("the comments of every Correct example and of the code of this repository pass the check", () => {
+test("the comments of every Correct example and of the code of this repository pass the check", async () => {
 	const examplesDir = path.join(workDir, "examples");
-	const files = readdirSync(skillDir, {recursive: true, withFileTypes: true})
+	const corpusDir = path.join(workDir, "corpus");
+	cpSync(skillDir, corpusDir, {recursive: true});
+	await writeRuleExamples(corpusDir);
+
+	const files = readdirSync(corpusDir, {recursive: true, withFileTypes: true})
 		.filter((entry) => entry.isFile() && /-correct[^/]*\.(?:tsx?|m?js|css)$/.test(entry.name))
 		.map((entry) => path.join(entry.parentPath, entry.name));
 
 	const copies = files.map((file) => {
-		const copy = path.join(examplesDir, path.relative(skillDir, file));
+		const copy = path.join(examplesDir, path.relative(corpusDir, file));
 		const lines = toFenceBody(readFileSync(file, "utf8")).split("\n");
 		mkdirSync(path.dirname(copy), {recursive: true});
 		writeFileSync(copy, lines.map((line) => (pathComment.test(line) ? "" : line)).join("\n"));

@@ -1,21 +1,14 @@
 ---
-title: Replace `enum` With `as const` Objects
-titleKo: `enum` 대신 `as const` 객체 사용
-impact: MEDIUM
-impactDescription: 객체로 실행 값을 선언하고 같은 값에서 타입을 추출합니다
-appliesWhen:
-  - `enum`이나 타입과 실행 양쪽에서 함께 쓰는 값 집합을 추가, 변경할 때
-  - 제외: 외부 패키지가 내보낸 `enum` 값을 그대로 읽어 쓰는 경우
-requiresSelected: naming-use-consistent-file-and-symbol-naming, comment/place-gather-constants-under-one-box
-tags: types
+layer: brief
+checkedBy: Biome(`enum`)
 ---
 
-## Replace `enum` With `as const` Objects
+# `enum` 대신 `as const` 객체 사용
 
-**Impact: MEDIUM (객체로 실행 값을 선언하고 같은 값에서 타입을 추출합니다)**
+직접 선언하는 값 집합은 `enum` 대신 `as const` 객체로 선언합니다.
+기존 `enum`을 옮기면 직렬화 값을 보존하고, 외부 패키지의 `enum`은 그대로 씁니다.
 
-직접 선언하는 값 집합은 `enum` 대신 객체와 `as const`로 실행 값과 타입을 함께 둡니다.
-`enum` 선언은 `tooling-configure-biome-to-enforce-these-rules`의 `style/noEnum`이 막습니다.
+`enum` 선언은 7.1의 `style/noEnum`이 막습니다.
 
 | 상황 | 처리 |
 | --- | --- |
@@ -29,8 +22,22 @@ tags: types
 
 **Incorrect 1 (`enum`을 직접 씁니다):**
 
-<<< ../examples/types-replace-enum-with-as-const-objects/01-incorrect.ts
+```ts
+enum ProductStatus {
+	pending = "pending",
+	passed = "passed",
+	failed = "failed",
+}
+```
 
 **Correct 1 (객체 리터럴과 타입 추출을 조합합니다):**
 
-<<< ../examples/types-replace-enum-with-as-const-objects/02-correct.ts
+```ts
+const product_status = {
+	pending: "pending",
+	passed: "passed",
+	failed: "failed",
+} as const;
+
+type ProductStatus = (typeof product_status)[keyof typeof product_status];
+```

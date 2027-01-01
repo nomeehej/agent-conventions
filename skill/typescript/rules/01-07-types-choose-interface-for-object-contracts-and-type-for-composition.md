@@ -1,21 +1,16 @@
 ---
-title: Choose Interface for Object Contracts and Type for Type Composition
-titleKo: 객체 계약의 `interface`와 타입 조합의 `type` 구분
-impact: MEDIUM
-impactDescription: 선언 형식만 보고도 필드 계약인지 타입 사이의 관계인지 구분할 수 있습니다
-appliesWhen:
-  - `interface`와 `type` 사이에서 선언 형식을 바꿀 때
-  - 객체 계약, 유니언, 튜플, 함수 시그니처, 매핑, 조건부 타입에 이름을 붙여 선언할 때
-  - 제외: 외부, 생성된 계약을 그대로 참조하는 경우
-reviewWith: types-reuse-existing-contracts-before-new-types, comment/place-put-a-box-on-every-declaration
-tags: types, interface, type
+layer: brief
 ---
 
-## Choose Interface for Object Contracts and Type for Type Composition
+# 객체 계약의 `interface`와 타입 조합의 `type` 구분
 
-**Impact: MEDIUM (선언 형식만 보고도 필드 계약인지 타입 사이의 관계인지 구분할 수 있습니다)**
+객체 계약은 `interface`, 유니언, 튜플, 함수 시그니처, 매핑, 조건부, 계산, 교차 타입은 `type`입니다.
+조합에서만 쓰는 객체도 `type`이며, 외부와 생성된 계약은 그대로 둡니다.
 
-독립된 객체 필드 계약은 `interface`, 타입 계산이나 조합은 `type`으로 선언합니다.
+```ts
+type UserRole = "admin" | "member";
+```
+
 `Draft`, `State` 같은 역할어가 아니라 선언이 나타내는 계약을 기준으로 선택합니다.
 
 | 선언 대상 | 형식 |
@@ -34,8 +29,24 @@ tags: types, interface, type
 
 **Incorrect 1 (독립된 필드 계약을 객체 `type` 별칭으로 선언합니다):**
 
-<<< ../examples/types-choose-interface-for-object-contracts-and-type-for-composition/01-incorrect.ts
+```ts
+type ProductSummary = {
+	id: string;
+	name: string;
+};
+```
 
 **Correct 1 (필드 계약은 `interface`, 타입 조합은 `type`으로 구분합니다):**
 
-<<< ../examples/types-choose-interface-for-object-contracts-and-type-for-composition/02-correct.ts
+```ts
+interface ProductSummary {
+	id: string;
+	name: string;
+}
+
+type ProductMode = "list" | "grid";
+
+type EditableCategoryNode = Omit<ProductCategoryNode, "children"> & {
+	children: EditableCategoryNode[];
+};
+```

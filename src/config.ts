@@ -1,9 +1,10 @@
 import {constants} from "node:fs";
-import {access, lstat, readdir, realpath} from "node:fs/promises";
+import {access, lstat, readFile, readdir, realpath} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {assertValidSkillName} from "./dependencies.js";
+import {isLayeredEntrypoint} from "./layers.js";
 import type {CliArgs, PackagePaths, SkillPaths} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -139,6 +140,21 @@ export const loadTargetSkillPaths = async (args: string[]): Promise<SkillPaths[]
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 두 층 스킬의 확인
+//
+// @desc  `SKILL.md`에 규칙 목록의 표시가 있는 경우 참을 반환하며, `SKILL.md`가 없는 경우 거짓을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const isLayeredSkill = async (skillPaths: SkillPaths): Promise<boolean> => {
+	try {
+		return isLayeredEntrypoint(await readFile(skillPaths.skillEntrypointPath, "utf8"));
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
+
+		throw error;
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 빌드할 수 있는 스킬의 판정
 //
 // @desc  스킬 폴더에 `metadata.json`과 `rules/_sections.md`가 모두 있는 경우, 참을 반환합니다.
@@ -148,6 +164,8 @@ export const isBuildableSkill = async (skillName: string, targetSkillRootDir: st
 
 	try {
 		await assertRealSkillDirectory(skillPaths);
+		if (await isLayeredSkill(skillPaths)) return true;
+
 		await access(skillPaths.metadataPath, constants.F_OK);
 		await access(skillPaths.sectionsPath, constants.F_OK);
 		return true;

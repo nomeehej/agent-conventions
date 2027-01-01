@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import test, {after} from "node:test";
 import {fileURLToPath} from "node:url";
 
+import {writeRuleExamples} from "../src/rule-examples.js";
 import {toFenceBody} from "../src/snippets.js";
 
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -75,14 +76,18 @@ const readNotices = (...body: string[]): string[] => {
 	);
 };
 
-test("every Correct example and the code of this repository pass the check", () => {
+test("every Correct example and the code of this repository pass the check", async () => {
 	const examplesDir = path.join(workDir, "examples");
-	const files = readdirSync(skillDir, {recursive: true, withFileTypes: true})
+	const corpusDir = path.join(workDir, "corpus");
+	cpSync(skillDir, corpusDir, {recursive: true});
+	await writeRuleExamples(corpusDir);
+
+	const files = readdirSync(corpusDir, {recursive: true, withFileTypes: true})
 		.filter((entry) => entry.isFile() && /-correct[^/]*\.(?:tsx?|m?js)$/.test(entry.name))
 		.map((entry) => path.join(entry.parentPath, entry.name));
 
 	const copies = files.map((file) => {
-		const copy = path.join(examplesDir, path.relative(skillDir, file));
+		const copy = path.join(examplesDir, path.relative(corpusDir, file));
 		mkdirSync(path.dirname(copy), {recursive: true});
 		writeFileSync(copy, toFenceBody(readFileSync(file, "utf8")));
 

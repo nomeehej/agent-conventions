@@ -1,20 +1,16 @@
 ---
-title: Prefer Immutable Array Sorting
-titleKo: 원본을 바꾸지 않는 배열 정렬
-impact: HIGH
-impactDescription: 프롭스, 상태, 모듈 상수에서 온 배열을 정렬할 때 원본이 바뀌는 버그를 피합니다
-appliesWhen:
-  - 프롭스, 상태, 매개변수, 모듈 상수에서 온 배열을 정렬할 때
-  - 기존 `.sort()` 호출을 추가, 변경할 때
-reviewWith: values-use-es-toolkit-for-value-helpers
-tags: functions, arrays, immutability
+layer: brief
 ---
 
-## Prefer Immutable Array Sorting
+# 원본을 바꾸지 않는 배열 정렬
 
-**Impact: HIGH (프롭스, 상태, 모듈 상수에서 온 배열을 정렬할 때 원본이 바뀌는 버그를 피합니다)**
+`.sort()` 대신 `sortBy`, `orderBy`, `.toSorted`를 씁니다.
+원시값과 로케일 순서는 `.toSorted`입니다.
 
-정렬은 새 배열을 반환하는 `sortBy`, `orderBy`, `.toSorted`로 하고 `.sort()`는 쓰지 않습니다.
+```ts
+const rows = sortBy(orders, ["orderedAt", "id"]);
+```
+
 프롭스, 상태, 매개변수, 모듈 상수로 받은 배열은 물론 복사본이나 새로 만든 배열에도 같습니다.
 
 ```mermaid
@@ -36,16 +32,30 @@ flowchart LR
 
 **Incorrect 1 (매개변수로 받은 배열을 제자리에서 바꿉니다):**
 
-<<< ../examples/values-prefer-immutable-array-sorting/01-incorrect.ts
+```ts
+const sortProducts = (products: Product[]): Product[] => {
+	return products.sort((left, right) => left.price - right.price);
+};
+```
 
 **Correct 1 (키 기준 정렬은 `sortBy`를 씁니다):**
 
-<<< ../examples/values-prefer-immutable-array-sorting/02-correct.ts
+```ts
+import {sortBy} from "es-toolkit";
+
+const sortProducts = (products: readonly Product[]): Product[] => sortBy(products, ["price"]);
+```
 
 **Correct (방향이 섞이면 `orderBy`를 씁니다):**
 
-<<< ../examples/values-prefer-immutable-array-sorting/03-correct.ts
+```ts
+import {orderBy} from "es-toolkit";
+
+const sortProducts = (products: readonly Product[]): Product[] => orderBy(products, ["categoryId", "price"], ["asc", "desc"]);
+```
 
 **Correct (이름을 로케일 순서로 정렬해야 하면 비교 함수를 `.toSorted()`에 적습니다):**
 
-<<< ../examples/values-prefer-immutable-array-sorting/04-correct.ts
+```ts
+const sortUsers = (users: readonly User[]): User[] => users.toSorted((left, right) => left.name.localeCompare(right.name));
+```

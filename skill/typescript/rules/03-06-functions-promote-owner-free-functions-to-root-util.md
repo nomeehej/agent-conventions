@@ -1,23 +1,13 @@
 ---
-title: Promote Owner-Free Functions to the Root util Folder
-titleKo: 소유자를 지워도 남는 함수의 루트 `util` 승격
-impact: HIGH
-impactDescription: 소유자 전용 함수를 구분하고 호출부 수가 달라져도 배치 기준을 유지합니다
-appliesWhen:
-  - 함수를 루트 `util` 폴더로 옮기거나 종류 폴더를 새로 만들 때
-  - 두 소유자가 같은 함수를 쓰게 될 때
-  - 제외: 소유자 안에서 파일 자리만 바꾸는 경우
-reviewWith: functions-give-each-function-its-own-file
-tags: functions, boundaries
+layer: full
+readWhen: 함수를 `util`에 새로 두거나 옮기거나, 두 소유자가 함께 쓰게 될 때
 ---
 
-## Promote Owner-Free Functions to the Root util Folder
+# 소유자를 지워도 남는 함수의 루트 `util` 승격
 
-**Impact: HIGH (소유자 전용 함수를 구분하고 호출부 수가 달라져도 배치 기준을 유지합니다)**
+루트 `util/<받는 값의 종류>/`에는 소유자를 지워도 남는 계산을 두며 호출부 수로 정하지 않습니다.
 
-루트 `util` 승격은 호출부 수가 아니라 소유자를 지워도 계산이 남는지와 폴더 이름을 지을 수 있는지로 판단합니다.
-
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -32,18 +22,18 @@ flowchart LR
 | 함수가 남고 받는 값의 종류로 폴더 이름을 지을 수 있음 | 한 소유자만 써도 `util/<받는 값의 종류>/`에 둡니다. `formatDisplayDate`가 그 예입니다 |
 | 함수가 남지만 폴더 이름을 지을 수 없음 | 해당 소유자 안에 둡니다. 자리는 위 행과 같습니다 |
 
-소유자 안의 자리는 `functions-give-each-function-its-own-file`이 정합니다.
+소유자 안의 자리는 3.4가 정합니다.
 
-### 종류 폴더
+## 종류 폴더
 
 | 폴더 | 기준 |
 | --- | --- |
 | `date`, `money`, `string`, `array`, `dom`, `url` | 함수가 받는 값의 타입입니다 |
 | `row` 등 도메인 이름 | `Row`처럼 실제 입력 타입이면 허용합니다. 화면, 기능 이름은 쓰지 않습니다 |
-| 종류 폴더 안 | 함수마다 파일 하나를 둡니다. 그 함수만 쓰는 보조는 함수 안 지역 함수로 둡니다 |
+| 종류 폴더 안 | 함수마다 파일 하나를 둡니다. 그 함수만 쓰는 보조는 함수 안 지역 함수로 두고, 테스트는 함수 파일 곁에 둡니다 |
 | 소유자 아래 `_function` | 종류 폴더 없이 함수 파일을 나열합니다 |
 
-### 두 소유자의 공유
+## 두 소유자의 공유
 
 | 두 소유자가 공유하는 것 | 처리 |
 | --- | --- |
@@ -57,22 +47,60 @@ flowchart LR
 
 **Incorrect 1 (소유자와 함께 사라질 함수를 루트 `util`로 올립니다):**
 
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/01-incorrect.ts
+```ts
+// util/profile/build-profile-save-request.ts
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 프로필 저장 요청 생성
+//
+// @desc        양식에 입력된 값으로 프로필 저장 요청을 생성하여 반환합니다.
+// @constraint  앞뒤에 공백이 있는 displayName은 서버에서 거부됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const buildProfileSaveRequest = (values: ProfileFormValues) => {
+	return {body: {displayName: values.displayName.trim()}};
+};
+```
 
 **Correct 1 (소유자와 함께 사라질 함수는 그 소유자 안에 두고 대표 둘이 부르면 `_function` 폴더에 둡니다):**
 
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/02-correct.ts
+```ts
+// page/profile/_function/build-profile-save-request.ts
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 프로필 저장 요청 생성
+//
+// @desc        양식에 입력된 값으로 프로필 저장 요청을 생성하여 반환합니다.
+// @constraint  앞뒤에 공백이 있는 displayName은 서버에서 거부됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const buildProfileSaveRequest = (values: ProfileFormValues) => ({body: {displayName: values.displayName.trim()}});
+```
 
 **Incorrect 2 (소유자를 지워도 남을 함수를 한 소유자만 쓴다고 그 아래 둡니다):**
 
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/03-incorrect.ts
+```ts
+// page/orders/_function/format-display-date.ts
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 표시용 날짜 변환
+//
+// @desc     날짜를 고정된 형식의 문자열로 변환하여 반환합니다.
+// @caution  로케일에 따라 형식을 변경하면, 표시되는 날짜와 목록의 정렬 기준이 일치하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const formatDisplayDate = (value: string): string => {
+	return dayjs(value).format(date_format);
+};
+```
 
 **Correct 2 (소유자를 지워도 남는 함수는 받는 값의 종류 폴더로 올립니다):**
 
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/04-correct.ts
+```ts
+// util/date/format-display-date.ts
 
-**Correct (종류 폴더 아래에도 함수마다 파일 하나를 둡니다):**
-
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/05-correct-1.txt
-
-<<< ../examples/functions-promote-owner-free-functions-to-root-util/05-correct-2.ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 표시용 날짜 변환
+//
+// @desc     날짜를 고정된 형식의 문자열로 변환하여 반환합니다.
+// @caution  로케일에 따라 형식을 변경하면, 표시되는 날짜와 목록의 정렬 기준이 일치하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const formatDisplayDate = (value: string): string => dayjs(value).format(date_format);
+```

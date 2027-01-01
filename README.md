@@ -53,6 +53,9 @@ Project-specific case IDs, folder numbering and report formats stay with the pro
 
 ## From a task to the relevant rules
 
+TypeScript has two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
+The other skills still use the routed structure described below, and move to two layers one at a time.
+
 An agent starts with the skill router, identifies the scope of the change and scans the complete rule index.
 It then reads the contracts for the rules that apply, following links to the full explanations and examples where required.
 
@@ -72,7 +75,7 @@ Related rules and required companions are declared as part of the same structure
 Each rule records when it applies, what to check and why the decision matters.
 Incorrect and correct examples make the distinction concrete, including file paths, code changes and related rules where they help explain the boundary.
 
-Examples live in separate source files and are referenced by the rules.
+Examples live in separate source files and are referenced by the rules, or inline in the rule file for a two-layer skill.
 The correct examples are linted and type-checked with the repository's dependencies, so changes to the conventions can be checked against the code that demonstrates them.
 Rule validation also checks metadata, references and declared routing relationships.
 

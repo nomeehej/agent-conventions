@@ -3,10 +3,11 @@ import path from "node:path";
 import {buildSkillPaths, isBuildableSkill} from "./config.js";
 import {parseDependencyDeclaration} from "./dependencies.js";
 import {readGeneratedDirectoryFileNames, readGeneratedRegularFile} from "./generated-files.js";
+import {renderSkillEntrypoint} from "./layers.js";
 import {readSkillDocument} from "./parser.js";
 import {assertProgressiveSkillEntrypoint} from "./progressive.js";
 import {generateRuleContractMarkdown, generateRulesIndexMarkdown, toRuleId} from "./routing.js";
-import type {SkillPaths} from "./types.js";
+import type {LoadedSkillDocument, SkillCompanion, SkillPaths} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // companion을 포함한 생성물 확인
@@ -19,8 +20,6 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 
 	visiting.add(skillPaths.skillName);
 	const localDocument = await readSkillDocument(skillPaths);
-	const actualContractFileNames = await readGeneratedDirectoryFileNames(skillPaths.ruleContractsDir);
-
 	await assertProgressiveSkillEntrypoint(skillPaths, localDocument);
 	const dependencies = parseDependencyDeclaration(localDocument.skillName, localDocument.metadata);
 	const targetSkillRootDir = path.dirname(skillPaths.skillDir);
@@ -37,7 +36,44 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 		directCompanionPaths.push(companionPaths);
 	}
 
-	const expectedMarkdown = generateRulesIndexMarkdown(localDocument, dependencies.companions);
+	if (localDocument.metadata.layered) await assertFreshEntrypoint(skillPaths, localDocument);
+	else await assertFreshRoutingFiles(skillPaths, localDocument, dependencies.companions);
+
+	for (const companionPaths of directCompanionPaths) {
+		await checkGeneratedSkillTree(companionPaths, visiting, completed);
+	}
+
+	visiting.delete(skillPaths.skillName);
+	completed.add(skillPaths.skillName);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 두 층 스킬의 `SKILL.md` 확인
+//
+// @desc  규칙 목록이 현재 규칙으로 만든 결과와 다른 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertFreshEntrypoint = async (skillPaths: SkillPaths, document: LoadedSkillDocument): Promise<void> => {
+	const contractFileNames = await readGeneratedDirectoryFileNames(skillPaths.ruleContractsDir);
+	if (contractFileNames.length > 0) throw new Error(`${skillPaths.skillName}: a layered skill has no contracts: ${contractFileNames[0]}.`);
+
+	const actual = await readGeneratedRegularFile(skillPaths.skillEntrypointPath);
+	if (actual === renderSkillEntrypoint(actual, document.rules)) return;
+
+	throw new Error(`${skillPaths.skillName}: stale generated rule list in ${skillPaths.skillEntrypointPath}. Run the skill build.`);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 옛 구조의 생성물 확인
+//
+// @desc  `RULES_INDEX.md`나 contract가 현재 규칙으로 만든 결과와 다른 경우 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertFreshRoutingFiles = async (
+	skillPaths: SkillPaths,
+	localDocument: LoadedSkillDocument,
+	companions: SkillCompanion[],
+): Promise<void> => {
+	const actualContractFileNames = await readGeneratedDirectoryFileNames(skillPaths.ruleContractsDir);
+	const expectedMarkdown = generateRulesIndexMarkdown(localDocument, companions);
 	let actualMarkdown: string;
 
 	try {
@@ -84,13 +120,6 @@ const checkGeneratedSkillTree = async (skillPaths: SkillPaths, visiting: Set<str
 			`${skillPaths.skillName}: unexpected generated contract files: ${unexpectedContractFileNames.join(", ")}. Run the skill build.`,
 		);
 	}
-
-	for (const companionPaths of directCompanionPaths) {
-		await checkGeneratedSkillTree(companionPaths, visiting, completed);
-	}
-
-	visiting.delete(skillPaths.skillName);
-	completed.add(skillPaths.skillName);
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

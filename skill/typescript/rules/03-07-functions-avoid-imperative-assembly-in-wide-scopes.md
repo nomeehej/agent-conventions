@@ -1,22 +1,16 @@
 ---
-title: Avoid Imperative Assembly in Wide Scopes
-titleKo: 넓은 스코프의 `let` 재할당과 `push` 누적 금지
-impact: HIGH
-impactDescription: 분기로 공유 지역 변수를 바꾸지 않아 넓은 스코프의 값 조립이 선언형으로 남습니다
-appliesWhen:
-  - 모듈 최상위나 함수 본문 최상위에 선언한 변수를 `let` 재할당, 배열 `push`, 조건부 누적으로 채울 때
-  - 삼항 안에 삼항을 넣을 때
-reviewWith: functions-extract-helpers-only-when-the-boundary-is-real
-tags: functions
+layer: brief
 ---
 
-## Avoid Imperative Assembly in Wide Scopes
+# 넓은 스코프의 `let` 재할당과 `push` 누적 금지
 
-**Impact: HIGH (분기로 공유 지역 변수를 바꾸지 않아 넓은 스코프의 값 조립이 선언형으로 남습니다)**
+모듈과 함수의 최상위 변수를 `let` 재할당, `push`로 채우지 않고 삼항을 겹치지 않습니다.
+두 갈래는 삼항, 셋 이상은 `return`하는 함수, 조건부 항목은 조건부 스프레드나 `filter`로 쓰며,
+블록 안에서만 쓰는 누적은 괜찮습니다.
 
-모듈 최상위나 함수 본문 최상위에 선언한 변수를 `let` 재할당, `push`, 조건부 누적으로 채워 값을 조립하지 않습니다.
-누적 변수를 `if`나 `for` 블록 안에서 선언해 그 안에서만 쓰면 대상이 아닙니다.
-삼항 안에 삼항을 넣어 값을 선택하지도 않습니다.
+```ts
+const roles = ["member", ...(user.role === "admin" ? ["admin"] : [])];
+```
 
 ```mermaid
 flowchart LR
@@ -26,32 +20,57 @@ flowchart LR
 	q2 -- 아니요 --> r3("분기마다 return 으로<br>끝나는 함수로 추출")
 ```
 
-추출 여부는 `functions-extract-helpers-only-when-the-boundary-is-real`을 따릅니다.
-함수 이름은 `functions-name-functions-by-what-comes-out`을 따릅니다.
+추출 여부는 3.3을 따릅니다.
+함수 이름은 3.9를 따릅니다.
 
 참고: [Airbnb JS 가이드: 참조는 const로](https://github.com/airbnb/javascript#references--prefer-const),
 [Biome 문서: noNestedTernary](https://biomejs.dev/linter/rules/no-nested-ternary/javascript/).
 
-**Incorrect 1 (넓은 스코프에서 명령형으로 조립을 쌓습니다):**
+**Incorrect 1 (삼항 안에 삼항을 넣어 값 하나를 선택합니다):**
 
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/01-incorrect.ts
+```ts
+const statusLabel = order.isCancelled ? "취소" : order.isDueSoon ? "임박" : "진행";
+```
 
-**Correct 1 (조건부 스프레드로 한 번에 계산합니다):**
+**Correct 1 (분기가 셋이면 `return`으로 끝나는 함수로 뺍니다):**
 
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/02-correct.ts
+```ts
+// page/orders/_function/get-status-label.ts
 
-**Incorrect 2 (삼항 안에 삼항을 넣어 값 하나를 선택합니다):**
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 상태의 문구 선택
+//
+// @desc        주문의 취소 여부와 마감 임박 여부에 따라 목록에 표시되는 문구를 반환합니다.
+// @constraint  취소된 주문은 마감이 임박한 경우에도 취소로 표시됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const getStatusLabel = (order: OrderRow): StatusLabel => {
+	if (order.isCancelled) return "취소";
+	if (order.isDueSoon) return "임박";
 
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/03-incorrect.ts
+	return "진행";
+};
+```
 
-**Correct 2 (분기가 셋이면 `return`으로 끝나는 함수로 뺍니다):**
+**Incorrect 2 (목록 조립에서 조건 둘이 얽히자 삼항을 겹칩니다):**
 
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/04-correct.ts
+```ts
+const visibleTabs = canManageItems
+	? canInviteMembers
+		? ["overview", "items", "members"]
+		: ["overview", "items"]
+	: canInviteMembers
+		? ["overview", "members"]
+		: ["overview"];
+```
 
-**Incorrect 3 (목록 조립에서 조건 둘이 얽히자 삼항을 겹칩니다):**
+**Correct 2 (조건이 둘 이상인 목록은 표로 두고 걸러 냅니다):**
 
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/05-incorrect.ts
-
-**Correct 3 (조건이 둘 이상인 목록은 표로 두고 걸러 냅니다):**
-
-<<< ../examples/functions-avoid-imperative-assembly-in-wide-scopes/06-correct.ts
+```ts
+const visibleTabs = [
+	{id: "overview", isVisible: true},
+	{id: "items", isVisible: canManageItems},
+	{id: "members", isVisible: canInviteMembers},
+]
+	.filter((tab) => tab.isVisible)
+	.map((tab) => tab.id);
+```

@@ -32,6 +32,6 @@
 		"*/examples/runtime-place-error-boundaries-by-blast-radius/02-correct.tsx",
 		"*/examples/state-calculate-derived-values-during-render/02-correct.tsx",
 		"*/examples/absence-do-not-guard-what-types-guarantee/04-correct.ts",
-		"*/examples/absence-check-once-at-the-boundary/04-correct.tsx"
+		"*/examples/absence-check-once-at-the-boundary/03-correct.tsx"
 	]
 }

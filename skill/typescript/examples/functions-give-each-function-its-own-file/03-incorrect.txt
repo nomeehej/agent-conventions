@@ -1,6 +1,0 @@
-page/product-detail/_function/
-├── build-product-overview.ts
-│     buildProductOverview   내보낸 함수
-│     buildTrendChart        파일 최상위 비공개 const. buildProductOverview가 차트 둘에서 부름
-│     buildTrendPoints          파일 최상위 비공개 const. buildTrendChart가 두 자리에서 부름
-└── build-product-filter-request.ts

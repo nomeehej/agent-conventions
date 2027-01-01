@@ -58,7 +58,7 @@ const stripLeadingHeading = (prose: RuleProseNode[]): RuleProseNode[] => {
 
 	return prose.filter((node) => {
 		if (node.type !== "line") return true;
-		if (!headingDropped && node.text.startsWith("## ")) {
+		if (!headingDropped && /^#{1,2} /.test(node.text)) {
 			headingDropped = true;
 			return false;
 		}

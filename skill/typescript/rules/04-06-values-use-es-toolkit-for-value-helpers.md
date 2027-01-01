@@ -1,23 +1,15 @@
 ---
-title: Use es-toolkit for Value Helpers
-titleKo: 값 보조 함수의 `es-toolkit` 우선 사용
-impact: HIGH
-impactDescription: 중복 제거와 표기 변환을 파일마다 다르게 만들지 않고 검증된 구현 하나로 모읍니다
-appliesWhen:
-  - 배열, 객체, 문자열, 숫자를 다루는 보조 코드를 추가, 변경할 때
-  - `reduce`, `Object.entries`, `Array.from`, 정규식으로 값을 다시 짜는 코드를 쓸 때
-  - 제외: 표에 없는 작업을 표준 메서드 하나로 끝내는 경우
-reviewWith: values-prefer-immutable-array-sorting, values-handle-dates-with-dayjs
-tags: values, es-toolkit
+layer: full
+readWhen: 값 보조(중복 제거, 그룹, 복사, 집계, 정렬)를 새로 쓰거나 바꿀 때
 ---
 
-## Use es-toolkit for Value Helpers
+# 값 보조 함수의 `es-toolkit` 우선 사용
 
-**Impact: HIGH (중복 제거와 표기 변환을 파일마다 다르게 만들지 않고 검증된 구현 하나로 모읍니다)**
+값 보조 계산은 만들기 전에 `es-toolkit`에서 찾고 `lodash`는 새로 들이지 않습니다.
+중복 제거, 그룹, 복사, 최대와 최소는 표준 메서드가 있어도 `es-toolkit`을 씁니다.
+그 밖에 표준 메서드 하나로 끝나는 작업은 그대로 둡니다.
 
-값을 다루는 보조 함수는 `es-toolkit`을 기본으로 쓰고 `lodash`는 새로 들이지 않습니다.
-
-### 작업별 함수
+## 작업별 함수
 
 | 작업 | 사용할 함수 |
 | --- | --- |
@@ -36,7 +28,7 @@ tags: values, es-toolkit
 다만 표에 없는 작업이 `map`, `filter`, `find`, `flat`, `at`, `Object.keys`처럼 표준 메서드 하나로 끝나면 그대로 둡니다.
 표에 있는 작업은 `structuredClone`, `Object.groupBy` 같은 새 표준 메서드가 있어도 표를 따릅니다.
 
-### 교체 전 확인
+## 교체 전 확인
 
 | 확인 사항 | 지킬 계약 |
 | --- | --- |
@@ -45,11 +37,11 @@ tags: values, es-toolkit
 | 빈 목록의 최소, 최대 | `minBy`, `maxBy` 결과의 `undefined`만 검사합니다. 사전 `length` 검사와 값 추출용 중간 `map`은 제거합니다. 빈 목록의 `Math.min()`은 `Infinity`입니다. 큰 배열의 스프레드는 호출 스택을 넘길 수 있습니다 |
 | 표준 메서드로 끝나지 않는 연산 | 직접 여러 줄로 구현하기 전에 `es-toolkit`에서 찾습니다 |
 
-### 관련 규칙
+## 관련 규칙
 
-- `values-handle-dates-with-dayjs`: 날짜
-- `values-prefer-immutable-array-sorting`: 정렬
-- `values-use-set-and-map-for-repeated-lookups`: `Set`, `Map`으로 처리하는 반복 조회
+- 4.7: 날짜
+- 4.1: 정렬
+- 4.2: `Set`, `Map`으로 처리하는 반복 조회
 
 참고: [es-toolkit 문서: 소개(lodash와 비교한 크기와 속도)](https://es-toolkit.dev/intro.html),
 [es-toolkit 문서: compact(falsy 값을 모두 제거)](https://es-toolkit.dev/reference/array/compact.html),
@@ -57,20 +49,59 @@ tags: values, es-toolkit
 
 **Incorrect 1 (`es-toolkit`에 있는 함수를 손으로 다시 씁니다):**
 
-<<< ../examples/values-use-es-toolkit-for-value-helpers/01-incorrect.ts
+```ts
+const uniqueOwnerIds = ownerIds.filter((ownerId, index) => ownerIds.indexOf(ownerId) === index);
+const uniqueCategories = [...new Set(points.map((point) => point.x))];
+const productsByCategory = products.reduce<Record<string, Product[]>>((grouped, product) => {
+	grouped[product.categoryId] = [...(grouped[product.categoryId] ?? []), product];
+	return grouped;
+}, {});
+const draftFilter = JSON.parse(JSON.stringify(savedFilter)) as ProductFilter;
+const searchKey = rawKey.replace(/([A-Z])/g, "_$1").toLowerCase();
+const tickTimes = Array.from({length: tick_count}, (_unused, tickIndex) => formatTickTime(tickIndex));
+```
 
 **Correct 1 (`es-toolkit` 함수를 그대로 부릅니다):**
 
-<<< ../examples/values-use-es-toolkit-for-value-helpers/02-correct.ts
+```ts
+import {cloneDeep, groupBy, range, snakeCase, uniq} from "es-toolkit";
+
+const uniqueOwnerIds = uniq(ownerIds);
+const uniqueCategories = uniq(points.map((point) => point.x));
+const productsByCategory = groupBy(products, (product) => product.categoryId);
+const draftFilter = cloneDeep(savedFilter);
+const searchKey = snakeCase(rawKey);
+const tickTimes = range(tick_count).map((tickIndex) => formatTickTime(tickIndex));
+```
 
 **Incorrect 2 (빈 목록을 먼저 검사하고 중간 배열을 만들어 양 끝을 읽습니다):**
 
-<<< ../examples/values-use-es-toolkit-for-value-helpers/03-incorrect.ts
+```ts
+const calculateChartBounds = (points: readonly ChartPoint[]) => {
+	const yValues = points.map((point) => point.y);
+	if (yValues.length === 0) return undefined;
+
+	return {min: Math.min(...yValues), max: Math.max(...yValues)};
+};
+```
 
 **Correct 2 (빈 목록 판정을 `minBy`, `maxBy`의 결과로 합칩니다):**
 
-<<< ../examples/values-use-es-toolkit-for-value-helpers/04-correct.ts
+```ts
+import {maxBy, minBy} from "es-toolkit";
+
+const calculateChartBounds = (points: readonly ChartPoint[]) => {
+	const lowestPoint = minBy(points, (point) => point.y);
+	const highestPoint = maxBy(points, (point) => point.y);
+	if (lowestPoint === undefined || highestPoint === undefined) return undefined;
+
+	return {min: lowestPoint.y, max: highestPoint.y};
+};
+```
 
 **Correct (표준 메서드 하나로 끝나면 감싸지 않습니다):**
 
-<<< ../examples/values-use-es-toolkit-for-value-helpers/05-correct.ts
+```ts
+const activeProducts = products.filter((product) => product.status === "active");
+const trimmedKeyword = keyword.trim();
+```

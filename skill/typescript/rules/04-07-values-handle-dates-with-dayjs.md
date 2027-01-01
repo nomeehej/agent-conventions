@@ -1,24 +1,19 @@
 ---
-title: Handle Dates With dayjs
-titleKo: `dayjs`를 사용한 날짜 처리
-impact: HIGH
-impactDescription: 날짜의 단위와 타임존을 드러내고 파싱과 표시 형식을 일관되게 유지합니다
-appliesWhen:
-  - 날짜를 파싱하거나 형식을 맞추거나 더하고 뺄 때
-  - `new Date`, `getTime()`, `setDate()`, `toLocaleDateString()`을 쓸 때
-  - 제외: 서버가 준 시각 문자열을 파싱 없이 그대로 보여 주는 경우
-reviewWith: values-use-es-toolkit-for-value-helpers, naming-place-project-constants-in-the-root-constant-folder
-tags: values, dayjs
+layer: brief
 ---
 
-## Handle Dates With dayjs
+# `dayjs`를 사용한 날짜 처리
 
-**Impact: HIGH (날짜의 단위와 타임존을 드러내고 파싱과 표시 형식을 일관되게 유지합니다)**
+날짜는 `dayjs`로 다루고 `new Date(text)`, `toLocaleDateString`, `moment`는 쓰지 않으며 형식은 상수로 둡니다.
+서버가 확정한 문자열은 그대로 보이며, 입력 검증, 타임존, 월 계산은 원문의 표를 따릅니다.
 
-날짜는 `dayjs`로 다루고 `moment`는 새로 들이지 않습니다.
+```ts
+const dueDate = dayjs(order.orderedAt).add(1, "day");
+```
+
 계산 단위, 입력 형식, 표시 타임존을 계약에 맞게 구분합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -35,7 +30,7 @@ flowchart LR
 | 밀리초, 월 계산 교체 | 밀리초 연산을 `add(..., "day")`로 일괄 치환하지 않습니다. 월 계산은 월말 처리 계약을 확인합니다 |
 | 표시, 비교 | 수동 문자열 조합, `toLocaleDateString` 대신 `format`, `getTime` 비교 대신 `isBefore`, `isAfter`, `isSame`을 씁니다 |
 
-### 입력, 표시 계약
+## 입력, 표시 계약
 
 | 입력, 표시 계약 | 처리 |
 | --- | --- |
@@ -47,11 +42,11 @@ flowchart LR
 | 서버가 표시 타임존, 형식까지 확정한 문자열 | 그대로 표시할 때는 파싱하지 않습니다. 문자열 자르기가 표시 규칙이면 유지합니다 |
 | UTC 시각을 사용자 타임존으로 표시 | 먼저 타임존을 변환합니다 |
 
-### 형식 문자열
+## 형식 문자열
 
 형식 문자열은 상수로 선언합니다.
 입력 형식과 화면 표시 형식은 별도 상수로 둡니다.
-배치는 `naming-place-project-constants-in-the-root-constant-folder`를 따릅니다.
+배치는 2.1을 따릅니다.
 
 참고: [Moment.js 문서: 프로젝트 상태(레거시)](https://momentjs.com/docs/#/-project-status/),
 [Day.js 문서: CustomParseFormat(엄격 파싱)](https://day.js.org/docs/en/plugin/custom-parse-format),
@@ -59,20 +54,56 @@ flowchart LR
 
 **Incorrect 1 (정해진 경과 시간을 밀리초로 더하고 자릿수를 손으로 채웁니다):**
 
-<<< ../examples/values-handle-dates-with-dayjs/01-incorrect.ts
+```ts
+const expiresAt = new Date(issuedAt.getTime() + token_expiry_hours * 60 * 60 * 1000);
+const expiresLabel = `${expiresAt.getFullYear()}.${padDatePart(expiresAt.getMonth() + 1)}`;
+```
 
 **Correct 1 (더하기와 형식은 `dayjs`, 형식 문자열은 상수로 둡니다):**
 
-<<< ../examples/values-handle-dates-with-dayjs/02-correct.ts
+```ts
+import dayjs from "dayjs";
+
+const date_expiry_month_format = "YYYY.MM";
+
+const expiresAt = dayjs(issuedAt).add(token_expiry_hours, "hour");
+const expiresLabel = expiresAt.format(date_expiry_month_format);
+```
 
 **Incorrect 2 (형식만 보고 없는 날짜를 통과시킵니다):**
 
-<<< ../examples/values-handle-dates-with-dayjs/03-incorrect.ts
+```ts
+const isValidDateText = /^\d{4}-\d{2}-\d{2}$/.test(dateText);
+```
 
 **Correct 2 (라운드트립으로 없는 날짜를 거릅니다):**
 
-<<< ../examples/values-handle-dates-with-dayjs/04-correct.ts
+```ts
+import dayjs from "dayjs";
+
+const date_input_format = "YYYY-MM-DD";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 입력된 날짜의 확인
+//
+// @desc     달력에 있는 날짜인지 확인하며, 없는 날짜이거나 형식이 다른 경우 undefined를 반환합니다.
+// @example  ("2026-11-10") → "2026-11-10"
+// @example  ("2026-02-30") → undefined
+// @example  ("2026-2-3") → undefined
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const parseEntryDateText = (dateText: string): string | undefined => dayjs(dateText).format(date_input_format) === dateText ? dateText : undefined;
+```
 
 **Correct (서버가 표시 형식까지 확정한 문자열은 필요한 부분만 자릅니다):**
 
-<<< ../examples/values-handle-dates-with-dayjs/05-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 응답 시각의 표시
+//
+// response_date_time_minute_length  응답 시각에서 화면에 표시되는 연도부터 분까지의 글자 수입니다.
+//
+// @constraint  responseDateTime은 표시 타임존이 적용된 문자열로 전달되므로, 시각을 변환하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const response_date_time_minute_length = "YYYY-MM-DDTHH:mm".length;
+const compactDateTime = responseDateTime.slice(0, response_date_time_minute_length).replace("T", " ");
+```
