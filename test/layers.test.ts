@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
+import {tmpdir} from "node:os";
+import path from "node:path";
 import test from "node:test";
 
+import {buildSkillPaths} from "../src/config.js";
 import {assertRuleLayers, listUnknownRuleNumbers, parseEntrypointCompanions, parseRuleGist, renderSkillEntrypoint} from "../src/layers.js";
 import {listRuleExampleFiles} from "../src/rule-examples.js";
 import type {LoadedSkillDocument, SkillRule} from "../src/types.js";
+import {validateSkill} from "../src/validate.js";
 
 const body = [
 	"# 표본",
@@ -176,4 +181,20 @@ test("code blocks are numbered by example, and the one under the gist is the cor
 			["naming-fixture/01-correct.test.ts", 13],
 		],
 	);
+});
+
+test("validate rejects a list over the size that survives compaction also when no rule is checked", async () => {
+	const root = await mkdtemp(path.join(tmpdir(), "agent-conventions-size-"));
+	const skillDir = path.join(root, "fixture");
+	const front = "---\nname: convention-fixture\ndescription: Use when testing.\n---\n\n# Fixture\n\n";
+
+	await mkdir(path.join(skillDir, "rules"), {recursive: true});
+	await writeFile(path.join(skillDir, "SKILL.md"), `${front}${"가".repeat(7100)}\n\n<!-- rules:start -->\n<!-- rules:end -->\n`);
+	await writeFile(path.join(skillDir, "rules", "01-01-naming-fixture.md"), `---\nlayer: brief\n---\n\n${body}\n`);
+
+	try {
+		await assert.rejects(() => validateSkill(buildSkillPaths("fixture", root)), /over 7000/);
+	} finally {
+		await rm(root, {recursive: true, force: true});
+	}
 });
