@@ -1,0 +1,28 @@
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 회원 상세 모달의 스타일                                                                                                                */
+/*                                                                                                                                        */
+/* memberDetailModal__root         모달의 상자입니다. 너비는 480px까지이며, 안쪽 여백은 24px입니다.                                       */
+/* memberDetailModal__title        최상단의 회원 이름입니다.                                                                              */
+/* memberDetailModal__closeButton  최하단의 닫기 버튼입니다.                                                                              */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.memberDetailModal__root {
+	width: min(100%, 480px);
+	padding: 24px;
+	border: 1px solid var(--app-color-border);
+	border-radius: 8px;
+}
+
+.memberDetailModal__title {
+	margin: 0 0 16px;
+	font-size: 20px;
+}
+
+.memberDetailModal__closeButton {
+	margin-top: 16px;
+	padding: 8px 16px;
+
+	&:focus-visible {
+		outline: 2px solid var(--app-color-focus);
+		outline-offset: 2px;
+	}
+}

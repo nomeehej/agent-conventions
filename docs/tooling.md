@@ -12,6 +12,7 @@ validate, build, check 도구
 ## Documents
 
 스킬 연결과 프로젝트 적용 방법은 [Usage](usage.md)에서 확인합니다.
+스킬 변경이 규칙 위반과 토큰에 주는 영향은 [Trial](trial.md)의 명령으로 잽니다.
 조사, 측정 기록, 감사 원장, 설계 노트는 `docs/research/`에 둡니다.
 
 ## Scripts
@@ -27,6 +28,7 @@ validate, build, check 도구
 | `npm run lint`, `npm run lint:fix` | 도구 소스의 Biome 검사와 자동 수정입니다. |
 | `npm run lint:examples` | `Correct` 예제 파일을 규칙이 보여 주는 설정 그대로 검사합니다. `skill/examples.biome.json`은 typescript 07-01의 예제 파일을 `extends`와 `plugins`로, react 13-01의 이펙트 이름 플러그인을 `plugins`로 읽고 예제에 필요한 예외(미사용 변수, 가져오기, 매개변수, 재선언, 훅 위치)만 더합니다. `skill/stylelint.config.ts`는 css 09-01의 예제 파일을 `extends`로 읽고 예제에만 필요한 예외를 더합니다. Stylelint CLI는 TypeScript 7로 `.ts` 설정을 읽지 못하므로 `script/check-examples.ts`가 설정을 Node API에 전달합니다. `Incorrect` 예제는 `skill/incorrect.biome.json`, `skill/incorrect.stylelint.config.ts`로 규칙 없이 문법만 검사합니다. 일부러 어기는 예제이기 때문입니다. |
 | `npm run typecheck` | `tsc --noEmit`입니다. |
+| `npm run trial` | 과제를 판마다 에이전트에게 맡기고 바꾼 줄의 위반과 토큰을 셉니다. 토큰을 쓰므로 `check`에는 없습니다. [Trial](trial.md)을 봅니다. |
 | `npm run typecheck:examples` | `Correct` 예제 파일을 `skill/examples.tsconfig.json`으로 타입 검사합니다. 예제가 import 없이 쓰는 이름은 `skill/examples.d.ts`가 선언합니다. 실제 스택에 없는 API를 쓰면 실패합니다. React, es-toolkit, nuqs, react-router, TanStack Query, MUI, dayjs, clsx는 설치된 패키지의 타입을 그대로 가리키기 때문입니다. `skill/examples.d.ts`가 예제의 스키마입니다. 예제 세계관(작은 상점 관리자 콘솔)의 도메인, 컴포넌트와 프롭, 생성된 쿼리 훅, `@/` 모듈도 같은 파일이 실제 타입으로 선언하기 때문입니다. 규칙마다 같은 컴포넌트가 다른 프롭을 받거나 응답 모양이 어긋나면 이 검사에서 잡힙니다. 새 이름을 쓰면 tsc가 `Cannot find name`이나 `Cannot find module`로 알려 줍니다. 그 이름은 같은 종류의 선언 곁에 더합니다. |
 
 커밋 전에 `check:generated`가 돕니다.

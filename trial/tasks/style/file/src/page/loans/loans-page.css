@@ -1,0 +1,30 @@
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 대출 화면의 스타일                                                                                                                     */
+/*                                                                                                                                        */
+/* loansPage__table         대출 목록의 표입니다.                                                                                         */
+/* loansPage__headCell      표 머리의 칸입니다.                                                                                           */
+/* loansPage__cell          표 본문의 칸입니다.                                                                                           */
+/* loansPage__returnButton  행의 끝에 있는 반납 버튼입니다.                                                                               */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.loansPage__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.loansPage__headCell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+	text-align: left;
+	color: var(--app-color-muted);
+}
+
+.loansPage__cell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+}
+
+.loansPage__returnButton {
+	padding: 4px 12px;
+	border: 1px solid var(--app-color-border);
+	border-radius: 4px;
+}

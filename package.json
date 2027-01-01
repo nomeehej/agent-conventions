@@ -18,7 +18,8 @@
 		"lint:fix": "biome check --write --files-ignore-unknown=true",
 		"typecheck": "tsc --noEmit",
 		"typecheck:examples": "tsx script/check-examples.ts types",
-		"prepare": "git config core.hooksPath .githooks"
+		"prepare": "git config core.hooksPath .githooks",
+		"trial": "tsx script/trial.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.7",

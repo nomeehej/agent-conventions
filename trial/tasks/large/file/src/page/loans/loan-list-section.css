@@ -1,0 +1,23 @@
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 대출 목록의 스타일                                                                                                                     */
+/*                                                                                                                                        */
+/* loanListSection__table     대출 목록의 표입니다.                                                                                       */
+/* loanListSection__headCell  표 머리의 칸입니다.                                                                                         */
+/* loanListSection__cell      표 본문의 칸입니다.                                                                                         */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.loanListSection__table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.loanListSection__headCell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+	text-align: left;
+	color: var(--app-color-muted);
+}
+
+.loanListSection__cell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+}
