@@ -5,7 +5,7 @@ import type {RunScore} from "./score.js";
 //
 // incomplete_flags  위반 수와 토큰을 평균에 넣지 않는 실행의 표시입니다.
 // table_head        결과 표의 머리입니다. 검사의 위반과 리뷰의 위반은 다른 열입니다.
-// rule_file         규칙 원문의 파일입니다.
+// rule_file         규칙 원문의 파일입니다. 옛 판은 번호 뒤에 이름이 붙습니다.
 // sentence_end      번호가 없는 검사 문구에서 첫 문장이 끝나는 곳입니다.
 // named_tail        첫 문장의 끝에 괄호로 적은 이름이나 수이며, 같은 규칙을 이름마다 따로 세지 않도록 뗍니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -27,7 +27,7 @@ const table_head = [
 	"리뷰 USD",
 	"표시",
 ];
-const rule_file = /(?:^|\/)rules\/\d\d-\d\d-[^/]+\.md$/;
+const rule_file = /(?:^|\/)rules\/\d\d-\d\d(?:-[^/]+)?\.md$/;
 const sentence_end = /[.:] /;
 const named_tail = /\([^()]*\)$/;
 const cost_digits = 2;

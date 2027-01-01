@@ -414,7 +414,7 @@ test("a rule written in another form is still read in the review answer", () => 
 
 test("the table keeps the two kinds of findings apart and leaves failed runs out of the means", () => {
 	const finding = {skill: "css", file: "a.css", line: 1, message: "m"};
-	const conventionFiles = ["react/SKILL.md", "react/rules/01-01-a.md"].map((file) => ({file, chars: 1}));
+	const conventionFiles = ["react/SKILL.md", "react/rules/01-01.md"].map((file) => ({file, chars: 1}));
 	const usage = {input: 1000, output: 100, turns: 4, conventionChars: 0, conventionFiles, checkRuns: 1, outside: [], isFinished: true};
 	const base: RunScore = {
 		id: "a",
