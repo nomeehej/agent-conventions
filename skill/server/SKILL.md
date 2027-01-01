@@ -28,13 +28,8 @@ metadata:
 
 변경 diff에서 해당하는 코드가 있으면 예인지 확인합니다.
 
-- 4.3: 첫 쓰기의 결과로 아는 거절 말고는 모두 첫 쓰기 앞에 있습니까?
-- 3.4: service에 거절을 더했으면 부르는 계약의 오류 코드도 고쳤습니까?
-- 3.1: 핸들러가 service 하나만 부르고 후속 처리를 하지 않습니까?
-- 3.3: 응답의 필드를 하나씩 적었습니까?
-- 3.2: 새 입력에 길이와 범위를, 본문에 `required: true`를 적었습니까?
+- 2.1: route, service, query, function이 각자 자기 층의 일만 합니까?
 - 2.3: 시각, 금액, 두 필드의 비교를 `_function`에 뒀습니까?
-- 4.4: 바깥 호출이 트랜잭션 밖에 있습니까?
 
 고친 뒤 `node <스킬 폴더>/check.ts --all <바꾼 파일>`을 실행합니다. 프로젝트가 자동으로 실행하면 생략합니다.
 위반은 file/line과 수정안으로 보고합니다.
@@ -167,14 +162,13 @@ DB의 행과 그 전개, `omit`의 결과는 보내지 않고(이미 응답 모�
 
 ## 검사가 보는 규칙
 
-`검사:`에 적힌 부분만 도구가 확인하므로 나머지는 직접 확인합니다.
-프로젝트에 그 도구가 없으면 전부 직접 확인합니다.
+`check.ts --all`과 컨벤션 설정을 켠 린트가 위반을 알리므로 `직접 확인:`의 부분만 더 확인합니다.
+둘 중 하나라도 돌리지 못하면 전부 직접 확인합니다.
 
 **1.2** 모듈 바로 아래에는 `<모듈>.route.ts`, `<모듈>.schema.ts`와 테스트만 두고, 나머지는 파일이 하나여도 `_service`, `_query`,
 `_function`, `_constant`, `_type`에 둡니다.
 파일 이름은 내보낸 것(`_constant`는 주제)이며 `.service.ts` 접미사와 하위 폴더는 두지 않습니다.
 원문: route 주소에서 모듈 뒤에 다른 명사가 올 때
-검사: `check.ts --rule 1.2`(역할 폴더 밖의 파일, 하위 폴더, 접미사, 하나만 내보내는 파일의 이름)
 
 **2.2** 가져오기는 route, service, query, function, 바탕(스키마, 상수, 타입)의 아래로만 가고 `import type`도 셉니다.
 route는 query, 표, ORM, 다른 route를, service는 HTTP, 표, ORM을, query는 HTTP와 service를, function은 DB와 위층을
@@ -182,7 +176,6 @@ route는 query, 표, ORM, 다른 route를, service는 HTTP, 표, ORM을, query�
 요청 스키마가 function을, `_type`이 행의 타입을 끌어낼 표 정의의 타입을, 어느 층이든 `Database`, `Transaction` 타입을
 가져오는 것은 됩니다.
 원문: 두 층이 같은 타입이나 조건을 함께 쓸 때
-검사: Biome(7.1의 `noRestrictedImports`, `noImportCycles`)
 
 **3.5** 모든 HTTP 계약은 `access`를 받는 `createApiRoute`로 만들어 `openapi`로 연결하고, 누구나 부르는 주소(service가 서명을
 확인하는 웹훅 포함)도 `public`을 적습니다.
@@ -190,12 +183,11 @@ route는 query, 표, ORM, 다른 route를, service는 HTTP, 표, ORM을, query�
 query의 조건으로 넘깁니다.
 남의 대상은 프로젝트가 404로 정하지 않았으면 403이며, 행 하나의 판단과 목록의 조건은 같은 변경에서 함께 고칩니다.
 원문: 역할이나 `access` 값을 더하거나, 볼 수 있는 대상의 조건을 바꿀 때
-검사: Biome(`createRoute`와 계약 없는 `router.get`)
+직접 확인: 핸들러의 역할 비교, 남의 대상을 막는 service의 403, 목록의 범위
 
 **3.6** HTTP 계약은 상수로 빼지 않고 `.openapi(createApiRoute({…}), 핸들러)`의 첫 인자에 적고, 여러 주소는 같은 router에 이어
 부릅니다.
 `path`는 `/orders/{id}`처럼 주소 전체를 적고 `app.ts`는 앞부분 없이 연결합니다.
-검사: `check.ts --rule 3.6`(상수로 뺀 계약, 나눈 주소, 이어 부르기, 함수 이름, route 파일의 `z.object`)
 
 **4.3** 트랜잭션은 service만 열며, 쓰는 문장이 둘 이상이거나 읽은 값으로 판단해 쓰면 열어 `lock…` query로 잠그고, 판단하고,
 씁니다(있는지, 누구의 것인지만 보면 잠그지 않습니다).
@@ -204,14 +196,14 @@ query의 조건으로 넘깁니다.
 잠금은 `for("no key update")`(지울 때만 `for("update")`)이고, 여러 행은 모든 service가 같은 순서(표는 프로젝트가 정한
 순서, 한 표의 행은 기본 키 오름차순)로 잠급니다.
 원문: 행을 둘 이상 잠그거나 고칠 때, 쓰기나 부른 service의 결과로 거절을 알 때, 잠글 행이 없을 때
-검사: Biome(트랜잭션 콜백 안에서 바깥 `database`의 속성과 메서드를 쓰거나 첫 인자로 넘긴 곳)
+직접 확인: 트랜잭션을 여는 조건, 거절의 위치, 잠금
 
 **4.5** DB를 쓰는 service와 query는 `database`나 `transaction`을 첫 인자, 오래 쓰는 객체를 다음, 값을 마지막 인자 하나로
 받습니다.
 지금 시각은 route와 타이머가 읽어 `params.now`로 넘기고 DB의 `now()`나 열의 기본값에 맡기지 않으며, 새 ID와 토큰은
 service가 만듭니다.
 원문: 오래 쓰는 객체가 시각을 쓰거나, 인자가 넷이 되거나, DB가 값을 만들 때
-검사: Biome(`_*` 폴더, `_sql`, `util`의 `dayjs()`, `new Date()`, `Date.now()`)
+직접 확인: 인자의 차례, DB의 `now()`, 새 ID
 
 **5.1** query는 SQL을 실행해 행(`find`는 하나나 `undefined`, `load`는 배열), 개수, 있는지만 돌려주고, 트랜잭션을 열거나, 읽은
 값으로 갈려 다른 문장을 실행하거나, 거절 `{status}`를 만들지 않습니다.
@@ -219,17 +211,17 @@ service가 만듭니다.
 보이는 범위는 `owner: string | undefined`처럼 부르는 쪽이 꼭 적게 받고, 요청의 값은 매개변수로 넣으며 `sql.raw`는 쓰지
 않습니다.
 원문: 정렬할 열을 요청에서 받거나, 늘 함께 넣는 행이나 계산을 query에 둘 때
-검사: Biome(`_query`의 `.transaction(`과 `return {status}`, `sql.raw`)
+직접 확인: 판단에 따른 분기, 고치거나 지우는 문장의 선택 조건, 범위의 매개변수
 
 **5.2** query 둘 이상이 쓰는 조건, 식, 서브쿼리는 한 모듈 안이어도 `database/_sql/build-<뜻>.ts`의 `build…` 함수에 두고, 한
 query만 쓰면 그 안에 적습니다.
 조각은 실행하지 않고 서브쿼리를 만들 때만 `database`를 받으며, 모양이 같아도 뜻이 다르면 따로 둡니다.
-검사: Biome(`_sql`의 `await`)
+직접 확인: 두 query가 쓰는 조각의 위치
 
 **6.1** `app.ts`는 `createApp`만 내보내고 DB 연결, 포트, 타이머, 종료 신호는 `main.ts`, 한 번 도는 일은 `script`에 둡니다.
 타이머와 스크립트는 `now`를 넘겨 service 하나만 부르고, 타이머는 실패를 잡아 기록하며, 두 번 실행해도 결과가 같게
 합니다.
 원문: 타이머, 스크립트, 종료 처리를 바꿀 때
-검사: `check.ts --rule 6.1`(`app.ts`의 내보내기, 시작하는 호출의 위치, 타이머의 SQL과 실패)
+직접 확인: 스크립트의 SQL과 판단, 타이머의 `.catch`, 두 번 실행한 결과
 
 <!-- rules:end -->

@@ -270,10 +270,10 @@ test("a skill needs rule files and a name that a companion can name", async () =
 	});
 });
 
-test("rule frontmatter takes the three layer keys once each on one line", () => {
-	const source = "---\nlayer: full\nreadWhen: '표를: 볼 때'\ncheckedBy: owners'\n\n---\n# 표본";
+test("rule frontmatter takes the four layer keys once each on one line", () => {
+	const source = "---\nlayer: full\nreadWhen: '표를: 볼 때'\ncheckedBy: owners'\nselfCheck: 이름\n\n---\n# 표본";
 
-	assert.deepEqual(parseFrontmatter(source).frontmatter, {layer: "full", readWhen: "표를: 볼 때", checkedBy: "owners'"});
+	assert.deepEqual(parseFrontmatter(source).frontmatter, {layer: "full", readWhen: "표를: 볼 때", checkedBy: "owners'", selfCheck: "이름"});
 	assert.throws(() => parseFrontmatter('---\nreadWhen: "unclosed\n---\n'), /Unmatched quoted scalar.*readWhen/);
 	assert.throws(() => parseFrontmatter("---\nreadWhen: \"mismatch'\n---\n"), /Unmatched quoted scalar.*readWhen/);
 	assert.throws(() => parseFrontmatter("---\nreadWhen: A\n continued\n---\n"), /Invalid frontmatter line/);

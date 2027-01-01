@@ -10,7 +10,7 @@ import type {LoadedSkillDocument, SkillPaths, SkillRule} from "./types.js";
 //
 // allowedRuleFrontmatterKeys  규칙에 적을 수 있는 키입니다. 목록에 없는 키는 오류로 처리합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const allowedRuleFrontmatterKeys = new Set(["layer", "checkedBy", "readWhen"]);
+const allowedRuleFrontmatterKeys = new Set(["layer", "checkedBy", "selfCheck", "readWhen"]);
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 한 줄 값의 해석
@@ -101,6 +101,7 @@ export const readSkillRules = async (skillPaths: SkillPaths): Promise<SkillRule[
 			body,
 			layer: frontmatter.layer,
 			checkedBy: frontmatter.checkedBy,
+			selfCheck: frontmatter.selfCheck,
 			readWhen: frontmatter.readWhen,
 		});
 	}

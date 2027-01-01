@@ -116,6 +116,7 @@ const collectLayerViolations = (rule: SkillRule): string[] => {
 	if (rule.layer === "full" && !rule.readWhen) return ['layer "full" needs "readWhen"'];
 	if (rule.layer !== "full" && rule.readWhen !== undefined) return ['only layer "full" takes "readWhen"'];
 	if (rule.layer === "check" && !rule.checkedBy) return ['layer "check" needs "checkedBy"'];
+	if (rule.selfCheck !== undefined && (rule.layer === "check" || !rule.checkedBy)) return ['only a partly checked rule takes "selfCheck"'];
 
 	const gist = parseRuleGist(rule.body);
 	if (gist.lines.length === 0) return ["the first paragraph under the title is missing"];
@@ -150,20 +151,20 @@ export const toRuleNumber = (fileName: string): string => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 목록의 항목 하나
 //
-// @desc        번호와 요지를 적고, 원문을 읽을 조건, 확인하는 도구, 짧은 예를 덧붙여 반환합니다.
-// @constraint  도구가 전부 확인하는 규칙은 토큰을 아끼도록 요지의 첫 줄과 도구만 적습니다.
+// @desc        번호와 요지를 적고, 원문을 읽을 조건, 직접 확인할 부분, 짧은 예를 덧붙여 반환합니다.
+// @constraint  도구가 위반을 알리므로 도구의 이름은 적지 않고, 전부 확인하는 규칙은 토큰을 아끼도록 요지의 첫 줄만 적습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const renderListItem = (rule: SkillRule): string => {
 	const gist = parseRuleGist(rule.body);
 	const [first = "", ...rest] = gist.lines;
 	const head = `**${toRuleNumber(rule.fileName)}** ${first}`;
 
-	if (rule.layer === "check") return `${head}\n검사: ${rule.checkedBy}`;
+	if (rule.layer === "check") return head;
 
 	const lines = [head, ...rest];
 
 	if (rule.readWhen) lines.push(`원문: ${rule.readWhen}`);
-	if (rule.checkedBy) lines.push(`검사: ${rule.checkedBy}`);
+	if (rule.selfCheck) lines.push(`직접 확인: ${rule.selfCheck}`);
 
 	const text = lines.join("\n");
 
@@ -186,7 +187,7 @@ export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): strin
 	const checked = [...partlyChecked, ...fullyChecked];
 	const checkedIntro = [
 		checkedSectionHeading,
-		"`검사:`에 적힌 부분만 도구가 확인하므로 나머지는 직접 확인합니다.\n프로젝트에 그 도구가 없으면 전부 직접 확인합니다.",
+		"`check.ts --all`과 컨벤션 설정을 켠 린트가 위반을 알리므로 `직접 확인:`의 부분만 더 확인합니다.\n둘 중 하나라도 돌리지 못하면 전부 직접 확인합니다.",
 	];
 	const blocks = [
 		listStartMarker,

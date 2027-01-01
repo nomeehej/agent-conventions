@@ -39,7 +39,7 @@ for (const [skillName, mentions] of Object.entries(layeredMentions)) {
 		assert.ok(body.indexOf("## 마무리 확인") < body.indexOf("## 판단하는 규칙"));
 		assert.ok(body.indexOf("## 판단하는 규칙") < judgedEnd);
 		assert.ok(judgedEnd <= maxSkillBodyChars, `${judgedEnd} characters before the checked rules`);
-		assert.equal(body.slice(0, judgedEnd).includes("\n검사: "), false);
+		assert.equal(body.slice(0, judgedEnd).includes("\n직접 확인: "), false);
 		assertMentions(body, mentions, `${skillName} SKILL.md`);
 	});
 }

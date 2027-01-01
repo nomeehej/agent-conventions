@@ -56,6 +56,7 @@ test("a layered skill accepts a complete rule of each layer", () => {
 		{layer: "brief"},
 		{layer: "brief", checkedBy: "Biome"},
 		{layer: "check", checkedBy: "Biome"},
+		{layer: "brief", checkedBy: "Biome", selfCheck: "이름"},
 	];
 
 	for (const keys of complete) {
@@ -70,6 +71,8 @@ test("a layered skill rejects a rule without its title, its layer or its gist", 
 		[{layer: "full"}, /needs "readWhen"/],
 		[{layer: "brief", readWhen: "표를 볼 때"}, /only layer "full" takes "readWhen"/],
 		[{layer: "check"}, /layer "check" needs "checkedBy"/],
+		[{layer: "brief", selfCheck: "이름"}, /partly checked rule takes "selfCheck"/],
+		[{layer: "check", checkedBy: "Biome", selfCheck: "이름"}, /partly checked rule takes "selfCheck"/],
 		[{layer: "brief", title: ""}, /title is missing/],
 		[{layer: "brief", body: `${body}\n\n<<< ../examples/old/01-correct.ts`}, /loads nothing/],
 		[{layer: "brief", body: "# 표본\n\n## 기준"}, /first paragraph under the title is missing/],
@@ -87,6 +90,7 @@ test("the entrypoint list replaces only the text between the markers and ends wi
 		buildRule({fileName: "01-01.md", layer: "check", checkedBy: "Biome"}),
 		buildRule({fileName: "01-02.md", layer: "brief", checkedBy: "Biome"}),
 		buildRule({fileName: "01-03.md", layer: "full", readWhen: "표를 볼 때"}),
+		buildRule({fileName: "01-04.md", layer: "brief", checkedBy: "Biome", selfCheck: "이름"}),
 	];
 	const rendered = renderSkillEntrypoint(source, rules);
 	const positions = ["**1.3** ", "## 검사가 보는 규칙", "**1.2** ", "**1.1** "].map((text) => rendered.indexOf(text));
@@ -98,7 +102,9 @@ test("the entrypoint list replaces only the text between the markers and ends wi
 		positions,
 	);
 	assert.match(rendered, /둘째 문장입니다\.\n원문: 표를 볼 때/);
-	assert.match(rendered, /\*\*1\.1\*\* 요지 첫 문장입니다\.\n검사: Biome\n/);
+	assert.match(rendered, /\*\*1\.1\*\* 요지 첫 문장입니다\.\n\n/);
+	assert.match(rendered, /\*\*1\.4\*\* 요지 첫 문장입니다\.\n둘째 문장입니다\.\n직접 확인: 이름\n/);
+	assert.equal(rendered.includes("Biome"), false);
 	assert.equal(renderSkillEntrypoint(rendered, rules), rendered);
 });
 
@@ -111,7 +117,7 @@ test("the entrypoint list has no checked section when no rule is checked", () =>
 	const rendered = renderSkillEntrypoint(source, rules);
 
 	assert.equal(rendered.includes("## 검사가 보는 규칙"), false);
-	assert.equal(rendered.includes("`검사:`"), false);
+	assert.equal(rendered.includes("`직접 확인:`"), false);
 	assert.match(rendered, /원문: 표를 볼 때\n\n```ts\nconst value = 1;\n```\n\n<!-- rules:end -->/);
 });
 

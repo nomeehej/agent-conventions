@@ -55,6 +55,7 @@ export interface LoadedSkillDocument {
 // body       frontmatter를 제외한 본문입니다.
 // layer      에이전트가 규칙을 읽는 방법입니다. `check`, `brief`, `full` 가운데 하나입니다.
 // checkedBy  규칙을 지금 확인하는 도구입니다.
+// selfCheck  도구가 보지 못해 에이전트가 직접 확인할 부분입니다.
 // readWhen   `full` 층의 규칙에서 원문을 읽을 조건입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface SkillRule {
@@ -63,5 +64,6 @@ export interface SkillRule {
 	body: string;
 	layer?: string;
 	checkedBy?: string;
+	selfCheck?: string;
 	readWhen?: string;
 }

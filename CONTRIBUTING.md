@@ -87,9 +87,11 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 | `layer` | 필수 | `check`는 도구가 전부 확인하는 규칙, `brief`와 `full`은 판단이 남는 규칙입니다. `full`은 상황에 따라 원문을 읽습니다 |
 | `readWhen` | `full`만 | 원문을 읽을 상황 |
 | `checkedBy` | `check`는 필수 | 지금 확인하는 도구. `brief`, `full`에 적으면 일부만 확인한다는 뜻입니다 |
+| `selfCheck` | 선택 | `checkedBy`를 단 `brief`, `full`에서 도구가 보지 못해 직접 확인할 부분. 짧은 명사구로 적습니다 |
 
 `SKILL.md`의 목록은 `checkedBy`가 없는 규칙, 있는 규칙, `layer: check` 규칙의 차례입니다.
-`check` 규칙은 요지의 첫 줄과 도구만 적습니다.
+`check` 규칙은 요지의 첫 줄만 적고, `checkedBy`는 항목에 적지 않으며 `selfCheck`만 `직접 확인:`으로 적습니다.
+`selfCheck`가 없으면 검사가 그 규칙을 전부 보는 것으로 읽히므로, 보지 못하는 기준이 남으면 적습니다.
 `checkedBy`를 단 규칙이 없으면 검사가 보는 규칙의 제목과 안내를 적지 않습니다.
 
 제목은 `# ` 한 줄입니다. 파일명은 `NN-MM.md`이며 `NN`은 섹션, `MM`은 섹션 안의 차례입니다.
