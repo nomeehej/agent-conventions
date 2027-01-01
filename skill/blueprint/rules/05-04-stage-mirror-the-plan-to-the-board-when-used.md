@@ -1,26 +1,19 @@
 ---
-title: Mirror the Plan to the Board When Used
-titleKo: 보드를 쓰는 프로젝트의 구현 계획 반영
-impact: MEDIUM
-impactDescription: 보드를 쓰는 프로젝트에서 설계서와 보드가 같은 단계와 질의를 가리키고 설계 내용의 원본은 파일로 남게 합니다
-appliesWhen:
-  - ascada 보드를 쓰는 프로젝트에서 사용자가 설계서의 구현 계획을 보드에 올리라고 할 때
-  - 보드에서 받은 단계 상태나 질의 답변을 설계서에 옮길 때
-  - 보드에 올린 설계서의 절을 고칠 때
-  - 제외: 보드를 쓰지 않거나 사용자가 올리라고 하지 않은 경우
-tags: stage, board, ascada, plan
+layer: full
+readWhen: 보드에 올리거나, 올린 절을 고치거나, 보드의 상태와 답을 옮길 때
 ---
 
-## Mirror the Plan to the Board When Used
+# 보드를 쓰는 프로젝트의 구현 계획 반영
 
-**Impact: MEDIUM (보드를 쓰는 프로젝트에서 설계서와 보드가 같은 단계와 질의를 가리키고 설계 내용의 원본은 파일로 남게 합니다)**
+설계서는 사용자가 올리라고 할 때만 ascada 보드에 옮기고 올린 뒤에도 설계서 파일이 원본입니다.
+올리기 전에 프로젝트 멤버가 모두 본다는 것을 알립니다.
 
 이 규칙은 ascada 보드를 쓰는 프로젝트에서 사용자가 올리라고 할 때만 적용합니다.
 보드를 쓰지 않으면 설계서 파일만으로 끝까지 작업합니다.
 보드에 올린 뒤에도 설계 내용의 원본은 파일입니다.
 보드는 단계의 상태와 질의의 답을 받는 곳이기 때문입니다.
 
-### 대응
+## 대응
 
 | 설계서 | 보드 |
 | --- | --- |
@@ -37,7 +30,7 @@ tags: stage, board, ascada, plan
 그래서 차단 단계가 `없음`인 카드의 질문은 노드에 달지 않습니다. 그 단계는 Fallback으로 시작할 수 있습니다.
 `Waiting on BE`인 단계는 질문이 없으면 보드에서 `Ready`로 보입니다.
 
-### 노드
+## 노드
 
 | 보드의 칸 | 내용 |
 | --- | --- |
@@ -53,7 +46,7 @@ tags: stage, board, ascada, plan
 뒤 단계의 `deps`에서도 뺍니다.
 보드에 올리면 끝낸 작업이 남은 작업으로 보이기 때문입니다.
 
-### 질문, 결정, 너겟
+## 질문, 결정, 너겟
 
 - 질문은 `ask_user`에 선택지와 추천을 그대로 옮깁니다.
 - 선택지가 없는 카드는 선택지에 `값을 직접 입력`만 둡니다.
@@ -70,7 +63,7 @@ tags: stage, board, ascada, plan
   그림은 `add_nugget_image`로 올리고 그림 줄을 그 도구가 준 Markdown 줄로 바꿉니다.
 - 너겟에서는 `#`과 상대 경로 링크가 설계서로 이어지지 않으므로 링크의 글자만 남깁니다.
 
-### 유의 사항
+## 유의 사항
 
 - 올린 내용은 그 보드 프로젝트의 멤버가 모두 봅니다.
   설계서는 비공개 자료이므로 올리기 전에 이 사실을 사용자에게 알립니다.
@@ -78,20 +71,46 @@ tags: stage, board, ascada, plan
 - 설계서의 절을 고치면 같은 제목의 너겟도 다시 올립니다.
 - 올린 뒤에도 설계서의 표와 카드를 지우지 않습니다.
 - 보드에서 노드가 완료되면 `구현 단계`에서 그 단계의 상태를 `Done`으로 고칩니다.
-- `Done` 밖의 상태 낱말은 `stage-split-work-into-gated-stages`가 정합니다.
+- `Done` 밖의 상태 낱말은 5.1이 정합니다.
 - 보드에서 질의의 답이 오면 설계서의 카드를 제자리에서 닫고 `Revisions`에 한 행을 더합니다.
 - BE가 제공했다는 답이 오면 닫을 카드가 없으므로 `구현 단계`에서 그 단계의 상태를 다시 정합니다.
 - 보드 도구를 쓸 수 없는 환경이면 올리지 않고 그 사실을 사용자에게 알립니다. 설계서는 그대로 씁니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `question-close-cards-in-place-with-the-result`: 답이 온 카드를 닫는 법
-- `stage-split-work-into-gated-stages`: 구현 단계 표와 상태
+- 2.5: 답이 온 카드를 닫는 법
+- 5.1: 구현 단계 표와 상태
 
 **Incorrect 1 (보드에 올린 뒤 설계서의 단계 표를 지우고 보드를 가리키기만 해 파일만으로는 계획을 읽을 수 없습니다):**
 
-<<< ../examples/stage-mirror-the-plan-to-the-board-when-used/01-incorrect.markdown
+```markdown
+**구현 단계**
+
+보드의 노드 CODE-031부터 CODE-034 참고
+
+**단계별 검사 명령**
+
+보드의 각 노드 참고
+```
 
 **Correct 1 (설계서의 표를 그대로 두고 올린 단계의 노드 id를 `노드` 칸에 적습니다):**
 
-<<< ../examples/stage-mirror-the-plan-to-the-board-when-used/02-correct.markdown
+```markdown
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 | 노드 |
+| --- | --- | --- | --- | --- |
+| 1 | 조건 줄 | - | Done | CODE-031 |
+| 2 | 쿠폰 표와 권한 | - | Ready | CODE-032 |
+| 3 | 연동. 상태 변경 endpoint를 `npm run kubb:generate`로 생성 | - | Waiting on BE | CODE-033 |
+| 4 | 검증. e2e | 2, 3 | Blocked | CODE-034 |
+
+**단계별 검사 명령**
+
+| 단계 | 검사 명령 |
+| --- | --- |
+| 1 | `npx playwright test --project=integration --grep 'CPL-00'` |
+| 2 | `npx playwright test --project=integration --grep 'CPL-01'` |
+| 3 | `npx playwright test --project=integration --grep 'CPL-02'` |
+| 4 | `npx playwright test --project=e2e --grep 'CPL-03'` |
+```

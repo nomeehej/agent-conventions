@@ -1,23 +1,17 @@
 ---
-title: Divide Sections with Headings and Name Lines
-titleKo: 세 단계 제목과 이름 줄로 나누는 절
-impact: HIGH
-impactDescription: 제목이 목차와 링크가 되고 표와 목록마다 이름이 있어 그려진 화면에서도 글 그대로에서도 찾는 위치를 바로 알게 합니다
-appliesWhen:
-  - 설계서에 문서 제목, 대분류, 중분류, 이름 줄을 쓸 때
-  - 설계서의 빈 줄, 목록, 코드 블록, 기호를 고칠 때
-  - 제외: 표의 칸과 행만 고치는 경우
-tags: writing, layout, markdown, heading
+layer: full
+readWhen: 제목, 이름 줄, 목록을 쓸 때
 ---
 
-## Divide Sections with Headings and Name Lines
+# 세 단계 제목과 이름 줄로 나누는 절
 
-**Impact: HIGH (제목이 목차와 링크가 되고 표와 목록마다 이름이 있어 그려진 화면에서도 글 그대로에서도 찾는 위치를 바로 알게 합니다)**
+제목은 번호 없이 `###`까지만 쓰고 표, 목록, 흐름마다 바로 앞에 굵은 글씨 이름 줄을 두며 블록 사이는 빈 줄 하나입니다.
+HTML 태그, 가로줄, 가운뎃점, 줄표는 쓰지 않습니다.
 
 설계서의 절은 세 단계 제목과 이름 줄로 나누고 그 사이를 빈 줄 하나로 띄웁니다.
 제목은 다른 절에서 링크로 가리키는 자리이고, 이름 줄은 제목 아래의 표나 목록 하나를 부르는 이름이기 때문입니다.
 
-### 구성
+## 구성
 
 | 단계 | 모양 | 이름 |
 | --- | --- | --- |
@@ -29,7 +23,7 @@ tags: writing, layout, markdown, heading
 표, 목록, 흐름, 트리, 명령마다 바로 앞에 이름 줄을 하나씩 둡니다.
 설명 문단, 구역 그림, 질의 카드의 질문 줄에는 이름 줄을 두지 않습니다. 모양만으로 무엇인지 드러나기 때문입니다.
 
-### 줄과 빈 줄
+## 줄과 빈 줄
 
 | 대상 | 규칙 |
 | --- | --- |
@@ -39,7 +33,7 @@ tags: writing, layout, markdown, heading
 | 코드 블록 | 여는 줄에 언어를 적음. 흐름은 `mermaid`, 트리는 `text`, 명령은 `bash` |
 | 줄 끝 | 공백 없음. 파일은 줄바꿈 하나로 끝남 |
 
-### 번호와 기호
+## 번호와 기호
 
 | 대상 | 규칙 |
 | --- | --- |
@@ -50,17 +44,17 @@ tags: writing, layout, markdown, heading
 | 화살표 | 표 칸에서 값의 방향은 `→`, `←`. 흐름은 Mermaid로 그림 |
 | 나열 | 쉼표. 가운뎃점과 줄표는 쓰지 않음 |
 
-### 유의 사항
+## 유의 사항
 
 - 제목은 `###`까지만 씁니다. `####`로 표의 이름을 쓰면 개요에 표 이름까지 섞여 `목차`와 달라집니다.
 - 대분류 사이를 넓히려고 빈 줄을 더하지 않습니다. 빈 줄의 수는 그려진 화면에 나타나지 않습니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `writing-write-one-fact-per-table-row`: 표의 행과 칸
-- `writing-draw-flows-with-mermaid-and-trees-as-text`: 코드 블록에 적는 흐름과 트리
-- `writing-link-section-names-and-keep-node-ids`: 제목을 가리키는 링크
-- `structure-order-screen-docs-for-two-readers`: 화면 설계서의 대분류 순서
+- 4.2: 표의 행과 칸
+- 4.6: 코드 블록에 적는 흐름과 트리
+- 4.5: 제목을 가리키는 링크
+- 3.2: 화면 설계서의 대분류 순서
 
 제목에 번호를 붙이지 않는 것과 이름 줄을 굵은 글씨로 쓰는 것은 우리 선택입니다.
 아래 문서와 맞는 부분은 하나뿐인 문서 제목, 겹치지 않는 제목 이름, 제목 앞뒤의 빈 줄, HTML을 쓰지 않는 방식입니다.
@@ -70,24 +64,116 @@ tags: writing, layout, markdown, heading
 
 **Incorrect 1 (제목에 번호를 붙이고 이름 줄까지 제목으로 써서 개요에 표 이름이 섞이고 번호가 바뀌면 링크가 끊깁니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/01-incorrect.markdown
+```markdown
+# 쿠폰 목록 화면 설계서
+
+## V. SCREEN
+
+### V.1 Filter bar
+
+#### 설명
+
+조건은 입력하는 동안에는 반영되지 않고, 조회 버튼을 누를 때 주소와 목록에 반영됩니다.
+
+#### 조건 줄 구성 요소
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+| 2 | 검색어 | 쿠폰 코드나 이름의 일부 | 20:114 |
+```
 
 **Correct 1 (번호 없는 세 단계 제목으로 나누고 표와 흐름에는 굵은 글씨의 이름 줄을 둡니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/02-correct.markdown
+````markdown
+# 쿠폰 목록 화면 설계서
+
+**문서 정보**
+
+| 항목 | 내용 |
+| --- | --- |
+| 화면 | 쿠폰 목록 (coupon-list) |
+| 상태 | Design |
+
+## Screen
+
+### Filter bar
+
+조건은 입력하는 동안에는 반영되지 않고, 조회 버튼을 누를 때 주소와 목록에 반영됩니다.
+
+![Figma 12-08의 조건 줄](img/coupon-list/figma-filter.png)
+
+**조건 줄 구성 요소**
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+| 2 | 검색어 | 쿠폰 코드나 이름의 일부 | 20:114 |
+
+**조건 반영 흐름**
+
+```mermaid
+flowchart LR
+	input["입력 중"] -- 조회 --> query["주소 조건"] --> fetch["표 조회"]
+	input -- 초기화 --> reset["기본 조건"] --> fetch
+```
+````
 
 **Incorrect 2 (글자로 그린 상자와 대괄호 이름은 Markdown에서 제목이 되지 않아 목차와 링크로 찾을 수 없습니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/03-incorrect.markdown
+```markdown
++--------------------------------+
+|          Permissions           |
++--------------------------------+
+
+[ 역할별 화면 ]
+
+| 역할 | 표시 항목 | 가능 동작 |
+| --- | --- | --- |
+| `operator` | 쿠폰 표 7열 | 조회, 일시 중지, 재개 |
+| `viewer` | 쿠폰 표 6열. 작업 열 없음 | 조회 |
+```
 
 **Correct 2 (중분류는 제목으로, 표의 이름은 이름 줄로 씁니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/04-correct.markdown
+```markdown
+### Permissions
+
+**역할별 화면**
+
+| 역할 | 표시 항목 | 가능 동작 |
+| --- | --- | --- |
+| `operator` | 쿠폰 표 7열 | 조회, 일시 중지, 재개 |
+| `viewer` | 쿠폰 표 6열. 작업 열 없음 | 조회 |
+```
 
 **Incorrect 3 (HTML로 접고 줄을 바꾸며 글 아래의 가로줄이 마지막 문장을 제목으로 바꿉니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/05-incorrect.markdown
+```markdown
+### Responsive
+
+1280px 미만에서는 입력 칸의 배치만 바뀌고 내용은 같습니다.<br>
+지원 폭은 프로젝트 설계서를 따릅니다.
+
+<details>
+<summary>관련 정의</summary>
+
+- 지원 폭: [project.md Constraints](project.md#constraints)
+
+</details>
+
+폭 경계의 근거는 전달문 12-01입니다.
+---
+```
 
 **Correct 3 (HTML과 가로줄 없이 문단과 목록만으로 씁니다):**
 
-<<< ../examples/writing-divide-sections-with-headings-and-name-lines/06-correct.markdown
+```markdown
+### Responsive
+
+1280px 미만에서는 입력 칸의 배치만 바뀌고 내용은 같습니다. 폭 경계의 근거는 전달문 12-01입니다.
+
+**관련 정의**
+
+- 지원 폭: [project.md Constraints](project.md#constraints)
+```

@@ -53,36 +53,31 @@ Project-specific case IDs, folder numbering and report formats stay with the pro
 
 ## From a task to the relevant rules
 
-TypeScript, React, CSS, Comment, Server and Testing have two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
-The other skills still use the routed structure described below, and move to two layers one at a time.
+Every skill has two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
 
-An agent starts with the skill router, identifies the scope of the change and scans the complete rule index.
-It then reads the contracts for the rules that apply, following links to the full explanations and examples where required.
+An agent reads the router and the gists, and opens a rule file when the gist is not enough for the change at hand.
 
 | Document | Role |
 | --- | --- |
-| `SKILL.md` | Defines the skill's scope, companion activation and reading process |
-| `RULES_INDEX.md` | Gives each rule's application conditions in a compact index |
-| `contracts/<id>.md` | Provides the selected rule's guidance or directs the agent to the full source |
+| `SKILL.md` | Defines the skill's scope and companions, and lists the gist of every rule |
 | `rules/*.md` | Contains the full rule, its rationale and code examples |
 
-Critical and high-impact rules require the full source; medium-impact contracts include the core guidance and the first example pair.
-When the task's scope changes, the agent revisits the selection.
+When the task's scope changes, the agent checks the list again.
 Related rules and required companions are declared as part of the same structure.
 
 ## Explain the decision, show the difference
 
-Each rule records when it applies, what to check and why the decision matters.
+Each rule records when to read it, what to check and why the decision matters.
 Incorrect and correct examples make the distinction concrete, including file paths, code changes and related rules where they help explain the boundary.
 
-Examples live in separate source files and are referenced by the rules, or inline in the rule file for a two-layer skill.
+Examples are code blocks in the rule files.
 The correct examples are linted and type-checked with the repository's dependencies, so changes to the conventions can be checked against the code that demonstrates them.
-Rule validation also checks metadata, references and declared routing relationships.
+Rule validation also checks the frontmatter, rule numbers and references.
 
 ## One source for skills and readers
 
-The build derives agent-facing indexes and contracts from the rule sources and example files.
-Rule numbers follow the source file numbers, so an index entry leads to its original file.
+The build writes the rule list of each `SKILL.md` from the rule files.
+Rule numbers follow the source file numbers, so a list entry leads to its original file.
 
 ## Keep the reasoning with the rules
 

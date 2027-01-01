@@ -1,23 +1,17 @@
 ---
-title: Close Cards in Place with the Result
-titleKo: 질의 카드의 제자리 종결과 결과 기록
-impact: CRITICAL
-impactDescription: 답이 온 질의의 참조가 끊기지 않고 결정과 질의가 두 곳에 겹쳐 적히지 않게 합니다
-appliesWhen:
-  - 답이 와서 질의 카드를 닫을 때
-  - 질문 없이 정한 갈림길을 설계서에 남길 때
-  - 새 근거 자료가 사용자가 앞서 답한 것과 어긋날 때
-tags: question, resolve, result, decision, revisions
+layer: full
+readWhen: 답이 왔거나, 질문 없이 정하거나, 앞선 답과 어긋날 때
 ---
 
-## Close Cards in Place with the Result
+# 질의 카드의 제자리 종결과 결과 기록
 
-**Impact: CRITICAL (답이 온 질의의 참조가 끊기지 않고 결정과 질의가 두 곳에 겹쳐 적히지 않게 합니다)**
+답이 온 카드는 지우지 않고 제자리에서 닫아 결과와 일자를 적고, 본문의 `Fallback`을 떼고 `개정 이력`에 한 행을 더합니다.
+앞선 답과 새 자료가 어긋나면 앞선 답을 Fallback으로 둔 새 `User decides` 카드를 만듭니다.
 
 답이 오면 카드를 지우지 않고 제자리에서 닫습니다.
 id가 남으므로 본문의 `[id](#id)` 링크가 그대로 이어집니다.
 
-### 닫는 법
+## 닫는 법
 
 | 순서 | 고칠 곳 | 내용 |
 | --- | --- | --- |
@@ -29,7 +23,7 @@ id가 남으므로 본문의 `[id](#id)` 링크가 그대로 이어집니다.
 | 6 | 카드 순서 | 미결 카드 뒤로 옮기고 `목차`의 줄도 옮겨 `답변 완료 질의.`로 고침 |
 | 7 | `구현 단계` | 이 카드가 막던 단계의 상태를 고침 |
 
-### 결과
+## 결과
 
 | 결과 | 뜻 |
 | --- | --- |
@@ -40,7 +34,7 @@ id가 남으므로 본문의 `[id](#id)` 링크가 그대로 이어집니다.
 
 결과 낱말은 이 일곱만 씁니다. 결과 뒤에는 늘 `2026-12-04`처럼 일자를 붙입니다.
 
-### 판단 기준
+## 판단 기준
 
 | 상황 | 처리 |
 | --- | --- |
@@ -49,7 +43,7 @@ id가 남으므로 본문의 `[id](#id)` 링크가 그대로 이어집니다.
 | 같은 결정이 닫힌 카드와 본문 규칙 표에 함께 있음 | 본문은 규칙만, 카드는 갈림길과 답변만 |
 | 새 근거 자료가 사용자가 앞서 답한 것과 어긋남 | 그 답을 뒤집지 않고 새 카드. 상태 = `User decides`, Fallback = 앞선 답 유지, 근거 = `기존 답변 [id](#id)` |
 
-### 유의 사항
+## 유의 사항
 
 - 결정만 모으는 절이나 표를 따로 두지 않습니다.
 - 다시 묻는 카드는 옛 카드를 고치지 않고 새 id로 만듭니다. 옛 카드의 답은 그 시점의 기록이기 때문입니다.
@@ -60,24 +54,119 @@ id가 남으므로 본문의 `[id](#id)` 링크가 그대로 이어집니다.
 
 **Incorrect 1 (답이 온 카드를 지우고 결정 표를 따로 두면 본문의 Fallback 링크가 없는 카드를 가리킵니다):**
 
-<<< ../examples/question-close-cards-in-place-with-the-result/01-incorrect-1.markdown [coupon-list.md]
+`coupon-list.md`
 
-<<< ../examples/question-close-cards-in-place-with-the-result/01-incorrect-2.markdown [coupon-list.md]
+```markdown
+**결정 사항**
+
+| 결정 | 일자 |
+| --- | --- |
+| 만료 쿠폰 포함. 상태 선택 기본값 = 전체 | 2026-12-04 |
+```
+
+`coupon-list.md`
+
+```markdown
+**조건 줄 구성 요소**
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+|  |  | 기본값 = 전체. Fallback [expired-in-list](#expired-in-list) |  |
+```
 
 **Correct 1 (카드를 제자리에서 닫고 본문의 Fallback 표시를 떼고 개정 이력에 한 행을 더합니다):**
 
-<<< ../examples/question-close-cards-in-place-with-the-result/02-correct-1.markdown [coupon-list.md]
+`coupon-list.md`
 
-<<< ../examples/question-close-cards-in-place-with-the-result/02-correct-2.markdown [coupon-list.md]
+```markdown
+### expired-in-list
 
-<<< ../examples/question-close-cards-in-place-with-the-result/02-correct-3.markdown [coupon-list.md]
+> 만료된 쿠폰을 기본 목록에 표시합니까?
+
+**질의 정보**
+
+| 항목 | 내용 |
+| --- | --- |
+| 답변자 | 기획 |
+| 상태 | As recommended 2026-12-04 |
+| 답변 | 포함. 상태 선택 기본값 = 전체 |
+| 영향 범위 | [Filter bar](#filter-bar) 1번 상태 선택 |
+```
+
+`coupon-list.md`
+
+```markdown
+**조건 줄 구성 요소**
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+|  |  | 기본값 = 전체 |  |
+|  |  | 기존 답변 = [expired-in-list](#expired-in-list) |  |
+```
+
+`coupon-list.md`
+
+```markdown
+**개정 이력**
+
+| 일자 | 근거 | 항목 | 변경 내용 | 처리 |
+| --- | --- | --- | --- | --- |
+| 2026-12-04 | 기획 답변 | 만료 쿠폰 기본 목록 표시 | 미결 → 포함 | 반영. [Filter bar](#filter-bar) 상태 선택 |
+```
 
 **Incorrect 2 (새 Figma 메모로 사용자가 앞서 답한 기본값을 그대로 바꿉니다):**
 
-<<< ../examples/question-close-cards-in-place-with-the-result/03-incorrect.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+**개정 이력**
+
+| 일자 | 근거 | 항목 | 변경 내용 | 처리 |
+| --- | --- | --- | --- | --- |
+| 2026-12-09 | Figma 12-08, 전달문 12-08 | 상태 선택 기본값 | 전체 → 진행 중 | 반영. [Filter bar](#filter-bar) 상태 선택 |
+```
 
 **Correct 2 (앞선 답을 유지하는 Fallback으로 새 `User decides` 카드를 만들고 개정 이력에 질의 등록으로 적습니다):**
 
-<<< ../examples/question-close-cards-in-place-with-the-result/04-correct-1.markdown [coupon-list.md]
+`coupon-list.md`
 
-<<< ../examples/question-close-cards-in-place-with-the-result/04-correct-2.markdown [coupon-list.md]
+```markdown
+### status-default
+
+> 상태 선택의 기본값을 진행 중으로 변경합니까?
+
+**질의 정보**
+
+| 항목 | 내용 |
+| --- | --- |
+| 답변자 | 사용자 |
+| 상태 | User decides |
+| Fallback | A |
+| 차단 단계 | 없음 |
+| 영향 범위 | [Filter bar](#filter-bar) 1번 상태 선택 |
+|  | [State](#state)의 `status` 기본값 |
+| 현재 값 | 본문의 기본값은 전체 |
+| 추천 사유 | 사용자 답변 우선. 변경 근거는 Figma 메모뿐 |
+| 근거 | 기존 답변 [expired-in-list](#expired-in-list) |
+|  | Figma 12-08 메모 20:119 |
+|  | [Revisions](#revisions) 2026-12-09 |
+
+**선택지**
+
+| 선택지 | 답변 | FE 변경 사항 |
+| --- | --- | --- |
+| A (추천) | 12-04 답변대로 전체 유지 | 없음 |
+| B | Figma 12-08 메모의 진행 중 | 기본값 1건 |
+```
+
+`coupon-list.md`
+
+```markdown
+**개정 이력**
+
+| 일자 | 근거 | 항목 | 변경 내용 | 처리 |
+| --- | --- | --- | --- | --- |
+| 2026-12-09 | Figma 12-08, 전달문 12-08 | 상태 선택 기본값 | 전체 → 진행 중 | 질의 등록. [status-default](#status-default) |
+```

@@ -9,8 +9,8 @@
 | 단계 | 대상 | 성격 |
 | --- | --- | --- |
 | 입력 | `rules/*.md` | 정본 |
-| build | `RULES_INDEX.md`, `contracts/*.md`, 두 층 skill의 `SKILL.md` 규칙 목록 | 생성물. 직접 편집 시 소실 |
-| 로드 | `SKILL.md`가 경로 결정 | index부터 걸린 contract, 원문 순서 |
+| build | `SKILL.md`의 규칙 목록, `RULES_INDEX.md` | 생성물. 직접 편집 시 소실 |
+| 로드 | `SKILL.md`의 요지 | 요지로 부족한 규칙만 `rules/*.md` |
 
 ---
 
@@ -56,11 +56,9 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 - [skill/storybook](./skill/storybook/SKILL.md)
 - [skill/blueprint](./skill/blueprint/SKILL.md)
 
-`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`은 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
-나머지 skill은 `SKILL.md` → `RULES_INDEX.md` → 걸린 `contracts/*.md`로 좁힙니다.
+`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`는 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
 
-`metadata.json.companions`가 `required`와 `conditional` 활성화를 선언합니다.
-두 층 skill은 `SKILL.md`의 `함께 여는 스킬`에 backtick으로 적은 `convention-<이름>`이 `required` 선언이고, 조건이 있는 skill은 backtick 없이 적습니다.
+`SKILL.md`의 `함께 여는 스킬`에 backtick으로 적은 `convention-<이름>`이 `required` 선언이고, 조건이 있는 skill은 backtick 없이 적습니다.
 계층은 이 선언이 정합니다.
 나를 companion으로 켜는 skill이 위 계층입니다.
 `comment`는 아무 skill도 켜지 않으므로 가장 아래입니다.
@@ -94,18 +92,13 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 `SKILL.md`의 `<!-- rules:start -->`와 `<!-- rules:end -->` 사이는 build가 채우며,
 `RULES_INDEX.md`는 안내 한 줄이고 `metadata.json`, `_sections.md`, `contracts/`, `examples/`, `routing-evals.json`은 없습니다.
 
-아래는 나머지 skill의 정본입니다.
-사람이 직접 수정하는 정본은
-`rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`, `sample/`(`blueprint`만), `check.ts`(`blueprint`, `comment`, `typescript`)입니다.
-
-`RULES_INDEX.md`, `contracts/*.md`는 생성물입니다.
+`sample/`(`blueprint`만)과 `check.ts`(`blueprint`, `comment`, `typescript`)도 사람이 직접 수정합니다.
 
 ---
 
 ## 4. Editing Rules
 
-두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
+두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
 틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 
 1. `SKILL.md`, `metadata.json`, `rules/_sections.md`를 먼저 훑어 현재 구성을 확인합니다.
@@ -121,7 +114,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
    [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
-새 routed skill은 이미 정리된 `blueprint`를 템플릿으로 삼습니다.
+새 skill은 `typescript`를 템플릿으로 삼습니다.
 
 ### 4.1 routing 키
 
@@ -130,7 +123,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 | `appliesWhen` | 이 규칙이 걸리는 조건. 불릿 목록 또는 한 줄로 작성하며 합쳐진 라우팅 문장은 160자 이내 |
 | `requiresSelected` | 함께 적용하는 필수 관계. cross-skill이면 companion도 활성화 |
 | `reviewWith` | 재평가 힌트. 자동 적용 아님. 방향 있음. 역방향 추론 금지 |
-| `requiredOnCompletion` | 마무리 시 항상 적용. 인덱스에는 `completionGate`로 찍히고 `SKILL.md` 3절이 그 이름으로 안내합니다. 지금은 `blueprint`의 `stage`, `verify` 규칙 하나씩 씁니다 |
+| `requiredOnCompletion` | 마무리 시 항상 적용. 인덱스에는 `completionGate`로 찍히고 `SKILL.md` 3절이 그 이름으로 안내합니다. 지금 쓰는 규칙은 없습니다 |
 
 ---
 

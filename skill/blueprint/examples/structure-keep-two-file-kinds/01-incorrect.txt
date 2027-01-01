@@ -1,7 +1,0 @@
-docs/design/
-├── README.md                       # 색인
-├── project.md
-├── coupon-list.md
-├── coupon-list-questions.md        # 질의 목록
-├── coupon-list-figma-1208.md       # Figma 12-08 변경분
-└── open-items.md                   # 남은 작업

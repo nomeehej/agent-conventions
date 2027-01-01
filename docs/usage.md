@@ -87,17 +87,9 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 
 ## 규칙을 읽는 순서
 
-TypeScript, React, CSS, Comment, Server는 `SKILL.md`에 모든 규칙의 요지가 있어, 필요한 규칙의 원문만 더 읽습니다.
-나머지 스킬은 변경 범위를 판정하고, 인덱스를 끝까지 훑은 뒤 해당하는 규칙을 읽습니다.
+모든 스킬은 `SKILL.md`에 규칙의 요지가 있어, 요지로 부족한 규칙의 원문만 더 읽습니다.
 
-| 순서 | 문서 | 읽는 범위 |
-| --- | --- | --- |
-| 1 | `SKILL.md` | 변경 범위와 활성화할 스킬 판정 |
-| 2 | `RULES_INDEX.md` | 규칙마다 한 줄로 적힌 적용 조건 전체 |
-| 3 | `contracts/<id>.md` | 해당하는 규칙의 계약 |
-| 4 | `rules/NN-MM-<id>.md` | `CRITICAL`, `HIGH`는 원문 전체, `MEDIUM`은 판단이 모호할 때 |
-
-작업 범위가 바뀌면 규칙을 다시 선택합니다.
+작업 범위가 바뀌면 요지 목록을 다시 확인합니다.
 마무리할 때 변경 내용을 적용한 규칙과 대조합니다.
 전체 검토를 요청받으면 규칙 원문을 순서대로 읽습니다.
 설계 배경과 측정 결과, 검증의 한계는 [Progressive loading](research/progressive-loading.md)에 기록합니다.
@@ -107,6 +99,5 @@ TypeScript, React, CSS, Comment, Server는 `SKILL.md`에 모든 규칙의 요지
 | 증상 | 확인할 것 |
 | --- | --- |
 | 에이전트가 스킬을 찾지 못함 | 스킬 폴더 연결과 에이전트 재시작 여부 |
-| 불필요한 규칙까지 적용 | `appliesWhen`의 제외 조건, 실제 변경 범위, `reviewWith`의 자동 적용 여부 |
-| 인덱스나 계약 수정이 되돌아옴 | 생성물 대신 `rules/*.md`를 수정했는지 확인 |
-| 규칙이 선택된 이유가 불분명 | 해당 규칙 frontmatter의 `appliesWhen` 확인 |
+| 불필요한 규칙까지 적용 | 규칙 원문의 예외와 실제 변경 범위 |
+| 규칙 목록 수정이 되돌아옴 | `SKILL.md`의 표시 사이 대신 `rules/*.md`를 수정했는지 확인 |

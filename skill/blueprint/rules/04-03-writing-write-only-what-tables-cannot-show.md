@@ -1,25 +1,20 @@
 ---
-title: Write Only What Tables Cannot Show
-titleKo: 표에 드러나지 않는 내용만 쓰는 설명
-impact: HIGH
-impactDescription: 제목과 표를 되풀이하는 문장과 한 줄에 한 문장씩 쌓는 글을 없애 설명에 결론과 까닭만 남게 합니다
-appliesWhen:
-  - 설계서에 설명 문단이나 목록을 쓸 때
-  - 설계서 표의 칸에 글을 쓸 때
-  - 설계서의 문장을 고칠 때
-tags: writing, paragraph, list, style
+layer: full
+readWhen: 설명 문단이나 표 칸을 쓸 때
 ---
 
-## Write Only What Tables Cannot Show
+# 표에 드러나지 않는 내용만 쓰는 설명
 
-**Impact: HIGH (제목과 표를 되풀이하는 문장과 한 줄에 한 문장씩 쌓는 글을 없애 설명에 결론과 까닭만 남게 합니다)**
+설명에는 표에 없는 결론, 까닭, 조건만 합니다체로 적고 한 문단은 한 줄입니다.
+표 칸과 목록 항목은 마침표 없는 명사구이며 `-함`, `-됨`으로 끝내지 않습니다. 화면 문구와 시나리오 칸은 원문 그대로
+둡니다.
 
 설명은 절 제목 바로 아래에 이름 줄 없이 두는 문단이나 목록입니다.
 설명에는 표에 드러나지 않는 결론, 까닭, 조건, 결정만 적습니다.
 독자는 절의 순서와 상태 낱말을 이미 알고 표는 이름 줄과 표 머리만으로 읽을 수 있기 때문입니다.
 적을 것이 없으면 설명을 두지 않습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 내용 | 꼴 |
 | --- | --- |
@@ -37,7 +32,7 @@ tags: writing, paragraph, list, style
 | 형식의 약속이나 상태 낱말을 풀이하는 문장 | `상태 칸의 Ready는 바로 시작할 수 있는 단계입니다.` |
 | 절이 담는 내용을 소개하는 문장 | `이 절은 구현 단계를 적습니다.` |
 
-### 쓰는 법
+## 쓰는 법
 
 | 대상 | 쓰는 법 |
 | --- | --- |
@@ -51,7 +46,7 @@ tags: writing, paragraph, list, style
 | 기호 | 값과 그 뜻 `기본값 = 전체`, 칸 안에서 값이 오는 방향 `←`와 가는 방향 `→` |
 | 날짜 | `2026-12-04`. 문장 안에서는 `2026-12-04일` |
 
-### 유의 사항
+## 유의 사항
 
 - `다음과 같습니다`처럼 정보가 없는 말은 쓰지 않습니다.
 - 문서, 값, 파일을 사람처럼 행동하는 주어로 쓰지 않습니다. 프로그램은 주어가 될 수 있습니다.
@@ -59,10 +54,10 @@ tags: writing, paragraph, list, style
 - 화면에 나오는 문구와 테스트 제목을 옮긴 칸은 원문 그대로 둡니다.
   `화면 문구` 표, 오류 표의 `화면 문구` 칸, 시나리오 표가 해당합니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `writing-name-sections-in-english-and-labels-in-formal-korean`: 이름 줄과 표 머리의 낱말
-- `writing-write-one-fact-per-table-row`: 한 칸에 사실이 여럿일 때의 이어지는 행
+- 4.4: 이름 줄과 표 머리의 낱말
+- 4.2: 한 칸에 사실이 여럿일 때의 이어지는 행
 
 표 앞에 소개하는 문장을 두지 않는 것은 우리 선택입니다.
 아래 Google과 Microsoft 문서는 표와 목록 앞에 소개하는 문장을 두라고 권합니다.
@@ -74,40 +69,119 @@ tags: writing, paragraph, list, style
 
 **Incorrect 1 (문장마다 줄을 바꿔 계단처럼 쌓고 까닭과 결과를 다른 문장으로 끊습니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/01-incorrect.markdown
+```markdown
+미결 질의는 모두 Fallback이 있습니다.
+그래서 질의로 차단되는 단계는 없습니다.
+3단계는 BE를 기다립니다.
+상태 변경 endpoint가 아직 확정되지 않았기 때문입니다.
+```
 
 **Correct 1 (까닭과 결과를 한 문장에 잇고 한 문단을 한 줄로 씁니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/02-correct.markdown
+```markdown
+미결 질의는 모두 Fallback이 있어 질의로 차단되는 단계는 없습니다. 3단계는 BE의 상태 변경 endpoint 확정을 기다립니다.
+```
 
 **Incorrect 2 (설명이 절의 내용과 상태 낱말, Fallback의 뜻을 풀이합니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/03-incorrect.markdown
+```markdown
+이 절은 구현 단계와 각 단계의 상태를 적습니다. 상태 칸의 Ready는 바로 시작할 수 있는 단계이고, Waiting on BE는 BE의 작업을 기다리는 단계입니다. Fallback은 답변이 오기 전까지 적용하는 선택지입니다.
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 1 | 조건 줄 | - | Ready |
+| 2 | 쿠폰 표와 권한 | - | Ready |
+| 3 | 연동. 상태 변경 endpoint를 `npm run kubb:generate`로 생성 | - | Waiting on BE |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+```
 
 **Correct 2 (표에서 보이지 않는 결론만 적습니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/04-correct.markdown
+```markdown
+미결 질의는 모두 Fallback이 있어 질의로 차단되는 단계는 없습니다. 3단계는 BE의 상태 변경 endpoint 확정을 기다립니다.
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 1 | 조건 줄 | - | Ready |
+| 2 | 쿠폰 표와 권한 | - | Ready |
+| 3 | 연동. 상태 변경 endpoint를 `npm run kubb:generate`로 생성 | - | Waiting on BE |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+```
 
 **Incorrect 3 (표를 소개만 하는 문장을 설명으로 둡니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/05-incorrect.markdown
+```markdown
+쿠폰 표의 상태별 화면은 다음과 같습니다.
+
+**상태별 화면**
+
+| 구역 | 상태 | 화면 | 검사 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 대기 | 대기 행 8줄 | CPL-011 |
+| [Coupons table](#coupons-table) | 빈 값 | 안내와 초기화 버튼 | CPL-012 |
+| [Coupons table](#coupons-table) | 실패 | 표 자리만 다시 시도. 코드별 반응은 [Errors](#errors) | - |
+```
 
 **Correct 3 (적을 결론이 없으므로 설명 없이 이름 줄과 표만 둡니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/06-correct.markdown
+```markdown
+**상태별 화면**
+
+| 구역 | 상태 | 화면 | 검사 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 대기 | 대기 행 8줄 | CPL-011 |
+| [Coupons table](#coupons-table) | 빈 값 | 안내와 초기화 버튼 | CPL-012 |
+| [Coupons table](#coupons-table) | 실패 | 표 자리만 다시 시도. 코드별 반응은 [Errors](#errors) | - |
+```
 
 **Incorrect 4 (설명 문단이 표의 행을 문장으로 다시 씁니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/07-incorrect.markdown
+```markdown
+쿠폰 표는 조회 중에는 대기 행 8줄을 표시합니다. 쿠폰이 없으면 안내와 초기화 버튼을 표시합니다. 조회가 실패하면 표 자리만 다시 시도를 표시합니다.
+
+**상태별 화면**
+
+| 구역 | 상태 | 화면 | 검사 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 대기 | 대기 행 8줄 | CPL-011 |
+| [Coupons table](#coupons-table) | 빈 값 | 안내와 초기화 버튼 | CPL-012 |
+| [Coupons table](#coupons-table) | 실패 | 표 자리만 다시 시도. 코드별 반응은 [Errors](#errors) | - |
+```
 
 **Correct 4 (표에 없는 까닭과 결과만 설명에 적습니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/08-correct.markdown
+```markdown
+오류 경계는 쿠폰 표에만 두므로 쿠폰 조회가 실패해도 조건 줄은 유지됩니다.
+
+**상태별 화면**
+
+| 구역 | 상태 | 화면 | 검사 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 대기 | 대기 행 8줄 | CPL-011 |
+| [Coupons table](#coupons-table) | 빈 값 | 안내와 초기화 버튼 | CPL-012 |
+| [Coupons table](#coupons-table) | 실패 | 표 자리만 다시 시도. 코드별 반응은 [Errors](#errors) | - |
+```
 
 **Incorrect 5 (목록 항목을 마침표로 끝나는 문장으로 씁니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/09-incorrect.markdown
+```markdown
+**주요 기능**
+
+- 상태와 검색어로 쿠폰을 조회해 표로 보여 줍니다.
+- 진행 중인 쿠폰은 일시 중지할 수 있고, 일시 중지한 쿠폰은 다시 재개할 수 있습니다.
+- 쿠폰 등록 화면으로 이동하는 버튼이 있습니다.
+```
 
 **Correct 5 (목록 항목을 표 칸처럼 명사구로 끝내고 마침표를 찍지 않습니다):**
 
-<<< ../examples/writing-write-only-what-tables-cannot-show/10-correct.markdown
+```markdown
+**주요 기능**
+
+- 상태와 검색어로 조회한 쿠폰을 표로 표시
+- 진행 중인 쿠폰의 일시 중지, 일시 중지한 쿠폰의 재개
+- 쿠폰 등록 화면으로 이동하는 버튼
+```

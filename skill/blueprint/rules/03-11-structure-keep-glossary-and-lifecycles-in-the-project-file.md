@@ -1,24 +1,18 @@
 ---
-title: Keep Glossary and Lifecycles in the Project File
-titleKo: 프로젝트 설계서의 용어집과 상태 전이
-impact: MEDIUM
-impactDescription: 같은 도메인 말이 파일마다 다르게 정의되는 일과 엔티티의 상태 전이가 화면 설계서마다 다르게 적히는 일을 막습니다
-appliesWhen:
-  - 프로젝트 설계서에 도메인 용어나 엔티티의 상태 전이를 적을 때
-  - 화면 설계서에 도메인 용어의 뜻이나 상태가 바뀌는 조건을 적으려 할 때
-tags: structure, domain, glossary, lifecycle
+layer: full
+readWhen: `project.md`에 용어나 상태를 적을 때
 ---
 
-## Keep Glossary and Lifecycles in the Project File
+# 프로젝트 설계서의 용어집과 상태 전이
 
-**Impact: MEDIUM (같은 도메인 말이 파일마다 다르게 정의되는 일과 엔티티의 상태 전이가 화면 설계서마다 다르게 적히는 일을 막습니다)**
+용어 뜻은 `project.md`의 `Glossary`, 엔티티 상태와 전이는 `Lifecycle` 표에 한 번만 적고 화면 설계서는 가리키기만 합니다.
 
 도메인 말의 뜻은 `project.md` `Domain`의 `Glossary`에, 엔티티의 상태와 전이는 `Lifecycle`에 한 번만 적습니다.
 화면 설계서는 `관련 정의` 목록에서 `[project.md Lifecycle](project.md#lifecycle)`처럼 가리키기만 합니다.
 용어는 화면 설계서에서 다시 정의하지 않습니다.
 말의 뜻이 한곳에 있어야 사람과 코드를 같은 말로 부를 수 있기 때문입니다.
 
-### 구성
+## 구성
 
 | 중분류 | 내용 |
 | --- | --- |
@@ -32,7 +26,7 @@ tags: structure, domain, glossary, lifecycle
 
 상태 그림은 그리지 않고 두 표로만 적습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 적으려는 내용 | 처리 |
 | --- | --- |
@@ -40,7 +34,7 @@ tags: structure, domain, glossary, lifecycle
 | 서버가 가진 엔티티의 상태와 전이 | `Lifecycle` |
 | 화면이 가진 UI 상태 키. 정렬, 조건, 페이지 | 화면 설계서의 `State`. `Lifecycle`에 두지 않음 |
 
-### 유의 사항
+## 유의 사항
 
 - 상태 전이 표는 상태 사이의 전이마다 한 행입니다.
 - 이전 상태와 다음 상태 칸은 상태 표의 코드 값입니다.
@@ -53,20 +47,87 @@ tags: structure, domain, glossary, lifecycle
 - 그 질의에 Fallback이 있으면 Fallback 선택지대로 행을 두고 값 뒤에 `Fallback [id](#id)`를 붙입니다.
 - 화면의 조건 값이 엔티티 상태이면 `State`는 값을 다시 나열하지 않고 `Lifecycle`을 가리킵니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `writing-link-section-names-and-keep-node-ids`: 출처 칸과 다른 파일의 절을 가리키는 꼴
-- `question-filter-what-needs-another-person`: 근거 자료가 정하지 않은 전이를 질의로 남기는 기준
-- `structure-write-the-project-file-as-the-project-map`: 두 중분류가 들어가는 프로젝트 설계서
+- 4.5: 출처 칸과 다른 파일의 절을 가리키는 꼴
+- 2.3: 근거 자료가 정하지 않은 전이를 질의로 남기는 기준
+- 3.5: 두 중분류가 들어가는 프로젝트 설계서
 
 참고: [Martin Fowler: Ubiquitous Language](https://martinfowler.com/bliki/UbiquitousLanguage.html).
 
 **Incorrect 1 (화면 설계서의 `State`에 용어 뜻과 상태 전이를 다시 적어 프로젝트 설계서와 달라질 수 있습니다):**
 
-<<< ../examples/structure-keep-glossary-and-lifecycles-in-the-project-file/01-incorrect.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+### State
+
+**주소 상태 키**
+
+| 키 | 기본값 | 변경 동작 |
+| --- | --- | --- |
+| `status` | 없음 = 전체 | 조회, 초기화 |
+
+**쿠폰 상태**
+
+- 쿠폰 = 주문 금액을 깎아 주는 발급 단위
+- 상태 = 초안, 진행 중, 일시 중지, 만료
+- 진행 중 쿠폰은 일시 중지하면 일시 중지, 사용 기간이 끝나면 만료
+```
 
 **Correct 1 (용어와 상태 전이는 프로젝트 설계서에 한 번 적고 화면 설계서에서는 가리키기만 합니다):**
 
-<<< ../examples/structure-keep-glossary-and-lifecycles-in-the-project-file/02-correct-1.markdown [project.md]
+`project.md`
 
-<<< ../examples/structure-keep-glossary-and-lifecycles-in-the-project-file/02-correct-2.markdown [coupon-list.md]
+```markdown
+### Glossary
+
+**용어**
+
+| 용어 | 뜻 | 코드 |
+| --- | --- | --- |
+| 쿠폰 | 주문 금액을 깎아 주는 발급 단위 | `Coupon` |
+| 총 발급 수량 | 쿠폰 하나로 발급할 수 있는 최대 수 | `quantity` |
+| 사용 수 | 주문에 쓰인 수 | `usedCount` |
+| 쿠폰 상태 | 쿠폰의 진행 단계. 전이는 [Lifecycle](#lifecycle) | `CouponStatus` |
+
+### Lifecycle
+
+**쿠폰 상태**
+
+| 상태 | 코드 | 비고 |
+| --- | --- | --- |
+| 초안 | `draft` | 초안 저장 후 시작 전 |
+| 진행 중 | `active` | 사용 기간 안이고 사용 가능 |
+| 일시 중지 | `paused` | 사용 기간 안이지만 사용 불가 |
+| 만료 | `expired` | 사용 기간 종료. 최종 상태 |
+
+**쿠폰 상태 전이**
+
+| 이전 상태 | 다음 상태 | 계기 | 주체 | 출처 |
+| --- | --- | --- | --- | --- |
+| - | `draft` | 초안 저장 | `admin` | 전달문 12-01 |
+| - | `active` | 등록 | `admin` | 전달문 12-01 |
+| `draft` | `active` | 시작 | `admin` | 전달문 12-01 |
+| `active` | `paused` | 일시 중지 | `admin`, `operator` | Figma 12-08 |
+| `paused` | `active` | 재개 | `admin`, `operator` | Figma 12-08 |
+| `active` | `expired` | 기간 종료 | 시스템 | spec 12-01 |
+| `paused` | `expired` | 기간 종료 | 시스템 | spec 12-01 |
+```
+
+`coupon-list.md`
+
+```markdown
+### State
+
+**관련 정의**
+
+- `status`의 값: [project.md Lifecycle](project.md#lifecycle)의 쿠폰 상태
+
+**주소 상태 키**
+
+| 키 | 기본값 | 변경 동작 |
+| --- | --- | --- |
+| `status` | 없음 = 전체 | 조회, 초기화 |
+| `keyword` | 빈 값 | 조회, 초기화 |
+```

@@ -1,7 +1,0 @@
-docs/design/
-├── project.md
-├── coupon-list.md
-├── coupon-form.md
-└── img/
-    ├── coupon-list/
-    └── coupon-form/

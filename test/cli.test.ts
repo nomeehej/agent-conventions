@@ -344,7 +344,7 @@ test("build script regenerates every buildable skill", () => {
 	const result = runPackageCommand(["--prefix", packageDir, "run", "build"]);
 
 	assert.equal(result.status, 0, result.stderr);
-	assert.match(result.stdout, /Wrote RULES_INDEX\.md/);
+	assert.match(result.stdout, /Wrote SKILL\.md/);
 });
 
 test("build CLI renders a fixture skill root", async () => {

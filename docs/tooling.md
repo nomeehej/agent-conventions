@@ -19,7 +19,7 @@ validate, build, check 도구와 생성물 계약
 | `check.ts` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `comment` checks and aligns comment boxes and `typescript` checks the shape of `if` and its blank lines and lists local functions to review with `--notice`, both with `oxc-parser`. |
 | `check/NN-MM.ts` | Editable check of one rule, run by `check.ts --rule N.M`. Shared code is in `skill/check-kit/`. |
 
-모든 skill이 `RULES_INDEX.md`와 `contracts/*.md`를 생성합니다.
+모든 skill의 build는 `SKILL.md`의 규칙 목록과 안내 한 줄인 `RULES_INDEX.md`를 씁니다.
 
 rule frontmatter의 `reviewWith`는 조건부 재평가, `requiresSelected`는 source가 final Selected일 때 target도 반드시 Selected인 전이, `requiredOnCompletion: true`는 활성 skill의 완료 gate입니다.
 compact index에는 `completionGate` marker와 `reviewWith`만 렌더합니다.
@@ -45,7 +45,7 @@ build 결과를 직접 편집해 overlay를 우회하지 않습니다.
 | Script | Does |
 | --- | --- |
 | `npm run validate` | source, metadata, companion closure, index 입력, routing eval manifest, 규칙 문체를 검사합니다. `-- --skill=<name>`으로 하나만 봅니다. |
-| `npm run build` | 모든 buildable skill의 `RULES_INDEX.md`, `contracts/*.md`를 다시 씁니다. |
+| `npm run build` | 모든 buildable skill의 `SKILL.md` 규칙 목록과 `RULES_INDEX.md`를 다시 씁니다. |
 | `npm run check` | `validate`, `check:generated`, `check:diagrams`, `typecheck`, `lint`, `lint:examples`, `typecheck:examples`, `test`를 차례로 실행합니다. 커밋 전 한 번에 돌리는 명령입니다. |
 | `npm run check:generated` | 파일을 수정하지 않고 `RULES_INDEX.md`, `contracts/*.md`가 renderer 결과와 byte 단위로 같은지, missing, stale, orphan, symlink와 companion closure를 확인합니다. |
 | `npm run check:diagrams` | 규칙의 `mermaid` 흐름도가 격자 폭 125칸 안에 그려지는지와 라벨을 beautiful-mermaid의 문자 격자로 봅니다. |
@@ -75,9 +75,8 @@ CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니�
 | `testing` | required `typescript`; conditional `react`, `css`, `server` |
 | `blueprint` | conditional `figma`, `testing` |
 
-skill은 `SKILL.md` → activated `RULES_INDEX.md` 전체 scan과 completion gate → Selected/Unknown `contracts/*.md` → CRITICAL 또는 판정 근거가 필요한 `rules/*.md` full expansion → Unknown 해소 → final Selected의 `requiresSelected` closure 순서로 소비합니다.
-형태를 정하는 규칙은 원문의 `Correct` 예제도 읽습니다.
-새 selection이나 companion이 생기면 고정점까지 반복합니다.
+에이전트는 `SKILL.md`의 요지를 읽고, 요지로 부족한 규칙만 `rules/*.md`를 읽습니다.
+새 companion이 걸리면 그 `SKILL.md`도 읽습니다.
 현재 제공하는 skill은 위 표의 아홉 가지입니다.
 
 Comment는 상자를 두는 위치와 모양, 태그, 부연 표기, 문장, 적지 않는 내용, CSS와 테스트 파일의 주석을 다룹니다.
@@ -103,7 +102,7 @@ story를 Vitest addon으로 실행하는 방법도 Storybook의 test 절이 정�
 Blueprint는 화면을 구현하기 전에 쓰는 설계 문서의 근거 자료 분석, 질의와 결정, 문서 구성, 작성 형식, 구현 계획과 완료 기준, 인계 전 검증을 다룹니다.
 설계서는 GitHub Flavored Markdown 파일입니다.
 프로젝트에 `project.md` 하나, 화면마다 `<화면>.md` 하나를 씁니다.
-템플릿은 `.markdown` 예제로 싣습니다.
+템플릿은 규칙 파일의 `markdown` 코드 블록에 있습니다.
 `skill/blueprint/check.ts`가 설계서 폴더의 링크, 제목과 `목차`, 표, 질의 카드를 검사합니다.
 Figma를 근거 자료로 읽을 때만 `figma`를, 설계 문서에서 테스트 케이스를 뽑을 때만 `testing`을 활성화합니다.
 

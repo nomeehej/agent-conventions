@@ -1,23 +1,17 @@
 ---
-title: Run the Checks Before Handing Over
-titleKo: 인계 전 설계서 검사
-impact: HIGH
-impactDescription: 이어지지 않는 링크, 칸이 어긋난 표, 추천 없는 질의, 표를 되풀이하는 설명이 남은 설계서를 사람에게 넘기지 않게 합니다
-appliesWhen:
-  - 설계서 작업을 마무리하거나 인계할 때
-  - 설계서를 고친 뒤 완료로 보고할 때
-requiredOnCompletion: true
-tags: verify, check-script, handover
+layer: full
+readWhen: 마무리하거나 인계할 때
 ---
 
-## Run the Checks Before Handing Over
+# 인계 전 설계서 검사
 
-**Impact: HIGH (이어지지 않는 링크, 칸이 어긋난 표, 추천 없는 질의, 표를 되풀이하는 설명이 남은 설계서를 사람에게 넘기지 않게 합니다)**
+인계 전에 `node <스킬 폴더>/check.ts docs/design`이 종료 코드 0이 될 때까지 고치고,
+사실, 추천 하나, 그림, 문체를 손으로 확인해 결과를 보고합니다.
 
 설계서를 넘기기 전에 검사 스크립트와 손으로 하는 검사를 모두 하고 명령과 결과를 보고에 싣습니다.
 스크립트 통과는 배치와 링크가 맞다는 뜻이지 사실이 맞다는 근거가 아닙니다.
 
-### 스크립트 검사
+## 스크립트 검사
 
 blueprint skill 폴더의 `check.ts`로 설계서 폴더를 검사합니다.
 Node 내장 모듈만 쓰므로 설치할 패키지는 없습니다. 경로는 skill을 설치한 위치에 맞춥니다.
@@ -39,7 +33,7 @@ Fallback 행이 없는 미결 질의는 단계를 막는 질의라 문제가 아
 그 질의 id와 막는 단계를 보고에 적습니다.
 `check.ts`가 없으면 위 표의 문제를 손으로 찾고 보고에 `check.ts 없음`과 확인한 항목을 적습니다.
 
-### 손으로 하는 검사
+## 손으로 하는 검사
 
 | 검사 | 기준 |
 | --- | --- |
@@ -48,14 +42,24 @@ Fallback 행이 없는 미결 질의는 단계를 막는 질의라 문제가 아
 | 그림과 흐름 | 미리 보기에서 Mermaid 흐름이 그려지고 구역 그림의 번호가 구성 요소 표와 같음. 미리 보기를 쓸 수 없으면 그 사실을 보고에 적음 |
 | 문체 | 이름 줄, 표 머리, 항목 이름은 행정 문체의 명사구. 문단은 합니다체. 표 칸은 `-함`, `-음`, `-됨`으로 끝내지 않음. 가운뎃점과 줄표 없음 |
 | 설명 | 제목이나 표를 되풀이하는 문장, 표를 소개만 하는 문장, 형식의 약속을 풀이하는 문장 없음 |
-| 시나리오 | 테스트 제목과 `Scenarios`의 `[ID] 문장`이 같음. `stage-derive-checks-from-state-tables` |
+| 시나리오 | 테스트 제목과 `Scenarios`의 `[ID] 문장`이 같음. 5.3 |
 
 참고: [Write the Docs: 코드로서의 문서](https://www.writethedocs.org/guide/docs-as-code/).
 
 **Incorrect 1 (검사 없이 정리했다고 인계합니다):**
 
-<<< ../examples/verify-run-the-checks-before-handing-over/01-incorrect.markdown
+```markdown
+쿠폰 목록 설계서를 정리했습니다. 표와 링크도 모두 맞춰 두었습니다.
+```
 
 **Correct 1 (스크립트 명령과 결과, 손으로 한 검사의 결과로 인계합니다):**
 
-<<< ../examples/verify-run-the-checks-before-handing-over/02-correct.markdown
+```markdown
+- 스크립트 검사: `node skill/blueprint/check.ts docs/design` 종료 코드 0
+- 요약: `coupon-list.md` 미결 질의 2, Fallback 표시 3, 단계 Ready 2, Waiting on BE 1, Blocked 1
+- 사실 대조: `Sources`의 7항목을 Figma 12-08, spec 12-01, 응답 캡처 12-03과 대조. 불일치 없음
+- 추천: 미결 질의 2개 모두 `(추천)` 1개
+- 그림과 흐름: 미리 보기에서 그림 3개와 흐름 2개 확인
+- 문체: 표를 되풀이하는 문장과 형식 풀이 문장 없음
+- 시나리오: `test/1-coupon-list/`의 테스트 제목 19개와 `Scenarios` 일치
+```

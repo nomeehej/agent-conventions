@@ -1,18 +1,13 @@
 ---
-title: Filter What Needs Another Person
-titleKo: 외부 답변이 필요한 질의 선별
-impact: CRITICAL
-impactDescription: 혼자 정할 수 있는 것까지 질의로 쌓여 설계서가 시작할 수 없는 것처럼 보이는 일을 막습니다
-appliesWhen:
-  - 설계서에 기획이나 BE에게 묻는 질의 카드를 새로 더할 때
-  - 질의 없이 정한 결정을 닫힌 카드로 남길 때
-  - 구현 단계 표의 상태를 `Blocked`로 정할 때
-tags: question, filter, blocking, mock
+layer: full
+readWhen: 질의로 낼지, `Blocked`를 둘지 정할 때
 ---
 
-## Filter What Needs Another Person
+# 외부 답변이 필요한 질의 선별
 
-**Impact: CRITICAL (혼자 정할 수 있는 것까지 질의로 쌓여 설계서가 시작할 수 없는 것처럼 보이는 일을 막습니다)**
+질의는 남의 답이 필요한 것에만 만듭니다.
+FE에 영향은 있고 코드가 없으면 `Follow-up`, 넣기로 한 API가 없으면 mock과 `Waiting on BE`,
+FE가 정한 갈림길은 `Dev decision` 닫힌 카드, 자료대로면 표의 한 행입니다.
 
 질의는 남의 답이 정말 필요한 항목에만 만듭니다.
 후보가 생기면 먼저 아래 흐름도와 표로 거릅니다.
@@ -38,22 +33,68 @@ flowchart LR
 | 서버 문자열과 수치의 뜻 | 그대로 그리고 캡처로 대조. 질의 없음 |
 | 서버가 안 주는 집계 | FE가 계산. 질의 없음 |
 | 기능, 문구, 데이터 기준처럼 기획이나 BE만 아는 항목 | 질의 |
-| 입력 규칙이 자료마다 다름 | spec 값을 Fallback으로 적용한 질의. `material-build-the-truth-table-first` |
+| 입력 규칙이 자료마다 다름 | spec 값을 Fallback으로 적용한 질의. 1.1 |
 | 사용자가 답한 내용, 그 밖에 기준 자료표로 정해지는 내용 | 처음부터 닫힌 카드로 씀 |
 
 `Blocked`는 선행 단계가 끝나지 않았거나 Fallback 없는 카드의 차단 단계일 때만 씁니다.
 BE 대기는 `Blocked`가 아니라 `Waiting on BE`입니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `stage-split-work-into-gated-stages`: 단계 상태와 BE 대기를 둘 단계
-- `question-write-cards-with-options-and-one-pick`: Fallback과 차단 단계
-- `question-close-cards-in-place-with-the-result`: 닫힌 카드의 꼴
+- 5.1: 단계 상태와 BE 대기를 둘 단계
+- 2.2: Fallback과 차단 단계
+- 2.5: 닫힌 카드의 꼴
 
 **Incorrect 1 (BE 대기와 FE 코드 없는 항목까지 질의로 세어 모든 단계를 막으면 구현을 시작할 수 없는 설계서로 보입니다):**
 
-<<< ../examples/question-filter-what-needs-another-person/01-incorrect.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+질의 [default-sort](#default-sort), [status-values](#status-values), [status-endpoint](#status-endpoint)의 답변 전까지 모든 단계가 차단됩니다.
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 1 | 조건 줄 | - | Blocked |
+| 2 | 쿠폰 표와 권한 | - | Blocked |
+| 3 | 연동 | - | Blocked |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+```
 
 **Correct 1 (BE 대기는 연동 단계와 FE 제안으로, FE 코드 없는 항목은 구현 후 확인 사항으로 뺍니다):**
 
-<<< ../examples/question-filter-what-needs-another-person/02-correct.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+미결 질의는 모두 Fallback이 있어 질의로 차단되는 단계는 없습니다. 3단계는 BE의 상태 변경 endpoint 확정을 기다립니다.
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 1 | 조건 줄 | - | Ready |
+| 2 | 쿠폰 표와 권한 | - | Ready |
+| 3 | 연동. 상태 변경 endpoint를 `npm run kubb:generate`로 생성 | - | Waiting on BE |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+
+### Follow-up
+
+**구현 후 확인 사항**
+
+| 확인 항목 | 현재 상태 | 확인 시점 |
+| --- | --- | --- |
+| 서버 기본 정렬 | FE 코드 없이 서버에서 결정 | 2단계 구현 후. 응답 캡처와 대조 |
+| 상태 변경 응답의 형식 | 응답 캡처와 대조 전 | BE 확정 후. 응답 캡처와 대조 |
+
+### Expected from BE
+
+**상태 변경 endpoint 제안**
+
+| 항목 | 내용 |
+| --- | --- |
+| Endpoint | `PATCH /api/coupons/{couponId}/status` |
+| 요청 본문 | `status` = `paused` 또는 `active` |
+| 응답 | 200, 갱신한 쿠폰 |
+| Fallback | mock에 이 제안 적용 |
+```

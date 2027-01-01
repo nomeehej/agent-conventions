@@ -1,22 +1,18 @@
 ---
-title: Build the Truth Table First
-titleKo: 기준 자료표 우선 작성
-impact: CRITICAL
-impactDescription: 근거 자료가 어긋날 때마다 무엇을 따를지 다시 묻지 않고 한 표로 판정합니다
-appliesWhen:
-  - 새 프로젝트의 프로젝트 설계서를 쓸 때
-  - Figma, 기획 데모, API spec이 새 판으로 왔을 때
-tags: material, truth, project-file
+layer: full
+readWhen: `Materials`를 쓰거나 새 판이 올 때
 ---
 
-## Build the Truth Table First
+# 기준 자료표 우선 작성
 
-**Impact: CRITICAL (근거 자료가 어긋날 때마다 무엇을 따를지 다시 묻지 않고 한 표로 판정합니다)**
+`project.md`의 `Materials`에 자료마다 기준 항목을 표로 정합니다(모양과 문구는 Figma, 기능과 데이터는 데모,
+입력 규칙은 spec, 실제 값은 캡처).
+사용자가 앞서 정한 것과 어긋나면 뒤집지 않고 새 `User decides` 질의를 둡니다.
 
 설계서를 쓰기 전에 근거 자료마다 무엇의 기준인지 프로젝트 설계서 `project.md`의 `Materials`에 표로 정합니다.
 화면 설계서는 이 표를 `[project.md Materials](project.md#materials)`로 가리키기만 합니다.
 
-### 구성
+## 구성
 
 `Materials`에는 `자료별 기준 범위` 표와 `자료 불일치 시 기준` 표를 둡니다.
 프로젝트에 있는 근거 자료만 적습니다.
@@ -33,7 +29,7 @@ tags: material, truth, project-file
 전달문 행은 전달문에만 있는 내용이 있을 때 둡니다.
 전달문이 다른 근거 자료를 가리키는 항목은 그 자료를 기준으로 정합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -43,7 +39,7 @@ flowchart LR
 	q3 -- 아니요 --> r4("그 근거 자료로 확정")
 ```
 
-### 유의 사항
+## 유의 사항
 
 - 전달문은 기획이 변경과 새 판을 넘길 때 보내는 설명 글입니다.
 - 입력 규칙의 기준은 spec입니다. 서버가 그 규칙으로 입력을 거절하기 때문입니다.
@@ -52,15 +48,52 @@ flowchart LR
 - 판이 바뀌면 `Materials`와 화면 설계서 `Sources`의 `참조 자료` 표에서 판과 날짜를 고칩니다.
 - 상태가 `Per Figma`, `Per demo`, `Per spec`, `Per capture`인 닫힌 질의는 새 판이 오면 대조 표에서 다시 맞춰 봅니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `question-close-cards-in-place-with-the-result`: 사용자 답변과 어긋날 때 다시 묻는 카드
-- `material-compare-sources-item-by-item`: 근거 자료 대조 표
+- 2.5: 사용자 답변과 어긋날 때 다시 묻는 카드
+- 1.2: 근거 자료 대조 표
 
 **Incorrect 1 (기준 범위 없이 Figma 샘플 하나로 기능과 데이터까지 확정합니다):**
 
-<<< ../examples/material-build-the-truth-table-first/01-incorrect.markdown [project.md]
+`project.md`
+
+```markdown
+### Materials
+
+Figma 12-08을 기준으로 기능, 데이터, 표기를 모두 확정합니다.
+
+**자료별 확정 항목**
+
+| 항목 | 확정 값 | 출처 |
+| --- | --- | --- |
+| 표시 열 | 쿠폰 코드, 쿠폰명, 할인 | Figma 샘플의 열 |
+| 만료 쿠폰 | 목록에서 제외 | Figma 샘플에 없음 |
+| 할인 표기 | 소수 둘째 자리까지 | Figma 샘플 값 |
+```
 
 **Correct 1 (근거 자료마다 기준 항목과 기재 위치를 정하고 자료가 어긋날 때의 기준을 따로 둡니다):**
 
-<<< ../examples/material-build-the-truth-table-first/02-correct.markdown [project.md]
+`project.md`
+
+```markdown
+### Materials
+
+**자료별 기준 범위**
+
+| 자료 | 기준 항목 | 기재 위치 |
+| --- | --- | --- |
+| Figma 12-08 | 모양, 배치, 문구, 색, 표기 | 구역 중분류와 그 그림 |
+| 기획 데모 11-28 | 기능, 데이터, 계산 | 구역 흐름, Loading, empty and errors |
+| spec 12-01 | endpoint, 필드 이름과 형식, 입력 규칙 | Data and API, Validation |
+| 지금 코드, 옛 저장소 | 재사용 부품, 복원 대상 | Reuse |
+| 응답 캡처 12-03 | 실제 값, 응답 모양 | 그 값을 쓰는 절, Data and API의 응답 필드 |
+| 전달문 12-01 | 기능 범위, 지원 환경, 데이터 규모 | Scope, Constraints |
+
+**자료 불일치 시 기준**
+
+| 항목 | 기준 | 관련 질의 |
+| --- | --- | --- |
+| 전달문만 있는 변경 | 전달문이 가리키는 자료로 확정. 없으면 전달문 | - |
+| 사용자가 이미 답변한 항목 | 답변 유지. 새 `User decides` 질의로 재확인 | - |
+| 자료 간 불일치 | 자료별 기준 범위의 기준 항목으로 확정. 판정이 어려우면 질의 | - |
+```

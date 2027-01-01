@@ -96,7 +96,7 @@ test("Korean documents and code comments end their sentences in 합쇼체", asyn
 	const files = await collectFiles();
 	const targets = [documentFile, metadataFile, codeFile].flatMap((pattern) => {
 		const paths = files.filter((path) => pattern.test(path));
-		assert.ok(paths.length > 0, `${pattern} matches no file`);
+		assert.ok(paths.length > 0 || pattern === metadataFile, `${pattern} matches no file`);
 
 		return paths;
 	});

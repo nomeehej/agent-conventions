@@ -1,22 +1,17 @@
 ---
-title: Compare Sources Item by Item
-titleKo: 근거 자료의 항목별 대조
-impact: CRITICAL
-impactDescription: 한쪽을 통째로 채택하다 다른 쪽에만 있는 변화와 어긋남을 놓치지 않게 합니다
-appliesWhen:
-  - 전달문, 기획 데모, Figma가 둘 이상 있는 화면 설계서를 쓸 때
-  - 새 판의 데모나 Figma를 옛 판과 견줄 때
-tags: material, compare, demo, figma, revisions
+layer: full
+readWhen: 새 판을 옛 판과 견주거나, 자료의 값이 다르거나 한쪽에만 있을 때
 ---
 
-## Compare Sources Item by Item
+# 근거 자료의 항목별 대조
 
-**Impact: CRITICAL (한쪽을 통째로 채택하다 다른 쪽에만 있는 변화와 어긋남을 놓치지 않게 합니다)**
+자료가 둘 이상이면 `Sources`의 `근거 자료 대조` 표에 항목마다 값과 채택을 적고 한쪽을 통째로 채택하지 않습니다.
+애매하거나 한쪽에만 있으면 대개 질의입니다.
 
 근거 자료가 둘 이상이면 항목마다 화면 설계서 `Sources`의 `근거 자료 대조` 표로 대조합니다.
 "데모 기준으로 전부"처럼 한쪽을 통째로 채택하지 않습니다.
 
-### 구성
+## 구성
 
 | 항목 | 내용 |
 | --- | --- |
@@ -25,7 +20,7 @@ tags: material, compare, demo, figma, revisions
 | 채택 칸 | 채택한 자료와 그 종류. 예: `Figma (배치)`, `프로젝트 기본값 (안쪽 치수)`, `질의 = [id](#id)` |
 | 새 판에서 바뀐 항목 | `Revisions`의 `개정 이력` 표에 한 행. 본문은 현행 값으로 고침 |
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -48,13 +43,13 @@ flowchart LR
 | 전달문에만 있음 | 전달문이 가리키는 자료. 가리키는 자료가 없으면 전달문 |
 | 애매하거나 그 밖의 한쪽에만 있음 | 질의 |
 
-### 유의 사항
+## 유의 사항
 
 - 수정 요청 메모는 기획이 Figma에 붙이는 메모입니다. 질의와 다릅니다.
 - Figma나 데모에만 있는 기능은 넣을지를 기획에 묻는 질의로 남깁니다.
   새 endpoint, 필드, 요청 값이 필요한 조작도 같습니다.
 - 넣기로 정해진 기능의 endpoint가 spec에 없으면 묻지 않고 mock으로 구현합니다.
-  처리는 `question-filter-what-needs-another-person`이 정합니다.
+  처리는 2.3이 정합니다.
 - 전달문에 없고 데모에서만 바뀐 항목도 `Revisions`에 한 행으로 적고 근거 칸에 `전달문 외`를 붙입니다.
   그 행은 전부 질의 후보입니다.
 - 데모는 브라우저로 열어 목록 화면의 머리, 툴팁, 조건, 행을 직접 잽니다.
@@ -63,10 +58,45 @@ flowchart LR
 
 **Incorrect 1 (전달문을 통째로 채택해 Figma에만 있는 조작과 데모에만 있는 변화를 놓칩니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/01-incorrect.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+### Sources
+
+전달문 12-01을 기준으로 모든 항목을 확정했습니다. Figma 12-08은 모양만 참고하고, Figma에만 있는 사용 기간 정렬은 전달문에 없으므로 만들지 않습니다.
+```
 
 **Correct 1 (항목마다 자료별 값과 채택을 적고 전달문 밖의 변화는 개정 이력에 질의로 등록합니다):**
 
-<<< ../examples/material-compare-sources-item-by-item/02-correct-1.markdown [coupon-list.md]
+`coupon-list.md`
 
-<<< ../examples/material-compare-sources-item-by-item/02-correct-2.markdown [coupon-list.md]
+```markdown
+### Sources
+
+**근거 자료 대조**
+
+| 항목 | 자료 | 값 | 채택 |
+| --- | --- | --- | --- |
+| 열 순서 | 전달문 12-01 | 코드, 이름, 할인, 기간, 상태, 사용 현황, 작업 | Figma (배치) |
+|  | Figma 12-08 | 상태, 코드, 쿠폰명, 할인, 사용 기간, 사용 현황, 작업 |  |
+| 이름 열 머리 | 전달문 12-01 | 쿠폰 이름 | Figma (문구) |
+|  | Figma 12-08 | 쿠폰명 |  |
+| 사용 기간 정렬 | Figma 12-08 | 열 머리의 정렬 버튼 | Figma (화면 안 조작) |
+|  | 데모 11-28 | 없음 |  |
+| 행 간격 | Figma 12-08 | 넓음 | 프로젝트 기본값 (안쪽 치수) |
+| 쿠폰 코드 복사 | 데모 12-05 | 행마다 복사 버튼 | 질의 = [copy-code-button](#copy-code-button) |
+|  | Figma 12-08 | 없음 |  |
+```
+
+`coupon-list.md`
+
+```markdown
+### Revisions
+
+**개정 이력**
+
+| 일자 | 근거 | 항목 | 변경 내용 | 처리 |
+| --- | --- | --- | --- | --- |
+| 2026-12-06 | 데모 12-05. 전달문 외 | 쿠폰 코드 복사 | 없음 → 행마다 복사 버튼 | 질의 등록. [copy-code-button](#copy-code-button) |
+| 2026-12-02 | 전달문 12-01, spec 12-01 | 문서 | - | 최초 작성 |
+```

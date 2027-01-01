@@ -1,18 +1,11 @@
 ---
-title: Report Done with the Check Command
-titleKo: 검사 명령 결과에 따른 완료 보고
-impact: HIGH
-impactDescription: 끝났다는 말 대신 명령의 출력으로 단계를 닫고 설계서의 구현 단계 표를 같은 턴에 갱신하게 합니다
-appliesWhen:
-  - 설계서의 구현 단계를 끝내고 보고할 때
-  - 구현 단계 표의 상태를 `Done`으로 바꿀 때
-requiredOnCompletion: true
-tags: stage, done, report
+layer: full
+readWhen: 단계를 끝내고 보고할 때
 ---
 
-## Report Done with the Check Command
+# 검사 명령 결과에 따른 완료 보고
 
-**Impact: HIGH (끝났다는 말 대신 명령의 출력으로 단계를 닫고 설계서의 구현 단계 표를 같은 턴에 갱신하게 합니다)**
+단계는 검사 명령을 실제로 돌린 출력으로 보고하고 같은 턴에 `상태`를 `Done`으로 고칩니다.
 
 단계를 끝내면 `단계별 검사 명령`의 명령을 실제로 돌리고 그 출력으로 보고합니다.
 
@@ -23,7 +16,7 @@ tags: stage, done, report
 | 설계서 | `구현 단계`에서 그 단계의 `상태`만 `Done`으로 고침. 그 단계를 선행 단계로 둔 단계의 상태를 다시 정함 |
 | 남은 일 | 구현 중 생긴 질의는 그 화면 설계서 `Questions`에 카드로. 다음 단계와 그 상태 |
 
-### 유의 사항
+## 유의 사항
 
 - 통과할 것이라는 추측으로 `Done`을 적지 않습니다.
 - 명령이 없는 단계는 캡처 대조 결과를 적습니다.
@@ -32,20 +25,43 @@ tags: stage, done, report
 - 첫 단계를 시작하면 `문서 정보`의 상태를 `In progress`로 바꿉니다.
 - 마지막 단계를 끝낼 때는 `범위 및 완료 기준`의 완료 기준을 대조하고 `문서 정보`의 상태를 `Done`으로 바꿉니다.
 - 단계를 끝내도 `문서 정보`의 개정일은 그대로 둡니다.
-- 개정일은 `structure-keep-the-body-current-and-log-revisions`에 따라 설계 내용이 바뀔 때만 고칩니다.
+- 개정일은 3.4에 따라 설계 내용이 바뀔 때만 고칩니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `stage-split-work-into-gated-stages`: 상태를 정하는 순서
-- `verify-run-the-checks-before-handing-over`: 인계 전 설계서 검사
+- 5.1: 상태를 정하는 순서
+- 6.1: 인계 전 설계서 검사
 
 참고: [Scrum Guide: 완료의 정의](https://scrumguides.org/scrum-guide.html#commitment-definition-of-done),
 [Google 문서 가이드: 코드와 함께 갱신](https://google.github.io/styleguide/docguide/best_practices.html).
 
 **Incorrect 1 (명령을 돌리지 않고 끝났다고 보고하고 설계서의 상태 칸은 그대로 둡니다):**
 
-<<< ../examples/stage-report-done-with-the-check-command/01-incorrect.markdown
+```markdown
+2단계 쿠폰 표 구현을 마쳤습니다. 테스트도 통과할 것으로 보입니다. 남은 것은 상태 변경뿐입니다.
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 2 | 쿠폰 표와 권한 | - | Ready |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+```
 
 **Correct 1 (검사 명령의 출력으로 보고하고 구현 단계 표를 같은 턴에 갱신합니다):**
 
-<<< ../examples/stage-report-done-with-the-check-command/02-correct.markdown
+```markdown
+2단계 쿠폰 표와 권한
+
+- 검사: `npx playwright test --project=integration --grep 'CPL-01'` → 9 passed
+- 설계서: `coupon-list.md`의 `Plan` 2단계 = Done
+- 새 질의: 일시 중지 성공 문구의 표시 시간 → `coupon-list.md`의 `toast-duration`. 3단계 차단 없음
+- 다음: 3단계 연동. 상태 변경 endpoint 대기. 4단계는 3단계 완료 전까지 Blocked
+
+**구현 단계**
+
+| 단계 | 작업 | 선행 단계 | 상태 |
+| --- | --- | --- | --- |
+| 2 | 쿠폰 표와 권한 | - | Done |
+| 4 | 검증. e2e | 2, 3 | Blocked |
+```

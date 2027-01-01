@@ -1,23 +1,19 @@
 ---
-title: Draw Flows with Mermaid and Trees as Text
-titleKo: Mermaid로 그리는 흐름과 글로 그리는 트리
-impact: HIGH
-impactDescription: 갈라지는 흐름을 글자 칸에 맞춰 그리다 어긋나는 일과 폴더 구조가 한 문단으로 뭉개지는 일을 막습니다
-appliesWhen:
-  - 설계서에 조작 흐름이나 요청 순서를 그릴 때
-  - 설계서에 폴더나 라우트 트리, 명령을 적을 때
-  - 제외: 화면의 모양을 보여 주는 경우
-tags: writing, flow, tree, diagram, mermaid
+layer: brief
 ---
 
-## Draw Flows with Mermaid and Trees as Text
+# Mermaid로 그리는 흐름과 글로 그리는 트리
 
-**Impact: HIGH (갈라지는 흐름을 글자 칸에 맞춰 그리다 어긋나는 일과 폴더 구조가 한 문단으로 뭉개지는 일을 막습니다)**
+흐름은 `mermaid` `flowchart LR`(노드 글은 큰따옴표)로 출발점마다 이름 줄을 나눠 그리고,
+조작과 조건은 화살표 라벨에 적으며 노드 모양과 색은 바꾸지 않습니다.
+폴더와 라우트 트리는 `text` 블록에 맨 위 폴더 경로를 첫 줄로, 설명을 줄 끝 `# 설명`으로 적고,
+명령은 `bash` 블록으로 씁니다.
+상태 전이는 흐름이 아니라 `Lifecycle` 표로 적습니다.
 
 흐름은 `mermaid` 코드 블록으로, 폴더와 라우트 트리는 `text` 코드 블록으로 그립니다.
 한글은 글꼴마다 폭이 달라 글자로 그린 갈래의 열이 어긋납니다. 트리는 줄 앞에 가지만 있어 어긋나지 않습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 그리는 대상 | 꼴 |
 | --- | --- |
@@ -28,7 +24,7 @@ tags: writing, flow, tree, diagram, mermaid
 | 상태 전이 | 흐름이 아니라 `project.md`의 `Lifecycle` 상태 전이 표 |
 | 화면의 모양 | 그리지 않음. 영역 표시 그림 |
 
-### 작성
+## 작성
 
 - 코드 블록 앞에는 `**조건 반영 흐름**`, `**파일 구성**` 같은 이름 줄을 둡니다.
 - 노드의 글은 `a["작업 버튼"]`처럼 큰따옴표로 감쌉니다. 괄호나 쉼표가 있어도 그려지기 때문입니다.
@@ -37,27 +33,59 @@ tags: writing, flow, tree, diagram, mermaid
 - 트리의 첫 줄에는 맨 위 폴더의 경로를 적습니다.
 - 트리의 설명은 줄 끝에 `# 설명`으로 두고 한 블록 안에서 시작 열을 맞춥니다. 설명 앞에는 영문 경로만 둡니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `writing-divide-sections-with-headings-and-name-lines`: 이름 줄과 코드 블록의 언어
-- `writing-show-regions-as-marked-figma-figures`: 화면의 모양을 보여 주는 그림
-- `structure-keep-glossary-and-lifecycles-in-the-project-file`: 상태 전이 표
+- 4.1: 이름 줄과 코드 블록의 언어
+- 4.7: 화면의 모양을 보여 주는 그림
+- 3.11: 상태 전이 표
 
 참고: [Mermaid 문서: 흐름도](https://mermaid.js.org/syntax/flowchart.html),
 [GitHub 문서: 글쓰기와 서식](https://docs.github.com/en/get-started/writing-on-github).
 
 **Incorrect 1 (글자로 그린 갈래는 한글의 폭이 달라지면 화살표의 출발점이 어긋납니다):**
 
-<<< ../examples/writing-draw-flows-with-mermaid-and-trees-as-text/01-incorrect.markdown
+````markdown
+**작업 버튼 처리 흐름**
+
+```text
+작업 버튼 --> 상태 변경 요청 --(성공)--> 행 칩 갱신
+                             --(409)---> 목록 다시 조회 --> 행 만료 표시
+```
+````
 
 **Correct 1 (Mermaid로 그리고 조건을 화살표의 라벨로 적습니다):**
 
-<<< ../examples/writing-draw-flows-with-mermaid-and-trees-as-text/02-correct.markdown
+````markdown
+**작업 버튼 처리 흐름**
+
+```mermaid
+flowchart LR
+	button["작업 버튼"] --> request["상태 변경 요청"]
+	request -- 성공 --> chip["행 칩 갱신"]
+	request -- 409 --> refetch["목록 다시 조회"] --> expired["행 만료 표시"]
+```
+````
 
 **Incorrect 2 (코드 블록 없이 적은 트리는 그려질 때 줄바꿈이 사라져 한 문단이 됩니다):**
 
-<<< ../examples/writing-draw-flows-with-mermaid-and-trees-as-text/03-incorrect.markdown
+```markdown
+**파일 구성**
+
+src/page/coupons/
+├── coupons-page.tsx 진입. 표 경계
+├── filter-bar.tsx 조건 줄
+└── coupons-table.tsx 표, 페이지, 작업
+```
 
 **Correct 2 (`text` 코드 블록에 그리고 설명의 시작 열을 맞춥니다):**
 
-<<< ../examples/writing-draw-flows-with-mermaid-and-trees-as-text/04-correct.markdown
+````markdown
+**파일 구성**
+
+```text
+src/page/coupons/
+├── coupons-page.tsx          # 진입. 표 경계
+├── filter-bar.tsx            # 조건 줄
+└── coupons-table.tsx         # 표, 페이지, 작업
+```
+````

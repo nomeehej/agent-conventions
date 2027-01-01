@@ -1,23 +1,18 @@
 ---
-title: Write One Fact per Table Row
-titleKo: 한 행에 사실 하나인 표
-impact: HIGH
-impactDescription: 한 칸에 몰아 적은 사실과 뜻을 알 수 없는 빈 칸을 없애 항목과 값을 한눈에 읽고 고친 사실만 비교하게 합니다
-appliesWhen:
-  - 설계서에 표를 만들거나 표의 칸과 행을 고칠 때
-  - 설계서의 표 한 칸에 사실을 둘 이상 적으려 할 때
-tags: writing, table, markdown
+layer: brief
 ---
 
-## Write One Fact per Table Row
+# 한 행에 사실 하나인 표
 
-**Impact: HIGH (한 칸에 몰아 적은 사실과 뜻을 알 수 없는 빈 칸을 없애 항목과 값을 한눈에 읽고 고친 사실만 비교하게 합니다)**
+표는 한 행에 사실 하나이고 같은 항목의 다음 사실은 첫 칸을 비운 이어지는 행에 적습니다.
+항목이 다르면 첫 칸이 같아도 다시 적고(`상태별 화면`의 구역), 값이 없는 칸은 `-`이며 칸 안의 세로줄은 `\|`입니다.
+`<br>`, 표를 소개하는 문장, 칸 폭을 맞추는 빈칸은 쓰지 않습니다.
 
 설계서의 표는 Markdown 표로 쓰고 한 행에 사실을 하나만 적습니다.
 Markdown 표의 한 행은 글 한 줄이기 때문입니다.
 사실을 한 칸에 몰아 적으면 줄이 길어지고, 고친 뒤에 어느 사실이 바뀌었는지 보이지 않습니다.
 
-### 구성
+## 구성
 
 | 줄 | 모양 |
 | --- | --- |
@@ -27,7 +22,7 @@ Markdown 표의 한 행은 글 한 줄이기 때문입니다.
 
 칸 폭을 맞추려고 빈칸을 더 넣지 않습니다. 한 칸을 고칠 때마다 표 전체를 다시 맞춰야 하기 때문입니다.
 
-### 판단 기준
+## 판단 기준
 
 | 경우 | 처리 |
 | --- | --- |
@@ -39,17 +34,17 @@ Markdown 표의 한 행은 글 한 줄이기 때문입니다.
 | 대상 하나의 속성을 적음 | `항목`, `내용` 두 칸의 표. 예: `문서 정보`, `질의 정보` |
 | 표를 소개하는 문장 | 두지 않음. 이름 줄이 표의 이름 |
 
-### 유의 사항
+## 유의 사항
 
 - 표는 이름 줄 아래 빈 줄 하나 뒤에 둡니다.
 - 표 뒤에도 빈 줄을 하나 둡니다. 빈 줄이 없으면 다음 글이 표의 행으로 들어갑니다.
 - 칸 안의 세로줄은 백틱 안에서도 앞에 `\`를 붙입니다. 붙이지 않으면 칸이 나뉩니다.
 - 칸의 글은 짧은 명사구로 씁니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `writing-divide-sections-with-headings-and-name-lines`: 이름 줄과 표 앞뒤의 빈 줄
-- `writing-write-only-what-tables-cannot-show`: 표 칸의 글과 표를 되풀이하지 않는 설명
+- 4.1: 이름 줄과 표 앞뒤의 빈 줄
+- 4.3: 표 칸의 글과 표를 되풀이하지 않는 설명
 
 이어지는 행, 빈 칸의 표시 `-`, 소개 문장을 두지 않는 방식은 우리 선택입니다.
 아래 문서와 맞는 부분은 행을 가리키는 값을 맨 왼쪽 칸에 두는 방식과 칸을 비워 두지 않는 방식입니다.
@@ -59,24 +54,75 @@ Markdown 표의 한 행은 글 한 줄이기 때문입니다.
 
 **Incorrect 1 (값이 없는 칸을 비워 두어 문구가 없는 것인지 아직 적지 않은 것인지 알 수 없습니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/01-incorrect.markdown
+```markdown
+**권한 미보유 시 화면**
+
+| 구역 | 대상 | 화면 | 화면 문구 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 역할 없음 | 표 자리에 안내. 조회 호출 없음 | 쿠폰을 볼 권한이 없습니다. |
+| [Coupons table](#coupons-table) | `viewer` | 작업 열 숨김 | |
+| [Filter bar](#filter-bar) | `operator`, `viewer` | 쿠폰 등록 버튼 숨김 | |
+```
 
 **Correct 1 (값이 없는 칸에 `-`를 적습니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/02-correct.markdown
+```markdown
+**권한 미보유 시 화면**
+
+| 구역 | 대상 | 화면 | 화면 문구 |
+| --- | --- | --- | --- |
+| [Coupons table](#coupons-table) | 역할 없음 | 표 자리에 안내. 조회 호출 없음 | 쿠폰을 볼 권한이 없습니다. |
+| [Coupons table](#coupons-table) | `viewer` | 작업 열 숨김 | - |
+| [Filter bar](#filter-bar) | `operator`, `viewer` | 쿠폰 등록 버튼 숨김 | - |
+```
 
 **Incorrect 2 (한 칸에 사실을 `<br>`로 몰아 적어 줄이 길어지고 HTML을 그리지 않는 곳에서는 태그가 글자로 남습니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/03-incorrect.markdown
+```markdown
+**공통 이동**
+
+| 동작 | 규칙 | 코드 |
+| --- | --- | --- |
+| 목록 복귀 | 취소와 브라우저 뒤로 가기 → 보던 목록 그대로<br>조건과 페이지는 주소에 보관 | `backToCouponList` |
+| 저장 후 이동 | 목록으로 이동<br>상태 = 저장한 상태, 검색어 없음, 1페이지<br>성공 문구는 목록에서 표시 | `afterCouponSaved` |
+```
 
 **Correct 2 (사실마다 행을 나누고 이어지는 행의 첫 칸을 비웁니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/04-correct.markdown
+```markdown
+**공통 이동**
+
+| 동작 | 규칙 | 코드 |
+| --- | --- | --- |
+| 목록 복귀 | 취소와 브라우저 뒤로 가기 → 보던 목록 그대로 | `backToCouponList` |
+|  | 조건과 페이지는 주소에 보관 |  |
+| 저장 후 이동 | 목록으로 이동 | `afterCouponSaved` |
+|  | 상태 = 저장한 상태, 검색어 없음, 1페이지 |  |
+|  | 성공 문구는 목록에서 표시 |  |
+```
 
 **Incorrect 3 (한 항목의 사실마다 번호와 구성 요소를 되풀이해 항목이 몇 개인지 읽기 어렵습니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/05-incorrect.markdown
+```markdown
+**조건 줄 구성 요소**
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+| 1 | 상태 선택 | 기본값 = 전체. Fallback [status-default](#status-default) | 20:119 메모 |
+| 2 | 검색어 | 쿠폰 코드나 이름의 일부 | 20:114 |
+| 2 | 검색어 | 빈 칸 = 조건 없음 | 20:114 |
+```
 
 **Correct 3 (번호와 구성 요소는 항목의 첫 행에만 적습니다):**
 
-<<< ../examples/writing-write-one-fact-per-table-row/06-correct.markdown
+```markdown
+**조건 줄 구성 요소**
+
+| 번호 | 구성 요소 | 규칙 | Figma |
+| --- | --- | --- | --- |
+| 1 | 상태 선택 | 전체, 초안, 진행 중, 일시 중지, 만료 | 20:112 |
+|  |  | 기본값 = 전체. Fallback [status-default](#status-default) | 20:119 메모 |
+| 2 | 검색어 | 쿠폰 코드나 이름의 일부 | 20:114 |
+|  |  | 빈 칸 = 조건 없음 |  |
+```

@@ -1,22 +1,18 @@
 ---
-title: Write Cards with Options and One Pick
-titleKo: 질의 카드의 선택지와 추천안 작성
-impact: CRITICAL
-impactDescription: 답하는 사람이 카드만 읽고 선택할 수 있게 하고 카드가 설명문이 되지 않게 합니다
-appliesWhen:
-  - 설계서에 질의 카드를 추가하거나 고칠 때
-  - 사용자가 질의를 읽고 답을 정하지 못하겠다고 할 때
-tags: question, card, options, fallback
+layer: full
+readWhen: 카드를 쓰거나 Fallback을 정할 때, 사용자가 답을 못 정할 때
 ---
 
-## Write Cards with Options and One Pick
+# 질의 카드의 선택지와 추천안 작성
 
-**Impact: CRITICAL (답하는 사람이 카드만 읽고 선택할 수 있게 하고 카드가 설명문이 되지 않게 합니다)**
+미결 카드는 `> 질문` 한 줄, `질의 정보` 표, 추천 하나가 있는 `선택지` 표(값만 물으면 생략)로 쓰고 경위는 적지 않습니다.
+답이 달라도 코드를 대부분 그대로 쓰면 값 뒤에 `Fallback [id](#id)`를 붙이고,
+아니면 단계를 막고 값은 `미정 [id](#id)`입니다.
 
 미결 카드는 질문 한 줄, `질의 정보`, `선택지` 순서로 쓰고 추천 하나를 Fallback으로 먼저 적용합니다.
 경위와 작업 이야기는 적지 않습니다. 답하는 사람은 선택지 표만 읽고 답하기 때문입니다.
 
-### 구성
+## 구성
 
 | 부분 | 내용 |
 | --- | --- |
@@ -37,7 +33,7 @@ tags: question, card, options, fallback
 | 추천 사유 | 추천한 이유 한 줄 | 선택지가 있을 때 |
 | 근거 | 근거 자료의 파일, 판, 노드 id. 한 행에 하나 | 있을 때 |
 
-### 상태
+## 상태
 
 미결 카드의 상태는 답변자로 정합니다.
 
@@ -48,7 +44,7 @@ tags: question, card, options, fallback
 | `User decides` | 사용자. 앞선 답변과 새 근거 자료가 어긋날 때의 재질의 |
 | `Needs answer` | 아직 정하지 못한 답변자 |
 
-### Fallback
+## Fallback
 
 - Fallback이 있는 카드는 단계를 막지 않습니다. 차단 단계는 `없음`입니다.
 - 본문에서 Fallback을 적용한 값마다 값 뒤에 `Fallback [id](#id)`를 붙입니다.
@@ -62,7 +58,7 @@ Fallback을 둘지는 답이 추천과 다를 때 버리는 코드의 크기로 
 | 답에 따라 부품이나 조회 방식이 달라져 먼저 만든 코드를 대부분 버림 | Fallback 행을 두지 않고 차단 단계에 그 단계를 적음 |
 | 받을 값이 있어야 화면을 만들 수 있고 대신 쓸 값이 없음 | Fallback 행을 두지 않고 차단 단계에 그 단계를 적음 |
 
-### 유의 사항
+## 유의 사항
 
 - 답변자 `사용자`는 에이전트에게 설계를 맡긴 사람입니다. 화면을 쓰는 사람과 다릅니다.
 - 답변자, 상태, Fallback을 문장으로 되풀이하지 않습니다. `질의 정보` 표에 이미 있기 때문입니다.
@@ -77,8 +73,44 @@ Fallback을 둘지는 답이 추천과 다를 때 버리는 코드의 크기로 
 
 **Incorrect 1 (경위를 문단으로 풀어 답하는 사람이 무엇을 선택해야 하는지 알 수 없고 Fallback도 없습니다):**
 
-<<< ../examples/question-write-cards-with-options-and-one-pick/01-incorrect.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+### expired-in-list
+
+> 만료 쿠폰
+
+처음에는 만료 쿠폰을 빼는 쪽으로 구현했으나 데모 11-28에는 만료 쿠폰이 포함되어 있어 포함이 의도로 보입니다. 다만 Figma 12-01 샘플에는 만료 행이 없어 어느 쪽이 맞는지 판단하기 어렵습니다. 기획에 질의했으며 답변을 기다립니다.
+```
 
 **Correct 1 (질의 정보 표, 추천 하나가 있는 선택지, Fallback으로 짧게 끝냅니다):**
 
-<<< ../examples/question-write-cards-with-options-and-one-pick/02-correct.markdown [coupon-list.md]
+`coupon-list.md`
+
+```markdown
+### expired-in-list
+
+> 만료된 쿠폰을 기본 목록에 표시합니까?
+
+**질의 정보**
+
+| 항목 | 내용 |
+| --- | --- |
+| 답변자 | 기획 |
+| 상태 | Waiting on plan |
+| Fallback | A |
+| 차단 단계 | 없음 |
+| 영향 범위 | [Filter bar](#filter-bar) 1번 상태 선택 |
+|  | [State](#state)의 `status` 기본값 |
+| 현재 값 | 본문의 기본값은 전체. 만료 포함 |
+| 추천 사유 | 데모 11-28이 만료 포함. 상태 선택으로 제외 가능 |
+| 근거 | 데모 `coupon-demo.html` 11-28 |
+|  | Figma 12-01 쿠폰 표 20:131 |
+
+**선택지**
+
+| 선택지 | 답변 | FE 변경 사항 |
+| --- | --- | --- |
+| A (추천) | 포함. 상태 선택 기본값 = 전체 | 없음 |
+| B | 제외. 기본값 = 만료 외 전체 | 상태 선택 항목 1건, 기본값 1건 |
+```
