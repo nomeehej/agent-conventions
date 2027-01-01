@@ -1,21 +1,13 @@
 ---
-title: Write Only What the Canvas Cannot Show
-titleKo: 캔버스에 보이지 않는 내용만 쓰는 노트
-impact: MEDIUM
-impactDescription: 노트가 드물어 남은 노트는 읽히고 그림이 바뀌어도 노트와 그림이 어긋나지 않습니다
-appliesWhen:
-  - 라이브러리 파일에 노트를 달거나 고치거나 정리할 때
-  - 부품 구조, 속성 뜻, 코드 이야기를 Figma에 적으려 할 때
-tags: note, annotation
+layer: brief
 ---
 
-## Write Only What the Canvas Cannot Show
+# 캔버스에 보이지 않는 내용만 쓰는 노트
 
-**Impact: MEDIUM (노트가 드물어 남은 노트는 읽히고 그림이 바뀌어도 노트와 그림이 어긋나지 않습니다)**
+노트는 Figma만으로 모르는 기획 변경, 알림, 고민에만 달고 캔버스에 보이는 것, 코드 이야기, Dev Mode 주석은 적지 않습니다.
 
-노트는 Figma만 봐서는 모르는 기획 변경, 서로 알릴 것, 고민에만 답니다.
-구조, 속성 뜻, 크기, 색처럼 캔버스에 보이는 것은 쓰지 않습니다. 그림이 바뀌면 노트만 남아 어긋납니다.
-코드 이야기와 Dev Mode 주석도 쓰지 않습니다. 코드의 지금 모습은 Storybook이 보여 줍니다.
+구조, 속성 뜻, 크기, 색처럼 캔버스에 보이는 것을 적으면 그림이 바뀔 때 노트만 남아 어긋납니다.
+코드의 지금 모습은 Storybook이 보여 줍니다.
 
 | 노트 | 쓰는 때 | 모양 |
 | --- | --- | --- |
@@ -27,8 +19,16 @@ tags: note, annotation
 
 **Incorrect 1 (캔버스에 보이는 구조와 코드 이야기를 노트로 적습니다):**
 
-<<< ../examples/note-write-only-what-the-canvas-cannot-show/01-incorrect.markdown
+```markdown
+❖ select
+  _note   select는 Size 셋, State 넷입니다. 높이는 34이고 테두리는 border/control입니다.
+  _note   코드: src/component/ui/select/select.tsx. MUI Select를 감싸고 value는 string입니다.
+```
 
 **Correct 1 (Figma만 봐서는 모르는 기획 변경 하나만 노트로 남깁니다):**
 
-<<< ../examples/note-write-only-what-the-canvas-cannot-show/02-correct.markdown
+```markdown
+❖ select
+  _note / dated   주문 목록 2차에서 상태 필터가 여러 개 선택으로 바뀜. 다중 선택 모양 정하기 전
+                  기획팀 2026-11-10
+```

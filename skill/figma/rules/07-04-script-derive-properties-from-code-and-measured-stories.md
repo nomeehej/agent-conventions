@@ -1,20 +1,14 @@
 ---
-title: Derive Properties from Code and Measured Stories
-titleKo: 코드와 story 측정에 근거한 master 속성 도출
-impact: HIGH
-impactDescription: 코드가 정한 모양과 상태가 빠짐없이 옮겨지고 제안 상태와 새 토큰이 근거와 함께 남습니다
-appliesWhen:
-  - 코드 부품을 Figma master로 그릴 때
-  - 코드와 master의 차이를 맞추려고 코드를 다시 읽을 때
-tags: script, reverse-engineering, measurement, storybook
+layer: full
+readWhen: 코드 부품을 master로 그릴 때
 ---
 
-## Derive Properties from Code and Measured Stories
+# 코드와 story 측정에 근거한 master 속성 도출
 
-**Impact: HIGH (코드가 정한 모양과 상태가 빠짐없이 옮겨지고 제안 상태와 새 토큰이 근거와 함께 남습니다)**
+코드 부품은 story마다 상태별 계산 스타일을 재고 속성과 토큰 대응을 spec에 남긴 뒤 그리며,
+스크린샷으로 짐작하지 않습니다.
 
 코드 부품을 master로 그릴 때는 아래 차례로 근거를 모은 뒤 그립니다.
-화면을 보고 짐작해 그리지 않고 Storybook에서 story마다 계산 스타일을 잽니다.
 부품마다 spec 문서 하나에 근거를 남기고 그 문서대로 스크립트를 짭니다.
 
 | 차례 | 할 일 | spec에 남기는 것 |
@@ -26,15 +20,52 @@ tags: script, reverse-engineering, measurement, storybook
 | 5 | 레이어 구조, 조립할 master, 예시, story와 Figma 대응을 정합니다 | 레이어 구조, 조립, 예시, story → Figma |
 | 6 | `use_figma` 스크립트로 그립니다 | 노트, 위험과 확인할 것 |
 
-- 제안 상태의 표시는 `property-draw-missing-states-as-marked-proposals`가 정합니다.
-- 새 토큰 목록은 `script-write-one-script-at-a-time-from-one-owner`가 정합니다.
+- 제안 상태의 표시는 3.3이 정합니다.
+- 새 토큰 목록은 7.2가 정합니다.
 - Figma가 먼저인 부품은 위 표의 차례를 거꾸로 밟지 않습니다.
-  master에서 코드로 가는 길은 `transcription-carry-library-properties-into-props-and-stories`가 정합니다.
+  master에서 코드로 가는 길은 11.4가 정합니다.
 
 **Incorrect 1 (스크린샷 하나로 짐작해 기본 상태만 그립니다):**
 
-<<< ../examples/script-derive-properties-from-code-and-measured-stories/01-incorrect.markdown
+```markdown
+# select
+
+- Storybook 스크린샷 보고 그림
+- Size Medium 하나, State Default 하나
+- 테두리 #ccc
+```
 
 **Correct 1 (코드와 측정에서 축과 값을 끌어내 spec에 근거를 남깁니다):**
 
-<<< ../examples/script-derive-properties-from-code-and-measured-stories/02-correct.markdown
+```markdown
+# select
+
+## 코드
+
+- `src/component/ui/select/select.tsx`, 프롭 `size`(small, medium), `value`, `options`
+- 사용처 7곳, 모두 `size="medium"`
+
+## 측정
+
+| story | 높이 | 테두리 | 글자 |
+| --- | --- | --- | --- |
+| Placeholder | 34 | #ced4da | 14/400 #adb5bd |
+| Filled | 34 | #ced4da | 14/400 #495057 |
+| OpenWithManyOptions | 34 | #2e3f5e | 14/400 #495057, 메뉴 최대 높이 320 |
+
+## 속성 설계
+
+- 코드에 있는 것: Size(Small, Medium) × Value(Placeholder, Filled), State Default
+- 제안: Size Large, State Hover, Focus, Disabled
+- variant 3 × 2 × 4 = 24, 열린 메뉴는 예시 칸
+
+## 토큰 대응
+
+- #ced4da → border/control, #2e3f5e → border/primary-active, #495057 → text/normal, #adb5bd → text/placeholder
+- NEW color/border/hover = cool-gray/20 [STROKE_COLOR] — 제안 Hover 테두리
+
+## story → Figma
+
+- Placeholder → Size=Medium, Value=Placeholder, State=Default
+- OpenWithManyOptions → 예시 칸 OpenWithManyOptions
+```

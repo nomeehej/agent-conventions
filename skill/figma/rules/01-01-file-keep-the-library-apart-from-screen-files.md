@@ -1,21 +1,12 @@
 ---
-title: Keep the Library Apart from Screen Files
-titleKo: 화면 파일과 나눈 라이브러리 파일 하나에 부품 master 배치
-impact: HIGH
-impactDescription: 부품 변경이 publish 한 길로만 화면과 코드에 닿아 어느 판을 반영했는지 번호 하나로 말할 수 있습니다
-appliesWhen:
-  - 화면 파일에 master를 만들거나 라이브러리 master를 복사하려 할 때
-  - 화면 파일에서 라이브러리 인스턴스를 떼어 내 고치려 할 때
-  - 라이브러리 변경을 화면 파일이나 코드에 전할 때
-tags: file, library, publish
+layer: brief
 ---
 
-## Keep the Library Apart from Screen Files
+# 화면 파일과 나눈 라이브러리 파일 하나에 부품 master 배치
 
-**Impact: HIGH (부품 변경이 publish 한 길로만 화면과 코드에 닿아 어느 판을 반영했는지 번호 하나로 말할 수 있습니다)**
+부품 master는 라이브러리 파일에만 두고 화면 파일은 publish된 판의 인스턴스만 씁니다.
+안 맞는 부품은 떼거나 복사해 고치지 않고 master의 노란 노트로 요청합니다.
 
-부품 master는 라이브러리 파일 하나에만 둡니다.
-화면 파일은 publish된 라이브러리를 받아 인스턴스로만 그립니다.
 라이브러리 변경이 화면 파일과 코드에 닿는 길은 publish 하나입니다.
 
 | 파일 | 두는 항목 | 두지 않는 항목 |
@@ -24,7 +15,7 @@ tags: file, library, publish
 | 화면 파일 | 라이브러리 인스턴스로 그린 화면, 화면 메모 | master, 복사한 master, 떼어 낸 인스턴스 |
 
 - 화면에 맞지 않는 부품은 화면 파일에서 떼어 고치지 않고 라이브러리 master의 노란 노트로 요청합니다.
-  노트 형식은 `note-sign-dated-notes-and-remove-them-when-settled`가 정합니다.
+  노트 형식은 5.2가 정합니다.
 - 화면 파일은 Libraries의 Updates 창에서 publish 설명을 보고 새 판을 받습니다.
 - 화면 파일 안의 구성은 이 skill이 정하지 않습니다.
 
@@ -33,8 +24,28 @@ tags: file, library, publish
 
 **Incorrect 1 (화면 파일이 master를 복사해 두고 떼어 낸 인스턴스를 고칩니다):**
 
-<<< ../examples/file-keep-the-library-apart-from-screen-files/01-incorrect.markdown
+```markdown
+## 주문 관리 (화면 파일)
+
+- 주문 목록
+  - `order-table` 인스턴스를 떼어 내 행 높이를 48로 고침
+- 부품
+  - `button` master, 라이브러리에서 복사
+  - `select` master, 라이브러리에서 복사해 테두리 색을 바꿈
+```
 
 **Correct 1 (master는 라이브러리에만 둡니다. 화면 파일은 publish된 판을 받습니다):**
 
-<<< ../examples/file-keep-the-library-apart-from-screen-files/02-correct.markdown
+```markdown
+## DS (라이브러리 파일)
+
+- `❖ button`, `❖ select`, `❖ order-table`의 master
+- `❖ order-table` 노란 노트: 주문 관리 화면의 행 높이 48 요청. GUI 담당 디자이너 2026-11-12
+- publish 설명 첫 줄 `DS 1.1.0`
+
+## 주문 관리 (화면 파일)
+
+- 주문 목록
+  - `order-table`, `button`, `select` 인스턴스
+  - Libraries의 Updates 창에서 `DS 1.1.0` 받음
+```

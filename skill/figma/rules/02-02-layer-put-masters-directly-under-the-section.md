@@ -1,19 +1,12 @@
 ---
-title: Put Masters Directly Under the Section
-titleKo: 감싸는 frame 없이 섹션 바로 아래 master 배치
-impact: HIGH
-impactDescription: 레이어 목록 맨 위에서 master를 바로 찾고 검사와 링크 도구가 깊이 하나에서 master를 찾습니다
-appliesWhen:
-  - ❖ 페이지 섹션 안에 master, 이름표, 노트, `_header`를 놓을 때
-  - master를 frame이나 group으로 감싸려 할 때
-tags: layer, section, master
+layer: full
+readWhen: 섹션에 레이어를 놓을 때
 ---
 
-## Put Masters Directly Under the Section
+# 감싸는 frame 없이 섹션 바로 아래 master 배치
 
-**Impact: HIGH (레이어 목록 맨 위에서 master를 바로 찾고 검사와 링크 도구가 깊이 하나에서 master를 찾습니다)**
+master는 감싸는 frame 없이 섹션 바로 아래에 두고 이름 글자를 따로 그리지 않습니다.
 
-master는 감싸는 frame 없이 섹션 바로 아래에 둡니다.
 감싸는 frame이 있으면 레이어 목록을 한 단계 더 펼쳐야 합니다.
 섹션 바로 아래에서 master를 찾는 검사도 깨집니다.
 섹션 안 레이어는 레이어 목록 위에서부터 아래 차례로 둡니다.
@@ -31,8 +24,25 @@ Figma가 섹션 바로 아래 master 위에 이름을 그려 주므로 같은 �
 
 **Incorrect 1 (master를 frame으로 감싸고 이름 글자와 이름표를 직접 그립니다):**
 
-<<< ../examples/layer-put-masters-directly-under-the-section/01-incorrect.markdown
+```markdown
+❖ select
+  Section  select
+    Frame  select block
+      Text   select
+      select
+      Frame  labels
+        Text  Size
+        Text  State
+```
 
 **Correct 1 (master가 섹션 바로 아래 맨 위에 있고 문서용 레이어가 차례로 뒤따릅니다):**
 
-<<< ../examples/layer-put-masters-directly-under-the-section/02-correct.markdown
+```markdown
+❖ select
+  Section  select
+    select                 Size × Value × State
+    .select/option
+    _labels / select       _Matrix 인스턴스
+    _header                component/ui, select, src/component/ui/select/select.tsx,
+                           component/ui/select, story 6
+```

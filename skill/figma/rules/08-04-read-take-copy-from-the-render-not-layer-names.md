@@ -1,23 +1,15 @@
 ---
-title: Take Copy from the Render, Not Layer Names
-titleKo: 레이어 이름이 아닌 스크린샷 기준의 문구와 컴포넌트 종류
-impact: HIGH
-impactDescription: 디자이너가 이름을 바꾼 레이어 때문에 화면과 다른 문구가 코드에 들어가지 않습니다
-appliesWhen:
-  - Figma 화면의 문구, 컬럼 이름을 JSX에 옮기거나 컴포넌트 종류를 선택할 때
-  - 스크린샷과 레이어 이름이 서로 다른 글자를 보여 줄 때
-  - 설계 문서에 Figma 화면의 문구나 열 이름을 적을 때
-tags: mcp, metadata, copy
+layer: brief
 ---
 
-## Take Copy from the Render, Not Layer Names
+# 레이어 이름이 아닌 스크린샷 기준의 문구와 컴포넌트 종류
 
-**Impact: HIGH (디자이너가 이름을 바꾼 레이어 때문에 화면과 다른 문구가 코드에 들어가지 않습니다)**
+문구와 컴포넌트 종류는 레이어 이름이 아니라 스크린샷에서 읽고(작으면 그 노드만 다시 찍고,
+안 읽히면 `get_design_context`),
+다르면 스크린샷을 따라 두 값을 보고합니다.
 
-레이어 이름은 위치를 찾는 표지로만 쓰고 글자는 Figma 스크린샷에서 읽습니다.
 `get_metadata`의 `text` 노드는 내용 없이 `name`만 싣습니다.
 디자이너가 레이어 이름이나 문구 한쪽만 고치면 화면과 달라집니다.
-스크린샷과 레이어 이름이 다르면 스크린샷을 따르고 두 값을 보고의 출처 항목에 함께 적습니다.
 
 | 정보 | 먼저 볼 곳 | 레이어 이름의 쓸모 |
 | --- | --- | --- |
@@ -29,8 +21,14 @@ tags: mcp, metadata, copy
 
 **Incorrect 1 (메타데이터 이름으로 컬럼 이름을 정해 화면과 다른 글자가 들어갑니다):**
 
-<<< ../examples/read-take-copy-from-the-render-not-layer-names/01-incorrect.txt
+```text
+<text id="12:363" name="단위 가격" />   → 컬럼 이름 "단위 가격"
+<text id="12:364" name="thead" />       → 컬럼 이름 "thead"
+```
 
 **Correct 1 (스크린샷의 글자로 컬럼 이름을 정하고 이름은 노드를 찾는 데만 씁니다):**
 
-<<< ../examples/read-take-copy-from-the-render-not-layer-names/02-correct.txt
+```text
+<text id="12:363" name="단위 가격" />   → 스크린샷 "판매가"  → 컬럼 이름 "판매가"
+<text id="12:364" name="thead" />       → 스크린샷 "관리"    → 컬럼 이름 "관리"
+```

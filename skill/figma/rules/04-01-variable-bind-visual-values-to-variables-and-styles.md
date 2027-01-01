@@ -1,20 +1,13 @@
 ---
-title: Bind Visual Values to Variables and Styles
-titleKo: master 색, 간격, 모서리, 글자, 효과의 변수와 스타일 연결
-impact: HIGH
-impactDescription: 토큰 값을 바꾸면 모든 master가 따라 바뀌고 Dev Mode가 값 대신 코드 토큰 이름을 보여 줍니다
-appliesWhen:
-  - master의 칠하기, 테두리, 간격, 모서리, 글자, 효과를 정할 때
-  - master에 묶인 변수나 스타일을 바꾸거나 풀 때
-tags: variable, style, token
+layer: full
+readWhen: 반투명 칠을 다룰 때
 ---
 
-## Bind Visual Values to Variables and Styles
+# master 색, 간격, 모서리, 글자, 효과의 변수와 스타일 연결
 
-**Impact: HIGH (토큰 값을 바꾸면 모든 master가 따라 바뀌고 Dev Mode가 값 대신 코드 토큰 이름을 보여 줍니다)**
+색, 간격, 모서리는 변수, 글자와 효과는 스타일에 묶고 색은 semantic `color` 변수만 씁니다.
+토큰에 없는 간격, 모서리는 숫자로 둡니다.
 
-master의 색, 간격, 모서리는 변수에, 글자와 효과는 스타일에 묶습니다.
-master의 색은 semantic 컬렉션(`color`)의 변수만 씁니다.
 primitive 컬렉션은 semantic 변수의 별칭 원본으로만 두고 master에 직접 묶지 않습니다.
 
 | 값 | 묶는 곳 |
@@ -27,15 +20,41 @@ primitive 컬렉션은 semantic 변수의 별칭 원본으로만 두고 master�
 | 그때그때의 반투명 칠 | 색 칸 레이어의 레이어 투명도 |
 
 변수에 묶인 칠하기는 칠하기 투명도가 그려지지 않고 변수 값의 알파만 씁니다.
-변수 이름과 scope는 `variable-name-variables-after-code-tokens`가 정합니다.
+변수 이름과 scope는 4.2가 정합니다.
 
 참고: [Figma 도움말: 변수, 컬렉션, 모드](https://help.figma.com/hc/en-us/articles/14506821864087),
 [Figma 도움말: 토큰, 변수, 스타일](https://help.figma.com/hc/en-us/articles/18490793776023).
 
 **Incorrect 1 (색, 모서리, 글자 크기를 값으로 직접 넣습니다):**
 
-<<< ../examples/variable-bind-visual-values-to-variables-and-styles/01-incorrect.js
+```js
+const box = variant.findOne((node) => node.name === "Box");
+const value = variant.findOne((node) => node.name === "Value");
+
+box.fills = [{type: "SOLID", color: {r: 1, g: 1, b: 1}}];
+box.strokes = [{type: "SOLID", color: {r: 0.81, g: 0.83, b: 0.85}}];
+box.cornerRadius = 4;
+value.fontSize = 14;
+```
 
 **Correct 1 (semantic 변수와 글자 스타일에 묶습니다):**
 
-<<< ../examples/variable-bind-visual-values-to-variables-and-styles/02-correct.js
+```js
+const variables = await figma.variables.getLocalVariablesAsync();
+const surface = variables.find((variable) => variable.name === "bg/surface");
+const border = variables.find((variable) => variable.name === "border/control");
+const radius = variables.find((variable) => variable.name === "radius/control");
+const textStyles = await figma.getLocalTextStylesAsync();
+const body = textStyles.find((style) => style.name === "body-14/regular");
+const box = variant.findOne((node) => node.name === "Box");
+const value = variant.findOne((node) => node.name === "Value");
+
+box.fills = [figma.variables.setBoundVariableForPaint(box.fills[0], "color", surface)];
+box.strokes = [figma.variables.setBoundVariableForPaint(box.strokes[0], "color", border)];
+
+for (const corner of ["topLeftRadius", "topRightRadius", "bottomLeftRadius", "bottomRightRadius"]) {
+	box.setBoundVariable(corner, radius);
+}
+
+await value.setTextStyleIdAsync(body.id);
+```

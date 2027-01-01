@@ -56,7 +56,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 - [skill/storybook](./skill/storybook/SKILL.md)
 - [skill/blueprint](./skill/blueprint/SKILL.md)
 
-`typescript`, `react`, `css`, `comment`, `server`, `testing`은 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
+`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`는 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
 나머지 skill은 `SKILL.md` → `RULES_INDEX.md` → 걸린 `contracts/*.md`로 좁힙니다.
 
 `metadata.json.companions`가 `required`와 `conditional` 활성화를 선언합니다.
@@ -104,7 +104,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 
 ## 4. Editing Rules
 
-두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
+두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
 틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 
 1. `SKILL.md`, `metadata.json`, `rules/_sections.md`를 먼저 훑어 현재 구성을 확인합니다.
@@ -120,7 +120,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
    [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
-새 routed skill은 이미 정리된 `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
+새 routed skill은 이미 정리된 `storybook`, `blueprint`를 템플릿으로 삼습니다.
 
 ### 4.1 routing 키
 
@@ -129,7 +129,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 | `appliesWhen` | 이 규칙이 걸리는 조건. 불릿 목록 또는 한 줄로 작성하며 합쳐진 라우팅 문장은 160자 이내 |
 | `requiresSelected` | 함께 적용하는 필수 관계. cross-skill이면 companion도 활성화 |
 | `reviewWith` | 재평가 힌트. 자동 적용 아님. 방향 있음. 역방향 추론 금지 |
-| `requiredOnCompletion` | 마무리 시 항상 적용. 인덱스에는 `completionGate`로 찍히고 `SKILL.md` 3절이 그 이름으로 안내합니다. 지금은 `figma`의 `verify` 규칙 둘, `storybook`의 `verify` 규칙 하나, `blueprint`의 `stage`, `verify` 규칙 하나씩 씁니다 |
+| `requiredOnCompletion` | 마무리 시 항상 적용. 인덱스에는 `completionGate`로 찍히고 `SKILL.md` 3절이 그 이름으로 안내합니다. 지금은 `storybook`의 `verify` 규칙 하나, `blueprint`의 `stage`, `verify` 규칙 하나씩 씁니다 |
 
 ---
 

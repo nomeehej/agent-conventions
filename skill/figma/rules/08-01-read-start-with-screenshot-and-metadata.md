@@ -1,26 +1,18 @@
 ---
-title: Start with the Screenshot and Metadata
-titleKo: 메타데이터와 스크린샷이 먼저인 Figma 읽기 순서
-impact: CRITICAL
-impactDescription: 한 화면을 읽는 비용을 레이어 정리 상태와 무관하게 예측할 수 있는 범위로 묶습니다
-appliesWhen:
-  - 요청에 Figma URL이나 노드 id가 있어 MCP로 디자인을 읽을 때
-  - 같은 Figma 화면을 다시 읽거나 읽을 노드를 늘릴 때
-requiresSelected: read-choose-the-node-each-tool-reads
-tags: mcp, budget, screenshot, metadata
+layer: full
+readWhen: Figma MCP를 부를 때
 ---
 
-## Start with the Screenshot and Metadata
+# 메타데이터와 스크린샷이 먼저인 Figma 읽기 순서
 
-**Impact: CRITICAL (한 화면을 읽는 비용을 레이어 정리 상태와 무관하게 예측할 수 있는 범위로 묶습니다)**
+노드는 `get_metadata`, `get_screenshot`(1600px) 순서로 먼저 읽고 다른 도구는 코드로 옮길 때만 더합니다.
+같은 노드를 같은 도구로 두 번 부르지 않고 화면당 20k 토큰이 목표입니다.
 
-Figma 노드는 `get_metadata`, `get_screenshot` 순서로 먼저 읽습니다.
 URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
-두 도구는 노드 수와 픽셀 수로 비용을 미리 가늠할 수 있습니다.
-`get_variable_defs`, `get_code_connect_map`, `get_design_context`는 코드로 옮길 때만 뒤에 더합니다.
+`get_metadata`와 `get_screenshot`은 노드 수와 픽셀 수로 비용을 미리 가늠할 수 있습니다.
 `get_design_context`는 레이어가 정리되지 않았을수록 같은 화면에서도 노드가 몇 배로 늘어납니다.
 
-### 도구별 역할과 비용
+## 도구별 역할과 비용
 
 | 도구 | 얻는 정보 | 비용(LLM 토큰) |
 | --- | --- | --- |
@@ -34,10 +26,10 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 인자와 응답 필드 이름도 그 서버의 도구 스키마 기준입니다.
 수치보다 비례 관계를 기준으로 삼습니다.
 
-### 호출 순서
+## 호출 순서
 
 1. URL에서 `fileKey`와 노드 id를 뽑습니다.
-   노드 선택은 `read-choose-the-node-each-tool-reads`가 정합니다.
+   노드 선택은 8.2가 정합니다.
 2. 서버가 `create_session`을 요구하면 `fileKey`와 작업 설명으로 한 번 부릅니다.
    받은 `sessionId`는 이후 파일 도구마다 넘깁니다.
 3. `get_metadata`를 부릅니다.
@@ -48,16 +40,16 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 
 | 도구 | 호출 | 따르는 규칙 |
 | --- | --- | --- |
-| `get_variable_defs` | 한 번 | `source-map-figma-values-to-project-tokens` |
-| `get_code_connect_map` | 화면 프레임에 한 번 | `transcription-reuse-project-components-before-new-markup` |
-| `get_design_context` | 대응물이 없는 요소만 | `read-call-design-context-only-on-small-unmatched-nodes` |
+| `get_variable_defs` | 한 번 | 10.1 |
+| `get_code_connect_map` | 화면 프레임에 한 번 | 11.1 |
+| `get_design_context` | 대응물이 없는 요소만 | 8.3 |
 
 `get_screenshot` 응답은 수명이 짧은 URL입니다.
 바로 내려받아 파일로 읽습니다.
 셸로 받을 수 없을 때만 `enableBase64Response`를 켭니다.
-레이어 이름과 스크린샷의 글자가 다르면 `read-take-copy-from-the-render-not-layer-names`를 따릅니다.
+레이어 이름과 스크린샷의 글자가 다르면 8.4를 따릅니다.
 
-### 예산
+## 예산
 
 한 화면의 목표는 LLM 토큰 20k 안입니다.
 화면 둘 이상에서 다시 재기 전까지는 잠정값입니다.
@@ -77,8 +69,21 @@ URL이 래퍼를 가리키면 `get_metadata`가 첫 호출입니다.
 
 **Incorrect 1 (화면 전체에 `get_design_context`를 먼저 부르고 성긴 응답을 코드로 강제합니다):**
 
-<<< ../examples/read-start-with-screenshot-and-metadata/01-incorrect.txt
+```text
+get_design_context  12:340 상품 목록_전체             코드 대신 메타데이터, 성김
+get_design_context  12:340 상품 목록_전체  forceCode  Dev Mode 추정 약 63k
+합계                                                  약 70k
+```
 
 **Correct 1 (싼 도구로 화면을 읽고 대응물이 없는 노드 하나만 코드로 읽습니다):**
 
-<<< ../examples/read-start-with-screenshot-and-metadata/02-correct.txt
+```text
+create_session        Ab12Cd34Ef56Gh78Ij90Kl                    sessionId를 이후 호출에 넘김
+get_metadata          12:340 상품 목록_전체                     약 10k
+get_screenshot        12:341 상품 목록       maxDimension 1600  약 3k
+get_variable_defs     12:341 상품 목록                          약 1k
+get_code_connect_map  12:341 상품 목록                          매핑 없음
+저장소 대응           표 ui Table, 탭 ui Tabs, 상태 ui Badge
+get_design_context    12:377 재고 경고 칩    excludeScreenshot  약 1.2k
+합계                                                            약 15k
+```

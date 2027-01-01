@@ -1,19 +1,13 @@
 ---
-title: Name Layers by Role
-titleKo: 코드 요소에 맞춘 master 안 레이어의 역할 이름
-impact: HIGH
-impactDescription: 레이어 이름이 코드 BEM 요소 이름과 같아 구현할 때 레이어와 요소를 바로 짝짓습니다
-appliesWhen:
-  - master 안에 레이어를 만들거나 이름을 바꿀 때
-  - master 안에 다른 부품의 인스턴스를 넣을 때
-tags: layer, naming, bem
+layer: brief
 ---
 
-## Name Layers by Role
+# 코드 요소에 맞춘 master 안 레이어의 역할 이름
 
-**Impact: HIGH (레이어 이름이 코드 BEM 요소 이름과 같아 구현할 때 레이어와 요소를 바로 짝짓습니다)**
+master 안 레이어는 코드 BEM 요소와 같은 Title Case 역할 이름(`Value`)이며 글 내용,
+`Frame 12` 같은 기본 이름을 쓰지 않습니다.
+인스턴스는 속성이나 부품 이름, SVG 경로는 `Vector`이고 이름과 글에 가운뎃점을 쓰지 않습니다.
 
-master 안 레이어는 역할을 나타내는 Title Case 이름으로 짓습니다.
 이름은 코드 BEM 요소와 같은 말을 씁니다. `datePicker__value`는 `Value`, `orderTable__emptyState`는 `Empty State`입니다.
 글 내용은 레이어 이름으로 두지 않습니다. 바뀌기 때문입니다.
 
@@ -29,8 +23,23 @@ master 안 레이어는 역할을 나타내는 Title Case 이름으로 짓습니
 
 **Incorrect 1 (기본 이름과 글 내용이 레이어 이름으로 남습니다):**
 
-<<< ../examples/layer-name-layers-by-role/01-incorrect.markdown
+```markdown
+date-picker
+  Size=Medium, Value=Filled, State=Default
+    Frame 12
+      2026-05-30
+      Rectangle 3
+      icon · calendar
+        Vector
+```
 
 **Correct 1 (코드 요소와 같은 역할 이름을 붙입니다):**
 
-<<< ../examples/layer-name-layers-by-role/02-correct.markdown
+```markdown
+date-picker
+  Size=Medium, Value=Filled, State=Default
+    Box
+      Value
+      Icon
+        Vector
+```

@@ -1,24 +1,18 @@
 ---
-title: Name Variables After Code Tokens
-titleKo: 변수의 역할 경로 이름, scope, Web 코드 문법
-impact: HIGH
-impactDescription: 변수 목록에 쓰임새에 맞는 변수만 보이고 Dev Mode가 코드에 있는 토큰 이름을 그대로 보여 줍니다
-appliesWhen:
-  - 라이브러리 파일에 변수를 만들거나 이름, 값, scope를 바꿀 때
-  - 변수의 Web 코드 문법을 정하거나 바꿀 때
-tags: variable, token, scope, code-syntax
+layer: full
+readWhen: 변수를 만들거나 바꿀 때
 ---
 
-## Name Variables After Code Tokens
+# 변수의 역할 경로 이름, scope, Web 코드 문법
 
-**Impact: HIGH (변수 목록에 쓰임새에 맞는 변수만 보이고 Dev Mode가 코드에 있는 토큰 이름을 그대로 보여 줍니다)**
+semantic 변수는 역할 경로(`text/`)로 짓고 값은 모든 모드의 primitive 별칭, scope는 쓰임새만,
+Web 코드 문법은 코드의 `var(--app-…)` 이름 그대로입니다.
 
 semantic 변수 이름은 쓰임새를 첫 마디로 둔 역할 경로입니다.
 경로는 `text/`, `border/`, `bg/`, `fill/`, `icon/`, `action/`, `effect/`, `chart/`입니다.
-값은 primitive 변수의 별칭입니다.
-semantic 컬렉션에 모드가 여럿이면 모든 모드에 별칭을 겁니다.
-scope는 그 쓰임새만 열고 `ALL_SCOPES`로 두지 않습니다.
-Web 코드 문법에는 코드에 있는 토큰 이름을 `var(--app-…)`로 그대로 적고 Figma 이름에서 지어내지 않습니다.
+값은 primitive 변수의 별칭이고 semantic 컬렉션에 모드가 여럿이면 모든 모드에 별칭을 겁니다.
+`ALL_SCOPES`로 두지 않습니다.
+Web 코드 문법에는 코드에 있는 토큰 이름을 적고 Figma 이름에서 지어내지 않습니다.
 
 | 경로 | scope |
 | --- | --- |
@@ -39,8 +33,27 @@ Figma 문서에서는 줄임말보다 온전한 낱말을 권합니다.
 
 **Incorrect 1 (값을 직접 넣고 scope와 Web 코드 문법을 비워 둡니다):**
 
-<<< ../examples/variable-name-variables-after-code-tokens/01-incorrect.js
+```js
+const colors = await figma.variables.getLocalVariableCollectionsAsync();
+const color = colors.find((collection) => collection.name === "color");
+const surface = figma.variables.createVariable("Surface White", color, "COLOR");
+
+surface.setValueForMode(color.defaultModeId, {r: 1, g: 1, b: 1, a: 1});
+```
 
 **Correct 1 (역할 경로, primitive 별칭, scope, 코드 토큰 이름을 함께 답니다):**
 
-<<< ../examples/variable-name-variables-after-code-tokens/02-correct.js
+```js
+const colors = await figma.variables.getLocalVariableCollectionsAsync();
+const color = colors.find((collection) => collection.name === "color");
+const variables = await figma.variables.getLocalVariablesAsync("COLOR");
+const white = variables.find((variable) => variable.name === "common/white");
+const surface = figma.variables.createVariable("bg/surface", color, "COLOR");
+
+for (const mode of color.modes) {
+	surface.setValueForMode(mode.modeId, figma.variables.createVariableAlias(white));
+}
+
+surface.scopes = ["FRAME_FILL", "SHAPE_FILL"];
+surface.setVariableCodeSyntax("WEB", "var(--app-color-surface)");
+```

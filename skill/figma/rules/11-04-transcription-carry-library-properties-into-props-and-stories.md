@@ -1,22 +1,15 @@
 ---
-title: Carry Library Properties into Props and Stories
-titleKo: 프롭과 story로 옮기는 master 속성 축과 값
-impact: HIGH
-impactDescription: Figma 값, 프롭 값, story 이름이 한 말로 이어져 빠진 상태가 드러나고 design 링크가 그 variant를 바로 엽니다
-appliesWhen:
-  - 라이브러리 master를 기준으로 `ui`, `widget` 부품을 구현하거나 고칠 때
-  - 부품의 프롭이나 story 이름을 Figma 속성에 맞출 때
-reviewWith: storybook/file-name-stories-after-figma-property-values, storybook/design-link-each-story-to-its-figma-node, storybook/design-map-figma-properties-to-props-in-the-meta-box
-tags: transcription, props, story, library
+layer: full
+readWhen: master로 부품, story를 고칠 때
 ---
 
-## Carry Library Properties into Props and Stories
+# 프롭과 story로 옮기는 master 속성 축과 값
 
-**Impact: HIGH (Figma 값, 프롭 값, story 이름이 한 말로 이어져 빠진 상태가 드러나고 design 링크가 그 variant를 바로 엽니다)**
+master가 기준이면 `VARIANT` 축은 프롭, 값은 story, variant 노드는 design 링크입니다.
+`Hover`, `Focus`, `Pressed`는 CSS이고 동작과 데이터는 코드가 기준입니다.
 
 라이브러리 master로 부품을 구현할 때는 master가 모양과 속성 축의 기준입니다.
-`VARIANT` 축은 프롭으로, 축의 값은 story로, variant 노드는 그 story의 design 링크로 옮깁니다.
-동작과 데이터의 스펙은 여전히 코드입니다. 값 형식, 이벤트, 서버 데이터는 기존 계약을 따릅니다.
+값 형식, 이벤트, 서버 데이터는 기존 계약을 따릅니다.
 
 | Figma | 코드 |
 | --- | --- |
@@ -33,16 +26,88 @@ tags: transcription, props, story, library
 
 - 프롭 값이 Figma 값과 다르면(`Variant=Fill`과 `variant="contained"`) story 파일의 meta 위 상자에 대응을 적습니다.
 - master의 `Size`별 높이와 안쪽 여백은 표본이 아니라 그 크기 값의 기준입니다.
-  `intent-treat-frame-sizes-and-sample-text-as-samples`는 화면 프레임의 치수에만 겁니다.
-- master를 읽는 MCP 호출은 `read-choose-the-node-each-tool-reads`의 master set 행이 정합니다.
+  9.3은 화면 프레임의 치수에만 겁니다.
+- master를 읽는 MCP 호출은 8.2의 master set 행이 정합니다.
 
 참고: [Storybook 문서: 이름과 계층](https://storybook.js.org/docs/writing-stories/naming-components-and-hierarchy),
 [addon-designs](https://github.com/storybookjs/addon-designs).
 
 **Incorrect 1 (story 이름이 Figma 값과 다르고 design 링크가 없습니다):**
 
-<<< ../examples/transcription-carry-library-properties-into-props-and-stories/01-incorrect.stories.tsx
+```tsx
+// src/component/ui/select/select.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {Select} from "@/component/ui/select/select";
+
+const meta = {
+	title: "ui/Select",
+	component: Select,
+	args: {size: "medium", value: "", options: [], onChange: fn()},
+} satisfies Meta<typeof Select>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Empty: Story = {};
+
+export const Selected: Story = {args: {value: "option-1"}};
+```
 
 **Correct 1 (값마다 story를 두고 variant 노드를 잇고 제안 상태의 결정을 상자에 남깁니다):**
 
-<<< ../examples/transcription-carry-library-properties-into-props-and-stories/02-correct.stories.tsx
+```tsx
+// src/component/ui/select/select.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {Select} from "@/component/ui/select/select";
+
+const select_options = [
+	{value: "option-1", label: "옵션 1"},
+	{value: "option-2", label: "옵션 2"},
+];
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Figma의 select 속성, DS 1.1.0
+//
+// State=Hover     CSS 의사 클래스로 표시되므로, story를 두지 않습니다.
+// State=Focus     CSS 의사 클래스로 표시되므로, story를 두지 않습니다.
+// State=Disabled  라이브러리에서 제안된 상태이며, disabled 프롭으로 구현합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const meta = {
+	title: "component/ui/select",
+	component: Select,
+	args: {size: "medium", value: "", options: select_options, onChange: fn()},
+} satisfies Meta<typeof Select>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Placeholder: Story = {
+	parameters: {design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=40-12"}},
+};
+
+export const Filled: Story = {
+	args: {value: "option-1"},
+	parameters: {design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=40-13"}},
+};
+
+export const Small: Story = {
+	args: {size: "small"},
+	parameters: {design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=40-4"}},
+};
+
+export const Large: Story = {
+	args: {size: "large"},
+	parameters: {design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=40-20"}},
+};
+
+export const Disabled: Story = {
+	args: {disabled: true},
+	parameters: {design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=40-15"}},
+};
+```

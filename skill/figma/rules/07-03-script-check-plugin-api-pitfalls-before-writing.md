@@ -1,19 +1,11 @@
 ---
-title: Check Plugin API Pitfalls Before Writing
-titleKo: 스크립트 작성 전 Plugin API 함정 확인
-impact: HIGH
-impactDescription: 오류 없이 돌았지만 속성 연결이 빠지거나 색, 순서, 크기가 틀어진 결과를 publish 전에 막습니다
-appliesWhen:
-  - variant를 복제하거나 속성 값, 속성 순서를 바꿀 때
-  - 변수를 칠하기에 묶거나 인스턴스, 슬롯 안 노드를 읽을 때
-  - 같은 호출에서 만든 노드의 크기를 읽거나 글자 레이어 이름을 붙일 때
-  - auto layout 크기 축, master 크기, 링 효과를 정할 때
-tags: script, plugin-api, pitfall
+layer: full
+readWhen: `use_figma` 스크립트를 짤 때
 ---
 
-## Check Plugin API Pitfalls Before Writing
+# 스크립트 작성 전 Plugin API 함정 확인
 
-**Impact: HIGH (오류 없이 돌았지만 속성 연결이 빠지거나 색, 순서, 크기가 틀어진 결과를 publish 전에 막습니다)**
+복제, 속성 순서, 숨긴 노드, 크기는 오류 없이 틀어지므로 스크립트를 짜기 전에 함정 표를 봅니다.
 
 아래 함정은 스크립트가 오류 없이 끝나도 결과가 틀어집니다.
 해당하는 작업이면 스크립트를 쓰기 전에 처리 칸대로 짭니다.
@@ -42,8 +34,25 @@ tags: script, plugin-api, pitfall
 
 **Incorrect 1 (variant를 복제하고 이름만 바꿔 글자 속성 연결이 빠진 채 남습니다):**
 
-<<< ../examples/script-check-plugin-api-pitfalls-before-writing/01-incorrect.js
+```js
+const select = await figma.getNodeByIdAsync(selectSetId);
+const hover = select.children.find((variant) => variant.name === "Size=Medium, Value=Filled, State=Hover");
+const disabled = hover.clone();
+
+select.appendChild(disabled);
+disabled.name = "Size=Medium, Value=Filled, State=Disabled";
+```
 
 **Correct 1 (복제한 variant의 글자 레이어에 속성 연결을 다시 겁니다):**
 
-<<< ../examples/script-check-plugin-api-pitfalls-before-writing/02-correct.js
+```js
+const select = await figma.getNodeByIdAsync(selectSetId);
+const valueTextKey = Object.keys(select.componentPropertyDefinitions).find((key) => key.startsWith("Value text#"));
+const hover = select.children.find((variant) => variant.name === "Size=Medium, Value=Filled, State=Hover");
+const disabled = hover.clone();
+const value = disabled.findOne((node) => node.name === "Value");
+
+select.appendChild(disabled);
+disabled.name = "Size=Medium, Value=Filled, State=Disabled";
+value.componentPropertyReferences = {...value.componentPropertyReferences, characters: valueTextKey};
+```

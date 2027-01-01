@@ -1,19 +1,14 @@
 ---
-title: Use Existing Icons or Downloaded Assets
-titleKo: 기존 글리프나 내려받은 에셋을 쓰는 아이콘과 이미지
-impact: MEDIUM
-impactDescription: 만료되는 에셋 URL과 손으로 그린 도형이 코드에 남지 않습니다
-appliesWhen:
-  - Figma의 아이콘, 로고, 이미지를 코드에 넣을 때
-  - 코드에 `figma.com/api/mcp/asset` URL이나 손으로 쓴 SVG `path`가 들어갈 때
-tags: transcription, icons, assets
+layer: full
+readWhen: 에셋을 받을 때
 ---
 
-## Use Existing Icons or Downloaded Assets
+# 기존 글리프나 내려받은 에셋을 쓰는 아이콘과 이미지
 
-**Impact: MEDIUM (만료되는 에셋 URL과 손으로 그린 도형이 코드에 남지 않습니다)**
+아이콘은 프로젝트 세트의 같은 모양을 쓰고 없으면 `download_assets`로 `asset/icon/`에 받으며,
+데이터 그림은 응답 URL을 씁니다.
+MCP 에셋 URL이나 손으로 그린 `path`를 남기지 않습니다.
 
-아이콘은 프로젝트 아이콘 세트에서 먼저 찾고 없으면 Figma 에셋을 내려받아 저장소의 `asset/icon/`에 저장합니다.
 스크린샷 URL은 수명이 짧고 `get_design_context` 에셋 URL도 시간이 지나면 만료됩니다.
 두 URL을 코드에 남기면 배포한 화면에서 그림이 사라집니다.
 
@@ -39,16 +34,28 @@ flowchart LR
 
 **Incorrect 1 (MCP 에셋 URL을 그대로 코드에 둡니다):**
 
-<<< ../examples/transcription-use-existing-icons-or-downloaded-assets/01-incorrect.tsx
+```tsx
+export const PinIcon = () => <img src="https://www.figma.com/api/mcp/asset/30e68a16/b2ddc.svg" alt="" />;
+```
 
 **Correct 1 (내려받아 저장한 에셋을 가져옵니다):**
 
-<<< ../examples/transcription-use-existing-icons-or-downloaded-assets/02-correct.tsx
+```tsx
+import pinIconUrl from "@/asset/icon/pin.svg";
+
+export const PinIcon = () => <img src={pinIconUrl} alt="" />;
+```
 
 **Incorrect 2 (스크린샷의 모양을 보고 `path`를 손으로 그립니다):**
 
-<<< ../examples/transcription-use-existing-icons-or-downloaded-assets/03-incorrect.tsx
+```tsx
+<svg viewBox="0 0 16 16">
+	<path d="M3 4h10l-4 5v4l-2-1V9z" />
+</svg>
+```
 
 **Correct 2 (모양이 같은 기존 글리프를 씁니다):**
 
-<<< ../examples/transcription-use-existing-icons-or-downloaded-assets/04-correct.tsx
+```tsx
+<FilterIcon />
+```

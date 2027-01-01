@@ -1,20 +1,15 @@
 ---
-title: Mark Each Page Kind with One Symbol
-titleKo: 페이지 종류를 나타내는 이름 앞 기호 하나
-impact: HIGH
-impactDescription: 페이지 목록만 보고 페이지 종류를 가르고 스크립트가 이름으로 페이지를 찾습니다
-appliesWhen:
-  - 라이브러리 파일에 페이지를 만들거나 이름을 바꿀 때
-  - 페이지 묶음 사이에 구분선을 넣거나 뺄 때
-tags: file, page, divider
+layer: full
+readWhen: 스크립트로 페이지를 다룰 때
 ---
 
-## Mark Each Page Kind with One Symbol
+# 페이지 종류를 나타내는 이름 앞 기호 하나
 
-**Impact: HIGH (페이지 목록만 보고 페이지 종류를 가르고 스크립트가 이름으로 페이지를 찾습니다)**
+페이지 이름은 종류 기호 하나와 공백으로 시작합니다(`★` 표지, `¶` 안내, `#` 목차, `∷` 변수 견본, `❖` master,
+`✱` 문서용 부품).
+이모지는 쓰지 않고 묶음 사이에 페이지 구분선을 둡니다.
 
-페이지 이름은 종류를 뜻하는 기호 하나와 공백으로 시작합니다.
-기호는 채도 없는 글자만 쓰고 이모지는 쓰지 않습니다.
+기호는 채도 없는 글자만 씁니다.
 `❖`는 Figma 레이어 목록의 master 아이콘, `∷`는 스타일 아이콘과 같은 모양이라 따로 외울 것이 없습니다.
 
 | 기호 | 페이지 | 예 |
@@ -38,8 +33,32 @@ tags: file, page, divider
 
 **Incorrect 1 (이모지와 맨 이름이 섞여 페이지 종류를 이름으로 가를 수 없습니다):**
 
-<<< ../examples/file-mark-each-page-kind-with-one-symbol/01-incorrect.markdown
+```markdown
+📔 Cover
+Read me
+🎨 Colors
+🧩 button
+🧩 select
+Order table
+🛠 Utility
+```
 
 **Correct 1 (기호 하나로 종류를 표시하고 묶음 사이에 구분선을 둡니다):**
 
-<<< ../examples/file-mark-each-page-kind-with-one-symbol/02-correct.markdown
+```markdown
+★ Cover
+¶ Read me
+¶ Changelog
+---
+# foundation
+∷ color
+---
+# ui
+❖ button
+❖ select
+---
+# widget
+❖ order-table
+---
+✱ utility
+```

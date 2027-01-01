@@ -1,20 +1,12 @@
 ---
-title: Use Sections Only for Master Groups
-titleKo: 섹션 용도를 개발에 넘기는 master 묶음으로 제한
-impact: HIGH
-impactDescription: Ready for dev 표시가 개발에 넘길 master에만 붙어 Dev Mode에서 볼 곳이 헷갈리지 않습니다
-appliesWhen:
-  - ❖ 페이지에 섹션이나 frame을 만들 때
-  - 예시, 목차, 안내, 토큰 견본을 페이지에 놓을 때
-tags: layer, section, dev-mode
+layer: brief
 ---
 
-## Use Sections Only for Master Groups
+# 섹션 용도를 개발에 넘기는 master 묶음으로 제한
 
-**Impact: HIGH (Ready for dev 표시가 개발에 넘길 master에만 붙어 Dev Mode에서 볼 곳이 헷갈리지 않습니다)**
+섹션은 개발에 넘기는 master 묶음에만 쓰고 예시, 목차, 안내, 토큰 견본은 frame에 둡니다.
+❖ 페이지에는 섹션 하나와 `examples` frame만 둡니다.
 
-섹션은 개발에 넘기는 master 묶음에만 씁니다.
-예시, 목차, 안내, 토큰 견본은 frame에 둡니다.
 Ready for dev는 섹션, frame, 컴포넌트에 표시할 수 있습니다.
 이 skill은 섹션 단위로 표시하기로 정했습니다.
 그래서 섹션이면 개발에 넘길 대상으로 보입니다.
@@ -33,8 +25,27 @@ master가 없는 섹션은 만들지 않습니다.
 
 **Incorrect 1 (예시와 안내까지 섹션으로 만들어 개발에 넘길 대상처럼 보입니다):**
 
-<<< ../examples/layer-use-sections-only-for-master-groups/01-incorrect.markdown
+```markdown
+❖ select
+  Section  select
+    select
+  Section  examples
+    OpenWithManyOptions
+  Section  사용법
+    선택 상자 쓰는 법
+```
 
 **Correct 1 (master 묶음만 섹션이고 예시는 frame입니다):**
 
-<<< ../examples/layer-use-sections-only-for-master-groups/02-correct.markdown
+```markdown
+❖ select
+  Section  select
+    select
+    .select/option
+    _labels / select
+    _header
+  Frame    examples
+    _header
+    OpenWithManyOptions
+    _captions
+```

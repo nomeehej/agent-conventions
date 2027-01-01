@@ -1,19 +1,11 @@
 ---
-title: Lay Variants Out as a Labeled Matrix
-titleKo: 이름표를 단 행렬로 variant 배치
-impact: MEDIUM
-impactDescription: 행렬만 보고 빠진 조합을 찾고 끌어다 놓은 인스턴스가 늘 같은 기본 variant로 나옵니다
-appliesWhen:
-  - set 안 variant를 배치하거나 다시 배치할 때
-  - 행렬 이름표, 괄호선, 칸을 그리거나 고칠 때
-tags: layer, variant, matrix
+layer: full
+readWhen: 행, 열이 빌 때나 정렬, 기본 variant를 다룰 때
 ---
 
-## Lay Variants Out as a Labeled Matrix
+# 이름표를 단 행렬로 variant 배치
 
-**Impact: MEDIUM (행렬만 보고 빠진 조합을 찾고 끌어다 놓은 인스턴스가 늘 같은 기본 variant로 나옵니다)**
-
-variant는 행에 `Size` → `State`, 열에 나머지 속성을 두는 행렬로 놓습니다.
+variant는 행에 `Size` → `State`, 열에 나머지를 두고 이름표와 선은 `_Matrix` 인스턴스만 씁니다.
 
 | 항목 | 기준 |
 | --- | --- |
@@ -35,8 +27,27 @@ variant는 행에 `Size` → `State`, 열에 나머지 속성을 두는 행렬�
 
 **Incorrect 1 (variant를 만든 순서대로 한 줄에 놓고 이름표를 글자로 그립니다):**
 
-<<< ../examples/layer-lay-variants-out-as-a-labeled-matrix/01-incorrect.markdown
+```markdown
+button  (만든 순서대로 한 줄)
+  Medium/Default  Medium/Hover  Small/Default  Large/Disabled  Small/Hover  ...
+
+_labels / button
+  Text  "Primary Fill"
+  Line  (직접 그린 선)
+```
 
 **Correct 1 (`Size` → `State`를 행, 나머지를 열로 두고 `_Matrix` 이름표를 답니다):**
 
-<<< ../examples/layer-lay-variants-out-as-a-labeled-matrix/02-correct.markdown
+```markdown
+                     Primary                  Neutral
+                     Fill    Outline  Text    Fill    Outline  Text
+Small   Default      ■       ■        ■       ■       ■        ■
+        Hover        ■       ■        ■       ■       ■        ■
+        Disabled     ■       ■        ■       ■       ■        ■
+Medium  Default      ■       ■        ■       ■       ■        ■
+        ...
+Large   ...
+
+_labels / button
+  _Matrix/Label, _Matrix/Bracket, _Matrix/Divider, _Matrix/Cell 인스턴스
+```

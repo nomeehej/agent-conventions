@@ -1,21 +1,14 @@
 ---
-title: Name Component Pages After Code Components
-titleKo: 코드 부품 폴더 이름과 같은 ❖ 페이지와 master 이름
-impact: HIGH
-impactDescription: Figma 페이지, 코드 폴더, Storybook title이 한 이름이라 링크 도구와 검사가 이름 대조만으로 돕니다
-appliesWhen:
-  - ❖ 페이지나 master를 만들거나 이름을 바꿀 때
-  - 라이브러리 파일의 페이지 순서를 정하거나 바꿀 때
-reviewWith: storybook/file-title-stories-with-the-figma-page-name
-tags: file, naming, page, storybook
+layer: full
+readWhen: 페이지, master를 만들거나 이름, 순서를 바꿀 때
 ---
 
-## Name Component Pages After Code Components
+# 코드 부품 폴더 이름과 같은 ❖ 페이지와 master 이름
 
-**Impact: HIGH (Figma 페이지, 코드 폴더, Storybook title이 한 이름이라 링크 도구와 검사가 이름 대조만으로 돕니다)**
+❖ 페이지, master, Storybook title 끝 마디는 코드 부품 폴더 이름(kebab-case)과 같습니다.
+`icon/<이름>`, `<상태>-<부품>` master는 예외입니다.
 
-❖ 페이지와 master 이름은 코드 부품 폴더 이름(kebab-case)과 같게 짓습니다.
-같은 이름이 Storybook title의 끝 마디가 되므로 Figma, 코드, story를 이름 대조만으로 잇습니다.
+같은 이름이 이어지므로 Figma, 코드, story를 이름 대조만으로 잇습니다.
 
 | 위치 | 이름 |
 | --- | --- |
@@ -35,8 +28,40 @@ tags: file, naming, page, storybook
 
 **Incorrect 1 (PascalCase와 띄어 쓴 이름이 섞이고 `ui`, `widget` 순서가 엉킵니다):**
 
-<<< ../examples/file-name-component-pages-after-code-components/01-incorrect.markdown
+```markdown
+★ Cover
+¶ Read me
+---
+# ui
+❖ Button
+❖ Order Table
+❖ DatePicker
+❖ Select Box
+❖ checkbox
+```
 
 **Correct 1 (코드 폴더 이름 그대로 묶음별 이름 순으로 둡니다):**
 
-<<< ../examples/file-name-component-pages-after-code-components/02-correct.markdown
+```markdown
+★ Cover
+¶ Read me
+¶ Changelog
+---
+# foundation
+∷ color
+∷ typography
+❖ icon
+---
+# ui
+❖ button
+❖ checkbox
+❖ date-picker
+❖ select
+❖ text-field
+---
+# widget
+❖ order-table
+❖ profile-dialog
+---
+✱ utility
+```

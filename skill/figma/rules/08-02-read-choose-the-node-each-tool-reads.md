@@ -1,24 +1,18 @@
 ---
-title: Choose the Node Each Tool Reads
-titleKo: MCP 도구별로 읽을 Figma 노드 선택
-impact: HIGH
-impactDescription: 같은 비용으로 화면 글자와 메모를 놓치지 않고 읽습니다
-appliesWhen:
-  - MCP 도구에 넘길 노드 id를 URL이나 메타데이터에서 선택할 때
-  - URL에 `node-id`가 없거나 `/branch/` 경로가 들어 있을 때
-tags: mcp, node, url
+layer: full
+readWhen: URL, 래퍼, master set을 읽을 때
 ---
 
-## Choose the Node Each Tool Reads
-
-**Impact: HIGH (같은 비용으로 화면 글자와 메모를 놓치지 않고 읽습니다)**
+# MCP 도구별로 읽을 Figma 노드 선택
 
 스크린샷은 화면 프레임에, 메타데이터는 메모 래퍼에 부릅니다.
+URL에 `node-id`가 없으면 추측하지 않고 요청합니다.
+
 공유받은 URL은 화면 하나가 아니라 화면과 메모, 변경 이력을 함께 감싼 래퍼를 가리킬 때가 많습니다.
 래퍼를 스크린샷으로 찍으면 화면의 글자가 읽히지 않습니다.
 화면 프레임에 메타데이터를 부르면 옆에 붙은 메모와 이력을 놓칩니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -31,7 +25,7 @@ flowchart LR
 | --- | --- | --- |
 | 메모 래퍼 | 화면 프레임, 메모 프레임, 이력 표를 형제로 품은 바깥 `frame` | `get_metadata` |
 | 화면 프레임 | 1920, 1440, 375 같은 기기 폭이고 GNB 같은 공통 인스턴스를 품은 `frame` | `get_screenshot`, `get_variable_defs` |
-| 반복 단위, 컴포넌트 | 같은 `name`과 크기로 여러 번 나오는 `frame`, `instance` | `read-call-design-context-only-on-small-unmatched-nodes`가 정합니다 |
+| 반복 단위, 컴포넌트 | 같은 `name`과 크기로 여러 번 나오는 `frame`, `instance` | 8.3이 정합니다 |
 | 라이브러리 master set | `Size=Medium, State=Default` 같은 이름의 자식 variant가 여럿인 노드 | `get_screenshot`은 set 하나, `get_metadata`는 variant 하나, 속성 축과 variant id는 읽기 전용 `use_figma` |
 
 - 래퍼 id만 받았으면 메타데이터에서 화면 프레임 id를 찾아 스크린샷을 그 id로 부릅니다.
@@ -41,7 +35,7 @@ flowchart LR
   variant 135개 set이 그 예입니다.
 - 속성 축과 variant id는 `use_figma`로 `componentPropertyDefinitions`와 `children`의 `name`, `id`를 읽어 얻습니다.
 
-### URL 읽기
+## URL 읽기
 
 | URL, 노드 id | 처리 |
 | --- | --- |
@@ -56,8 +50,13 @@ flowchart LR
 
 **Incorrect 1 (래퍼에 스크린샷을 불러 화면이 메모와 함께 줄어듭니다):**
 
-<<< ../examples/read-choose-the-node-each-tool-reads/01-incorrect.txt
+```text
+get_screenshot  12:340 상품 목록_전체  원본 2834x2403 → 1600x1357  표 글자가 읽히지 않음
+```
 
 **Correct 1 (메타데이터로 화면 프레임을 찾아 그 프레임만 찍습니다):**
 
-<<< ../examples/read-choose-the-node-each-tool-reads/02-correct.txt
+```text
+get_metadata    12:340 상품 목록_전체  화면 프레임 12:341, 메모 12:395, 이력 12:401
+get_screenshot  12:341 상품 목록       원본 1920x2169 → 1416x1600  표 글자가 읽힘
+```

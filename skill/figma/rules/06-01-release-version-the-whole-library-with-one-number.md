@@ -1,21 +1,16 @@
 ---
-title: Version the Whole Library with One Number
-titleKo: 라이브러리 전체의 단일 버전 번호
-impact: HIGH
-impactDescription: 서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 나타냅니다
-appliesWhen:
-  - Changelog 줄의 변경 종류나 릴리스 번호를 정할 때
-  - 부품마다 버전 번호를 붙이려 할 때
-tags: release, version, semver
+layer: brief
 ---
 
-## Version the Whole Library with One Number
+# 라이브러리 전체의 단일 버전 번호
 
-**Impact: HIGH (서로 얽힌 부품이 한 번호 안에서 늘 맞고 코드는 어디까지 반영했는지 번호 하나로 나타냅니다)**
+버전은 라이브러리에 `DS 1.1.0` 하나이며 가장 큰 변경을 따라 `Breaking`(삭제, 개명)은 major, `Added`는 minor,
+`Fixed`(모양)는 patch입니다.
+`Docs`만이면 번호를 받지 않습니다.
 
-버전은 라이브러리 전체에 `DS 1.1.0` 하나를 붙이고 부품마다 번호를 두지 않습니다.
-Figma publish는 파일 하나를 한 번에 올립니다.
-라이브러리에는 번호를 적는 칸이 없습니다.
+부품마다 번호를 두지 않습니다.
+Figma publish는 파일 하나를 한 번에 올리고 라이브러리에는 번호를 적는 칸이 없기 때문입니다.
+
 릴리스 번호는 그 릴리스 줄 가운데 가장 큰 변경 종류를 따릅니다.
 
 | 종류 | 변경 | 1.0.0에서 |
@@ -34,8 +29,17 @@ Figma publish는 파일 하나를 한 번에 올립니다.
 
 **Incorrect 1 (부품마다 번호를 달아 어느 번호끼리 맞는지 알 수 없습니다):**
 
-<<< ../examples/release-version-the-whole-library-with-one-number/01-incorrect.markdown
+```markdown
+❖ button        button v1.2
+❖ select        select 1.0.3
+❖ order-table   order-table 2.1 (button 1.1, select 1.0.2 기준)
+```
 
 **Correct 1 (릴리스 하나에 번호 하나를 붙이고 가장 큰 종류로 번호를 정합니다):**
 
-<<< ../examples/release-version-the-whole-library-with-one-number/02-correct.markdown
+```markdown
+DS 1.0.0 → DS 1.1.0  2026-11-20
+  loading-button  Added  새 master
+  select          Fixed  Hover 테두리 border/hover
+  ¶ Read me       Docs   노트 쓰는 법 문단
+```

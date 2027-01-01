@@ -1,17 +1,12 @@
 ---
-title: Ask Before Building When UX Notes and GUI Disagree
-titleKo: UX 메모와 GUI 화면 불일치의 구현 전 질문
-impact: HIGH
-impactDescription: 어긋난 두 디자인 중 하나를 말없이 선택해 구현했다가 되돌리는 비용을 막습니다
-appliesWhen:
-  - Figma 메모, 변경 이력, 와이어프레임에 GUI 화면과 다른 조건, 순서, 문구가 있을 때
-  - 같은 화면이 UX 파일과 GUI 파일에 다르게 그려져 있을 때
-tags: intent, ux, questions
+layer: full
+readWhen: 답을 받을 수 없을 때
 ---
 
-## Ask Before Building When UX Notes and GUI Disagree
+# UX 메모와 GUI 화면 불일치의 구현 전 질문
 
-**Impact: HIGH (어긋난 두 디자인 중 하나를 말없이 선택해 구현했다가 되돌리는 비용을 막습니다)**
+메모, 이력, UX 화면과 GUI의 조건, 순서가 어긋나면 구현 전에 모아 묻고 문구만 다르면 GUI를 따라 보고합니다.
+두 안을 합치지 않습니다.
 
 UX 메모와 GUI 화면은 따로 고쳐져 한쪽만 최신인 일이 흔합니다.
 메타데이터 한 번에 메모와 화면이 함께 오므로 어긋난 지점을 찾아 구현 전에 묻습니다.
@@ -40,8 +35,16 @@ flowchart LR
 
 **Incorrect 1 (메모와 다른 화면을 말없이 따라 구현합니다):**
 
-<<< ../examples/intent-ask-when-ux-notes-and-gui-disagree/01-incorrect.txt
+```text
+구현 완료: 상품 목록
+정렬  판매가순. 화면 12:341의 정렬 화살표를 따름
+```
 
 **Correct 1 (두 출처를 나란히 적어 구현 전에 묻습니다):**
 
-<<< ../examples/intent-ask-when-ux-notes-and-gui-disagree/02-correct.txt
+```text
+확인 필요: 상품 목록
+정렬  메모 12:395  최초 진입 시 등록일 최신순
+      화면 12:341  판매가 컬럼에 정렬 화살표가 켜져 있음
+      등록일 최신순과 판매가순 중 어느 쪽을 따를까요?
+```

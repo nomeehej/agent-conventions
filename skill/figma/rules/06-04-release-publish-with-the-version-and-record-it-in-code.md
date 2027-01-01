@@ -1,20 +1,14 @@
 ---
-title: Publish with the Version and Record It in Code
-titleKo: publish 설명의 버전과 코드의 반영 버전 기록
-impact: HIGH
-impactDescription: 화면 디자이너와 개발이 번호 하나로 어디까지 받았는지 맞추고 Dev Mode 상태가 실제 반영과 맞습니다
-appliesWhen:
-  - 라이브러리를 publish하거나 릴리스 칸을 닫을 때
-  - 라이브러리 변경을 코드에 반영하고 PR을 올릴 때
-reviewWith: storybook/docs-show-the-applied-library-version
-tags: release, publish, dev-mode
+layer: full
+readWhen: publish, Dev Mode 상태를 다룰 때
 ---
 
-## Publish with the Version and Record It in Code
+# publish 설명의 버전과 코드의 반영 버전 기록
 
-**Impact: HIGH (화면 디자이너와 개발이 번호 하나로 어디까지 받았는지 맞추고 Dev Mode 상태가 실제 반영과 맞습니다)**
+publish는 사람이 하며 설명 첫 줄은 `DS 1.1.0`입니다.
+코드에 반영하면 Storybook `brandTitle`과 PR 제목에 같은 번호를 적습니다.
 
-publish 설명 첫 줄에 `DS 1.1.0`을, 다음 줄부터 그 릴리스 칸의 줄을 적습니다.
+publish 설명은 첫 줄에 `DS 1.1.0`을, 다음 줄부터 그 릴리스 칸의 줄을 적습니다.
 이름 붙인 버전은 따로 만들지 않습니다. 설명이 버전 기록과 받는 쪽 Updates 창에 그대로 남기 때문입니다.
 급한 고침 하나만 낼 때도 번호(`DS 1.0.1`)와 Changelog 줄을 씁니다.
 
@@ -39,8 +33,28 @@ Done with changes도 사람이 표시합니다.
 
 **Incorrect 1 (publish 설명과 PR 제목에 번호가 없어 어느 판인지 알 수 없습니다):**
 
-<<< ../examples/release-publish-with-the-version-and-record-it-in-code/01-incorrect.markdown
+```markdown
+publish 설명
+  버튼 수정
+
+Storybook 제목
+  관리자 콘솔
+
+PR 제목
+  버튼 색 수정
+```
 
 **Correct 1 (publish 설명, Storybook, PR 제목이 같은 번호를 씁니다):**
 
-<<< ../examples/release-publish-with-the-version-and-record-it-in-code/02-correct.markdown
+```markdown
+publish 설명
+  DS 1.1.0
+  loading-button  Added  제출 중 버튼 master
+  select          Fixed  Hover 테두리 border/hover
+
+Storybook 제목
+  관리자 콘솔 DS 1.1.0
+
+PR 제목
+  DS 1.1.0 select Hover 테두리
+```

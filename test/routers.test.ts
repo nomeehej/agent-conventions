@@ -64,6 +64,7 @@ test("every generated index lists exactly the local rules in canonical order wit
 const layeredMentions: Record<string, string[]> = {
 	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.mjs"],
 	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
+	figma: ["`rules/NN-MM-*.md`", "**라이브러리 파일**"],
 	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],
 	server: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**모듈**"],
 	testing: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**층**"],

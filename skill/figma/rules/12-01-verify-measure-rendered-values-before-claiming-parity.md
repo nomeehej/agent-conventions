@@ -1,23 +1,14 @@
 ---
-title: Measure Rendered Values Before Claiming Parity
-titleKo: 완료 보고 전 렌더 값 실측과 라이브러리 검사
-impact: HIGH
-impactDescription: 눈으로 대조해서는 놓치는 간격, 색, 빠진 상태를 수치로 확인하고 보고합니다
-appliesWhen:
-  - Figma 기준 구현이나 수정을 마무리하거나 완료로 보고할 때
-  - Figma 라이브러리 파일을 고친 작업을 마무리하거나 완료로 보고할 때
-  - 라이브러리 파일의 검사만 돌려 위반을 보고할 때
-requiredOnCompletion: true
-reviewWith: storybook/verify-build-storybook-and-run-story-tests
-tags: verify, parity, measurement, library
+layer: full
+readWhen: 마무리하거나 검사할 때
 ---
 
-## Measure Rendered Values Before Claiming Parity
+# 완료 보고 전 렌더 값 실측과 라이브러리 검사
 
-**Impact: HIGH (눈으로 대조해서는 놓치는 간격, 색, 빠진 상태를 수치로 확인하고 보고합니다)**
+완료 전 라우트나 story의 렌더 값을 행마다 재 `PASS`, `DRIFT` 판정을 붙이고 눈 대조로 일치를 말하지 않습니다.
+라이브러리를 고쳤으면 `use_figma` 검사 위반을 0으로 만듭니다.
 
 스크린샷을 눈으로 대조하면 1px 간격, 비슷한 회색, 빠진 상태를 놓칩니다.
-실제 라우트에서 렌더 값을 읽어 대조 행마다 견줍니다.
 라우트가 없는 `ui`, `widget` 부품은 그 부품의 story에서 읽습니다.
 수치로 확인한 행만 일치로 보고합니다.
 무엇을 확인할지는 작업 종류가 정합니다.
@@ -30,7 +21,7 @@ tags: verify, parity, measurement, library
 | 구현과 라이브러리 구성을 함께 함 | 두 작업의 확인을 모두 합니다 |
 | 디자인을 읽기만 함. 코드도 Figma도 바꾸지 않음 | 잴 값이 없습니다. 보고의 `차이` 항목에 `측정 대상 없음`을 적고 끝냅니다 |
 
-### 재는 차례
+## 재는 차례
 
 1. 아래 대조 행 기준에 따라 대조 행을 만듭니다.
    요소, 속성, 기대 값을 한 행에 두고 토큰이 있으면 그 이름도 적습니다.
@@ -45,7 +36,7 @@ tags: verify, parity, measurement, library
 브라우저 스크린샷을 Figma 스크린샷 옆에 두고 배치와 누락을 봅니다.
 이 대조가 수치 판정을 대신하지는 않습니다.
 
-### 대조 행
+## 대조 행
 
 행은 이번 변경이 새로 만들거나 바꾼 요소의 속성 가운데 Figma에서 옮긴 값에만 만듭니다.
 
@@ -55,7 +46,7 @@ tags: verify, parity, measurement, library
 | Figma 쪽 값을 `get_variable_defs`나 이미 받은 응답에서 얻지 못한 행 | `UNMEASURED`로 두고 보고에 남깁니다. `PASS`, `DRIFT`를 붙이지 않습니다 |
 | 에셋 | 로컬 파일이 비어 있지 않은지, 렌더 폭과 높이가 Figma 비율과 맞는지도 행으로 둡니다 |
 
-### 판정
+## 판정
 
 ```mermaid
 flowchart LR
@@ -78,7 +69,7 @@ flowchart LR
 
 판정 어휘는 jeltehomminga/figma-design-skills의 `design-fidelity-verify`(MIT)에서 가져왔습니다.
 
-### 라이브러리 검사
+## 라이브러리 검사
 
 라이브러리 파일을 고쳤으면 읽기만 하는 `use_figma` 스크립트로 바뀐 페이지의 위반을 셉니다.
 검사 범위는 바뀐 ❖ 페이지의 master와 그 섹션입니다.
@@ -89,18 +80,18 @@ flowchart LR
 
 | 검사 | 위반 | 규칙 |
 | --- | --- | --- |
-| 페이지 이름 | 기호 없는 이름, 이모지 | `file-mark-each-page-kind-with-one-symbol` |
-| 페이지 구성 | ❖ 페이지의 섹션이 하나가 아님, 섹션과 `examples` frame 밖의 노드, master 없는 섹션 | `layer-use-sections-only-for-master-groups` |
-| master 깊이 | 섹션 바로 아래가 아닌 master, master도 `_` 문서용 레이어도 아닌 섹션 직속 노드 | `layer-put-masters-directly-under-the-section` |
-| 레이어 이름 | `Frame 12` 같은 기본 이름, 가운뎃점 | `layer-name-layers-by-role` |
-| 행렬 이름표 | `_labels` 안에 `_Matrix` 인스턴스가 아닌 노드 | `layer-lay-variants-out-as-a-labeled-matrix` |
-| 예시 frame | master가 든 예시 frame, 예시 frame 바로 아래의 글자, `_header`가 없는 예시 frame | `layer-show-compositions-in-the-examples-frame` |
-| 배치 | 줄 첫 상자의 왼쪽 끝이 한 기준선이 아님, 세로로 겹치는 상자의 위 끝이 다름, 상자, 머리글, 노트가 겹침, 예시 frame의 x나 폭이 섹션과 다름 | `layer-lay-variants-out-as-a-labeled-matrix`, `layer-show-compositions-in-the-examples-frame` |
-| 묶이지 않은 값 | 변수에 묶이지 않은 칠하기와 테두리, 글자 스타일 없는 글자, primitive 변수에 직접 묶인 색 | `variable-bind-visual-values-to-variables-and-styles` |
-| 변수 | scope가 `ALL_SCOPES`인 semantic 변수, Web 코드 문법이 없는 semantic 변수, publish에서 숨기지 않은 primitive 변수 | `variable-name-variables-after-code-tokens` |
-| 속성 순서 | 종류 → `Size` → 내용 → `State`가 아닌 속성, 어긋난 `Size`, `State` 값 순서 | `property-share-axis-names-values-and-order` |
-| 노트 | 작성자나 날짜가 없는 노란 노트 | `note-sign-dated-notes-and-remove-them-when-settled` |
-| master 설명 | 설명이 없는 master. 아이콘 master는 뺍니다 | `note-describe-masters-with-purpose-and-code-path` |
+| 페이지 이름 | 기호 없는 이름, 이모지 | 1.2 |
+| 페이지 구성 | ❖ 페이지의 섹션이 하나가 아님, 섹션과 `examples` frame 밖의 노드, master 없는 섹션 | 2.1 |
+| master 깊이 | 섹션 바로 아래가 아닌 master, master도 `_` 문서용 레이어도 아닌 섹션 직속 노드 | 2.2 |
+| 레이어 이름 | `Frame 12` 같은 기본 이름, 가운뎃점 | 2.4 |
+| 행렬 이름표 | `_labels` 안에 `_Matrix` 인스턴스가 아닌 노드 | 2.5 |
+| 예시 frame | master가 든 예시 frame, 예시 frame 바로 아래의 글자, `_header`가 없는 예시 frame | 2.6 |
+| 배치 | 줄 첫 상자의 왼쪽 끝이 한 기준선이 아님, 세로로 겹치는 상자의 위 끝이 다름, 상자, 머리글, 노트가 겹침, 예시 frame의 x나 폭이 섹션과 다름 | 2.5, 2.6 |
+| 묶이지 않은 값 | 변수에 묶이지 않은 칠하기와 테두리, 글자 스타일 없는 글자, primitive 변수에 직접 묶인 색 | 4.1 |
+| 변수 | scope가 `ALL_SCOPES`인 semantic 변수, Web 코드 문법이 없는 semantic 변수, publish에서 숨기지 않은 primitive 변수 | 4.2 |
+| 속성 순서 | 종류 → `Size` → 내용 → `State`가 아닌 속성, 어긋난 `Size`, `State` 값 순서 | 3.1 |
+| 노트 | 작성자나 날짜가 없는 노란 노트 | 5.2 |
+| master 설명 | 설명이 없는 master. 아이콘 master는 뺍니다 | 5.3 |
 
 참고: [Figma 문서: 사용자 지정 규칙](https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/#output-rules),
 [MDN: getComputedStyle()](https://developer.mozilla.org/en-US/docs/Web/API/Window/getComputedStyle),
@@ -108,12 +99,40 @@ flowchart LR
 
 **Incorrect 1 (눈으로 대조한 결과를 일치로 보고합니다):**
 
-<<< ../examples/verify-measure-rendered-values-before-claiming-parity/01-incorrect.txt
+```text
+검증: 상품 목록
+Figma 스크린샷과 대조했고 동일합니다.
+```
 
 **Correct 1 (렌더 값을 행마다 재고 판정을 붙입니다):**
 
-<<< ../examples/verify-measure-rendered-values-before-claiming-parity/02-correct.txt
+```text
+검증: 상품 목록, /products, 1회차
+요소                     속성           기대                               실측       판정
+.productsPage__row       padding-left   --app-space-inline 12px            12px       PASS
+.productsPage__stock     border-left    --app-color-border, Figma #dee2e6  #d9d9d9    DRIFT
+.productsPage__name      font-size      --app-font-size-body 16px          15px 직접  HARDCODED
+.productsPage__row:hover background     --app-color-fill-muted             -          VARIANT
+빈 목록 문구             -              등록된 상품이 없습니다             없음       MISSING
+.productsPage__pinIcon   width, height  16x16, @/asset/icon/pin.svg        16x16      PASS
+```
 
 **Correct (라이브러리만 고친 작업은 렌더 값 대신 검사 위반과 섹션 대조를 남깁니다):**
 
-<<< ../examples/verify-measure-rendered-values-before-claiming-parity/03-correct.txt
+```text
+검사: ❖ select, 라이브러리 구성
+렌더 값         재지 않음, 코드 변경 없음
+페이지 이름     0
+페이지 구성     0
+master 깊이     0
+레이어 이름     1회차 1 (Frame 12) → 고친 뒤 0
+행렬 이름표     0
+예시 frame      0
+배치            0
+묶이지 않은 값  0
+변수            0
+속성 순서       1회차 1 (State 값이 Disabled, Hover 순서) → 고친 뒤 0
+노트            0
+master 설명     0
+섹션 대조       select 섹션과 Storybook component/ui/select story 5개, 잘림과 겹침 없음
+```

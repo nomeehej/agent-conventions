@@ -1,26 +1,18 @@
 ---
-title: Call get_design_context Only on Small Unmatched Nodes
-titleKo: `get_design_context` 호출을 대응물 없는 작은 노드로 제한
-impact: CRITICAL
-impactDescription: 가장 비싼 도구의 비용이 디자인 파일의 정리 상태를 따라 불어나지 않게 막습니다
-appliesWhen:
-  - 스크린샷과 메타데이터에서 본 요소의 저장소 대응물을 찾을 때
-  - `get_design_context`를 부르거나 그 대상 노드를 선택할 때
-  - `get_design_context` 응답이 코드 대신 메타데이터로 오거나 성기다고 알릴 때
-tags: mcp, budget, design-context
+layer: full
+readWhen: `get_design_context`를 부를 때
 ---
 
-## Call get_design_context Only on Small Unmatched Nodes
+# `get_design_context` 호출을 대응물 없는 작은 노드로 제한
 
-**Impact: CRITICAL (가장 비싼 도구의 비용이 디자인 파일의 정리 상태를 따라 불어나지 않게 막습니다)**
+`get_design_context`는 저장소나 UI 라이브러리에 대응물이 없는 가장 작은 노드와 스크린샷으로 글자가 안 읽히는 노드에만
+부릅니다.
+공식 `figma-design-to-code`보다 이 규칙이 앞섭니다.
 
-`get_design_context`는 대응물이 없는 요소를 읽을 때만 부르고 그중 가장 작은 노드를 선택합니다.
-비용이 노드 수에 비례합니다.
-대응물이 있는 요소는 코드로 읽어도 쓸 곳이 없습니다.
-대응물은 저장소나 프로젝트가 쓰는 UI 라이브러리에 이미 있는 컴포넌트입니다.
+비용이 노드 수에 비례하고 대응물이 있는 요소는 코드로 읽어도 쓸 곳이 없습니다.
 스크린샷과 메타데이터를 읽은 뒤 요소마다 대응물을 먼저 찾고 없는 요소만 남깁니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -45,7 +37,7 @@ flowchart LR
 응답이 코드 대신 메타데이터로 오면 노드가 크다는 신호입니다.
 `forceCode`로 억지로 받지 않고 대상을 좁힙니다.
 
-### 호출 인자
+## 호출 인자
 
 | 인자 | 값 |
 | --- | --- |
@@ -54,7 +46,7 @@ flowchart LR
 | `skillNames` | `figma-design-to-code`입니다. MCP 리소스로 읽었으면 `resource:`를 붙입니다 |
 | `clientFrameworks`, `clientLanguages` | 프로젝트의 프레임워크와 언어입니다 |
 
-### 공식 스킬과의 관계
+## 공식 스킬과의 관계
 
 `get_design_context`는 부르기 전에 Figma 공식 `figma-design-to-code` 스킬을 읽으라고 요구합니다.
 그 스킬을 읽되 아래 항목은 이 규칙이 우선합니다.
@@ -66,23 +58,33 @@ flowchart LR
 | 응답이 성기면 보이는 자식 노드를 한꺼번에 병렬로 다시 부릅니다 | 대응물이 없는 자식 하나만 부릅니다 |
 | `get_design_context` 응답으로만 구현합니다 | 대응물이 있는 요소는 그 컴포넌트와 스크린샷으로 구현합니다 |
 | 에셋은 다른 도구로 내려받지 않습니다 | 에셋만 필요한 노드는 `download_assets`로 받습니다 |
-| `get_metadata`보다 `get_design_context`를 먼저 씁니다 | `read-start-with-screenshot-and-metadata` 순서를 따릅니다 |
+| `get_metadata`보다 `get_design_context`를 먼저 씁니다 | 8.1 순서를 따릅니다 |
 
 참고: [Figma 문서: 큰 프레임은 피하기](https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/),
 [Figma 문서: Code Connect 연동](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/).
 
 **Incorrect 1 (성긴 응답을 받고 보이는 자식을 모두 다시 부릅니다):**
 
-<<< ../examples/read-call-design-context-only-on-small-unmatched-nodes/01-incorrect.txt
+```text
+get_design_context  12:341 상품 목록            코드 대신 메타데이터, 성김
+get_design_context  12:420~12:441 상품 행 22개  병렬                        약 26k
+```
 
 **Correct 1 (부모를 부르지 않고 대응물이 없는 자식 하나만 부릅니다):**
 
-<<< ../examples/read-call-design-context-only-on-small-unmatched-nodes/02-correct.txt
+```text
+get_design_context  12:341 상품 목록     부르지 않음, 표는 Table로 대응
+get_design_context  12:377 재고 경고 칩  자손 노드 6개, 대응물 없음        약 1.2k
+```
 
 **Incorrect 2 (스크린샷을 다시 받고 큰 노드를 코드로 강제합니다):**
 
-<<< ../examples/read-call-design-context-only-on-small-unmatched-nodes/03-incorrect.json
+```json
+{"fileKey": "Ab12Cd34Ef56Gh78Ij90Kl", "nodeId": "12:341", "forceCode": true, "skillNames": "figma-design-to-code", "clientFrameworks": "react", "clientLanguages": "typescript"}
+```
 
 **Correct 2 (스크린샷을 빼고 작은 노드만 읽습니다):**
 
-<<< ../examples/read-call-design-context-only-on-small-unmatched-nodes/04-correct.json
+```json
+{"fileKey": "Ab12Cd34Ef56Gh78Ij90Kl", "nodeId": "12:377", "excludeScreenshot": true, "skillNames": "figma-design-to-code", "clientFrameworks": "react", "clientLanguages": "typescript"}
+```

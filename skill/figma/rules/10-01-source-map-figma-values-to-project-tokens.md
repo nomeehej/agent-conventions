@@ -1,23 +1,15 @@
 ---
-title: Map Figma Values and Variables to Project Tokens
-titleKo: Figma 수치와 변수의 프로젝트 토큰 대응
-impact: HIGH
-impactDescription: 디자인 파일의 변수 이름이 코드에 새지 않고 테마와 토큰 변경이 화면에 그대로 반영됩니다
-appliesWhen:
-  - Figma에서 읽은 간격, 모서리 반경, 색, 글꼴 값을 스타일에 넣을 때
-  - `get_variable_defs`를 부르거나 그 응답과 `get_design_context`가 준 변수 이름을 코드에 옮길 때
-reviewWith: css/values-fall-back-only-outside-core-tokens, css/values-tokenize-repeated-visual-values
-tags: source, tokens, variables
+layer: full
+readWhen: 글꼴, 모드 값, 새 토큰을 다룰 때
 ---
 
-## Map Figma Values and Variables to Project Tokens
+# Figma 수치와 변수의 프로젝트 토큰 대응
 
-**Impact: HIGH (디자인 파일의 변수 이름이 코드에 새지 않고 테마와 토큰 변경이 화면에 그대로 반영됩니다)**
+Figma 수치와 변수는 같은 용도의 프로젝트 토큰으로 옮기고 프로젝트에 없는 Figma 변수 이름과 대체값은 쓰지 않습니다.
+값이 조금 달라도 토큰을 써 `DRIFT`로, 토큰이 없으면 값을 써 차이로 적습니다.
 
-Figma 수치와 변수는 용도가 같은 프로젝트 토큰으로 옮깁니다.
 코드 문법이 없는 Figma 변수 이름은 디자인 파일의 이름이지 프로젝트의 토큰이 아닙니다.
-그대로 옮기면 선언되지 않은 변수라 대체값만 화면에 남습니다.
-대체값은 테마를 바꿔도 따라가지 않습니다.
+그대로 옮기면 선언되지 않은 변수라 대체값만 화면에 남고 테마를 바꿔도 따라가지 않습니다.
 
 | Figma에서 받은 정보 | 처리 |
 | --- | --- |
@@ -31,20 +23,39 @@ Figma 수치와 변수는 용도가 같은 프로젝트 토큰으로 옮깁니�
 - `get_variable_defs`는 스크린샷과 메타데이터를 읽은 뒤 화면 프레임에 한 번 부릅니다.
   토큰 대응표는 그 응답 하나로 만듭니다.
   같은 값을 얻으려고 `get_design_context`를 부르지 않습니다.
-- 새 토큰을 만들지는 `css/values-tokenize-repeated-visual-values`가 정합니다.
-- 대체값을 붙일지는 `css/values-fall-back-only-outside-core-tokens`가 정합니다.
+- 새 토큰을 만들지는 css 5.2가 정합니다.
+- 대체값을 붙일지는 css 5.1이 정합니다.
 
 참고: [Figma 문서: 사용자 지정 규칙](https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/#output-rules),
 [Figma: get_variable_defs](https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/#get_variable_defs).
 
 **Incorrect 1 (Figma 변수 이름과 대체값을 그대로 옮깁니다):**
 
-<<< ../examples/source-map-figma-values-to-project-tokens/01-incorrect.css
+```css
+.productsPage__row {
+	padding: var(--spacing-16, 16px) var(--spacing-12, 12px);
+	border-radius: var(--borderradius-10, 10px);
+	color: var(--content\/text\/black, #212529);
+}
+```
 
 **Correct 1 (값과 용도가 같은 프로젝트 토큰으로 옮깁니다):**
 
-<<< ../examples/source-map-figma-values-to-project-tokens/02-correct.css
+```css
+.productsPage__row {
+	padding: var(--app-space-section) var(--app-space-inline);
+	border-radius: var(--app-radius-panel);
+	color: var(--app-color-text-primary);
+}
+```
 
 **Correct (토큰 대응표를 만들어 차이를 함께 적습니다):**
 
-<<< ../examples/source-map-figma-values-to-project-tokens/03-correct.txt
+```text
+Figma 변수               값        프로젝트 토큰              차이
+Spacing 16               16        --app-space-section        -
+Spacing 12               12        --app-space-inline         -
+BorderRadius 10          10        --app-radius-panel         -
+Content/Text/Black       #212529   --app-color-text-primary   -
+Content/Border/Normal    #dee2e6   --app-color-border         토큰 값 #d9d9d9
+```

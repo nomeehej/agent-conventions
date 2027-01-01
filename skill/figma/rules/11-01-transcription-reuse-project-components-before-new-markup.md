@@ -1,23 +1,16 @@
 ---
-title: Reuse Project Components Before Writing New Markup
-titleKo: 새 마크업보다 저장소 컴포넌트 우선 사용
-impact: CRITICAL
-impactDescription: 디자인 파일의 컴포넌트 정리 상태와 무관하게 화면이 저장소의 동작, 상태, 접근성을 물려받습니다
-appliesWhen:
-  - Figma 화면의 표, 탭, 페이지네이션, 입력, 버튼, 배지를 마크업으로 새로 만들 때
-  - `get_design_context`가 준 JSX를 화면 파일에 옮길 때
-reviewWith: css/ownership-change-other-owners-through-their-api, react/strategy-avoid-boolean-prop-proliferation
-tags: transcription, components, reuse
+layer: full
+readWhen: 새 마크업이나 모양 차이가 있을 때
 ---
 
-## Reuse Project Components Before Writing New Markup
+# 새 마크업보다 저장소 컴포넌트 우선 사용
 
-**Impact: CRITICAL (디자인 파일의 컴포넌트 정리 상태와 무관하게 화면이 저장소의 동작, 상태, 접근성을 물려받습니다)**
+저장소 `ui`, `widget` → UI 라이브러리(`ui` 래퍼를 먼저 만듦) → 새 마크업 순서로 찾고 대응물은 복제 없이 설정만 합니다.
 
 Figma 레이어가 컴포넌트로 정리돼 있든 아니든 화면에 보이는 표, 탭, 버튼은 대부분 저장소에 이미 있습니다.
-요소마다 아래 차례로 대응물을 찾고 대응된 요소는 스크린샷의 모양에 맞춰 설정만 합니다.
+대응된 요소는 스크린샷의 모양에 맞춰 설정만 합니다.
 
-### 대응물 찾는 차례
+## 대응물 찾는 차례
 
 ```mermaid
 flowchart LR
@@ -35,7 +28,7 @@ flowchart LR
 `get_code_connect_map`을 화면 프레임에 한 번 부르면 이미 매핑된 컴포넌트를 적은 비용으로 확인합니다.
 응답이 비어 있어도 대응물 찾는 차례는 같습니다.
 
-### 작은 모양 차이
+## 작은 모양 차이
 
 | 차이 | 처리 |
 | --- | --- |
@@ -43,18 +36,33 @@ flowchart LR
 | 컴포넌트가 열지 않는 내부 모양 | 컴포넌트를 복제하지 않고 차이를 보고하거나 컴포넌트 쪽 변경을 제안합니다 |
 | 같은 차이가 여러 화면에서 반복됨 | 컴포넌트에 변형을 추가하자고 제안합니다 |
 
-### 관련 규칙
+## 관련 규칙
 
-- `react/typing-narrow-library-wrapper-contracts`: 래퍼의 프롭 범위
-- `read-call-design-context-only-on-small-unmatched-nodes`: `get_design_context`를 부르는 기준
+- react 3.2: 래퍼의 프롭 범위
+- 8.3: `get_design_context`를 부르는 기준
 
 참고: [Figma 문서: 사용자 지정 규칙](https://developers.figma.com/docs/figma-mcp-server/add-custom-rules/#output-rules),
 [Figma 문서: Code Connect 연동](https://developers.figma.com/docs/figma-mcp-server/code-connect-integration/).
 
 **Incorrect 1 (`get_design_context`가 준 `div` 격자를 표로 씁니다):**
 
-<<< ../examples/transcription-reuse-project-components-before-new-markup/01-incorrect.tsx
+```tsx
+<div className="flex flex-col">
+	<div className="flex">
+		<div className="w-[270px]">상품명</div>
+		<div className="w-[60px]">판매가</div>
+	</div>
+	{products.map((product) => (
+		<div className="flex" key={product.id}>
+			<div className="w-[270px]">{product.name}</div>
+			<div className="w-[60px]">{product.price}</div>
+		</div>
+	))}
+</div>
+```
 
 **Correct 1 (저장소 표 컴포넌트에 컬럼과 행을 넘깁니다):**
 
-<<< ../examples/transcription-reuse-project-components-before-new-markup/02-correct.tsx
+```tsx
+<Table columns={productColumns} rows={products} />
+```

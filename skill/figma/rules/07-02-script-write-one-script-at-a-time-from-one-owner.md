@@ -1,21 +1,15 @@
 ---
-title: Write One Script at a Time from One Owner
-titleKo: 한 담당이 한 번에 하나씩 하는 Figma 쓰기
-impact: HIGH
-impactDescription: 동시에 돈 스크립트가 같은 페이지와 변수를 덮어쓰지 않고 새 토큰이 부품마다 따로 생기지 않습니다
-appliesWhen:
-  - 여러 부품을 나눠 분석하거나 그릴 때
-  - 부품을 그리다 새 변수나 스타일이 필요해질 때
-tags: script, use-figma, token
+layer: full
+readWhen: 일을 나누거나 새 변수가 필요할 때
 ---
 
-## Write One Script at a Time from One Owner
+# 한 담당이 한 번에 하나씩 하는 Figma 쓰기
 
-**Impact: HIGH (동시에 돈 스크립트가 같은 페이지와 변수를 덮어쓰지 않고 새 토큰이 부품마다 따로 생기지 않습니다)**
+Figma 쓰기는 한 담당이 하나씩 하고 분석만 나눠 합니다.
+새 변수와 스타일은 `NEW` 목록으로 모아 먼저 만듭니다.
 
-Figma 쓰기는 한 담당이 `use_figma`를 한 번에 하나씩 부릅니다.
 분석은 부품마다 나눠 동시에 해도 됩니다.
-새 변수와 스타일은 부품마다 만들지 않고 한 줄에 하나씩 목록으로 모아 부품을 그리기 전에 한 번에 만듭니다.
+새 변수와 스타일은 부품마다 만들지 않고 한 줄에 하나씩 목록으로 모읍니다.
 목록 형식은 `NEW color/<이름> = <primitive 이름이나 #RRGGBB> [scope] — 이유`입니다.
 
 | 단계 | 누가 | Figma |
@@ -29,8 +23,30 @@ Figma 쓰기는 한 담당이 `use_figma`를 한 번에 하나씩 부릅니다.
 
 **Incorrect 1 (부품마다 담당이 동시에 쓰고 각자 비슷한 변수를 만듭니다):**
 
-<<< ../examples/script-write-one-script-at-a-time-from-one-owner/01-incorrect.markdown
+```markdown
+담당 A  select 그리기       use_figma 동시 실행, color/select-hover 새로 만듦
+담당 B  date-picker 그리기  use_figma 동시 실행, color/hover-border 새로 만듦
+담당 C  text-field 그리기   use_figma 동시 실행, ❖ select 페이지 행렬을 다시 깖
+```
 
 **Correct 1 (새 토큰을 목록으로 모아 먼저 만들고 부품은 한 담당이 차례로 그립니다):**
 
-<<< ../examples/script-write-one-script-at-a-time-from-one-owner/02-correct.markdown
+```markdown
+## 분석 (동시에, 읽기만)
+
+| 부품 | master | variant | 제안 상태 |
+| --- | --- | --- | --- |
+| select | select, .select/option | 24 | Hover, Focus, Disabled |
+| date-picker | date-picker, .date-picker/calendar | 30 | Hover, Focus, Disabled |
+
+## 새 토큰
+
+NEW color/border/hover = cool-gray/20 [STROKE_COLOR] — select, date-picker 제안 Hover 테두리
+NEW color/bg/disabled = gray/10 [FRAME_FILL, SHAPE_FILL] — 입력 부품 제안 Disabled 바탕
+
+## 쓰기 (한 담당, 차례로)
+
+1. 새 토큰 두 개
+2. ❖ select
+3. ❖ date-picker
+```

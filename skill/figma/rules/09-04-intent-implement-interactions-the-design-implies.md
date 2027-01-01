@@ -1,26 +1,18 @@
 ---
-title: Implement the Interactions the Design Implies
-titleKo: 정렬 아이콘과 펼침 화살표 같은 표시의 동작 구현
-impact: MEDIUM
-impactDescription: 동작 표시를 그림으로만 옮겨 눌러도 반응 없는 화면을 만들지 않습니다
-appliesWhen:
-  - Figma에 정렬 아이콘, 펼침 화살표, 정보 아이콘, 링크 색 문구가 있을 때
-  - 행, 카드, 탭처럼 누를 수 있어 보이는 요소를 구현할 때
-tags: intent, interaction, sorting
+layer: brief
 ---
 
-## Implement the Interactions the Design Implies
+# 정렬 아이콘과 펼침 화살표 같은 표시의 동작 구현
 
-**Impact: MEDIUM (동작 표시를 그림으로만 옮겨 눌러도 반응 없는 화면을 만들지 않습니다)**
+정렬 아이콘, 펼침 화살표, 정보 아이콘(툴팁), 링크 색, 호버가 그려진 행의 동작은 컴포넌트 프롭으로 켭니다.
+조건을 모르면 먼저 묻고 목적지를 모르면 비워 질문 목록에 올립니다.
 
 Figma 화면은 정지 화면이라 동작은 표시로만 남습니다.
-표시가 암시하는 동작은 컴포넌트에 이미 있는 프롭으로 켭니다.
-조건을 모르면 구현 전에 질문하고 목적지를 모르면 구현한 뒤 질문 목록에 올립니다.
-누르는 요소의 이름은 `react/a11y-give-interactive-elements-an-accessible-name`을 따릅니다.
+누르는 요소의 이름은 react 11.1을 따릅니다.
 
 | 표시 | 구현 |
 | --- | --- |
-| 컬럼 헤더의 정렬 아이콘 | 그 컬럼만 정렬합니다. 아이콘이 `hidden`인 컬럼은 `read-collect-hidden-layers-and-annotations`로 분류하고 조건을 모르면 정렬하지 않고 질문합니다 |
+| 컬럼 헤더의 정렬 아이콘 | 그 컬럼만 정렬합니다. 아이콘이 `hidden`인 컬럼은 8.5로 분류하고 조건을 모르면 정렬하지 않고 질문합니다 |
 | 펼침 화살표 | 접기, 펼치기 상태입니다 |
 | 정보 아이콘 | 툴팁입니다. 본문은 메모나 숨긴 툴팁 레이어에서 찾습니다 |
 | 링크 색 문구, 밑줄 | 이동입니다. 목적지를 모르면 링크 요소는 두고 목적지를 비워 둔 채 질문 목록에 올립니다 |
@@ -28,8 +20,18 @@ Figma 화면은 정지 화면이라 동작은 표시로만 남습니다.
 
 **Incorrect 1 (정렬 아이콘을 컬럼 이름 옆 그림으로만 옮깁니다):**
 
-<<< ../examples/intent-implement-interactions-the-design-implies/01-incorrect.tsx
+```tsx
+const productColumns = [
+	{key: "name", label: "상품명"},
+	{key: "price", label: <span>판매가 <img src={sortIcon} /></span>},
+];
+```
 
 **Correct 1 (정렬 아이콘이 있는 컬럼에 표의 정렬 프롭을 켭니다):**
 
-<<< ../examples/intent-implement-interactions-the-design-implies/02-correct.tsx
+```tsx
+const productColumns = [
+	{key: "name", label: "상품명"},
+	{key: "price", label: "판매가", sortable: true},
+];
+```
