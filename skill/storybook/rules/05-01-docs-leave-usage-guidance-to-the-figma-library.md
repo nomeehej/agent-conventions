@@ -1,22 +1,15 @@
 ---
-title: Leave Usage Guidance to the Figma Library
-titleKo: Storybook 문서 페이지 대신 Figma 라이브러리에 사용 지침 배치
-impact: MEDIUM
-impactDescription: 사용 지침이 한 곳에만 있어 Figma와 Storybook의 설명이 서로 어긋나지 않습니다
-appliesWhen:
-  - MDX 문서, `autodocs` 태그, `parameters.docs`를 추가하거나 바꿀 때
-  - story 파일에 사용 지침이나 디자인 의도를 적으려 할 때
-tags: docs, mdx, autodocs, figma
+layer: brief
 ---
 
-## Leave Usage Guidance to the Figma Library
+# Storybook 문서 페이지 대신 Figma 라이브러리에 사용 지침 배치
 
-**Impact: MEDIUM (사용 지침이 한 곳에만 있어 Figma와 Storybook의 설명이 서로 어긋나지 않습니다)**
+사용 지침과 의도는 Figma에 두고 MDX, `autodocs`, `parameters.docs` 설명은 두지 않습니다.
+story 파일의 상자에는 코드에 없는 사실만 적습니다.
+설명 페이지가 꼭 필요하면 `addon-docs`를 켤지 먼저 정합니다.
 
 Storybook은 코드의 지금 모습만 보여 줍니다.
 사용 지침과 의도는 Figma 라이브러리의 안내 페이지와 master 설명에 둡니다.
-MDX 문서와 `autodocs` 태그는 두지 않습니다.
-story 파일의 상자에는 코드에 없는 사실만 적습니다.
 
 | 내용 | 위치 |
 | --- | --- |
@@ -33,8 +26,47 @@ story 파일의 상자에는 코드에 없는 사실만 적습니다.
 
 **Incorrect 1 (사용 지침을 JSDoc으로 적고 `autodocs`로 문서 페이지를 만듭니다):**
 
-<<< ../examples/docs-leave-usage-guidance-to-the-figma-library/01-incorrect.stories.tsx
+```tsx
+// src/component/ui/button/button.stories.tsx
+import type {Meta} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {Button} from "@/component/ui/button/button";
+
+/**
+ * 화면마다 저장 같은 주요 동작 하나에만 primary를 씁니다.
+ * 취소, 닫기 같은 보조 동작은 secondary로 둡니다.
+ */
+const meta = {
+	title: "component/ui/button",
+	component: Button,
+	tags: ["autodocs"],
+	args: {children: "저장", variant: "primary", onClick: fn()},
+} satisfies Meta<typeof Button>;
+
+export default meta;
+```
 
 **Correct 1 (지침은 Figma에 두고 story 파일에는 코드에 없는 사실만 적습니다):**
 
-<<< ../examples/docs-leave-usage-guidance-to-the-figma-library/02-correct.stories.tsx
+```tsx
+// src/component/ui/button/button.stories.tsx
+import type {Meta} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {Button} from "@/component/ui/button/button";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 이름이 다른 Figma 속성
+//
+// Variant=Fill     variant="primary"입니다.
+// Variant=Outline  variant="secondary"입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const meta = {
+	title: "component/ui/button",
+	component: Button,
+	args: {children: "저장", variant: "primary", onClick: fn()},
+} satisfies Meta<typeof Button>;
+
+export default meta;
+```

@@ -9,7 +9,7 @@
 라우터, 메타데이터, 라우팅 오라클도 직접 수정하는 입력입니다.
 역할은 1절에 정리했습니다.
 
-`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`는 두 층 구조라 아래 1.1절을 따릅니다.
+`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`은 두 층 구조라 아래 1.1절을 따릅니다.
 
 ---
 
@@ -283,7 +283,7 @@ tags: tag1, tag2
 | `appliesWhen` | 필수 | `- ` 조건 항목 리스트 또는 한 줄 스칼라. 항목이면 라우팅 문장은 이어 붙여 자동 생성됩니다. 라우팅 문장은 한 줄 160자 |
 | `requiresSelected` | 선택 | 걸리면 target도 반드시 함께 적용 |
 | `reviewWith` | 선택 | 자동 선택이 아니라 다시 판정하라는 재평가 힌트 |
-| `requiredOnCompletion` | 선택 | 마무리 시 항상 적용. 지금은 `storybook`의 `verify` 규칙 하나, `blueprint`의 `stage`, `verify` 규칙 하나씩 씁니다. 모든 `SKILL.md` 3절이 `completionGate` 지시를 싣습니다 |
+| `requiredOnCompletion` | 선택 | 마무리 시 항상 적용. 지금은 `blueprint`의 `stage`, `verify` 규칙 하나씩 씁니다. 모든 `SKILL.md` 3절이 `completionGate` 지시를 싣습니다 |
 | `tags` | 선택 | 검색용 |
 
 `titleKo`는 영어 제목의 직역이 아니라 같은 뜻의 자연스러운 한국어 명사구로 씁니다.

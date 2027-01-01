@@ -1,24 +1,19 @@
 ---
-title: Wrap Every Story in the App Providers from One Preview Decorator
-titleKo: 앱 provider를 preview 데코레이터 하나에 배치
-impact: HIGH
-impactDescription: 테마, 글꼴, 전역 CSS가 앱과 같아 story에서 본 모습이 화면에서 본 모습과 같습니다
-appliesWhen:
-  - `.storybook/preview.tsx`의 데코레이터, 전역 CSS, `parameters.layout`을 추가하거나 바꿀 때
-  - story나 meta에 provider를 감싸는 데코레이터를 넣으려 할 때
-tags: setup, preview, providers, decorators
+layer: full
+readWhen: 앱 provider에 라우터, query client, 오류 경계가 있거나 story용 provider를 만들 때
 ---
 
-## Wrap Every Story in the App Providers from One Preview Decorator
+# 앱 provider를 preview 데코레이터 하나에 배치
 
-**Impact: HIGH (테마, 글꼴, 전역 CSS가 앱과 같아 story에서 본 모습이 화면에서 본 모습과 같습니다)**
-
-`.storybook/preview.tsx`의 데코레이터 하나가 앱 진입점과 같은 `AppProviders`로 모든 story를 감쌉니다.
-전역 CSS와 글꼴도 앱 진입점이 가져오는 파일을 preview에서 한 번 가져옵니다.
+preview 데코레이터 하나가 앱의 `AppProviders`로 모든 story를 감싸고 앱 진입점의 전역 CSS, 글꼴을 가져오며,
 story와 meta는 provider를 다시 감싸지 않습니다.
-부모 폭과 문맥을 재현하는 데코레이터는 `story-reproduce-parent-context-with-copied-values`가 정합니다.
+`parameters.layout`은 `centered`이고 부모 폭을 채우는 부품은 `padded`, 창 가장자리에 붙는 부품(모달, 옆 패널,
+상단 바)은 `fullscreen`입니다.
 
-### 구성
+전역 CSS와 글꼴도 앱 진입점이 가져오는 파일을 preview에서 한 번 가져옵니다.
+부모 폭과 문맥을 재현하는 데코레이터는 3.4가 정합니다.
+
+## 구성
 
 | 설정 | 값 |
 | --- | --- |
@@ -26,14 +21,14 @@ story와 meta는 provider를 다시 감싸지 않습니다.
 | 전역 CSS, 글꼴 | 앱 진입점이 가져오는 파일과 같은 파일입니다 |
 | `parameters.layout` | `centered`로 둡니다. meta에서 바꾸는 부품은 아래 판단 기준의 둘입니다 |
 
-### 판단 기준
+## 판단 기준
 
 | 부품 | meta의 `parameters.layout` |
 | --- | --- |
 | 부모 폭을 채우는 부품 | `padded` |
 | 창의 가장자리에 붙는 부품(모달, 옆 패널, 상단 바) | `fullscreen` |
 
-### story용 provider
+## story용 provider
 
 앱의 provider를 story에서 그대로 쓸 수 없으면 그 provider만 story용으로 바꿉니다.
 바꾼 조합은 `.storybook/story-providers.tsx`의 `StoryProviders` 하나에 둡니다.
@@ -55,12 +50,74 @@ story용 provider는 story마다 새로 만듭니다.
 
 **Incorrect 1 (story마다 provider 일부를 따로 감싸 앱과 다른 테마로 렌더합니다):**
 
-<<< ../examples/setup-wrap-every-story-in-the-app-providers/01-incorrect.stories.tsx
+```tsx
+// src/component/ui/text-field/text-field.stories.tsx
+import {ThemeProvider, createTheme} from "@mui/material";
+import type {Meta} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {TextField} from "@/component/ui/text-field/text-field";
+
+const meta = {
+	title: "component/ui/text-field",
+	component: TextField,
+	args: {label: "상품명", value: "무선 키보드", onChange: fn()},
+	decorators: [
+		(Story) => (
+			<ThemeProvider theme={createTheme()}>
+				<Story />
+			</ThemeProvider>
+		),
+	],
+} satisfies Meta<typeof TextField>;
+
+export default meta;
+```
 
 **Correct 1 (preview 데코레이터 하나가 앱과 같은 provider와 전역 CSS로 모든 story를 감쌉니다):**
 
-<<< ../examples/setup-wrap-every-story-in-the-app-providers/02-correct.tsx
+```tsx
+// .storybook/preview.tsx
+import type {Preview} from "@storybook/react-vite";
+
+import {AppProviders} from "@/app-providers";
+
+import "@/style/token.css";
+
+const preview: Preview = {
+	parameters: {layout: "centered"},
+	decorators: [
+		(Story) => (
+			<AppProviders>
+				<Story />
+			</AppProviders>
+		),
+	],
+};
+
+export default preview;
+```
 
 **Correct (앱의 query client를 story에서 쓸 수 없어 `StoryProviders`가 story용 client로 바꿉니다):**
 
-<<< ../examples/setup-wrap-every-story-in-the-app-providers/03-correct.tsx
+```tsx
+// .storybook/story-providers.tsx
+import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
+import {type ReactNode, useState} from "react";
+
+interface StoryProvidersProps {
+	children: ReactNode;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// story의 공통 프로바이더
+//
+// @desc       story마다 새로운 QueryClient를 생성하여 하위 요소에 전달합니다.
+// @exception  앱의 QueryClient는 조회를 두 번 재시도하여 오류 story가 늦게 표시되므로, 재시도하지 않도록 설정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const StoryProviders = (props: StoryProvidersProps) => {
+	const [queryClient] = useState(() => new QueryClient({defaultOptions: {queries: {retry: false}}}));
+
+	return <QueryClientProvider client={queryClient}>{props.children}</QueryClientProvider>;
+};
+```

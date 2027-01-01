@@ -1,21 +1,13 @@
 ---
-title: Regenerate Design Links from the Story to Node Table
-titleKo: story id와 노드 id 표를 이용한 design 링크 갱신
-impact: HIGH
-impactDescription: 손으로 고치다 생기는 오타와 빠짐 없이 Figma publish와 이름 변경 뒤 링크를 한 번에 맞춥니다
-appliesWhen:
-  - Figma 라이브러리 publish로 variant나 `examples` 칸 노드가 바뀌었을 때
-  - story export 이름이나 `title`을 바꾸거나 story 파일의 `parameters.design` URL을 달거나 고치려 할 때
-tags: design, figma, link, tooling
+layer: brief
 ---
 
-## Regenerate Design Links from the Story to Node Table
+# story id와 노드 id 표를 이용한 design 링크 갱신
 
-**Impact: HIGH (손으로 고치다 생기는 오타와 빠짐 없이 Figma publish와 이름 변경 뒤 링크를 한 번에 맞춥니다)**
-
-design 링크는 story id와 Figma 노드 id를 짝지은 표 하나(`.storybook/design-links.json`)에서 도구로 story 파일에 씁니다.
-story 파일의 URL을 손으로 쓰거나 고치지 않고 표를 고친 뒤 도구를 다시 돌립니다.
-도구가 없는 프로젝트는 표를 읽어 `parameters.design.url`을 쓰는 스크립트부터 만듭니다.
+design 링크는 story id와 노드 id의 표(`.storybook/design-links.json`)를 고치고 도구로 story 파일에 쓰며,
+파일의 URL을 손으로 고치지 않습니다.
+export 이름이나 `title`을 바꾸면 story id가 바뀌므로 표의 키도 고치고 도구를 다시 돌립니다.
+도구가 없으면 스크립트부터 만들고, Figma에서 지운 노드는 값을 `null`로 둡니다.
 
 | 바뀐 대상 | 할 일 |
 | --- | --- |
@@ -28,10 +20,52 @@ story 파일의 URL을 손으로 쓰거나 고치지 않고 표를 고친 뒤 �
 
 **Incorrect (publish 뒤 바뀐 노드를 story 파일에서 손으로 고쳐 다른 story가 옛 노드에 남습니다):**
 
-<<< ../examples/design-regenerate-links-from-the-library-build/01-incorrect.stories.tsx
+```tsx
+// src/component/ui/text-field/text-field.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {TextField} from "@/component/ui/text-field/text-field";
+
+const meta = {
+	title: "component/ui/text-field",
+	component: TextField,
+	args: {label: "상품명", value: "무선 키보드", placeholder: "상품명을 입력하세요", onChange: fn()},
+} satisfies Meta<typeof TextField>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Placeholder: Story = {
+	args: {value: ""},
+	parameters: {
+		design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=12-53"},
+	},
+};
+
+export const PlaceholderError: Story = {
+	args: {value: "", error: true, helperText: "상품명을 입력하세요"},
+	parameters: {
+		design: {type: "figma", url: "https://www.figma.com/design/Lb12Cd34Ef56Gh78Ij90Kl/admin-ds?node-id=12-52"},
+	},
+};
+```
 
 **Correct (표의 노드 id를 고치고 도구로 모든 story 파일에 다시 씁니다):**
 
-<<< ../examples/design-regenerate-links-from-the-library-build/02-correct-1.json
+```json
+{
+	"component-ui-text-field--filled": "12-34",
+	"component-ui-text-field--placeholder": "12-53",
+	"component-ui-text-field--error": "12-36",
+	"component-ui-text-field--disabled": "12-37",
+	"component-ui-text-field--placeholder-error": null
+}
+```
 
-<<< ../examples/design-regenerate-links-from-the-library-build/02-correct-2.txt
+```text
+$ npm run storybook:design-links
+.storybook/design-links.json → src/component/**/*.stories.tsx
+링크 갱신 1, 링크 삭제 1, 그대로 3, 표에 없는 story 0
+```

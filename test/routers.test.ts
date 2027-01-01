@@ -67,6 +67,7 @@ const layeredMentions: Record<string, string[]> = {
 	figma: ["`rules/NN-MM-*.md`", "**라이브러리 파일**"],
 	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],
 	server: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**모듈**"],
+	storybook: ["`convention-typescript`", "`rules/NN-MM-*.md`"],
 	testing: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**층**"],
 	typescript: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
 };
@@ -90,6 +91,12 @@ for (const [skillName, mentions] of Object.entries(layeredMentions)) {
 		assertMentions(body, mentions, `${skillName} SKILL.md`);
 	});
 }
+
+test("Storybook SKILL.md always opens TypeScript and no other skill", async () => {
+	const source = await readFile(buildSkillPaths("storybook").skillEntrypointPath, "utf8");
+
+	assert.deepEqual(parseEntrypointCompanions(source), ["typescript"]);
+});
 
 test("React SKILL.md opens CSS only when a class or a style changes", async () => {
 	const source = await readFile(buildSkillPaths("react").skillEntrypointPath, "utf8");

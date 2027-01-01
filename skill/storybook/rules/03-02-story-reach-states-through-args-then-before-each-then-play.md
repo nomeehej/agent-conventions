@@ -1,26 +1,19 @@
 ---
-title: Reach States Through Args, Then beforeEach, Then play
-titleKo: story 상태를 만드는 `args`, `beforeEach`, `play` 선택 순서
-impact: HIGH
-impactDescription: story가 렌더만으로 재현되고 조작이 필요한 상태만 `play`에 남아 story 테스트가 빠르고 안정됩니다
-appliesWhen:
-  - story의 상태를 `args`, `beforeEach`, `play`, `loaders`, 네트워크 mock 가운데 무엇으로 만들지 정하거나 바꿀 때
-  - 프롭으로 열 수 없는 상태(열린 팝업, 입력 뒤 모습)를 story로 재현할 때
-reviewWith: test-assert-the-state-each-play-reaches, test-fix-the-time-a-story-reads
-tags: story, state, play, before-each
+layer: full
+readWhen: 모달, portal, 직접 조회 부품의 상태를 만들 때
 ---
 
-## Reach States Through Args, Then beforeEach, Then play
+# story 상태를 만드는 `args`, `beforeEach`, `play` 선택 순서
 
-**Impact: HIGH (story가 렌더만으로 재현되고 조작이 필요한 상태만 `play`에 남아 story 테스트가 빠르고 안정됩니다)**
+상태는 프롭이면 `args`, 시간과 외부 store는 `beforeEach`(store는 정리 함수를 돌려줌),
+조작 뒤에만 생기면 `play`로 만들고, 서버 데이터는 `args`로 넘깁니다.
+네트워크 mock, `loaders`, 쿼리 상태가 만드는 로딩, 요청 실패 story는 두지 않되 프로젝트 계약이 직접 조회를 정한 부품만
+story mock API를 씁니다.
 
-상태는 프롭이면 `args`, 프롭 밖의 시간과 외부 store는 `beforeEach`, 조작 뒤에만 생기면 `play`로 만듭니다.
 이 차례로 보아 상태를 만들 수 있는 가장 가벼운 수단을 씁니다.
-story는 서버 데이터를 `args`로 넘기고 네트워크 mock을 두지 않습니다.
 `ui`, `widget`은 화면이 조회한 서버 데이터를 프롭으로 받기 때문입니다.
-프로젝트 계약이 부품의 직접 조회를 정한 프로젝트에서만 그 부품의 story가 프로젝트의 story mock API로 응답을 받습니다.
 
-### 판단 기준
+## 판단 기준
 
 | 만들 상태 | 수단 |
 | --- | --- |
@@ -31,26 +24,26 @@ story는 서버 데이터를 `args`로 넘기고 네트워크 mock을 두지 않
 | 쿼리 상태가 만드는 모습(로딩 대체 화면, 요청 실패 화면, 재시도). 부품이 데이터를 프롭으로 받음 | story로 만들지 않습니다. 화면 integration이 맡습니다 |
 | 쿼리 상태가 만드는 모습(로딩 대체 화면, 요청 실패 화면, 재시도). 프로젝트 계약에 따라 부품이 직접 조회함 | `beforeEach`에서 story mock API의 응답을 덮어 만듭니다 |
 
-### 부품이 서버를 직접 조회하는 프로젝트
+## 부품이 서버를 직접 조회하는 프로젝트
 
 부품이 서버를 직접 조회하는 구조는 프로젝트 계약이 정합니다.
-계약에 적을 항목은 `testing/scope-record-boundaries-in-the-project-contract`가 정합니다.
-계약이 없으면 `react/ownership-layer-component-boundaries`의 기본을 따릅니다.
+계약에 적을 항목은 testing 1.6이 정합니다.
+계약이 없으면 react 1.1의 기본을 따릅니다.
 부품이 직접 조회하는 프로젝트의 story mock API는 아래 셋을 지킵니다.
 
 | 조건 | 이유 |
 | --- | --- |
-| 브라우저 테스트와 같은 공유 handler 목록으로 답합니다 | 실행 환경마다 정상 응답이 달라지지 않습니다(`testing/network-share-handlers-across-browser-and-node`) |
-| 어느 handler도 답하지 않은 요청은 story 테스트를 실패시킵니다 | 빠진 mock이 숨지 않습니다(`testing/network-detect-unhandled-api-requests`) |
+| 브라우저 테스트와 같은 공유 handler 목록으로 답합니다 | 실행 환경마다 정상 응답이 달라지지 않습니다(testing 6.5) |
+| 어느 handler도 답하지 않은 요청은 story 테스트를 실패시킵니다 | 빠진 mock이 숨지 않습니다(testing 6.2) |
 | story가 덮은 handler는 story마다 초기화합니다 | story가 렌더만으로 재현됩니다 |
 
 story는 정상 응답을 적지 않고 공유 handler에 맡깁니다.
 대기, 빈 결과, 실패처럼 그 story의 상태만 `beforeEach`에서 덮습니다.
 story로 확인한 상태는 화면 integration에서 다시 보지 않습니다.
 그 상태가 부품 하나로 닫히기 때문입니다.
-층을 나누는 기준은 `testing/scope-assign-a-primary-layer-and-check-wiring`이 정합니다.
+층을 나누는 기준은 testing 1.2가 정합니다.
 
-### 유의 사항
+## 유의 사항
 
 - `play`가 길면 `step`으로 구간에 이름을 붙일 수 있습니다.
 - `mount`는 렌더 전에 준비를 끝내야 하는 부품에만 씁니다. 이때만 첫 매개변수를 구조분해로 받습니다.
@@ -61,28 +54,226 @@ story로 확인한 상태는 화면 integration에서 다시 보지 않습니다
 
 **Incorrect 1 (프롭으로 넣을 수 있는 날짜를 달력 조작으로 채웁니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/01-incorrect.stories.tsx
+```tsx
+// src/component/ui/date-picker/date-picker.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn, screen} from "storybook/test";
+
+import {DatePicker} from "@/component/ui/date-picker/date-picker";
+
+const meta = {
+	title: "component/ui/date-picker",
+	component: DatePicker,
+	args: {label: "주문일", value: "", onChange: fn()},
+} satisfies Meta<typeof DatePicker>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Filled: Story = {
+	play: async (context) => {
+		await context.userEvent.click(context.canvas.getByRole("button", {name: "달력 열기"}));
+		await context.userEvent.click(await screen.findByRole("gridcell", {name: "30"}));
+	},
+};
+```
 
 **Correct 1 (값이 있는 기본값을 `args`로 만듭니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/02-correct.stories.tsx
+```tsx
+// src/component/ui/date-picker/date-picker.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {DatePicker} from "@/component/ui/date-picker/date-picker";
+
+const meta = {
+	title: "component/ui/date-picker",
+	component: DatePicker,
+	args: {label: "주문일", value: "2026-05-30", onChange: fn()},
+} satisfies Meta<typeof DatePicker>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Filled: Story = {};
+
+export const Placeholder: Story = {args: {value: ""}};
+```
 
 **Incorrect 2 (부품이 프롭으로 받는 서버 데이터를 네트워크 mock으로 넣어 `widget`이 서버를 부르는 모습을 굳힙니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/03-incorrect.stories.tsx
+```tsx
+// src/component/widget/user-card/user-card.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {HttpResponse, http} from "msw";
+import {fn} from "storybook/test";
+
+import {UserCard} from "@/component/widget/user-card/user-card";
+
+const meta = {
+	title: "component/widget/user-card",
+	component: UserCard,
+	args: {onSave: fn()},
+	parameters: {
+		msw: {
+			handlers: [
+				http.get("/api/users/me", () => {
+					return HttpResponse.json({id: "user-1", name: "김상점", email: "owner@example.com", role: "admin"});
+				}),
+			],
+		},
+	},
+} satisfies Meta<typeof UserCard>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Admin: Story = {};
+```
 
 **Correct 2 (화면이 넘길 서버 데이터를 `args`로 넘깁니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/04-correct.stories.tsx
+```tsx
+// src/component/widget/user-card/user-card.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {fn} from "storybook/test";
+
+import {UserCard} from "@/component/widget/user-card/user-card";
+
+const meta = {
+	title: "component/widget/user-card",
+	component: UserCard,
+	args: {
+		user: {id: "user-1", name: "김상점", email: "owner@example.com", role: "admin", avatarUrl: "/avatar/user-1.png"},
+		onSave: fn(),
+	},
+} satisfies Meta<typeof UserCard>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Admin: Story = {};
+```
 
 **Incorrect 3 (직접 조회하는 부품의 기본 story가 정상 응답 본문을 손으로 적습니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/05-incorrect.stories.tsx
+```tsx
+// src/component/widget/order-summary/order-summary.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {HttpResponse, http} from "msw";
+import {expect} from "storybook/test";
+
+import {mockApi} from "@story/mock-api";
+
+import {OrderSummary} from "@/component/widget/order-summary/order-summary";
+import {getOrdersHandler} from "@/service/__kubb/msw/orders/get-orders-handler";
+
+const meta = {
+	title: "component/widget/order-summary",
+	component: OrderSummary,
+} satisfies Meta<typeof OrderSummary>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Loaded: Story = {
+	parameters: {
+		msw: {
+			handlers: [
+				http.get("*/api/orders", () => {
+					return HttpResponse.json({items: [{id: "order-1", quantity: 1234}], total: 1});
+				}),
+			],
+		},
+	},
+};
+
+export const Failed: Story = {
+	beforeEach: () => {
+		mockApi.use(getOrdersHandler(() => HttpResponse.error()));
+	},
+	play: async (context) => {
+		await expect(await context.canvas.findByRole("alert")).toHaveTextContent("주문을 불러오지 못했습니다");
+	},
+};
+```
 
 **Correct 3 (정상 응답은 공유 handler에 맡기고 실패 상태만 `beforeEach`에서 덮습니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/06-correct.stories.tsx
+```tsx
+// src/component/widget/order-summary/order-summary.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {HttpResponse} from "msw";
+import {expect} from "storybook/test";
+
+import {mockApi} from "@story/mock-api";
+
+import {OrderSummary} from "@/component/widget/order-summary/order-summary";
+import {getOrdersHandler} from "@/service/__kubb/msw/orders/get-orders-handler";
+
+const meta = {
+	title: "component/widget/order-summary",
+	component: OrderSummary,
+} satisfies Meta<typeof OrderSummary>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Loaded: Story = {};
+
+export const Failed: Story = {
+	beforeEach: () => {
+		mockApi.use(getOrdersHandler(() => HttpResponse.error()));
+	},
+	play: async (context) => {
+		await expect(await context.canvas.findByRole("alert")).toHaveTextContent("주문을 불러오지 못했습니다");
+	},
+};
+```
 
 **Correct (오늘 날짜는 `beforeEach`에서 정하고 열린 달력만 `play`로 열어 `screen`으로 확인합니다):**
 
-<<< ../examples/story-reach-states-through-args-then-before-each-then-play/07-correct.stories.tsx
+```tsx
+// src/component/ui/date-picker/date-picker.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {expect, fn, mocked, screen, waitFor} from "storybook/test";
+
+import {DatePicker} from "@/component/ui/date-picker/date-picker";
+import {getToday} from "@/util/date/get-today";
+
+const meta = {
+	title: "component/ui/date-picker",
+	component: DatePicker,
+	args: {label: "주문일", value: "2026-05-30", onChange: fn()},
+	beforeEach: () => {
+		mocked(getToday).mockReturnValue("2026-05-30");
+	},
+} satisfies Meta<typeof DatePicker>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Filled: Story = {};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 달력이 열린 상태의 story
+//
+// @caution  달력은 body에 렌더링되므로, canvas가 아니라 screen에서 찾습니다.
+// @caution  MUI의 전환 효과가 끝난 후에 표시되므로, 달력이 표시될 때까지 기다립니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const Open: Story = {
+	play: async (context) => {
+		await context.userEvent.click(context.canvas.getByRole("button", {name: "달력 열기"}));
+
+		await waitFor(() => expect(screen.getByRole("dialog")).toBeVisible());
+	},
+};
+```

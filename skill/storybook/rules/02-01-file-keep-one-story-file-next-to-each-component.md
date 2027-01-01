@@ -1,19 +1,13 @@
 ---
-title: Keep One Story File Next to Each Component
-titleKo: 부품 폴더마다 story 파일 하나 배치
-impact: HIGH
-impactDescription: 부품을 고치는 자리에서 story가 보이고 파일 이름만으로 어느 부품의 story인지 압니다
-appliesWhen:
-  - `*.stories.tsx` 파일을 새로 만들거나 옮기거나 이름을 바꿀 때
-  - story 파일에 다른 부품의 story나 다른 파일과 함께 쓰는 story 도우미를 넣으려 할 때
-tags: file, location, stories
+layer: brief
 ---
 
-## Keep One Story File Next to Each Component
+# 부품 폴더마다 story 파일 하나 배치
 
-**Impact: HIGH (부품을 고치는 자리에서 story가 보이고 파일 이름만으로 어느 부품의 story인지 압니다)**
-
-story 파일은 `<부품>.stories.tsx` 이름으로 그 부품 폴더에 두고 부품 하나에 하나만 둡니다.
+story 파일은 `ui`, `widget` 부품 폴더의 `<부품>.stories.tsx` 하나이며, 합성의 부품, 진입 파일이 아닌 컴포넌트,
+`page`에는 두지 않습니다.
+합성 컴포넌트의 meta `component`와 `Meta` 타입은 `Root`(`Panel.Root`)이고 Header, Body는 `args.children`으로 조립합니다.
+여러 story 파일이 쓰는 도우미만 `.storybook/<도우미>.ts`에 두고 다른 story 파일의 도우미는 가져오지 않습니다.
 
 | 대상 | 기준 |
 | --- | --- |
@@ -31,12 +25,71 @@ story 파일은 `<부품>.stories.tsx` 이름으로 그 부품 폴더에 두고 
 
 **Incorrect 1 (story를 모음 폴더에 두고 두 부품의 story를 한 파일에 담습니다):**
 
-<<< ../examples/file-keep-one-story-file-next-to-each-component/01-incorrect.txt
+```text
+src/
+├── stories/
+│   ├── text-field.stories.tsx
+│   └── form-fields.stories.tsx          text-field, date-picker story를 한 파일에
+└── component/ui/
+    ├── text-field/
+    │   └── text-field.tsx
+    └── date-picker/
+        └── date-picker.tsx
+```
 
 **Correct 1 (부품 폴더마다 story 파일 하나를 부품 옆에 둡니다):**
 
-<<< ../examples/file-keep-one-story-file-next-to-each-component/02-correct.txt
+```text
+.storybook/
+└── play-with-mouse.ts                   여러 story 파일이 쓰는 도우미
+src/component/
+├── ui/
+│   ├── text-field/
+│   │   ├── text-field.tsx
+│   │   └── text-field.stories.tsx
+│   └── date-picker/
+│       ├── date-picker.tsx
+│       └── date-picker.stories.tsx
+└── widget/
+    └── profile-dialog/
+        ├── profile-dialog.tsx
+        ├── profile-dialog-root.tsx
+        ├── profile-dialog-header.tsx
+        ├── profile-dialog-body.tsx
+        └── profile-dialog.stories.tsx   Root, Header, Body를 조립한 모습만 렌더
+```
 
 **Correct (합성 컴포넌트는 묶음이 아니라 `Root`를 meta에 두고 Header, Body를 `children`으로 조립합니다):**
 
-<<< ../examples/file-keep-one-story-file-next-to-each-component/03-correct.stories.tsx
+```tsx
+// src/component/ui/panel/panel.stories.tsx
+import type {Meta, StoryObj} from "@storybook/react-vite";
+import {Fragment} from "react";
+
+import {Panel} from "@/component/ui/panel/panel";
+
+const meta = {
+	title: "component/ui/panel",
+	component: Panel.Root,
+} satisfies Meta<typeof Panel.Root>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 패널의 조립
+//
+// HeaderAndBody  Figma의 examples 영역에 있는 HeaderAndBody와 같은 구성입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const HeaderAndBody: Story = {
+	args: {
+		children: (
+			<Fragment>
+				<Panel.Header>주문 요약</Panel.Header>
+				<Panel.Body>무선 키보드 외 2건</Panel.Body>
+			</Fragment>
+		),
+	},
+};
+```
