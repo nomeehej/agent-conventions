@@ -70,6 +70,26 @@ test("the files of every task pass every check of its skills", async () => {
 	}
 });
 
+test("every module that a task file imports by path is among the files of the task", async () => {
+	for (const task of await readTasks()) {
+		const names = (await readdir(task.files, {recursive: true})).map((name) => name.split(path.sep).join("/"));
+		const sources = names.filter((name) => /\.tsx?$/.test(name));
+
+		for (const name of sources) {
+			const source = await readFile(path.join(task.files, name), "utf8");
+			const targets = [...source.matchAll(/(?:from\s+|import\s+)"((?:@\/|\.\.?\/)[^"]+)"/g)].map((match) => match[1] ?? "");
+			const missing = targets.filter((target) => {
+				const base = target.startsWith("@/") ? `src/${target.slice(2)}` : path.posix.join(path.posix.dirname(name), target);
+				const stem = base.replace(/\.js$/, "");
+
+				return !["", ".ts", ".tsx", "/index.ts"].some((ending) => names.includes(base + ending) || names.includes(stem + ending));
+			});
+
+			assert.deepEqual(missing, [], `${task.name}/${name}`);
+		}
+	}
+});
+
 test("prepare gives each version its own folder outside the repository, with the skills of that version only", async () => {
 	const made = await prepare({versions: [version_none, version_current, "HEAD"], tasks: [await findTask("function")]});
 	const [none, current, head] = made.trial.runs;

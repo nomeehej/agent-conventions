@@ -1,6 +1,6 @@
 import {clsx} from "clsx";
 
-import {useGetLoanListSuspense} from "@/api/loan";
+import {useGetLoanListSuspense} from "@/service/loan";
 import "@/page/loans/loan-list-section.css";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
