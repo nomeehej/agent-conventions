@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.6`(DOM 요소의 `style`에 적은 객체, 테스트와 story 파일 제외)
 ---
 
 # 인라인 `style` 사용 제한

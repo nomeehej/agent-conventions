@@ -28,20 +28,34 @@ export interface CheckedFile {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 구문 분석기 조회
+// 패키지 조회
 //
-// @desc        검사할 프로젝트의 oxc-parser를 먼저 찾고, 없는 경우 이 파일의 위치에서 찾아 반환합니다.
-// @constraint  프로젝트에 설치된 버전으로 읽어야 그 프로젝트의 문법과 일치합니다.
+// @desc  전달된 위치를 차례로 확인하여 처음 찾은 패키지를 불러오며, 찾지 못한 경우 undefined를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const findParser = async (): Promise<{parseSync: ParseSync} | undefined> => {
-	for (const base of [join(process.cwd(), "package.json"), import.meta.url]) {
+export const findPackage = async <Found>(name: string, bases: string[]): Promise<Found | undefined> => {
+	for (const base of bases) {
 		try {
-			return await import(pathToFileURL(createRequire(base).resolve("oxc-parser")).href);
+			return await import(pathToFileURL(createRequire(base).resolve(name)).href);
 		} catch {}
 	}
 
 	return undefined;
 };
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 패키지를 찾는 위치
+//
+// @desc  검사할 프로젝트의 위치와 이 파일의 위치를 차례로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const listPackageBases = (): string[] => [join(process.cwd(), "package.json"), import.meta.url];
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 구문 분석기 조회
+//
+// @desc        검사할 프로젝트의 oxc-parser를 먼저 찾고, 없는 경우 이 파일의 위치에서 찾아 반환합니다.
+// @constraint  프로젝트에 설치된 버전으로 읽어야 그 프로젝트의 문법과 일치합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const findParser = (): Promise<{parseSync: ParseSync} | undefined> => findPackage("oxc-parser", listPackageBases());
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사에 전달하는 파일의 생성

@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.4`(토큰 파일 밖의 분기, 분기의 순서, `color-scheme`)
 ---
 
 # 토큰 값만 바꾸는 테마 전환

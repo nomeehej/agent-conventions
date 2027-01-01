@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `hooks/check-critical-rules.sh`(블록 이름의 중복)
+checkedBy: `hooks/check-critical-rules.sh`(블록 이름의 중복), `check.ts --rule 2.1`(한 파일의 여러 블록, 전역 스타일 파일 제외)
 ---
 
 # CSS 파일별 고유한 블록 이름 하나
@@ -56,18 +56,47 @@ chartCard__root
 
 **Incorrect 3 (컴포넌트를 합치고도 옛 블록 이름을 한 파일에 그대로 둡니다):**
 
-```text
-/* page/product-detail/product-detail-page.css, chart-card 컴포넌트를 합친 뒤 */
-productDetailPage__root
-chartCard__root         <- 합치기 전 chart-card.css의 블록이 그대로 남음
-chartCard__caption
+```css
+/* page/product-detail/product-detail-page.css */
+.productDetailPage__root {
+	display: grid;
+}
+
+.chartCard__root {
+	min-height: 240px;
+}
+
+.chartCard__caption {
+	font-size: 13px;
+}
 ```
 
-**Correct 3 (합친 컴포넌트의 블록 이름 하나로 다시 짓고 옛 블록은 그 요소로 바꿉니다):**
+**Correct 3 (chart-card를 합친 뒤 블록 이름을 하나로 지어 옛 블록이 `chart`, `chartCaption` 요소가 됩니다):**
 
-```text
-/* page/product-detail/product-detail-page.css, chart-card 컴포넌트를 합친 뒤 */
-productDetailPage__root
-productDetailPage__chart            <- 옛 chartCard__root
-productDetailPage__chartCaption     <- 옛 chartCard__caption
+```css
+/* page/product-detail/product-detail-page.css */
+.productDetailPage__root {
+	display: grid;
+}
+
+.productDetailPage__chart {
+	min-height: 240px;
+}
+
+.productDetailPage__chartCaption {
+	font-size: 13px;
+}
+```
+
+**Correct (전역 테마 파일은 라이브러리가 그리는 마크업의 클래스를 그대로 덮습니다):**
+
+```css
+/* docs/theme.css */
+.sidebar__brand {
+	font-weight: 400;
+}
+
+.toc__link {
+	text-decoration: underline;
+}
 ```

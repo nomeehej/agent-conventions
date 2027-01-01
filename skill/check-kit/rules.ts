@@ -141,14 +141,22 @@ export const runRules = (rules: SelectedRule[], paths: string[], parseSync: Pars
 		const file = readCheckedFile(shownPath, source, parseSync);
 		if (file.failure !== undefined) return [`${shownPath}:1 구문 오류가 있어 규칙을 검사하지 못했습니다: ${file.failure}`];
 
-		return rules
-			.flatMap((rule) => rule.findFaults(file).map((fault) => ({rule, fault})))
-			.toSorted((left, right) => left.fault.start - right.fault.start)
-			.map((found) => {
-				const line = source.slice(0, found.fault.start).split("\n").length;
-				const message = found.fault.message.replace(/\s*\n\s*/g, " ");
+		try {
+			return rules
+				.flatMap((rule) => rule.findFaults(file).map((fault) => ({rule, fault})))
+				.toSorted((left, right) => left.fault.start - right.fault.start)
+				.map((found) => {
+					const line = source.slice(0, found.fault.start).split("\n").length;
+					const message = found.fault.message.replace(/\s*\n\s*/g, " ");
 
-				return `${shownPath}:${line} ${found.rule.number} ${message} (${found.rule.ruleFile})`;
-			});
+					return `${shownPath}:${line} ${found.rule.number} ${message} (${found.rule.ruleFile})`;
+				});
+		} catch (error) {
+			if (!(error instanceof Error && error.name === "CssSyntaxError")) throw error;
+
+			const line = "line" in error ? error.line : 1;
+
+			return [`${shownPath}:${line} 구문 오류가 있어 규칙을 검사하지 못했습니다: ${error.message}`];
+		}
 	});
 };

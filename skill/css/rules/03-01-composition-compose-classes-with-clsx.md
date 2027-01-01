@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.1`(바로 적은 문자열, `+`, `join()`, 삼항, 수정자와 받은 `className`의 차례)
 ---
 
 # `clsx()`를 사용한 클래스 조합
@@ -33,4 +34,24 @@ TSX의 `className`은 하나여도 `clsx()`에 기본 클래스, 수정자, 받�
 >
 	목록
 </button>
+```
+
+**Incorrect 2 (받은 `className`을 기본 클래스보다 앞에 적습니다):**
+
+```tsx
+export interface PanelProps {
+	className?: string;
+}
+
+export const Panel = (props: PanelProps) => <section className={clsx(props.className, "panel__root")} />;
+```
+
+**Correct 2 (받은 `className`을 마지막에 적습니다):**
+
+```tsx
+export interface PanelProps {
+	className?: string;
+}
+
+export const Panel = (props: PanelProps) => <section className={clsx("panel__root", props.className)} />;
 ```

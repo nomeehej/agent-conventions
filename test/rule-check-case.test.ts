@@ -14,6 +14,16 @@ import {findFaults as findInlineFaults} from "../skill/react/check/05-03.ts";
 import {findFaults as findPropsFaults} from "../skill/react/check/05-06.ts";
 import {findFaults as findUpdaterFaults} from "../skill/react/check/08-04.ts";
 import {findFaults as findHandlerFaults} from "../skill/react/check/09-01.ts";
+import {findFaults as findRoleNameFaults} from "../skill/css/check/01-03.ts";
+import {findFaults as findFileBlockFaults} from "../skill/css/check/02-01.ts";
+import {findFaults as findClassNameFaults} from "../skill/css/check/03-01.ts";
+import {findFaults as findStyleFaults} from "../skill/css/check/03-06.ts";
+import {findFaults as findCssAssemblyFaults} from "../skill/css/check/03-07.ts";
+import {findFaults as findGroupFaults} from "../skill/css/check/04-03.ts";
+import {findFaults as findFallbackFaults} from "../skill/css/check/05-01.ts";
+import {findFaults as findThemeFaults} from "../skill/css/check/05-04.ts";
+import {findFaults as findPlaceFaults} from "../skill/css/check/06-01.ts";
+import {findFaults as findWidthFaults} from "../skill/css/check/06-02.ts";
 import {findFaults as findModuleFaults} from "../skill/server/check/01-02.ts";
 import {findFaults as findContractFaults} from "../skill/server/check/03-06.ts";
 import {findFaults as findStartFaults} from "../skill/server/check/06-01.ts";
@@ -33,9 +43,9 @@ import {findFaults as findDateFaults} from "../skill/typescript/check/04-07.ts";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 사례
 //
-// hit_mark  검사가 잡아야 하는 줄의 끝에 적는 표시입니다. 표시가 없는 줄은 규칙이 허용하는 코드입니다.
+// hit_mark  검사가 잡아야 하는 줄의 끝에 적는 표시입니다. CSS의 줄에는 `/* hit */`을 적습니다. 표시가 없는 줄은 규칙이 허용하는 코드입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const hit_mark = "// hit";
+const hit_mark = /(?:\/\/ hit|\/\* hit \*\/)$/;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 표시와 검사 결과의 비교
@@ -46,7 +56,7 @@ const assertHits = (findFaults: RuleCheck, path: string, lines: string[]): void 
 	const code = `${lines.join("\n")}\n`;
 	const faults = findFaults(readCheckedFile(path, code, parseSync));
 	const hits = [...new Set(faults.map(({start}) => code.slice(0, start).split("\n").length))];
-	const marked = lines.flatMap((line, index) => (line.endsWith(hit_mark) ? [index + 1] : []));
+	const marked = lines.flatMap((line, index) => (hit_mark.test(line) ? [index + 1] : []));
 
 	assert.deepEqual(
 		hits.toSorted((left, right) => left - right),
@@ -343,5 +353,71 @@ test("a time that is written with its offset is not a text to parse", () => {
 		'const day = new Date("2026-03-01"); // hit',
 		'const at = new Date(day + "T00:00:00Z"); // hit',
 		'const label = dayjs(at).format("M월 D일"); // hit',
+	]);
+});
+
+test("a role word and a class of another block in the selector of the file block are allowed", () => {
+	assertHits(findRoleNameFaults, "src/filter.css", [
+		".filter__comboBox { top: 0; }",
+		".card__title--noWrap { top: 0; }",
+		".card__infoBox { top: 0; } /* hit */",
+	]);
+	assertHits(findFileBlockFaults, "src/sidebar.css", [
+		".sidebar__root { color: red; }",
+		".layout__root--collapsed .sidebar__item { display: none; }",
+		".chartCard__root { color: red; } /* hit */",
+	]);
+	assertHits(findFileBlockFaults, "app/docs/theme.css", [".sidebar__brand { color: red; }", ".toc__link { color: red; }"]);
+});
+
+test("a className function is checked, and an extra class after a modifier has no order", () => {
+	assertHits(findClassNameFaults, "src/nav.tsx", [
+		'const a = <NavLink className={(state) => (state.isActive ? "nav__link" : "nav__rest")} />; // hit',
+		'const b = <NavLink className={({isActive}) => clsx("nav__link", isActive && "nav__link--on")} />;',
+		'const c = <i className={clsx("a__list", "a__list--options", "a__readOnly")} />;',
+		'const d = <i className={clsx(isOn && "a__list--on", "a__list")} />; // hit',
+	]);
+});
+
+test("a style of a component or of a test harness can be something else than a declaration", () => {
+	assertHits(findStyleFaults, "src/map.tsx", [
+		"const a = <GeoJSON style={{color, weight}} />;",
+		"const b = <rect style={{fill: color}} />; // hit",
+	]);
+	assertHits(findStyleFaults, "src/order.test.tsx", ["const a = <div style={{width: 320}} />;"]);
+});
+
+test("a long chain and a selector of a test are read without a crash or an assembly fault", () => {
+	// biome-ignore lint/suspicious/noTemplateCurlyInString: 검사할 코드의 템플릿입니다.
+	assertHits(findCssAssemblyFaults, "src/order.test.ts", ["expect(element).toHaveClass(`tooltip__root--${tone}`);"]);
+	assertHits(findCssAssemblyFaults, "src/order.tsx", [
+		'const a = <i className={"a__x--" + tone} />; // hit',
+		'const b = <i className={"a__x " + extra} />;',
+		`const c = <i className={extra + "a"${" + more".repeat(6000)}} />;`,
+	]);
+});
+
+test("a group of elements, a theme of one file and a token of a theme selector are allowed", () => {
+	assertHits(findGroupFaults, "src/order.css", [
+		".a__x { &::before, &::after { top: 0; } }",
+		".a__y { & :is(h1, h2) { top: 0; } }",
+		'.a__z { &:is([data-state="open"], [aria-expanded="true"]) { top: 0; } } /* hit */',
+	]);
+	assertHits(findThemeFaults, "src/style/dark.css", [':root[data-theme="dark"] { --app-color-x: red; }']);
+	assertHits(findThemeFaults, "src/order.css", [".a__x[data-theme-picker] { color: red; }"]);
+	assertHits(findFallbackFaults, "src/order.css", ['[data-theme="light"] { --brand: red; }', ".a__x { color: var(--brand); }"]);
+});
+
+test("a breakpoint above a wrapped class block and an order inside a layer are reported", () => {
+	assertHits(findPlaceFaults, "src/order.css", [
+		"@media (width < 1024px) { .a__x { top: 0; } } /* hit */",
+		"@supports (display: grid) { .a__y { top: 0; } }",
+	]);
+	assertHits(findWidthFaults, "src/order.css", [
+		"@layer page {",
+		"\t@media (width < 640px) { .a__x { top: 0; } }",
+		"\t@media (width < 1024px) { .a__x { top: 0; } } /* hit */",
+		"}",
+		"@media not (width < 1024px) { .a__x { top: 0; } } /* hit */",
 	]);
 });

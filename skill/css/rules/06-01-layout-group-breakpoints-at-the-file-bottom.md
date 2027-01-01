@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 6.1`(클래스 블록 안의 중첩, 클래스 블록보다 위의 위치, 반복된 조건)
 ---
 
 # `@media` 브레이크포인트의 파일 맨 아래 배치

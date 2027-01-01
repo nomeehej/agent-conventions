@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.3`(구조 낱말과 치수)
 ---
 
 # 요소와 수정자의 역할 기반 이름
@@ -16,16 +17,32 @@ layer: brief
 
 **Incorrect 1 (역할 대신 구조나 치수로 이름을 짓습니다):**
 
-```text
-card__wrapper
-card__box
-card__body--gap12
+```css
+.card__wrapper {
+	display: flex;
+}
+
+.card__box {
+	padding: 12px;
+}
+
+.card__body--gap12 {
+	gap: 12px;
+}
 ```
 
 **Correct 1 (역할과 상태를 기준으로 이름을 붙입니다):**
 
-```text
-card__toolbar
-card__body
-card__body--dense
+```css
+.card__toolbar {
+	display: flex;
+}
+
+.card__body {
+	padding: 12px;
+}
+
+.card__body--dense {
+	gap: 12px;
+}
 ```

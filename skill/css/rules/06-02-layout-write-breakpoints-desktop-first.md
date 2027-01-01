@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: Stylelint(범위 표기)
+checkedBy: Stylelint(범위 표기), `check.ts --rule 6.2`(너비, 방향, 차례)
 ---
 
 # 데스크톱 퍼스트 브레이크포인트 세 값

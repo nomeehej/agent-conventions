@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.7`(값을 끼워 조립한 이름)
 ---
 
 # 수정자의 조건식 표기와 클래스 이름 조립 금지

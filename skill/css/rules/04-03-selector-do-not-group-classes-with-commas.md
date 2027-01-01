@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: Stylelint(묶은 선택자의 단독 재선언만)
+checkedBy: Stylelint(묶은 선택자의 단독 재선언), `check.ts --rule 4.3`(`,`와 `:is()`의 묶음)
 ---
 
 # 공통 선언을 위한 클래스 쉼표 묶음 금지
@@ -25,7 +25,7 @@ checkedBy: Stylelint(묶은 선택자의 단독 재선언만)
 | 검사 대상 | 담당 |
 | --- | --- |
 | 쉼표 목록의 선택자를 아래에서 단독으로 다시 선언함 | `no-duplicate-selectors`의 `disallowInList` 옵션 |
-| 중복 없이 쉼표로 묶기만 함 | 리뷰. 기계 검사는 묶음 자체를 막지 않습니다 |
+| 중복 없이 쉼표나 `:is()`로 묶기만 함 | `check.ts --rule 4.3` |
 
 참고: [BEM 문서: 그룹 선택자는 결합도를 높입니다](https://bem.info/en/methodology/css/#styling-groups-of-blocks),
 [Carson Gross: Locality of Behaviour](https://htmx.org/essays/locality-of-behaviour/).

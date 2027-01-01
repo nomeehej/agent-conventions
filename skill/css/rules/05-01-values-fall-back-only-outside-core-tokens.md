@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.1`(공통 토큰의 대체값, 빠진 대체값)
 ---
 
 # 공통 토큰 밖 `var()`의 대체값

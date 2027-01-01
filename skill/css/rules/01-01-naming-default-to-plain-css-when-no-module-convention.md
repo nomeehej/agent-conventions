@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.1`(`.module.css` 파일과 가져오기)
 ---
 
 # CSS Modules 표준이 없는 프로젝트의 일반 CSS 사용

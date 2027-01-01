@@ -1,6 +1,7 @@
 ---
 layer: full
 readWhen: 요소가 가려지거나 층을 새로 더할 때
+checkedBy: `check.ts --rule 5.3`(CSS의 `z-index` 값)
 ---
 
 # `z-index` 층의 토큰 파일 선언
