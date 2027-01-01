@@ -1,4 +1,4 @@
-import type {Node} from "oxc-parser";
+import type {Node, ParamPattern} from "oxc-parser";
 
 import {isTestPath} from "../../check-kit/match.ts";
 import {visitNodes, walkTree} from "../../check-kit/tree.ts";
@@ -99,4 +99,45 @@ export const usesOwnThis = (root: Node): boolean => {
 	});
 
 	return found.length > 0 || readsVariable(root, "arguments");
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 이름을 붙여 선언한 함수
+//
+// name    함수의 이름입니다.
+// params  this를 제외한 매개변수입니다.
+// start   위반을 표시하는 위치입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface Declared {
+	name: string;
+	params: ParamPattern[];
+	start: number;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 이름과 시그니처를 직접 정하는 함수의 목록 조회
+//
+// @desc        함수 선언, 타입을 붙이지 않은 const 함수, 상속과 구현이 없는 클래스의 메서드와 화살표 필드를 반환합니다.
+// @constraint  타입을 붙인 함수, 객체의 속성, 인라인 콜백은 계약이 이름과 매개변수를 정하므로 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const listDeclared = (node: Node): Declared[] => {
+	if (node.type === "FunctionDeclaration") return [{name: node.id?.name ?? "", params: node.params, start: node.start}];
+	if (node.type === "VariableDeclarator") {
+		const isOwn = node.init?.type === "ArrowFunctionExpression" || node.init?.type === "FunctionExpression";
+		if (!isOwn || node.id.type !== "Identifier" || node.id.typeAnnotation || !node.init || !("params" in node.init)) return [];
+
+		return [{name: node.id.name, params: node.init.params, start: node.start}];
+	}
+
+	const isClass = node.type === "ClassDeclaration" || node.type === "ClassExpression";
+	if (!isClass || node.superClass || (node.implements?.length ?? 0) > 0) return [];
+
+	return node.body.body.flatMap((member) => {
+		if (member.type !== "MethodDefinition" && member.type !== "PropertyDefinition") return [];
+		if (member.key.type !== "Identifier" && member.key.type !== "PrivateIdentifier") return [];
+		if (member.type === "PropertyDefinition" && (member.typeAnnotation || member.value?.type !== "ArrowFunctionExpression")) return [];
+		if (member.type === "MethodDefinition" && member.kind !== "method") return [];
+
+		return member.value && "params" in member.value ? [{name: member.key.name, params: member.value.params, start: member.start}] : [];
+	});
 };

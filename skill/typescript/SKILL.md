@@ -106,10 +106,6 @@ const ignoreSelect: RowActions["onSelect"] = (_row) => {};
 사용 횟수만으로는 만들지 않습니다.
 원문: 사유가 애매하거나 테스트의 실행 결과를 변수로 받을 때
 
-**3.9** 함수 이름은 동사와 대상이며 찾으면 `find`, 읽어 내면 `get`, 조립하면 `build`, 단위만 바꾸면 `to`입니다.
-`process`, `select`, `convert` 같은 모호한 동사는 쓰지 않습니다.
-원문: 위에 없는 동작의 이름을 지을 때
-
 **4.2** 같은 목록을 루프나 콜백 안에서 조회하면 밖에서 `Set`이나 `Map`을 한 번 만들고, 짧은 상수 목록은 그대로 둡니다.
 원문: `find`나 객체 조회를 `Map`으로 바꿀 때
 
@@ -215,6 +211,11 @@ export const env_api_url = import.meta.env.VITE_API_URL;
 ```ts
 const roles = ["member", ...(user.role === "admin" ? ["admin"] : [])];
 ```
+
+**3.9** 함수 이름은 동사와 대상이며 찾으면 `find`, 읽어 내면 `get`, 조립하면 `build`, 단위만 바꾸면 `to`입니다.
+`process`, `select`, `convert` 같은 모호한 동사는 쓰지 않습니다.
+원문: 위에 없는 동작의 이름을 지을 때
+검사: `check.ts --rule 3.9`(어떤 뜻으로도 쓰지 않는 동사로 시작하는 함수의 이름. 동사의 뜻이 맞는지는 직접 확인)
 
 **4.1** `.sort()` 대신 `sortBy`, `orderBy`, `.toSorted`를 씁니다.
 원시값과 로케일 순서는 `.toSorted`입니다.

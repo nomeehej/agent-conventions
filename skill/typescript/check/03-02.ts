@@ -2,7 +2,8 @@ import type {Node, ParamPattern} from "oxc-parser";
 
 import type {CheckedFile} from "../../check-kit/parser.ts";
 import type {RuleCheck} from "../../check-kit/rules.ts";
-import {listNodes} from "./syntax.ts";
+import {listDeclared, listNodes} from "./syntax.ts";
+import type {Declared} from "./syntax.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 3.2 검사의 상수
@@ -20,19 +21,6 @@ const object_message =
 	"매개변수를 이름 붙인 객체 타입 하나로 받습니다. 예: (request: ProductPageRequest) => … 라이브러리 콜백이면 계약 타입을 const에 붙입니다";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 이름을 붙여 선언한 함수
-//
-// name    함수의 이름입니다.
-// params  this를 제외한 매개변수입니다.
-// start   위반을 표시하는 위치입니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-interface Declared {
-	name: string;
-	params: ParamPattern[];
-	start: number;
-}
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 매개변수의 이름 조회
 //
 // @desc  이름으로 받는 매개변수의 이름을 반환하며, 구조분해와 나머지 매개변수는 빈 글을 반환합니다.
@@ -41,34 +29,6 @@ const readParamName = (param: ParamPattern): string => {
 	if (param.type === "AssignmentPattern") return param.left.type === "Identifier" ? param.left.name : "";
 
 	return param.type === "Identifier" ? param.name : "";
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
-// 시그니처를 직접 정하는 함수의 목록 조회
-//
-// @desc        함수 선언, 타입을 붙이지 않은 const 함수, 상속과 구현이 없는 클래스의 메서드와 화살표 필드를 반환합니다.
-// @constraint  타입을 붙인 함수, 객체의 속성, 인라인 콜백은 계약이 매개변수를 정하므로 제외합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const listDeclared = (node: Node): Declared[] => {
-	if (node.type === "FunctionDeclaration") return [{name: node.id?.name ?? "", params: node.params, start: node.start}];
-	if (node.type === "VariableDeclarator") {
-		const isOwn = node.init?.type === "ArrowFunctionExpression" || node.init?.type === "FunctionExpression";
-		if (!isOwn || node.id.type !== "Identifier" || node.id.typeAnnotation || !node.init || !("params" in node.init)) return [];
-
-		return [{name: node.id.name, params: node.init.params, start: node.start}];
-	}
-
-	const isClass = node.type === "ClassDeclaration" || node.type === "ClassExpression";
-	if (!isClass || node.superClass || (node.implements?.length ?? 0) > 0) return [];
-
-	return node.body.body.flatMap((member) => {
-		if (member.type !== "MethodDefinition" && member.type !== "PropertyDefinition") return [];
-		if (member.key.type !== "Identifier" && member.key.type !== "PrivateIdentifier") return [];
-		if (member.type === "PropertyDefinition" && (member.typeAnnotation || member.value?.type !== "ArrowFunctionExpression")) return [];
-		if (member.type === "MethodDefinition" && member.kind !== "method") return [];
-
-		return member.value && "params" in member.value ? [{name: member.key.name, params: member.value.params, start: member.start}] : [];
-	});
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -117,7 +77,7 @@ const readParamType = (param: ParamPattern, source: string): string | undefined 
 // @constraint  순서가 관례로 정해진 이름의 매개변수는 숫자이거나 함수 이름이 compare로 시작하면 수학 함수와 비교 함수로 처리합니다.
 // @constraint  이름이 _로 시작하는 매개변수가 있는 함수는 콜백 계약을 따르므로 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const needsObject = (declared: Declared, source: string): boolean => {
+const shouldTakeObject = (declared: Declared, source: string): boolean => {
 	const params = declared.params.filter((param) => readParamName(param) !== "this");
 	const names = params.map(readParamName);
 	const types = params.map((param) => readParamType(param, source));
@@ -151,6 +111,6 @@ export const findFaults: RuleCheck = (file: CheckedFile) => {
 	return nodes
 		.flatMap(listDeclared)
 		.filter((declared) => !component_name.test(declared.name) && !passed.has(declared.name) && !overloaded.has(declared.name))
-		.filter((declared) => needsObject(declared, file.source))
+		.filter((declared) => shouldTakeObject(declared, file.source))
 		.map((declared) => ({start: declared.start, message: object_message}));
 };

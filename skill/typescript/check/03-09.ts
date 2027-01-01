@@ -1,0 +1,84 @@
+import type {Node} from "oxc-parser";
+
+import type {CheckedFile} from "../../check-kit/parser.ts";
+import type {RuleCheck} from "../../check-kit/rules.ts";
+import {isTestFile, listDeclared, listNodes} from "./syntax.ts";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 3.9 검사의 상수
+//
+// banned_verbs  쓰지 않는 동사와, 대신 쓰는 동사, 그 동사의 예입니다.
+// fixture_verb  fixture와 mock의 데이터를 만드는 함수에 쓰는 동사입니다.
+// first_word    camelCase 이름의 첫 낱말입니다. 대문자로 시작하는 컴포넌트와 타입의 이름은 일치하지 않습니다.
+//
+// @caution  render, search, print, cut, inspect는 실제 코드에서 화면 그리기, 검색 조작, 출력, 끊기, 명령의 이름처럼 다른 뜻으로 씁니다.
+// @caution  select는 라이브러리의 말과 겹치고, test, order, total, new는 명사나 형용사로 시작하는 이름과 겹칩니다.
+// @caution  fix와 clean은 파일이나 자원을 고치고 치우는 효과에도 쓰는 말이므로 넣지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const banned_verbs = [
+	{verbs: /^(?:retrieve|obtain)$/, use: "get, find, load", example: "loadProductExport()"},
+	{verbs: /^lookup$/, use: "find", example: "findPathWithin(params)"},
+	{verbs: /^choose$/, use: "pick, resolve", example: "pickNextNode(nodes)"},
+	{verbs: /^determine$/, use: "resolve", example: "resolveBoardUrl(publicUrl)"},
+	{verbs: /^gather$/, use: "collect", example: "collectCalleeNames(node)"},
+	{verbs: /^make$/, use: "create, build", example: "createMaskStream()"},
+	{verbs: /^(?:construct|assemble|compose)$/, use: "build", example: "buildApiError(code)"},
+	{verbs: /^combine$/, use: "merge", example: "mergeSettings(base, own)"},
+	{verbs: /^(?:convert|transform|map)$/, use: "to, parse, format, normalize, build", example: "toSeconds(milliseconds)"},
+	{verbs: /^serialize$/, use: "stringify", example: "stringifySearch(params)"},
+	{verbs: /^sanitize$/, use: "normalize", example: "normalizeTicketKey(key)"},
+	{verbs: /^shorten$/, use: "trim, truncate", example: "truncateTitle(title)"},
+	{verbs: /^separate$/, use: "split", example: "splitTextLines(text)"},
+	{verbs: /^concat$/, use: "join", example: "joinTextLines(lines)"},
+	{verbs: /^(?:compute|calc)$/, use: "calculate", example: "calculateShare(part, whole)"},
+	{verbs: /^(?:contains|includes)$/, use: "has", example: "hasOpenAsk(node)"},
+	{verbs: /^needs$/, use: "should", example: "shouldShowSummary(node)"},
+	{verbs: /^verify$/, use: "validate, check", example: "validateProductForm(form)"},
+	{verbs: /^(?:guess|infer)$/, use: "detect", example: "detectAgent(env)"},
+	{verbs: /^(?:do|process|manage|perform|execute)$/, use: "결과나 효과를 나타내는 동사", example: "filterActiveUsers(rows)"},
+];
+const fixture_verb = "make";
+const first_word = /^[a-z]+(?=[A-Z0-9_]|$)/;
+
+export const unseenExamples = ["03-incorrect"];
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 계약의 키로 전달되는 이름의 목록 조회
+//
+// @desc  호출에 넘긴 객체에 축약 속성으로 적힌 이름을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listContractNames = (node: Node): string[] => {
+	if (node.type !== "CallExpression" && node.type !== "NewExpression") return [];
+
+	return node.arguments.flatMap((argument) =>
+		argument.type === "ObjectExpression"
+			? argument.properties.flatMap((property) =>
+					property.type === "Property" && property.shorthand && property.key.type === "Identifier" ? [property.key.name] : [],
+				)
+			: [],
+	);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 함수 이름의 동사 검사
+//
+// @desc        이름이 쓰지 않는 동사로 시작하는 함수를 위반으로 반환합니다.
+// @constraint  호출에 넘긴 객체의 키와 같은 이름은 바깥의 계약이 정한 이름으로 처리합니다.
+// @constraint  fixture와 mock, 테스트 파일의 make는 제외합니다.
+// @caution     03-incorrect의 예제는 쓰는 동사를 뜻에 맞지 않게 쓴 이름이므로, 검사로 판단하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const findFaults: RuleCheck = (file: CheckedFile) => {
+	const nodes = listNodes(file.program);
+	const contracts = new Set(nodes.flatMap(listContractNames));
+
+	return nodes
+		.flatMap(listDeclared)
+		.filter((declared) => !contracts.has(declared.name))
+		.flatMap((declared) => {
+			const [verb = ""] = first_word.exec(declared.name) ?? [];
+			const banned = banned_verbs.find((entry) => entry.verbs.test(verb));
+			if (banned === undefined || (verb === fixture_verb && isTestFile(file.path))) return [];
+
+			return [{start: declared.start, message: `함수 이름의 ${verb}를 ${banned.use}(으)로 바꿉니다. 예: ${banned.example}`}];
+		});
+};

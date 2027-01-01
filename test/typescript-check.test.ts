@@ -184,6 +184,31 @@ test("a ternary inside another one counts through a template, and two side by si
 	);
 });
 
+test("a function with a verb that is never used is named, and a name that a contract gives is not", () => {
+	const file = path.join(workDir, "verb.ts");
+	const named = [
+		"const processRows = () => rows;",
+		"function computeShare() {}",
+		"class Rows { retrieveRow() {} }",
+		"const makeRow = () => row;",
+	];
+	const kept = [
+		"export const source = {computeShare: () => 1};",
+		"class Store implements Contract { retrieveRow() {} }",
+		"const transformRow: Transform = (row) => row;",
+		"const convertRow = () => row;\ncreateClient({convertRow});",
+		"const renderRow = () => row;",
+		"const processed = 5;",
+	];
+
+	writeFileSync(file, [...named, ...kept, ""].join("\n"));
+
+	assert.deepEqual(
+		[...runCheck(["--rule", "3.9", file]).output.matchAll(/^\S+?:(\d+) 3\.9 /gm)].map(([, line]) => Number(line)),
+		named.map((_source, index) => index + 1),
+	);
+});
+
 test("an if that leaves stays with the value it checks, and the next step stands apart", () => {
 	const value = "const order = await lock(id);";
 	const wideValue = ["const order = await lock({", "\tid,", "});"];
