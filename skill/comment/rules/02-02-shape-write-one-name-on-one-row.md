@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(한 줄에 이름 하나, 이름의 차례)
+checkedBy: `check.ts`(한 줄에 이름 하나, 이름의 차례)
 ---
 
 # 이름 하나에 한 줄

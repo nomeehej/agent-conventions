@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
-import {cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import test, {after} from "node:test";
@@ -18,7 +18,7 @@ import {toFenceBody} from "../src/snippets.js";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const skillDir = path.join(repoDir, "skill");
-const checkScript = path.join(skillDir, "comment", "check.mjs");
+const checkScript = path.join(skillDir, "comment", "check.ts");
 const checkTimeoutMs = 60_000;
 const boxWidth = 140;
 const pathComment = /^\s*(?:\/\/|\/\*)\s*(?:[\w@()./-]+\.(?:tsx?|css|m?js)|…|\.\.\.)\s*(?:\*\/)?\s*$/;
@@ -28,11 +28,12 @@ const checkedCode = [
 	"script",
 	"test",
 	"skill/examples.d.ts",
-	"skill/stylelint.config.mjs",
-	"skill/incorrect.stylelint.config.mjs",
-	"skill/typescript/check.mjs",
-	"skill/comment/check.mjs",
-	"skill/blueprint/check.mjs",
+	"skill/stylelint.config.ts",
+	"skill/incorrect.stylelint.config.ts",
+	"skill/check-kit",
+	...readdirSync(skillDir)
+		.flatMap((skill) => [`skill/${skill}/check.ts`, `skill/${skill}/check`])
+		.filter((name) => existsSync(path.join(repoDir, name))),
 ];
 
 const workDir = mkdtempSync(path.join(tmpdir(), "comment-check-"));

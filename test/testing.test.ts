@@ -16,6 +16,8 @@ import {assertMentions, blockContaining, splitFrontmatter} from "./helpers/route
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const readExamples = async (skillName: string): Promise<{path: string; source: string}[]> => {
 	const skillPaths = buildSkillPaths(skillName);
+
+	if (!(await isBuildableSkill(skillName))) return [];
 	if (await isLayeredSkill(skillPaths)) {
 		const examples = await Promise.all(
 			(await readSkillRuleFileNames(skillPaths)).map(async (fileName) => {

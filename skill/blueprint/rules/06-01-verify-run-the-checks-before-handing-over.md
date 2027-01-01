@@ -19,9 +19,9 @@ tags: verify, check-script, handover
 
 ### 스크립트 검사
 
-blueprint skill 폴더의 `check.mjs`로 설계서 폴더를 검사합니다.
+blueprint skill 폴더의 `check.ts`로 설계서 폴더를 검사합니다.
 Node 내장 모듈만 쓰므로 설치할 패키지는 없습니다. 경로는 skill을 설치한 위치에 맞춥니다.
-명령은 `node skill/blueprint/check.mjs docs/design` 하나입니다.
+명령은 `node skill/blueprint/check.ts docs/design` 하나입니다.
 파일마다 미결 질의, Fallback 표시, 단계 상태를 요약하고 문제가 있으면 종료 코드 1로 끝납니다.
 
 | 검사 대상 | 찾는 문제 |
@@ -37,7 +37,7 @@ Node 내장 모듈만 쓰므로 설치할 패키지는 없습니다. 경로는 s
 종료 코드가 0이 될 때까지 고칩니다.
 Fallback 행이 없는 미결 질의는 단계를 막는 질의라 문제가 아니라 요약의 미결 질의로 찍힙니다.
 그 질의 id와 막는 단계를 보고에 적습니다.
-`check.mjs`가 없으면 위 표의 문제를 손으로 찾고 보고에 `check.mjs 없음`과 확인한 항목을 적습니다.
+`check.ts`가 없으면 위 표의 문제를 손으로 찾고 보고에 `check.ts 없음`과 확인한 항목을 적습니다.
 
 ### 손으로 하는 검사
 

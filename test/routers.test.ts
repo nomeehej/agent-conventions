@@ -62,7 +62,7 @@ test("every generated index lists exactly the local rules in canonical order wit
 // layeredMentions  스킬마다 `SKILL.md`의 본문에 있어야 하는 글입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const layeredMentions: Record<string, string[]> = {
-	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.mjs"],
+	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.ts"],
 	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
 	figma: ["`rules/NN-MM-*.md`", "**라이브러리 파일**"],
 	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],

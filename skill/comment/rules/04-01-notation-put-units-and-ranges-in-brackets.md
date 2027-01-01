@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(표기의 자리, 형식, 키, 단위)
+checkedBy: `check.ts`(표기의 자리, 형식, 키, 단위)
 ---
 
 # 단위와 범위의 대괄호 표기

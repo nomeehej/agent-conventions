@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(내보낸 함수와 타입의 상자, `@desc`)
+checkedBy: `check.ts`(내보낸 함수와 타입의 상자, `@desc`)
 ---
 
 # 선언 위의 상자

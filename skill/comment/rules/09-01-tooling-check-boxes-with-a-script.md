@@ -5,7 +5,7 @@ readWhen: 검사를 커밋 훅이나 CI에 넣거나 스크립트가 보는 항�
 
 # 상자를 검사하는 스크립트
 
-`node <스킬 폴더>/check.mjs src`가 상자의 위치와 모양을 검사하고, `--fix`가 선, 열, 빈 줄, 태그의 차례, CSS의 오른쪽
+`node <스킬 폴더>/check.ts src`가 상자의 위치와 모양을 검사하고, `--fix`가 선, 열, 빈 줄, 태그의 차례, CSS의 오른쪽
 끝을 맞춥니다.
 사람은 문장과 내용을 확인합니다.
 스크립트는 프로젝트에 복사하지 않고, `oxc-parser`를 개발 의존성으로 둡니다.
@@ -14,8 +14,8 @@ readWhen: 검사를 커밋 훅이나 CI에 넣거나 스크립트가 보는 항�
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `node <스킬 폴더>/check.mjs src` | 위반을 출력하고, 위반이 있으면 종료 코드 1을 반환합니다 |
-| `node <스킬 폴더>/check.mjs --fix src` | 선의 길이, 열, 빈 줄, 태그의 차례, CSS의 오른쪽 끝을 맞춥니다 |
+| `node <스킬 폴더>/check.ts src` | 위반을 출력하고, 위반이 있으면 종료 코드 1을 반환합니다 |
+| `node <스킬 폴더>/check.ts --fix src` | 선의 길이, 열, 빈 줄, 태그의 차례, CSS의 오른쪽 끝을 맞춥니다 |
 
 ## 판단 기준
 
@@ -35,6 +35,7 @@ readWhen: 검사를 커밋 훅이나 CI에 넣거나 스크립트가 보는 항�
 ## 유의 사항
 
 - `oxc-parser`를 개발 의존성으로 설치합니다.
+- 스크립트는 `.ts` 파일이라 Node 22.18.0 이상에서 실행합니다.
 - 탭의 너비는 `biome.json`의 `indentWidth`를 읽습니다. 없으면 2열로 계산합니다.
 - 생성된 파일, `node_modules`, 빌드 결과는 검사하지 않습니다.
 - `--fix`는 문장을 고치지 않습니다. 글에 위반이 있는 상자는 그대로 둡니다.
@@ -46,8 +47,8 @@ readWhen: 검사를 커밋 훅이나 CI에 넣거나 스크립트가 보는 항�
 ```json
 {
 	"scripts": {
-		"comment:lint": "node ~/.agents/skills/conventions/comment/check.mjs src",
-		"comment:fix": "node ~/.agents/skills/conventions/comment/check.mjs --fix src"
+		"comment:lint": "node ~/.agents/skills/conventions/comment/check.ts src",
+		"comment:fix": "node ~/.agents/skills/conventions/comment/check.ts --fix src"
 	},
 	"devDependencies": {
 		"oxc-parser": "^0.127.0"

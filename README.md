@@ -11,7 +11,7 @@
 Rules, examples and the reasoning behind everyday decisions in React, TypeScript, CSS, Comment, Testing, Server, Figma, Storybook and Blueprint.
 
 [![MIT](https://img.shields.io/badge/license-MIT-1111aa?style=flat-square)](LICENSE)
-![Node.js 22.12.0+](https://img.shields.io/badge/node-22.12.0%2B-444444?style=flat-square)
+![Node.js 22.18.0+](https://img.shields.io/badge/node-22.18.0%2B-444444?style=flat-square)
 
 [Usage](docs/usage.md) | [Rule authoring](CONTRIBUTING.md) | [Research](docs/research/progressive-loading.md)
 

@@ -18,7 +18,7 @@ GitHub나 편집기의 미리 보기로 열면 표, 링크, 흐름, 그림이 �
 미결 질의, Fallback 표시, 단계 상태를 파일마다 요약하고 문제가 있으면 종료 코드 1로 끝납니다.
 
 ```bash
-node skill/blueprint/check.mjs skill/blueprint/sample/docs/design
+node skill/blueprint/check.ts skill/blueprint/sample/docs/design
 ```
 
 ## 근거 자료

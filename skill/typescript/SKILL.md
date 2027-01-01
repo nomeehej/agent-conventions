@@ -201,7 +201,7 @@ const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 컴포넌트는 다시 검사하지 않고 렌더에서 한 번 분기합니다.
 원문: 중간 함수에 `null`, `undefined` 검사를 넣으려 할 때
 
-**7.1** 기계로 판정할 수 있는 규칙은 Biome 설정과 `node <스킬 폴더>/check.mjs src`로 검사합니다.
+**7.1** 기계로 판정할 수 있는 규칙은 Biome 설정과 `node <스킬 폴더>/check.ts src`로 검사합니다.
 원문: `biome.json`의 lint 규칙을 넣거나 바꿀 때
 
 ## 검사가 보는 규칙
@@ -228,7 +228,7 @@ const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 **3.1** 함수는 `function`이나 메서드 축약형 대신 `const` 화살표로 쓰고 한 문장짜리 `if`는 중괄호 없이 한 줄에 씁니다.
 클래스 메서드, 제너레이터, 오버로드, 이름이 필요한 프레임워크 콜백은 예외입니다.
 `this`가 필요한 함수는 상자에 `@exception`을 적고 그대로 둡니다.
-검사: Biome(식 본문), `check.mjs`(`if`의 형식과 빈 줄)
+검사: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄)
 
 **4.4** 뜻이 있는 숫자는 작아도, 객체 속성과 기본 매개변수에서도 `<주제>_<이름>` 상수로 선언합니다.
 일반 연산의 `0`, `1`, `2`, 인덱스, 단위의 `10`, `24`, `60`, 테스트의 표본과 기대값은 그대로 적습니다.

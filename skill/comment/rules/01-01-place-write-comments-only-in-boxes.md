@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(상자 밖의 주석)
+checkedBy: `check.ts`(상자 밖의 주석)
 ---
 
 # 상자에만 쓰는 주석

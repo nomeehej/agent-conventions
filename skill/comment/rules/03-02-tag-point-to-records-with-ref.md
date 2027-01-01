@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(`@ref` 밖의 ID)
+checkedBy: `check.ts`(`@ref` 밖의 ID)
 ---
 
 # 기록을 가리키는 `@ref`

@@ -299,9 +299,7 @@ test("the example tsconfig skips exactly the fragments the example lint config s
 
 test("the example stylelint config extends the css tooling rule's own config without redefining class rules", async () => {
 	const skillDir = path.join(buildSkillPaths("css").skillDir, "..");
-	const used = (await import(path.join(skillDir, "stylelint.config.mjs"))) as {
-		default: {extends: string[]; rules: Record<string, unknown>};
-	};
+	const used = (await import(path.join(skillDir, "stylelint.config.ts"))) as {default: {extends: string[]; rules: Record<string, unknown>}};
 
 	assert.deepEqual(used.default.extends, ["./css/examples/tooling-configure-stylelint-to-enforce-these-rules/01-correct.js"]);
 	assert.deepEqual(Object.keys(used.default.rules).sort(), ["comment-empty-line-before", "custom-property-pattern"]);

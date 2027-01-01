@@ -11,18 +11,9 @@
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export default {
 	extends: ["./css/examples/tooling-configure-stylelint-to-enforce-these-rules/01-correct.js"],
-	rules: {
-		"comment-empty-line-before": null,
-		"custom-property-pattern": null,
-	},
+	rules: {"comment-empty-line-before": null, "custom-property-pattern": null},
 	overrides: [
-		{
-			files: ["**/values-*/*.css"],
-			rules: {"property-disallowed-list": null},
-		},
-		{
-			files: ["**/a11y-*/*.css"],
-			rules: {"declaration-no-important": null},
-		},
+		{files: ["**/values-*/*.css"], rules: {"property-disallowed-list": null}},
+		{files: ["**/a11y-*/*.css"], rules: {"declaration-no-important": null}},
 	],
 };

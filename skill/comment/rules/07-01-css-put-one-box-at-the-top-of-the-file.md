@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(상자 밖의 주석, 있는 상자의 위치와 오른쪽 끝, 적힌 이름의 존재와 차례)
+checkedBy: `check.ts`(상자 밖의 주석, 있는 상자의 위치와 오른쪽 끝, 적힌 이름의 존재와 차례)
 ---
 
 # CSS 파일 최상단의 상자
@@ -13,7 +13,7 @@ stylelint는 `comment-no-empty`를 끄고 `comment-empty-line-before`의 `ignore
 | 부분 | 기준 |
 | --- | --- |
 | 줄 | 줄마다 `/*`로 열고 `*/`로 닫습니다 |
-| 오른쪽 끝 | 모든 줄의 `*/`가 140열에서 끝납니다. `check.mjs --fix`가 맞춥니다 |
+| 오른쪽 끝 | 모든 줄의 `*/`가 140열에서 끝납니다. `check.ts --fix`가 맞춥니다 |
 | 제목 | 무엇의 스타일인지 적습니다. 예: 상품 페이지의 스타일 |
 | 이름 줄 | 클래스를 앞의 점 없이 파일에 있는 차례로 적습니다. 표시되는 위치와 구성을 설명합니다 |
 | 태그 줄 | `@desc`, `@constraint`, `@caution`, `@exception`, `@temporary`, `@ref`를 씁니다. `@desc`는 생략할 수 있습니다 |

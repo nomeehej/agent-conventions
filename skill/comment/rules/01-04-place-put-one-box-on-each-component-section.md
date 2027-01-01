@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(상자의 수, 상자가 있는 구획끼리의 이름, 이름의 차례)
+checkedBy: `check.ts`(상자의 수, 상자가 있는 구획끼리의 이름, 이름의 차례)
 ---
 
 # 컴포넌트의 구획마다 두는 상자 하나

@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(상자의 수, 구획의 이름과 차례)
+checkedBy: `check.ts`(상자의 수, 구획의 이름과 차례)
 ---
 
 # 긴 service의 구획마다 두는 상자 하나

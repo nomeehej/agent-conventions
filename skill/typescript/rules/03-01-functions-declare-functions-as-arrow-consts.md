@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: Biome(식 본문), `check.mjs`(`if`의 형식과 빈 줄)
+checkedBy: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄)
 ---
 
 # 함수의 `const` 화살표 선언
@@ -65,7 +65,7 @@ checkedBy: Biome(식 본문), `check.mjs`(`if`의 형식과 빈 줄)
 | 선언한 문장과 그 값을 보지 않는 `if` | 하나. `if`가 보는 값의 선언 바로 아래로 옮길 수 있으면 옮깁니다 |
 
 두 문장 사이에 도구의 지시가 있으면 이 기준을 적용하지 않습니다.
-분기의 형식과 이 빈 줄은 7.1의 `check.mjs`가 검사합니다.
+분기의 형식과 이 빈 줄은 7.1의 `check.ts`가 검사합니다.
 
 ## `this`를 쓰는 함수
 

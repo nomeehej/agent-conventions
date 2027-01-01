@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: `check.mjs`(태그의 이름, 한 줄의 한 문장, `@desc`와 `@ref`의 수)
+checkedBy: `check.ts`(태그의 이름, 한 줄의 한 문장, `@desc`와 `@ref`의 수)
 ---
 
 # 태그 줄에 적는 사실

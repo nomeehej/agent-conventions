@@ -1,7 +1,15 @@
-import {existsSync, readdirSync, readFileSync, statSync, writeFileSync} from "node:fs";
-import {createRequire} from "node:module";
-import {join, relative} from "node:path";
-import {pathToFileURL} from "node:url";
+import {existsSync, readFileSync, writeFileSync} from "node:fs";
+import {join} from "node:path";
+import type {Comment} from "oxc-parser";
+
+import {listFiles} from "../check-kit/files.ts";
+import {findParser, missing_parser} from "../check-kit/parser.ts";
+import type {ParseSync} from "../check-kit/parser.ts";
+import {fail_code, formatViolation, printSummary} from "../check-kit/report.ts";
+import type {Violation} from "../check-kit/report.ts";
+import {isGenerated, loadRules, runRules} from "../check-kit/rules.ts";
+import {isNode, visitNodes} from "../check-kit/tree.ts";
+import type {SyntaxNode} from "../check-kit/tree.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 주석 검사의 상수
@@ -17,8 +25,6 @@ import {pathToFileURL} from "node:url";
 // code_name             코드에서 찾는 이름입니다. `Variant=Fill`이나 한글 이름은 찾지 않습니다.
 // tool_comment          도구가 정한 자리에 두는 지시입니다. 앞의 `//`, `/*`, `/**`를 제외한 글입니다.
 // legal_notice          파일의 첫 주석에 두는 라이선스 고지입니다.
-// generated_line        생성된 파일의 머리글입니다. 상자 안의 글에서는 찾지 않습니다.
-// leading_box           파일의 머리글에 포함된 상자입니다.
 // component_name        본문에 상자를 둘 수 있는 컴포넌트와 훅의 이름입니다.
 // component_wrapper     인자가 함수의 이름이어도 컴포넌트를 반환하는 React의 함수입니다.
 // transaction_method    트랜잭션을 여는 메서드의 이름입니다. Prisma의 `$transaction`을 포함합니다.
@@ -29,7 +35,6 @@ import {pathToFileURL} from "node:url";
 // quoted_text           값이나 문구를 그대로 옮긴 글입니다. 그 안의 마침표와 ID는 문장의 것으로 처리하지 않습니다.
 // second_sentence       문장이 끝난 뒤에 이어지는 다른 문장입니다. 줄 끝의 부연 표기는 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const fail_code = 1;
 const box_width = 140;
 const inner_box_limit = 5;
 const service_line_min = 30;
@@ -47,15 +52,11 @@ const sentence_end = /(?:[.!?]|니다|[한된는린]다|[있없]다)$/;
 const tool_comment =
 	/^\/\s*<(?:reference|amd-)|^\*?\s*(?:@ts-|@vite-|@vitest-|@jsx|@refresh|[@#]__PURE__|biome-|eslint-|oxlint-|prettier-|stylelint-|webpack[A-Z]\w*:|c8 |v8 |istanbul |#(?:end)?region)/;
 const legal_notice = /^!|@license|@preserve|\bcopyright\b|SPDX-License-Identifier/i;
-const generated_line =
-	/@generated\b|^[\s/*]*(?:code |this (?:file|is)\b.*)?(?:auto-?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
-const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
 const component_name = /^(?:[A-Z]|use[A-Z])/;
 const component_wrapper = /^(?:React\.)?(?:memo|forwardRef)$/;
 const transaction_method = /^\$?transaction$/;
 const hook_name = /^use[A-Z]/;
 const test_call = /^(?:test|it|describe)(?:\.(?:describe|each|only|skip|serial|parallel|concurrent|sequential))*[(`]/;
-const skipped_folder = /^(?:node_modules|dist|build|coverage|\..+)$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts|css)$/;
 const type_declaration = /^TS(?:Interface|TypeAlias|Enum)Declaration$/;
 const cast_expression = /^TS(?:As|Satisfies)Expression$/;
@@ -78,73 +79,53 @@ const second_sentence = /(?:[가-힣]|[a-z]{2})\)?[.!?] +[A-Z가-힣]/;
 const unit_names = ["ms", "sec", "min", "hour", "day", "px", "byte", "micro USD"];
 const korean_letter = /[가-힣]/;
 const wrong_place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
-const usage = "쓰는 법: node check.mjs [--fix] <파일이나 폴더>";
-const missing_parser = "oxc-parser가 없습니다. 검사할 프로젝트에 개발 의존성으로 설치합니다.";
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
-// 구문 분석기 조회
-//
-// @desc        검사할 프로젝트의 oxc-parser를 먼저 찾고, 없는 경우 이 파일의 위치에서 찾아 반환합니다.
-// @constraint  프로젝트에 설치된 버전으로 읽어야 그 프로젝트의 문법과 일치합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const findParser = async () => {
-	for (const base of [join(process.cwd(), "package.json"), import.meta.url]) {
-		try {
-			return await import(pathToFileURL(createRequire(base).resolve("oxc-parser")).href);
-		} catch {}
-	}
-
-	return undefined;
-};
+const usage = "쓰는 법: node check.ts [--fix] <파일이나 폴더>";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 탭의 너비 조회
 //
 // @desc  `biome.json`의 `indentWidth`를 읽어 탭 하나를 계산하는 열의 수를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readIndentWidth = () => {
+const readIndentWidth = (): number => {
 	const path = join(process.cwd(), "biome.json");
 	const setting = existsSync(path) ? indent_width_setting.exec(readFileSync(path, "utf8")) : null;
 
 	return setting === null ? default_indent_width : Number(setting[1]);
 };
 
-const isNode = (value) => value !== null && typeof value === "object";
+const measureWidth = (text: string): number => text.length + (text.match(wide_character)?.length ?? 0);
+
+const padText = (text: string, width: number): string => `${text}${" ".repeat(Math.max(0, width - measureWidth(text)))}`;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 구문 노드 순회
+// 상자 안의 줄
 //
-// @desc     노드와 그 안의 모든 노드를 앞에서부터 방문하며, 노드마다 visit을 호출합니다.
-// @caution  재귀로 순회하면, 항이 수천 개인 식에서 호출 스택이 초과됩니다.
+// name  이름이나 태그입니다. 이름과 설명으로 나뉘지 않는 줄에는 없습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const visitNodes = (root, visit) => {
-	const waiting = [root];
+interface Entry {
+	line: string;
+	name: string | undefined;
+	text: string | undefined;
+}
 
-	while (waiting.length > 0) {
-		const node = waiting.pop();
-
-		if (typeof node.type === "string") visit(node);
-
-		for (const child of Object.values(node).filter(isNode).toReversed()) waiting.push(child);
-	}
-};
-
-const measureWidth = (text) => text.length + (text.match(wide_character)?.length ?? 0);
-
-const padText = (text, width) => `${text}${" ".repeat(Math.max(0, width - measureWidth(text)))}`;
+interface Box {
+	title: string;
+	rows: Entry[];
+	tags: Entry[];
+}
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자의 해석
 //
 // @desc  위아래 선을 제외한 줄을 제목, 이름 줄, 태그 줄로 나누며, 이름과 설명으로 나뉘지 않는 줄은 text 없이 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const parseBox = (lines) => {
+const parseBox = (lines: string[]): Box => {
 	const [title = "", ...rest] = lines.slice(1, -1);
 	const entries = rest.filter((line) => line !== "");
 	const tags = entries.filter((line) => tag_line.test(line));
 	const rows = entries.filter((line) => !tag_line.test(line));
 
-	const readEntry = (line, pattern) => {
+	const readEntry = (line: string, pattern: RegExp): Entry => {
 		const match = pattern.exec(line);
 
 		return {line, name: match?.[1], text: match?.[2]};
@@ -158,7 +139,7 @@ const parseBox = (lines) => {
 //
 // @desc  태그의 정렬 순위를 반환하며, `@desc`는 0, `@ref`는 2, 나머지 태그는 1입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const rankTag = ({name}) => {
+const rankTag = ({name}: Entry): number => {
 	if (name === "@desc") return 0;
 
 	return name === "@ref" ? 2 : 1;
@@ -169,11 +150,11 @@ const rankTag = ({name}) => {
 //
 // @desc  제목, 이름 줄, 태그 줄을 빈 줄로 구분하고, 묶음마다 설명의 열을 가장 긴 이름에 맞춘 줄을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const printBox = (box, dashCount) => {
-	const printEntries = (entries) => {
-		const width = Math.max(0, ...entries.map((entry) => measureWidth(entry.name))) + 2;
+const printBox = (box: Box, dashCount: number): string[] => {
+	const printEntries = (entries: Entry[]) => {
+		const width = Math.max(0, ...entries.map((entry) => measureWidth(entry.name as string))) + 2;
 
-		return entries.length === 0 ? [] : ["", ...entries.map((entry) => `${padText(entry.name, width)}${entry.text}`)];
+		return entries.length === 0 ? [] : ["", ...entries.map((entry) => `${padText(entry.name as string, width)}${entry.text}`)];
 	};
 
 	const edge = "-".repeat(dashCount);
@@ -187,17 +168,17 @@ const printBox = (box, dashCount) => {
 //
 // @desc  설명에 적힌 대괄호 표기의 자리, 키, 단위를 확인하며, 결함의 문구나 undefined를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findNotationFault = (text) => {
+const findNotationFault = (text: string): string | undefined => {
 	if (malformed_notation.test(text.replace(code_text, ""))) return "부연 표기는 키, 콜론, 공백, 값의 차례로 적습니다";
 
 	const [atEnd = ""] = row_end_notations.exec(text) ?? [];
 	if (known_notation.test(text.slice(0, text.length - atEnd.length))) return "부연 표기는 줄의 끝에 적습니다";
 
 	const notations = [...atEnd.matchAll(notation)];
-	const unknown = notations.find(([, key]) => !notation_keys.includes(key));
+	const unknown = notations.find(([, key = ""]) => !notation_keys.includes(key));
 	if (unknown !== undefined) return `부연 표기의 키는 ${notation_keys.join(", ")}입니다(${unknown[1]})`;
 
-	const wrongUnit = notations.find(([, key, value]) => key === "unit" && !unit_names.includes(value));
+	const wrongUnit = notations.find(([, key, value = ""]) => key === "unit" && !unit_names.includes(value));
 	if (wrongUnit !== undefined) return `단위는 ${unit_names.join(", ")}입니다(${wrongUnit[2]})`;
 
 	return undefined;
@@ -208,14 +189,14 @@ const findNotationFault = (text) => {
 //
 // @desc  제목, 이름 줄, 태그 줄을 확인하며, 자동으로 고칠 수 없는 결함의 문구를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findTextFaults = (box, lines) => {
+const findTextFaults = (box: Box, lines: string[]): string[] => {
 	const {title, rows, tags} = box;
-	const faults = [];
-	const isSplitRow = ({line, name}) => name === undefined || line.startsWith(" ") || /[,·]/.test(name.replace(name_brackets, ""));
-	const unknown = tags.find((tag) => !tag_names.includes(tag.name ?? tag.line.split(" ", 1)[0]));
+	const faults: string[] = [];
+	const isSplitRow = ({line, name}: Entry) => name === undefined || line.startsWith(" ") || /[,·]/.test(name.replace(name_brackets, ""));
+	const unknown = tags.find((tag) => !tag_names.includes(tag.name ?? (tag.line.split(" ", 1)[0] as string)));
 	const repeated = single_tags.find((name) => tags.filter((tag) => tag.name === name).length > 1);
 	const statements = tags.filter(({name, text}) => text !== undefined && name !== "@example" && name !== "@ref");
-	const texts = [...rows.filter(({text}) => text !== undefined), ...statements].map(({text}) => text);
+	const texts = [...rows.filter(({text}) => text !== undefined), ...statements].map(({text}) => text as string);
 	const notationFaults = texts.flatMap((text) => findNotationFault(text) ?? []);
 	const [recordId] = [title, ...texts].flatMap(
 		(text) => record_id.exec(text.replace(quoted_text, "").replace(row_end_notations, "")) ?? [],
@@ -227,7 +208,9 @@ const findTextFaults = (box, lines) => {
 	if (unknown !== undefined) faults.push(`태그는 ${tag_names.join(", ")}입니다(${unknown.name ?? unknown.line})`);
 	else if (tags.some((tag) => tag.text === undefined)) faults.push("태그의 설명을 같은 줄에 적습니다");
 	if (repeated !== undefined) faults.push(`${repeated}는 상자마다 한 줄입니다`);
-	if (statements.some(({text}) => second_sentence.test(text.replace(quoted_text, "")))) faults.push("태그 한 줄에는 한 문장을 적습니다");
+	if (statements.some(({text}) => second_sentence.test((text as string).replace(quoted_text, "")))) {
+		faults.push("태그 한 줄에는 한 문장을 적습니다");
+	}
 	if (recordId !== undefined) faults.push(`기록의 ID는 @ref에만 적습니다(${recordId})`);
 	if (lines.some((line) => line.includes("\t"))) faults.push("상자의 글에는 탭을 쓰지 않습니다");
 
@@ -239,11 +222,11 @@ const findTextFaults = (box, lines) => {
 //
 // @desc  상자의 이름을 아래 코드에서 차례로 찾으며, 없거나 다른 차례에 있는 이름의 문구를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findNameFaults = (rows, code) => {
-	const faults = [];
+const findNameFaults = (rows: Entry[], code: string): string[] => {
+	const faults: string[] = [];
 	let from = 0;
 
-	for (const {name} of rows.filter((row) => code_name.test(row.name ?? ""))) {
+	for (const {name = ""} of rows.filter((row) => code_name.test(row.name ?? ""))) {
 		const pattern = new RegExp(`(?<![\\w$-])${name.replace(/[.$]/g, "\\$&")}(?![\\w$-])`, "g");
 		const isKnown = pattern.test(code);
 
@@ -260,12 +243,38 @@ const findNameFaults = (rows, code) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 주석 하나
+//
+// isLine  한 줄로 닫힌 주석인지 나타냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface SourceComment {
+	text: string;
+	isLine: boolean;
+	start: number;
+	end: number;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 빈 줄 없이 이어진 주석의 묶음
+//
+// isBox     위아래 선이 있는 상자의 시작인지 나타냅니다.
+// isClosed  아래 선까지 읽었는지 나타냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface Run {
+	isBox: boolean;
+	isClosed: boolean;
+	start: number;
+	end: number;
+	lines: string[];
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 이어진 주석의 묶음
 //
 // @desc  도구의 지시를 제외하고 빈 줄 없이 이어진 주석을 묶으며, 위아래 선이 있는 묶음을 상자로 표시합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const groupComments = (comments, source) => {
-	const runs = [];
+const groupComments = (comments: SourceComment[], source: string): Run[] => {
+	const runs: Run[] = [];
 
 	for (const {text, isLine, start, end} of comments) {
 		const isAlone = source.slice(source.lastIndexOf("\n", start - 1) + 1, start).trim() === "";
@@ -294,7 +303,8 @@ const groupComments = (comments, source) => {
 //
 // @desc  `memo(Row) as typeof Row`처럼 `as`나 `satisfies`가 붙은 값에서 그 안의 값을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const stripCast = (value) => (cast_expression.test(value?.type) ? stripCast(value.expression) : value);
+const stripCast = (value: SyntaxNode | null | undefined): SyntaxNode | null | undefined =>
+	cast_expression.test(value?.type ?? "") ? stripCast(value?.expression as SyntaxNode) : value;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 함수인 값의 조회
@@ -302,15 +312,16 @@ const stripCast = (value) => (cast_expression.test(value?.type) ? stripCast(valu
 // @desc     값이 함수이거나 `memo(() => …)`처럼 함수를 감싸는 호출인 경우, 그 함수를 반환합니다.
 // @caution  `rows.map(…)`과 `useMemo(…)`의 결과는 함수가 아니므로, 메서드와 훅의 호출은 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readFunction = (value) => {
+const readFunction = (value: SyntaxNode | null | undefined): SyntaxNode | undefined => {
 	if (!isNode(value)) return undefined;
 	if (function_expression.test(value.type)) return value;
 
 	const {type, callee} = value;
 	const isWrapper =
-		type === "CallExpression" && (callee.type === "Identifier" ? !hook_name.test(callee.name) : callee.object?.name === "React");
+		type === "CallExpression" &&
+		(callee?.type === "Identifier" ? !hook_name.test(callee.name as string) : callee?.object?.name === "React");
 
-	return isWrapper ? readFunction(value.arguments[0]) : undefined;
+	return isWrapper ? readFunction(value.arguments?.[0]) : undefined;
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -318,10 +329,10 @@ const readFunction = (value) => {
 //
 // @desc  값이 `memo`나 `forwardRef`의 호출인 경우, 참을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const isComponentCall = (value) => {
+const isComponentCall = (value: SyntaxNode | null | undefined): boolean => {
 	if (value?.type !== "CallExpression") return false;
 
-	const {name, object, property} = value.callee;
+	const {name, object, property} = value.callee as SyntaxNode;
 
 	return component_wrapper.test(name ?? `${object?.name}.${property?.name}`);
 };
@@ -331,7 +342,19 @@ const isComponentCall = (value) => {
 //
 // @desc  `memo(forwardRef(Row))`처럼 겹친 호출에서도 가장 안쪽의 이름을 반환하며, 이름이 없는 경우 undefined를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readWrappedName = (value) => (isComponentCall(value) ? readWrappedName(value.arguments[0]) : value?.name);
+const readWrappedName = (value: SyntaxNode | null | undefined): string | undefined =>
+	isComponentCall(value) ? readWrappedName(value?.arguments?.[0]) : value?.name;
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 선언
+//
+// kind  callable은 함수와 컴포넌트와 훅, type은 타입, const는 그 밖의 변수입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface Declaration {
+	name: string;
+	kind: "callable" | "type" | "const" | "other";
+	isExported: boolean;
+}
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 선언의 이름과 종류 조회
@@ -339,12 +362,12 @@ const readWrappedName = (value) => (isComponentCall(value) ? readWrappedName(val
 // @desc        문장에서 내보내기를 제외한 선언을 읽어 이름, 종류(callable, type, const, other), 내보낸 선언인지를 반환합니다.
 // @constraint  `create(…)`처럼 호출의 결과를 저장한 훅도 callable입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readDeclaration = (statement) => {
+const readDeclaration = (statement: SyntaxNode): Declaration => {
 	const isExported = /^Export(?:Named|Default)Declaration$/.test(statement.type);
 	const declaration = statement.declaration ?? statement;
-	const [variable] = declaration.type === "VariableDeclaration" ? declaration.declarations : [];
+	const [variable] = declaration.type === "VariableDeclaration" ? (declaration.declarations ?? []) : [];
 	const value = stripCast(variable === undefined ? declaration : variable.init);
-	const name = variable?.id.name ?? declaration.id?.name ?? readWrappedName(value) ?? "default";
+	const name = variable?.id?.name ?? declaration.id?.name ?? readWrappedName(value) ?? "default";
 
 	if (type_declaration.test(declaration.type)) return {name, kind: "type", isExported};
 
@@ -361,13 +384,14 @@ const readDeclaration = (statement) => {
 // @desc        `export {name}`, `export default name`, `export default memo(name)`을 포함하여, 내보낸 함수와 타입을 반환합니다.
 // @constraint  오버로드는 첫 번째 시그니처만 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listExports = (program) => {
-	const names = program.body.flatMap(({type, source, specifiers, declaration}) => {
+const listExports = (program: SyntaxNode) => {
+	const body = program.body as SyntaxNode[];
+	const names = body.flatMap(({type, source, specifiers, declaration}) => {
 		if (type === "ExportDefaultDeclaration") return readWrappedName(stripCast(declaration)) ?? [];
 
-		return type === "ExportNamedDeclaration" && source === null ? specifiers.map(({local}) => local.name) : [];
+		return type === "ExportNamedDeclaration" && source === null ? (specifiers ?? []).map(({local}) => local?.name) : [];
 	});
-	const declarations = program.body
+	const declarations = body
 		.map((statement) => ({statement, ...readDeclaration(statement)}))
 		.filter(({name, kind, isExported}) => /^(?:type|callable)$/.test(kind) && (isExported || names.includes(name)));
 
@@ -381,10 +405,10 @@ const listExports = (program) => {
 //
 // @desc  노드나 그 안의 노드가 트랜잭션을 여는 호출인 경우, 참을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const hasTransaction = (root) => {
-	const calls = [];
+const hasTransaction = (root: SyntaxNode): boolean => {
+	const calls: SyntaxNode[] = [];
 	visitNodes(root, (node) => {
-		if (node.type === "CallExpression" && transaction_method.test(node.callee.property?.name ?? "")) calls.push(node);
+		if (node.type === "CallExpression" && transaction_method.test(node.callee?.property?.name ?? "")) calls.push(node);
 	});
 
 	return calls.length > 0;
@@ -397,17 +421,17 @@ const hasTransaction = (root) => {
 // @constraint  상자를 넣거나 지워도 결과가 같도록, 본문의 주석은 줄 수에서 제외합니다.
 // @caution     listExports는 오버로드의 첫 번째 시그니처만 반환하므로, 본문이 있는 선언을 이름으로 다시 찾습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listServiceBodies = (program, source) => {
+const listServiceBodies = (program: SyntaxNode, source: string): SyntaxNode[] => {
 	const names = listExports(program)
 		.filter(({name, kind}) => kind === "callable" && !component_name.test(name))
 		.map(({name}) => name);
 
-	return program.body
+	return (program.body as SyntaxNode[])
 		.filter((statement) => names.includes(readDeclaration(statement).name))
 		.map((statement) => statement.declaration ?? statement)
-		.map((item) => (item.type === "FunctionDeclaration" ? item : readFunction(stripCast(item.declarations?.[0].init ?? item)))?.body)
-		.filter((body) => {
-			if (body?.type !== "BlockStatement" || !hasTransaction(body)) return false;
+		.map((item) => (item.type === "FunctionDeclaration" ? item : readFunction(stripCast(item.declarations?.[0]?.init ?? item)))?.body)
+		.filter((body): body is SyntaxNode => {
+			if (!isNode(body) || body.type !== "BlockStatement" || !hasTransaction(body)) return false;
 
 			const lines = source.slice(body.start, body.end).split("\n").slice(1, -1);
 
@@ -416,24 +440,38 @@ const listServiceBodies = (program, source) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자를 둘 수 있는 문장 목록
+//
+// isInner    컴포넌트, 훅, service의 본문인지 나타냅니다.
+// isService  service의 본문인지 나타냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface Holder {
+	statements: SyntaxNode[];
+	isInner: boolean;
+	isService?: boolean;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자를 둘 수 있는 문장 목록의 조회
 //
 // @desc  파일의 최상위, 컴포넌트와 훅과 긴 service의 본문, `declare global`의 본문에 있는 문장 목록을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listHolders = (program, source) => {
-	const holders = [
-		{statements: program.body, isInner: false},
-		...listServiceBodies(program, source).map(({body}) => ({statements: body, isInner: true, isService: true})),
+const listHolders = (program: SyntaxNode, source: string): Holder[] => {
+	const holders: Holder[] = [
+		{statements: program.body as SyntaxNode[], isInner: false},
+		...listServiceBodies(program, source).map(({body}) => ({statements: body as SyntaxNode[], isInner: true, isService: true})),
 	];
 
-	const addBody = (body) => {
-		if (body?.type === "BlockStatement") holders.push({statements: body.body, isInner: true});
+	const addBody = (body: SyntaxNode | undefined) => {
+		if (body?.type === "BlockStatement") holders.push({statements: body.body as SyntaxNode[], isInner: true});
 	};
 
 	visitNodes(program, (node) => {
-		if (node.type === "TSModuleBlock") holders.push({statements: node.body, isInner: false});
-		if (node.type === "VariableDeclarator" && component_name.test(node.id.name ?? "")) addBody(readFunction(node.init)?.body);
-		if (node.type === "FunctionDeclaration" && component_name.test(node.id?.name ?? "")) addBody(node.body);
+		if (node.type === "TSModuleBlock") holders.push({statements: node.body as SyntaxNode[], isInner: false});
+		if (node.type === "VariableDeclarator" && component_name.test(node.id?.name ?? "")) {
+			addBody(readFunction(node.init)?.body as SyntaxNode | undefined);
+		}
+		if (node.type === "FunctionDeclaration" && component_name.test(node.id?.name ?? "")) addBody(node.body as SyntaxNode);
 	});
 
 	return holders;
@@ -444,7 +482,7 @@ const listHolders = (program, source) => {
 //
 // @desc  상자와 선언 사이에 도구의 지시를 둘 수 있도록, 도구의 지시만 있는 줄을 비운 글을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const hideToolComments = (text) =>
+const hideToolComments = (text: string): string =>
 	text
 		.split("\n")
 		.map((line) => (line.trim().startsWith("//") && tool_comment.test(line.trim().slice(2)) ? "-" : line))
@@ -456,9 +494,9 @@ const hideToolComments = (text) =>
 //
 // @desc  `[value, setValue]`나 `{data: rows}`처럼 여러 이름을 선언하는 패턴에서 선언된 이름을 모두 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readPatternNames = (pattern) => {
+const readPatternNames = (pattern: unknown): string[] => {
 	if (!isNode(pattern)) return [];
-	if (pattern.type === "Identifier") return [pattern.name];
+	if (pattern.type === "Identifier") return [pattern.name as string];
 
 	const {elements = [], properties = [], left, argument} = pattern;
 
@@ -470,8 +508,22 @@ const readPatternNames = (pattern) => {
 //
 // @desc  변수와 함수의 선언에서 이름을 반환하며, 선언이 아닌 문장은 빈 목록을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listDeclaredNames = ({type, id, declarations = []}) =>
+const listDeclaredNames = ({type, id, declarations = []}: SyntaxNode): string[] =>
 	[type === "FunctionDeclaration" ? id : undefined, ...declarations.map((variable) => variable.id)].flatMap(readPatternNames);
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자가 설명하는 코드
+//
+// section  상자의 아래부터 다음 상자의 앞까지의 문장입니다.
+// code     상자의 이름을 대조할 코드입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface Target {
+	holder: Holder;
+	statement: SyntaxNode;
+	declaration: Declaration;
+	section: SyntaxNode[];
+	code: string;
+}
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 구획의 이름 검사
@@ -480,17 +532,17 @@ const listDeclaredNames = ({type, id, declarations = []}) =>
 // @constraint  화면의 상자는 값의 줄을 먼저, 구역의 줄을 뒤에 적으므로 두 묶음의 차례를 따로 검사합니다.
 // @caution     JSX의 태그로 쓰인 이름은 다른 구획의 선언과 같아도 화면의 구역으로 봅니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findSectionFaults = (rows, {holder, section, code}) => {
+const findSectionFaults = (rows: Entry[], {holder, section, code}: Target): string[] => {
 	const declaredHere = section.flatMap(listDeclaredNames);
 	const declaredElsewhere = holder.statements.flatMap(listDeclaredNames).filter((name) => !declaredHere.includes(name));
 	const tags = [...code.matchAll(/<([\w$]+)/g)].map(([, name]) => name);
-	const strayRows = rows.filter(({name}) => declaredElsewhere.includes(name) && !tags.includes(name));
+	const strayRows = rows.filter(({name = ""}) => declaredElsewhere.includes(name) && !tags.includes(name));
 	const ownRows = rows.filter((row) => !strayRows.includes(row));
 	const strayFaults = strayRows.map(({name}) => `상자의 이름이 이 구획의 선언이 아닙니다(${name})`);
 
 	if (!section.some(({type}) => type === "ReturnStatement")) return [...strayFaults, ...findNameFaults(ownRows, code)];
 
-	const valueRows = ownRows.filter(({name}) => declaredHere.includes(name));
+	const valueRows = ownRows.filter(({name = ""}) => declaredHere.includes(name));
 	const regionRows = ownRows.filter((row) => !valueRows.includes(row));
 	const lateRows = valueRows.filter((row) => ownRows.indexOf(row) >= valueRows.length);
 
@@ -509,15 +561,15 @@ const findSectionFaults = (rows, {holder, section, code}) => {
 // @constraint  구획의 이름은 한국어로 쓴 제목에서만 검사합니다.
 // @caution     트랜잭션 안에서 다시 선언한 이름도 그 구획의 선언입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findServiceFaults = (box, {section, code}, earlierTitles) => {
-	const declared = [];
+const findServiceFaults = (box: Box, {section, code}: Target, earlierTitles: string[]): string[] => {
+	const declared: string[] = [];
 	visitNodes(section, (node) => {
 		if (/^(?:VariableDeclarator|FunctionDeclaration)$/.test(node.type)) declared.push(...readPatternNames(node.id));
 	});
 
-	const readRank = (title) => service_sections.findIndex((name) => title.endsWith(`의 ${name}`));
+	const readRank = (title: string) => service_sections.findIndex((name) => title.endsWith(`의 ${name}`));
 	const isLate = earlierTitles.some((title) => readRank(title) >= readRank(box.title));
-	const strayRows = box.rows.filter(({name}) => code_name.test(name ?? "") && !declared.includes(name));
+	const strayRows = box.rows.filter(({name = ""}) => code_name.test(name) && !declared.includes(name));
 	const titleFaults = [
 		...(readRank(box.title) < 0 ? [`service의 구획은 ${service_sections.join(", ")}입니다. 제목을 \`의 조회\`처럼 끝냅니다`] : []),
 		...(readRank(box.title) >= 0 && isLate ? [`service의 상자는 ${service_sections.join(", ")}의 차례로 하나씩 둡니다`] : []),
@@ -539,7 +591,7 @@ const findServiceFaults = (box, {section, code}, earlierTitles) => {
 // @desc        상자 바로 아래의 문장을 찾아 그 선언, 구획의 문장, 이름을 대조할 코드를 반환하며, 없는 경우 undefined를 반환합니다.
 // @constraint  상수의 상자는 이어진 상수까지, 컴포넌트 안의 상자는 다음 상자의 앞까지를 설명합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const findTarget = (box, {holders, boxes, source}) => {
+const findTarget = (box: Run, {holders, boxes, source}: {holders: Holder[]; boxes: Run[]; source: string}): Target | undefined => {
 	for (const holder of holders) {
 		const index = holder.statements.findIndex((statement) => statement.start >= box.end);
 		const statement = holder.statements[index];
@@ -555,7 +607,7 @@ const findTarget = (box, {holders, boxes, source}) => {
 		const rest = holder.statements.slice(index).filter(({start}) => start < next);
 		const apart = rest.findIndex((item) => readDeclaration(item).kind !== "const");
 		const constants = apart < 0 ? rest : rest.slice(0, apart);
-		const last = holder.isInner ? rest.at(-1) : (constants.at(-1) ?? statement);
+		const last = (holder.isInner ? rest.at(-1) : (constants.at(-1) ?? statement)) as SyntaxNode;
 
 		return {holder, statement, declaration, section: rest, code: source.slice(statement.start, last.end)};
 	}
@@ -568,14 +620,15 @@ const findTarget = (box, {holders, boxes, source}) => {
 //
 // @desc  구문 분석의 결과에 있는 주석을 상자의 해석에 필요한 글과 위치로 변환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readScriptComments = (comments) => comments.map(({type, value, start, end}) => ({text: value, isLine: type === "Line", start, end}));
+const readScriptComments = (comments: Comment[]): SourceComment[] =>
+	comments.map(({type, value, start, end}) => ({text: value, isLine: type === "Line", start, end}));
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // CSS 파일의 주석 조회
 //
 // @desc  문자열 밖의 주석을 찾아 글과 위치로 변환하며, 한 줄로 닫힌 주석만 줄 주석으로 표시합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readStyleComments = (source) =>
+const readStyleComments = (source: string): SourceComment[] =>
 	[...source.matchAll(css_comment)]
 		.filter(([text]) => text.startsWith("/*"))
 		.map((match) => {
@@ -590,7 +643,7 @@ const readStyleComments = (source) =>
 //
 // @desc  파일의 첫머리에 둘 수 있는 `@charset`, 라이선스 고지, 도구의 지시를 제외한 글을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readStyleHead = (text) =>
+const readStyleHead = (text: string): string =>
 	text
 		.replace(css_charset, "")
 		.replace(css_comment, (part) => {
@@ -601,43 +654,57 @@ const readStyleHead = (text) =>
 		.trim();
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일 하나를 검사하는 데 필요한 값
+//
+// indentWidth  상자의 폭을 계산할 때 탭 하나가 차지하는 열의 수입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface CheckSourceParams {
+	path: string;
+	source: string;
+	indentWidth: number;
+	parseSync: ParseSync;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 파일 하나의 검사
 //
 // @desc     주석과 상자를 확인하며, 위반의 목록과 열을 맞춘 본문을 반환합니다.
 // @caution  글에 결함이 있는 상자는 이름과 설명이 잘못 나뉠 수 있으므로, 열을 맞추지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const checkSource = ({path, source, indentWidth, parseSync}) => {
+const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams): {fixed: string; violations: Violation[]} => {
 	const isStyle = path.endsWith(".css");
-	const {comments, program, errors} = isStyle ? {comments: readStyleComments(source), errors: []} : parseSync(path, source);
-	if (errors.length > 0 && program.body.length === 0) {
-		return {fixed: source, violations: [{path, line: 1, message: "구문 오류가 있어 검사하지 못했습니다", text: errors[0].message}]};
+	const parsed = isStyle ? undefined : parseSync(path, source);
+	const errors = parsed?.errors ?? [];
+	const program = parsed?.program as unknown as SyntaxNode;
+	if (errors.length > 0 && (program.body as SyntaxNode[]).length === 0) {
+		return {fixed: source, violations: [{path, line: 1, message: "구문 오류가 있어 검사하지 못했습니다", text: errors[0]?.message ?? ""}]};
 	}
 
-	const runs = groupComments(isStyle ? comments : readScriptComments(comments), source);
+	const runs = groupComments(parsed === undefined ? readStyleComments(source) : readScriptComments(parsed.comments), source);
 	const boxes = runs.filter((run) => run.isBox && run.isClosed);
 	const holders = isStyle ? [] : listHolders(program, source);
-	const innerTitles = new Map();
-	const described = new Map();
-	const edits = [];
-	const violations = [];
+	const innerTitles = new Map<Holder, string[]>();
+	const described = new Map<SyntaxNode, Run>();
+	const edits: {start: number; end: number; text: string}[] = [];
+	const violations: Violation[] = [];
 
-	const report = (start, message) => {
+	const report = (start: number, message: string) => {
 		const line = source.slice(0, start).split("\n").length;
-		const [text] = source.slice(start).split(/\r?\n/, 1);
+		const [text = ""] = source.slice(start).split(/\r?\n/, 1);
 
 		violations.push({path, line, message, text: box_edge.test(text.replace(/^\/[/*] ?/, "").replace(/ \*\/$/, "")) ? "상자" : text});
 	};
 
-	const checkGap = (run) => {
+	const checkGap = (run: Run) => {
 		const lineStart = source.lastIndexOf("\n", run.start - 1) + 1;
-		const [previous] = source.slice(0, lineStart).split(/\r?\n/).slice(-2);
+		const [previous = ""] = source.slice(0, lineStart).split(/\r?\n/).slice(-2);
 		if (lineStart === 0 || previous.trim() === "" || previous.trimEnd().endsWith("{")) return;
 
 		edits.push({start: lineStart, end: lineStart, text: source.endsWith("\r\n", lineStart) ? "\r\n" : "\n"});
 		report(run.start, "상자의 위에는 빈 줄을 둡니다. --fix로 넣습니다");
 	};
 
-	const checkShape = (run, box) => {
+	const checkShape = (run: Run, box: Box) => {
 		const indent = source.slice(source.lastIndexOf("\n", run.start - 1) + 1, run.start);
 		const [open, close] = isStyle ? ["/* ", " */"] : ["// ", ""];
 		const inner = box_width - measureWidth(indent.replaceAll("\t", " ".repeat(indentWidth))) - open.length - close.length;
@@ -648,14 +715,14 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 
 		const lines = printed.map((line) => (isStyle ? `${open}${padText(line, inner)}${close}` : `${open}${line}`.trimEnd()));
 		const current = source.slice(run.start, run.end);
-		const text = lines.join(`${/\r?\n/.exec(current)[0]}${indent}`);
+		const text = lines.join(`${/\r?\n/.exec(current)?.[0]}${indent}`);
 		if (widest > box_width || text === current) return;
 
 		edits.push({start: run.start, end: run.end, text});
 		report(run.start, "상자의 폭, 열, 줄의 차례가 맞지 않습니다. --fix로 맞춥니다");
 	};
 
-	const checkPlace = (run, box) => {
+	const checkPlace = (run: Run, box: Box): string[] => {
 		if (isStyle) {
 			if (readStyleHead(source.slice(0, run.start)) !== "") report(run.start, "CSS의 상자는 파일 맨 위에 하나를 둡니다");
 
@@ -673,7 +740,7 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 		if (holder.isInner) innerTitles.set(holder, [...earlierTitles, box.title]);
 		else described.set(statement, run);
 
-		const findRowFaults = () => {
+		const findRowFaults = (): string[] => {
 			if (holder.isService) return findServiceFaults(box, target, earlierTitles);
 
 			return holder.isInner ? findSectionFaults(box.rows, target) : findNameFaults(box.rows, code);
@@ -718,39 +785,16 @@ const checkSource = ({path, source, indentWidth, parseSync}) => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 검사할 파일의 목록 조회
-//
-// @desc  폴더인 경우 안에 있는 TypeScript 파일과 CSS 파일의 경로를, 파일인 경우 그 경로를 반환합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const listFiles = (path) => {
-	if (!statSync(path).isDirectory()) return [path];
-
-	return readdirSync(path)
-		.filter((name) => !skipped_folder.test(name))
-		.flatMap((name) => listFiles(join(path, name)))
-		.filter((file) => checked_file.test(file));
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
-// 생성된 파일의 판정
-//
-// @desc  파일의 첫머리에서 상자를 제외한 주석에 생성된 파일이라는 글이 있는 경우, 참을 반환합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const isGenerated = (source) => {
-	const [head] = /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*/.exec(source);
-
-	return generated_line.test(head.replace(leading_box, ""));
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 명령의 실행
 //
 // @desc        인자의 파일과 폴더를 검사하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다.
 // @constraint  `--fix`가 있는 경우, 상자의 열을 맞춘 파일을 저장한 후 다시 검사합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const main = async () => {
-	const args = process.argv.slice(2);
-	const paths = args.filter((argument) => argument !== "--fix");
+	const selected = await loadRules(process.argv.slice(2), import.meta.url);
+	if (selected === undefined) return;
+
+	const paths = selected.rest.filter((argument) => argument !== "--fix");
 	const parser = await findParser();
 	if (paths.length === 0 || parser === undefined) {
 		console.error(paths.length === 0 ? usage : missing_parser);
@@ -761,26 +805,25 @@ const main = async () => {
 
 	const indentWidth = readIndentWidth();
 
-	const checkFile = (path) => {
+	const checkFile = (path: string): Violation[] => {
 		const raw = readFileSync(path, "utf8");
 		const source = raw.replace(/^\ufeff/, "");
 		if (isGenerated(source)) return [];
 
 		const result = checkSource({path, source, indentWidth, parseSync: parser.parseSync});
-		if (!args.includes("--fix") || result.fixed === source) return result.violations;
+		if (!selected.rest.includes("--fix") || result.fixed === source) return result.violations;
 
 		writeFileSync(path, `${raw.slice(0, raw.length - source.length)}${result.fixed}`);
 
 		return checkSource({path, source: result.fixed, indentWidth, parseSync: parser.parseSync}).violations;
 	};
 
-	const files = paths.flatMap(listFiles);
-	const violations = files.flatMap(checkFile);
+	const files = paths.flatMap((path) => listFiles(path, checked_file));
+	const violations = [...files.flatMap(checkFile).map(formatViolation), ...runRules(selected.rules, files, parser.parseSync)];
 
-	for (const {path, line, message, text} of violations) console.log(`${relative(process.cwd(), path)}:${line} ${message}: ${text}`);
+	for (const line of violations) console.log(line);
 
-	console.log(`파일 ${files.length}개, 위반 ${violations.length}개`);
-	process.exitCode = violations.length === 0 ? 0 : fail_code;
+	printSummary(files.length, violations.length);
 };
 
 await main();

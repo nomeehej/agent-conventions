@@ -8,7 +8,7 @@ import {fileURLToPath} from "node:url";
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sampleDir = path.join(repoDir, "skill", "blueprint", "sample");
 const designDir = path.join(sampleDir, "docs", "design");
-const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
+const checkScript = path.join(repoDir, "skill", "blueprint", "check.ts");
 const checkTimeoutMs = 30_000;
 const designFiles = ["coupon-form.md", "coupon-list.md", "project.md"];
 

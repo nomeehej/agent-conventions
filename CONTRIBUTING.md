@@ -42,13 +42,13 @@ skill/<이름>/
   examples/<규칙 ID>/ 규칙이 <<< 줄로 불러오는 예제 파일
   routing-evals.json  시나리오별로 걸려야 할 규칙의 테스트 오라클
   sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖입니다
-  check.mjs           검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 로드 경로 밖입니다
+  check.ts            검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 로드 경로 밖입니다
   RULES_INDEX.md      생성물
   contracts/*.md      생성물
 ```
 
 정본은 `rules/*.md`, `examples/<규칙 ID>/*`, `rules/_sections.md`, `rules/_template.md`, `metadata.json`,
-`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.mjs`가, `comment`에는 `check.mjs`가 더해집니다.
+`SKILL.md`, `routing-evals.json` 일곱 가지입니다. `blueprint`에는 `sample/`과 `check.ts`가, `comment`에는 `check.ts`가 더해집니다.
 
 생성물은 `RULES_INDEX.md`, `contracts/*.md` 둘입니다.
 직접 고치면 `check:generated`가 실패합니다.
@@ -62,7 +62,8 @@ skill/<이름>/
 skill/typescript/
   SKILL.md            앞부분은 손으로 쓰고, 표시 사이의 규칙 목록은 build가 채웁니다
   rules/NN-MM-*.md    규칙 정본. 요지, 기준, 예제의 코드가 한 파일에 있습니다
-  check.mjs           검사 스크립트
+  check.ts            검사 스크립트
+  check/NN-MM.ts      규칙 하나의 검사. `--rule`로 켭니다
   RULES_INDEX.md      모든 요지가 SKILL.md에 있다는 안내 한 줄
 ```
 
@@ -127,6 +128,29 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
   이름에 `.integration.`, `.e2e.`가 있으면 integration, E2E 예제입니다.
   handler, story, 러너 설정 선언에는 단계를 붙이지 않습니다.
   생성 API 예제는 Kubb 계약과 소유 mock, handler, 소비 fixture의 파일을 나눠 보여 줍니다.
+
+### 1.2 검사 추가
+
+comment와 typescript의 `check.ts`에 `--rule 3.8,4.3`을 주면 번호마다 `check/NN-MM.ts`의 검사를 더합니다.
+`--rule`이 없으면 새 검사는 돌지 않습니다.
+
+1. `skill/<종류>/check/03-08.ts`에서 `findFaults`를 내보냅니다. 타입은 `skill/check-kit/rules.ts`의 `RuleCheck`입니다.
+2. `findFaults`는 파일 하나(`path`, `source`, `program`, `comments`)를 받아 위반마다 `start`와 `message`를 반환합니다.
+   `path`는 작업 폴더를 기준으로 `/`로 나눈 경로입니다. CSS 파일에는 `program`이 없습니다.
+   트리는 `check-kit/tree.ts`의 `visitNodes<Node>`로 돌고 `Node`는 `oxc-parser`의 타입입니다. 괄호는 트리에 남지 않습니다.
+3. `message`는 고치는 방법과 짧은 예를 담은 한 줄입니다.
+   경로, 줄 번호, 규칙 번호, 규칙 파일의 경로는 `check-kit`이 붙입니다.
+4. 시험 파일은 만들지 않습니다.
+   `test/rule-check.test.ts`가 규칙 파일의 `ts`, `tsx`, `css` 예제로 확인합니다. `Incorrect`는 묶음마다 걸려야 하고 `Correct`는 걸리지 않아야 합니다.
+   예제의 `// 경로` 줄이 `path`이며, 한 블록에 파일이 둘이면 따로 검사합니다.
+   파일 하나만 보고 판단할 수 없는 묶음은 실패 문구의 이름을 `export const unseenExamples = ["02-incorrect"];`로 빼고 그 이유를 상자에 적습니다.
+   걸려야 하는 예제가 남지 않으면 규칙 파일에 예제를 더합니다.
+5. `check.ts`가 없는 스킬은 `check-kit/command.ts`의 `runRuleCommand`를 부르는 `check.ts`를 만듭니다.
+6. 한 스킬의 검사들이 함께 쓰는 코드는 그 `check/` 폴더에 번호 없는 파일로 둡니다. 모든 스킬이 쓰는 코드만 `check-kit/`에 둡니다.
+   검사의 결과를 저장하는 도구는 `check.ts`, `check/`, `check-kit/`의 변경을 모두 확인합니다.
+
+`check.ts`와 검사는 `node`로 바로 실행합니다.
+타입만 지우면 도는 문법을 쓰고 `import`에 `.ts`를 적으며, 타입은 `import type`으로 가져옵니다.
 
 ---
 
@@ -204,11 +228,11 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 - `Correct`는 저장소 전체 규칙을 지킵니다.
   다른 스킬 규칙도 포함합니다.
   `rule-discipline.ts`가 잡는 교차 위반(`mutateAsync` 없는 `try`, `li onClick`, 리터럴 폴백, 손으로 쓴 `sort`, `reduce`, 블록 주석, 스택 밖 이름 등)은 `validate`가 막습니다.
-  주석의 상자는 `skill/comment/check.mjs`가, `if`의 형식과 빈 줄은 `skill/typescript/check.mjs`가 봅니다.
+  주석의 상자는 `skill/comment/check.ts`가, `if`의 형식과 빈 줄은 `skill/typescript/check.ts`가 봅니다.
   두 검사는 `npm run test`에서 이 저장소의 코드에도 적용됩니다.
   예제에는 그 규칙과 관계없는 상자를 두지 않습니다. 상자가 많으면 규칙이 보이려는 차이가 묻히기 때문입니다.
   예제에 상자를 두면 모양과 문장은 `comment`의 규칙을 따릅니다. 같은 설명이 짝이 되는 예제에도 맞으면 같은 상자를 둡니다.
-  상자의 열은 `node skill/comment/check.mjs --fix <파일>`로 맞춥니다.
+  상자의 열은 `node skill/comment/check.ts --fix <파일>`로 맞춥니다.
   `test/typescript-check.test.ts`가 `Correct` 예제 전부와 저장소 코드에 돌립니다.
   `Correct` 예제 파일은 `npm run lint:examples`가 규칙이 보여 주는 biome, stylelint 설정 그대로 검사합니다.
   규칙이 lint 설정으로 표현된다는 증명입니다.
@@ -558,9 +582,9 @@ npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck
 | skill 추가, 제거 | [README.md](./README.md)의 skill 표, [AGENTS.md](./AGENTS.md)의 목록, 이 문서 1절의 skill 수, [docs/usage.md](./docs/usage.md)의 적용 예시와 함께 읽는 스킬, [docs/tooling.md](./docs/tooling.md)의 로딩 표, `package.json`의 설명 |
 | 로딩, companion 계약 변경 | [AGENTS.md](./AGENTS.md) 2절, [docs/usage.md](./docs/usage.md), [docs/tooling.md](./docs/tooling.md)의 로딩 표 |
 | 문서 인벤토리, 명령 변경 | [docs/tooling.md](./docs/tooling.md) |
-| `skill/blueprint/sample/` 설계서 추가, 이동 | `test/sample.test.ts`의 `designFiles`. 설계서가 바뀌면 같은 테스트가 `check.mjs`를 돌립니다 |
-| `skill/typescript/check.mjs`의 검사 추가, 변경 | typescript 03-01의 기준 표, 03-03의 후보, 07-01의 검사 설명, `test/typescript-check.test.ts` |
-| `skill/comment/check.mjs`의 검사 추가, 변경 | comment 09-01의 검사 표와 그 검사가 보는 규칙, `test/comment-check.test.ts` |
+| `skill/blueprint/sample/` 설계서 추가, 이동 | `test/sample.test.ts`의 `designFiles`. 설계서가 바뀌면 같은 테스트가 `check.ts`를 돌립니다 |
+| `skill/typescript/check.ts`의 검사 추가, 변경 | typescript 03-01의 기준 표, 03-03의 후보, 07-01의 검사 설명, `test/typescript-check.test.ts` |
+| `skill/comment/check.ts`의 검사 추가, 변경 | comment 09-01의 검사 표와 그 검사가 보는 규칙, `test/comment-check.test.ts` |
 | `CRITICAL` 규칙의 판정 조건 변경 | `hooks/check-critical-rules.sh`와 [docs/tooling.md](./docs/tooling.md)의 훅 표 |
 
 이 저장소에서 AI 에이전트로 작업할 때의 규칙은 [AGENTS.md](./AGENTS.md).

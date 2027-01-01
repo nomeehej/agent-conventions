@@ -17,6 +17,7 @@ ln -s "$PWD/skill" ~/.agents/skills/conventions
 
 이미 `conventions`가 있다면 기존 연결을 확인하고 백업한 뒤 교체합니다.
 연결을 마치면 에이전트를 재시작합니다.
+스킬의 검사 스크립트 `check.ts`는 Node 22.18.0 이상에서 실행합니다.
 
 ## 프로젝트에 적용
 

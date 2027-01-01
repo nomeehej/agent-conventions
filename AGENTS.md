@@ -87,7 +87,8 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 | `contracts/*.md` | Generated selected-rule contract; never edit directly. |
 | `routing-evals.json` | Editable test oracle; never runtime context. |
 | `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. |
-| `check.mjs` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
+| `check.ts` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
+| `check/NN-MM.ts`, `skill/check-kit/` | Editable rule checks와 검사들이 함께 쓰는 코드. `check.ts --rule`이 불러옵니다. 추가하는 방법은 CONTRIBUTING 1.2절입니다. |
 
 두 층 skill의 정본은 `rules/NN-MM-*.md`와 `SKILL.md`의 앞부분입니다.
 `SKILL.md`의 `<!-- rules:start -->`와 `<!-- rules:end -->` 사이는 build가 채우며,
@@ -96,7 +97,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 아래는 나머지 skill의 정본입니다.
 사람이 직접 수정하는 정본은
 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`, `metadata.json`, `SKILL.md`,
-`routing-evals.json`, `sample/`(`blueprint`만), `check.mjs`(`blueprint`, `comment`, `typescript`)입니다.
+`routing-evals.json`, `sample/`(`blueprint`만), `check.ts`(`blueprint`, `comment`, `typescript`)입니다.
 
 `RULES_INDEX.md`, `contracts/*.md`는 생성물입니다.
 

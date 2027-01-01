@@ -7,7 +7,7 @@ import test from "node:test";
 import {fileURLToPath} from "node:url";
 
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const checkScript = path.join(repoDir, "skill", "blueprint", "check.mjs");
+const checkScript = path.join(repoDir, "skill", "blueprint", "check.ts");
 const sampleDir = path.join(repoDir, "skill", "blueprint", "sample", "docs", "design");
 const checkTimeoutMs = 30_000;
 

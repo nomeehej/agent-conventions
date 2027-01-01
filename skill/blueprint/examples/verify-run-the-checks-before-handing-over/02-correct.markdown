@@ -1,4 +1,4 @@
-- 스크립트 검사: `node skill/blueprint/check.mjs docs/design` 종료 코드 0
+- 스크립트 검사: `node skill/blueprint/check.ts docs/design` 종료 코드 0
 - 요약: `coupon-list.md` 미결 질의 2, Fallback 표시 3, 단계 Ready 2, Waiting on BE 1, Blocked 1
 - 사실 대조: `Sources`의 7항목을 Figma 12-08, spec 12-01, 응답 캡처 12-03과 대조. 불일치 없음
 - 추천: 미결 질의 2개 모두 `(추천)` 1개
