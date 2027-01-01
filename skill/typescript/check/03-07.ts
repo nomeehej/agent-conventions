@@ -90,6 +90,39 @@ const listFlowNodes = (scope: Node, callbacks: Set<Node>): Node[] => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 식 안의 삼항 조회
+//
+// @desc        식과 그 안의 식 가운데 삼항을 반환합니다.
+// @constraint  안쪽 함수의 삼항은 그 함수가 반환하는 값이므로 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listTernaries = (root: Node): Node[] => listFlowNodes(root, new Set()).filter((node) => node.type === "ConditionalExpression");
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 겹친 삼항의 조회
+//
+// @desc        조건이나 갈래에 다른 삼항이 겹친 삼항을 위반으로 반환합니다.
+// @constraint  조건이나 갈래가 삼항이거나 삼항을 끼워 넣은 템플릿인 경우, 겹친 것으로 처리합니다.
+// @constraint  템플릿의 `${…}` 하나에 쓴 삼항은 다른 식으로 감싼 삼항도 겹친 것으로 처리합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listNestedTernaries = (nodes: Node[]): Fault[] => {
+	const inTemplate = new Set(
+		nodes.flatMap((node) => (node.type === "TemplateLiteral" ? (node.expressions as Node[]).flatMap(listTernaries) : [])),
+	);
+	const holdsTernary = (part: Node): boolean =>
+		part.type === "ConditionalExpression" ||
+		(part.type === "TemplateLiteral" && (part.expressions as Node[]).some((expression) => listTernaries(expression).length > 0));
+
+	return nodes
+		.filter((node) => node.type === "ConditionalExpression")
+		.filter((node) => {
+			const parts: Node[] = [node.test, node.consequent, node.alternate];
+
+			return parts.some((part) => holdsTernary(part) || (inTemplate.has(node) && listTernaries(part).length > 0));
+		})
+		.map((node) => ({start: node.start, message: ternary_message}));
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 배열을 바꾸는 호출의 확인
 //
 // @desc  노드가 이름이 name인 배열의 method에 맞는 메서드를 호출하는 경우 참을 반환합니다.
@@ -194,11 +227,7 @@ export const findFaults: RuleCheck = (file: CheckedFile) => {
 			return isIterating ? (node.arguments as Node[]) : [];
 		}),
 	);
-	const ternaries = nodes
-		.filter((node) => node.type === "ConditionalExpression")
-		.filter((node) => [node.test, node.consequent, node.alternate].some((part) => part.type === "ConditionalExpression"))
-		.map((node) => ({start: node.start, message: ternary_message}));
 	const fillings = nodes.flatMap(listCandidates).flatMap((candidate) => listFillFaults(candidate, callbacks));
 
-	return [...ternaries, ...fillings];
+	return [...listNestedTernaries(nodes), ...fillings];
 };

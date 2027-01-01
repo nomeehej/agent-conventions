@@ -1,3 +1,4 @@
+// biome-ignore-all lint/suspicious/noTemplateCurlyInString: 검사할 코드의 템플릿을 문자열로 적습니다.
 import assert from "node:assert/strict";
 import {spawnSync} from "node:child_process";
 import {existsSync, cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
@@ -156,6 +157,30 @@ test("a head that tells that the file is made leaves it out, and a sentence abou
 	assert.deepEqual(
 		[...output.matchAll(/^(\d+)\.ts:\d+ /gm)].map(([, index]) => Number(index)).toSorted((left, right) => left - right),
 		written.map((_head, index) => made.length + index),
+	);
+});
+
+test("a ternary inside another one counts through a template, and two side by side do not", () => {
+	const file = path.join(workDir, "ternary.ts");
+	const nested = [
+		"const direct = `${a ? 1 : b ? 2 : 3}`;",
+		'const branch = a ? `x${b ? 1 : 2}` : "";',
+		'const both = `${a ? `x${b ? 1 : 2}` : ""}`;',
+		'const joined = `${a ? "p" + (b ? 1 : 2) : ""}`;',
+		'const called = `${a ? format(b ? 1 : 2) : ""}`;',
+	];
+	const apart = [
+		"const side = `${a ? 1 : 2}-${b ? 3 : 4}`;",
+		"const sum = `${(a ? 1 : 2) + (b ? 3 : 4)}`;",
+		'const mapped = `${a ? list.map((item) => (item ? 1 : 2)) : ""}`;',
+		'const mixed = a ? `${list.map((item) => (item ? 1 : 2))}` : "";',
+	];
+
+	writeFileSync(file, [...nested, ...apart, ""].join("\n"));
+
+	assert.deepEqual(
+		[...runCheck(["--rule", "3.7", file]).output.matchAll(/^\S+?:(\d+) /gm)].map(([, line]) => Number(line)),
+		nested.map((_source, index) => index + 1),
 	);
 });
 
