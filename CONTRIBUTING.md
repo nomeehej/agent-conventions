@@ -105,7 +105,7 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 ### 1.2 검사 추가
 
 `check/` 폴더를 쓰는 `check.ts`는 `--rule 3.8,4.3`의 번호마다 `check/NN-MM.ts`의 검사를 더합니다.
-`--rule`이 없으면 새 검사는 돌지 않으며, 규칙 검사만 있는 `check.ts`는 쓰는 법을 출력하고 종료 코드 1로 끝납니다.
+`--rule`과 `--all`이 없으면 새 검사는 돌지 않으며, 규칙 검사만 있는 `check.ts`는 쓰는 법을 출력하고 종료 코드 1로 끝납니다.
 
 1. `skill/<종류>/check/03-08.ts`에서 `findFaults`를 내보냅니다. 타입은 `skill/check-kit/rules.ts`의 `RuleCheck`입니다.
 2. `findFaults`는 파일 하나(`path`, `source`, `program`, `comments`)를 받아 위반마다 `start`와 `message`를 반환합니다.
@@ -119,7 +119,9 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
    파일 하나만 보고 판단할 수 없는 묶음은 실패 문구의 이름을 `export const unseenExamples = ["02-incorrect"];`로 빼고 그 이유를 상자에 적습니다.
    걸려야 하는 예제가 남지 않으면 규칙 파일에 예제를 더합니다.
 5. `check.ts`가 없는 스킬은 `check-kit/command.ts`의 `runRuleCommand`를 부르는 `check.ts`를 만듭니다.
-6. 한 스킬의 검사들이 함께 쓰는 코드는 그 `check/` 폴더에 번호 없는 파일로 둡니다. 모든 스킬이 쓰는 코드만 `check-kit/`에 둡니다.
+6. `check.ts --all`은 옆에 있는 스킬의 검사를 모두 실행합니다.
+   새 스킬의 검사를 만들면 `check-kit/owner.ts`에 그 스킬이 소유한 파일의 기준을 더합니다.
+7. 한 스킬의 검사들이 함께 쓰는 코드는 그 `check/` 폴더에 번호 없는 파일로 둡니다. 모든 스킬이 쓰는 코드만 `check-kit/`에 둡니다.
    검사의 결과를 저장하는 도구는 `check.ts`, `check/`, `check-kit/`의 변경을 모두 확인합니다.
 
 `check.ts`와 검사는 `node`로 바로 실행합니다.

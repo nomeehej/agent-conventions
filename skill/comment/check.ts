@@ -2,6 +2,8 @@ import {existsSync, readFileSync, writeFileSync} from "node:fs";
 import {join, relative} from "node:path";
 import type {Comment} from "oxc-parser";
 
+import {all_option, runAll} from "../check-kit/all.ts";
+import {isEntry} from "../check-kit/entry.ts";
 import {listFiles} from "../check-kit/files.ts";
 import {findParser, missing_parser} from "../check-kit/parser.ts";
 import type {ParseSync} from "../check-kit/parser.ts";
@@ -679,6 +681,7 @@ interface CheckSourceParams {
 	source: string;
 	indentWidth: number;
 	parseSync: ParseSync;
+	toFixCommand: (path: string) => string;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -687,7 +690,7 @@ interface CheckSourceParams {
 // @desc     주석과 상자를 확인하며, 위반의 목록과 열을 맞춘 본문을 반환합니다.
 // @caution  글에 결함이 있는 상자는 이름과 설명이 잘못 나뉠 수 있으므로, 열을 맞추지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams): {fixed: string; violations: Violation[]} => {
+const checkSource = ({path, source, indentWidth, parseSync, toFixCommand}: CheckSourceParams): {fixed: string; violations: Violation[]} => {
 	const isStyle = path.endsWith(".css");
 	const parsed = isStyle ? undefined : parseSync(path, source);
 	const errors = parsed?.errors ?? [];
@@ -734,7 +737,7 @@ const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams):
 		const text = lines.join(`${/\r?\n/.exec(current)?.[0]}${indent}`);
 		if (widest > box_width || text === current) return;
 
-		const command = `node ${relative(process.cwd(), process.argv[1] ?? "check.ts")} --fix '${relative(process.cwd(), path)}'`;
+		const command = toFixCommand(path);
 
 		edits.push({start: run.start, end: run.end, text});
 		report(run.start, `상자의 폭, 열, 줄의 차례가 맞지 않습니다. \`${command}\`로 ${box_width}열에 맞춥니다`);
@@ -805,12 +808,57 @@ const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams):
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 상자 검사를 실행하는 값
+//
+// isFixed  열을 맞춘 본문을 파일에 저장할지 나타냅니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface FindOwnFaultsParams {
+	parseSync: ParseSync;
+	isFixed: boolean;
+	toFixCommand: CheckSourceParams["toFixCommand"];
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일의 상자 검사
+//
+// @desc        파일마다 상자와 주석을 확인하여 위반을 반환합니다.
+// @constraint  `isFixed`이면 열을 맞춘 본문을 저장한 후 다시 확인합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const findOwnFaults = (paths: string[], params: FindOwnFaultsParams): Violation[] => {
+	const indentWidth = readIndentWidth();
+
+	return paths.flatMap((path) => {
+		const raw = readFileSync(path, "utf8");
+		const source = raw.replace(/^\ufeff/, "");
+		if (isGenerated({path, source})) return [];
+
+		const shared = {path, indentWidth, parseSync: params.parseSync, toFixCommand: params.toFixCommand};
+		const result = checkSource({...shared, source});
+		if (!params.isFixed || result.fixed === source) return result.violations;
+
+		writeFileSync(path, `${raw.slice(0, raw.length - source.length)}${result.fixed}`);
+
+		return checkSource({...shared, source: result.fixed}).violations;
+	});
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 올바른 상자의 예
+//
+// @desc  상자의 모양을 어긴 위반이 있는 경우, 올바른 상자의 예를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const listHints = (violations: Violation[]): string[] =>
+	violations.some((violation) => box_hint.test(violation.message)) ? [box_example.join("\n")] : [];
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 명령의 실행
 //
 // @desc        인자의 파일과 폴더를 검사하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다.
 // @constraint  `--fix`가 있는 경우, 상자의 열을 맞춘 파일을 저장한 후 다시 검사합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const main = async () => {
+	if (process.argv.includes(all_option)) return runAll();
+
 	const selected = await loadRules(process.argv.slice(2), import.meta.url);
 	if (selected === undefined) return;
 
@@ -823,29 +871,18 @@ const main = async () => {
 		return;
 	}
 
-	const indentWidth = readIndentWidth();
-
-	const checkFile = (path: string): Violation[] => {
-		const raw = readFileSync(path, "utf8");
-		const source = raw.replace(/^\ufeff/, "");
-		if (isGenerated({path, source})) return [];
-
-		const result = checkSource({path, source, indentWidth, parseSync: parser.parseSync});
-		if (!selected.rest.includes("--fix") || result.fixed === source) return result.violations;
-
-		writeFileSync(path, `${raw.slice(0, raw.length - source.length)}${result.fixed}`);
-
-		return checkSource({path, source: result.fixed, indentWidth, parseSync: parser.parseSync}).violations;
-	};
-
 	const files = paths.flatMap((path) => listFiles(path, checked_file));
-	const found = files.flatMap(checkFile);
+	const found = findOwnFaults(files, {
+		parseSync: parser.parseSync,
+		isFixed: selected.rest.includes("--fix"),
+		toFixCommand: (path) => `node ${relative(process.cwd(), process.argv[1] ?? "check.ts")} --fix '${relative(process.cwd(), path)}'`,
+	});
 	const violations = [...found.map(formatViolation), ...runRules(selected.rules, files, parser.parseSync)];
 
 	for (const line of violations) console.log(line);
-	if (found.some(({message}) => box_hint.test(message))) console.log(box_example.join("\n"));
+	for (const line of listHints(found)) console.log(line);
 
 	printSummary(files.length, violations.length);
 };
 
-await main();
+if (isEntry(import.meta.url)) void main();

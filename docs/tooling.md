@@ -89,6 +89,9 @@ Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제
 검사는 `.ts` 파일이라 Node 22.18.0 이상에서 실행합니다.
 머리말에 생성 안내가 있는 파일과 `__generated__`, `__kubb`, `.gen`, `generated` 폴더의 파일은 `comment`, `typescript`의 검사와 `--rule`의 검사에서 빠집니다.
 `--rule 3.8,4.3`은 그 번호의 규칙 검사를 더합니다.
+`--all`은 실행한 스킬과 같은 폴더에 있는 스킬의 검사를 번호 없이, 번호와 함께 모두 실행합니다.
+파일마다 그 파일을 소유한 스킬의 검사만 돌며, 기준은 `skill/check-kit/owner.ts`의 상자에 있습니다.
+같은 방법으로 고치는 위반은 방법을 한 번 적고 파일마다 줄 번호를 잇습니다.
 `oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
 

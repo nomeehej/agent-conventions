@@ -1,3 +1,4 @@
+import {all_option, runAll} from "./all.ts";
 import {listFiles} from "./files.ts";
 import {findParser, missing_parser} from "./parser.ts";
 import {fail_code, printSummary} from "./report.ts";
@@ -20,9 +21,12 @@ interface RunRuleCommandParams {
 // 규칙 검사의 명령 실행
 //
 // @desc        `--rule`의 검사를 전달된 파일에 실행하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// @constraint  `--all`이 있으면 옆에 있는 모든 스킬의 검사를 대신 실행합니다.
 // @constraint  `--rule`이나 파일이 없으면 검사한 것이 없으므로, 쓰는 법을 출력하고 종료 코드를 1로 설정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const runRuleCommand = async (params: RunRuleCommandParams): Promise<void> => {
+	if (process.argv.includes(all_option)) return runAll();
+
 	const selected = await loadRules(process.argv.slice(2), params.skillUrl);
 	if (selected === undefined) return;
 

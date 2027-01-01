@@ -59,6 +59,28 @@ export interface SelectedRule {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙 파일의 위치
+//
+// skillDir  실행한 경로에서 만든 스킬 폴더입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface RuleLocation {
+	skillDir: string;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일에서 찾은 위반 하나
+//
+// path  작업 폴더를 기준으로 `/`로 나눈 경로입니다.
+// rule  위반을 찾은 규칙입니다. 구문 오류로 읽지 못한 파일에는 없습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface RuleFault<Rule extends SelectedRule = SelectedRule> {
+	path: string;
+	line: number;
+	message: string;
+	rule?: Rule;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 생성된 파일인지 판정할 파일
 //
 // path    폴더를 확인할 파일의 경로입니다.
@@ -117,7 +139,11 @@ const splitRuleArgs = (args: string[]): {numbers: string[]; rest: string[]} => {
 // @constraint  검사가 없는 번호가 있으면 오류를 출력하고 종료 코드를 1로 설정하며, undefined를 반환합니다.
 // @caution     링크한 프로젝트에서도 그 프로젝트 안의 경로가 되도록, 규칙 파일의 경로는 실행한 경로에서 만듭니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const loadRules = async (args: string[], skillUrl: string): Promise<{rules: SelectedRule[]; rest: string[]} | undefined> => {
+export const loadRules = async (
+	args: string[],
+	skillUrl: string,
+	location: RuleLocation = {skillDir: dirname(process.argv[1] ?? "")},
+): Promise<{rules: SelectedRule[]; rest: string[]} | undefined> => {
 	const split = splitRuleArgs(args);
 	const toCheckUrl = (number: string) => new URL(`./check/${toFileStem(number)}.ts`, skillUrl);
 	const unknown = split.numbers.filter((number) => !(rule_number.test(number) && existsSync(toCheckUrl(number))));
@@ -135,7 +161,7 @@ export const loadRules = async (args: string[], skillUrl: string): Promise<{rule
 
 	const rules = await Promise.all(
 		split.numbers.map(async (number) => {
-			const rulesDir = join(dirname(process.argv[1] ?? ""), "rules");
+			const rulesDir = join(location.skillDir, "rules");
 			const stem = toFileStem(number);
 			const check: {findFaults: RuleCheck} = await import(toCheckUrl(number).href);
 
@@ -149,12 +175,12 @@ export const loadRules = async (args: string[], skillUrl: string): Promise<{rule
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 검사의 실행
 //
-// @desc        파일마다 규칙의 검사를 실행하여, 위반마다 출력할 한 줄을 파일과 위치의 차례로 반환합니다.
+// @desc        파일마다 규칙의 검사를 실행하여, 위반을 파일과 위치의 차례로 반환합니다.
 // @constraint  검사에는 작업 폴더를 기준으로 `/`로 나눈 경로를 전달합니다.
 // @constraint  구문 오류로 읽지 못한 파일은 위반이 없는 파일로 처리하지 않고, 그 사실을 위반으로 반환합니다.
 // @caution     생성된 파일은 손으로 고치지 않으므로 검사하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const runRules = (rules: SelectedRule[], paths: string[], parseSync: ParseSync): string[] => {
+export const findRuleFaults = <Rule extends SelectedRule>(rules: Rule[], paths: string[], parseSync: ParseSync): RuleFault<Rule>[] => {
 	if (rules.length === 0) return [];
 
 	return paths.flatMap((path) => {
@@ -163,24 +189,40 @@ export const runRules = (rules: SelectedRule[], paths: string[], parseSync: Pars
 
 		const shownPath = relative(process.cwd(), path).split(sep).join("/");
 		const file = readCheckedFile(shownPath, source, parseSync);
-		if (file.failure !== undefined) return [`${shownPath}:1 구문 오류가 있어 규칙을 검사하지 못했습니다: ${file.failure}`];
+		if (file.failure !== undefined) {
+			return [{path: shownPath, line: 1, message: `구문 오류가 있어 규칙을 검사하지 못했습니다: ${file.failure}`}];
+		}
 
 		try {
 			return rules
 				.flatMap((rule) => rule.findFaults(file).map((fault) => ({rule, fault})))
 				.toSorted((left, right) => left.fault.start - right.fault.start)
-				.map((found) => {
-					const line = source.slice(0, found.fault.start).split("\n").length;
-					const message = found.fault.message.replace(/\s*\n\s*/g, " ");
-
-					return `${shownPath}:${line} ${found.rule.number} ${message} (${found.rule.ruleFile})`;
-				});
+				.map((found) => ({
+					path: shownPath,
+					line: source.slice(0, found.fault.start).split("\n").length,
+					message: found.fault.message.replace(/\s*\n\s*/g, " "),
+					rule: found.rule,
+				}));
 		} catch (error) {
 			if (!(error instanceof Error && error.name === "CssSyntaxError")) throw error;
 
-			const line = "line" in error ? error.line : 1;
+			const line = "line" in error ? Number(error.line) : 1;
 
-			return [`${shownPath}:${line} 구문 오류가 있어 규칙을 검사하지 못했습니다: ${error.message}`];
+			return [{path: shownPath, line, message: `구문 오류가 있어 규칙을 검사하지 못했습니다: ${error.message}`}];
 		}
 	});
 };
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙 검사의 출력 줄
+//
+// @desc  규칙 검사를 실행하여, 위반마다 출력할 한 줄을 파일과 위치의 차례로 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const runRules = (rules: SelectedRule[], paths: string[], parseSync: ParseSync): string[] =>
+	findRuleFaults(rules, paths, parseSync).map((fault) => {
+		const place = `${fault.path}:${fault.line}`;
+
+		return fault.rule === undefined
+			? `${place} ${fault.message}`
+			: `${place} ${fault.rule.number} ${fault.message} (${fault.rule.ruleFile})`;
+	});

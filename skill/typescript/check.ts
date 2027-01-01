@@ -1,6 +1,8 @@
 import {existsSync, readFileSync} from "node:fs";
 import {join, relative, sep} from "node:path";
 
+import {all_option, runAll} from "../check-kit/all.ts";
+import {isEntry} from "../check-kit/entry.ts";
 import {listFiles} from "../check-kit/files.ts";
 import {findParser, missing_parser} from "../check-kit/parser.ts";
 import type {ParseSync} from "../check-kit/parser.ts";
@@ -530,6 +532,23 @@ const checkSource = (parseSync: ParseSync, {path, source, lineWidth, isNoticed}:
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 파일의 if와 빈 줄 검사
+//
+// @desc  파일마다 분기의 형식과 문장 사이의 빈 줄을 확인하여, 위반과 지역 함수의 알림을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const findOwnFaults = (files: string[], parseSync: ParseSync, isNoticed: boolean) => {
+	const widthSettings = listWidthSettings();
+	const results = files.flatMap((path) => {
+		const source = readFileSync(path, "utf8");
+		if (isGenerated({path, source: source.replace(/^\uFEFF/, "")})) return [];
+
+		return [checkSource(parseSync, {path, source, lineWidth: resolveLineWidth(path, widthSettings), isNoticed})];
+	});
+
+	return {violations: results.flatMap((result) => result.violations), notices: results.flatMap((result) => result.notices)};
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 실행
 //
 // @desc        전달된 파일을 모두 검사하고, 위반이 있는 경우 종료 코드를 1로 설정합니다.
@@ -537,6 +556,8 @@ const checkSource = (parseSync: ParseSync, {path, source, lineWidth, isNoticed}:
 // @caution     마지막 줄을 읽어 검사가 끝났는지 확인하는 도구가 있으므로, 마지막 줄의 형식을 변경하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const main = async () => {
+	if (process.argv.includes(all_option)) return runAll();
+
 	const selected = await loadRules(process.argv.slice(2), import.meta.url);
 	if (selected === undefined) return;
 
@@ -551,19 +572,10 @@ const main = async () => {
 	}
 
 	const files = paths.flatMap((path) => listFiles(path, checked_file));
-	const widthSettings = listWidthSettings();
-	const results = files.flatMap((path) => {
-		const source = readFileSync(path, "utf8");
-		if (isGenerated({path, source: source.replace(/^\uFEFF/, "")})) return [];
+	const found = findOwnFaults(files, parser.parseSync, isNoticed);
 
-		return [checkSource(parser.parseSync, {path, source, lineWidth: resolveLineWidth(path, widthSettings), isNoticed})];
-	});
-
-	const violations = [
-		...results.flatMap((result) => result.violations).map(formatViolation),
-		...runRules(selected.rules, files, parser.parseSync),
-	];
-	const notices = results.flatMap((result) => result.notices).map(formatViolation);
+	const violations = [...found.violations.map(formatViolation), ...runRules(selected.rules, files, parser.parseSync)];
+	const notices = found.notices.map(formatViolation);
 
 	for (const line of [...violations, ...notices]) console.log(line);
 
@@ -572,4 +584,4 @@ const main = async () => {
 	printSummary(files.length, violations.length);
 };
 
-await main();
+if (isEntry(import.meta.url)) void main();
