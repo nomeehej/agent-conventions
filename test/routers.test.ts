@@ -1,63 +1,14 @@
 import assert from "node:assert/strict";
-import {access, readFile} from "node:fs/promises";
-import path from "node:path";
+import {readFile} from "node:fs/promises";
 import test from "node:test";
 
-import {buildSkillPaths, isBuildableSkill, listSkillNames} from "../src/config.js";
+import {buildSkillPaths} from "../src/config.js";
 import {maxSkillBodyChars, parseEntrypointCompanions} from "../src/layers.js";
 import {readSkillRuleFileNames} from "../src/parser.js";
-import {readSkillDocument} from "../src/parser.js";
-import {toCanonicalRoutingRuleIds} from "../src/routing.js";
-import type {LoadedSkillDocument} from "../src/types.js";
-import {
-	assertMentions,
-	assertRemovedApparatusStaysGone,
-	assertRouterProtocol,
-	assertRouterShape,
-	blockContaining,
-	extractSection,
-	isNegated,
-	splitFrontmatter,
-} from "./helpers/router-contract.js";
+import {assertMentions, splitFrontmatter} from "./helpers/router-contract.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 모든 스킬 문서의 조회
-//
-// @desc  빌드할 수 있는 모든 스킬의 문서를 스킬 이름의 순서로 반환합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const readProgressiveDocuments = async (): Promise<LoadedSkillDocument[]> => {
-	const documents: LoadedSkillDocument[] = [];
-
-	for (const skillName of await listSkillNames()) {
-		if (await isBuildableSkill(skillName)) documents.push(await readSkillDocument(buildSkillPaths(skillName)));
-	}
-
-	return documents;
-};
-
-test("every generated index lists exactly the local rules in canonical order with a contract each", async () => {
-	for (const document of await readProgressiveDocuments()) {
-		if (document.metadata.layered) continue;
-
-		const skillPaths = buildSkillPaths(document.skillName);
-		const index = await readFile(skillPaths.rulesIndexPath, "utf8");
-		const entries = Array.from(index.matchAll(/^- [A-Z]\d+(?:-\d+)? \| ([^ |]+) \|/gm), (match) => match[1] ?? "");
-
-		assert.deepEqual(
-			entries,
-			toCanonicalRoutingRuleIds(document),
-			`${document.skillName}: index order must match the canonical rule order`,
-		);
-		assert.equal(entries.length, document.rules.length);
-
-		for (const ruleId of entries) {
-			await access(path.join(skillPaths.ruleContractsDir, `${ruleId}.md`));
-		}
-	}
-});
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
-// 두 층 스킬의 상수
+// `SKILL.md`의 상수
 //
 // layeredMentions  스킬마다 `SKILL.md`의 본문에 있어야 하는 글입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------

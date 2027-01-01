@@ -36,15 +36,8 @@ const body = [
 const buildRule = (keys: Partial<SkillRule>): SkillRule => ({
 	fileName: "01-02-naming-fixture.md",
 	prefix: "naming",
-	title: "Fixture",
-	titleKo: "표본",
-	impact: "",
-	tags: [],
-	requiresSelected: [],
-	requiredOnCompletion: false,
-	reviewWith: [],
+	title: "표본",
 	body,
-	source: body,
 	...keys,
 });
 
@@ -53,12 +46,7 @@ const buildRule = (keys: Partial<SkillRule>): SkillRule => ({
 //
 // @desc  규칙 하나를 가진 문서를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const buildDocument = (keys: Partial<SkillRule>, layered: boolean = true): LoadedSkillDocument => ({
-	skillName: "fixture",
-	metadata: {title: "Fixture", version: "", organization: "", abstract: "", layered},
-	sections: [],
-	rules: [buildRule(keys)],
-});
+const buildDocument = (keys: Partial<SkillRule>): LoadedSkillDocument => ({skillName: "fixture", companions: [], rules: [buildRule(keys)]});
 
 test("the gist is the first paragraph under the title and the code block right below it", () => {
 	assert.deepEqual(parseRuleGist(body), {
@@ -81,27 +69,22 @@ test("a layered skill accepts a complete rule of each layer", () => {
 	}
 });
 
-test("a layered skill rejects a rule without its layer or its gist, or with a routing key", () => {
+test("a layered skill rejects a rule without its title, its layer or its gist", () => {
 	const broken: [Partial<SkillRule>, RegExp][] = [
 		[{}, /"layer" is missing/],
 		[{layer: "short"}, /must be one of check, brief, full/],
 		[{layer: "full"}, /needs "readWhen"/],
 		[{layer: "brief", readWhen: "표를 볼 때"}, /only layer "full" takes "readWhen"/],
 		[{layer: "check"}, /layer "check" needs "checkedBy"/],
-		[{layer: "brief", titleKo: ""}, /title is missing/],
+		[{layer: "brief", title: ""}, /title is missing/],
+		[{layer: "brief", body: `${body}\n\n<<< ../examples/old/01-correct.ts`}, /loads nothing/],
 		[{layer: "brief", body: "# 표본\n\n## 기준"}, /first paragraph under the title is missing/],
 		[{layer: "brief", body: "# 표본\n\n하나입니다. 둘입니다. 셋입니다. 넷입니다."}, /4 sentences, more than 3/],
-		[{layer: "brief", impact: "HIGH", reviewWith: ["naming-other"]}, /takes no impact, reviewWith/],
 	];
 
 	for (const [keys, message] of broken) {
 		assert.throws(() => assertRuleLayers(buildDocument(keys)), message);
 	}
-});
-
-test("a skill that is not layered rejects layer keys", () => {
-	assert.doesNotThrow(() => assertRuleLayers(buildDocument({}, false)));
-	assert.throws(() => assertRuleLayers(buildDocument({layer: "full"}, false)), /need the rule list markers/);
 });
 
 test("the entrypoint list replaces only the text between the markers and ends with the fully checked rules", () => {

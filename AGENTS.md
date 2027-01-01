@@ -4,13 +4,7 @@
 
 핵심 제약은 하나입니다.
 **규칙은 `rules/*.md`에서 고치고 생성물은 build로 갱신합니다.**
-라우터, 메타데이터, 라우팅 오라클의 수정 범위는 3절에 정리했습니다.
-
-| 단계 | 대상 | 성격 |
-| --- | --- | --- |
-| 입력 | `rules/*.md` | 정본 |
-| build | `SKILL.md`의 규칙 목록, `RULES_INDEX.md` | 생성물. 직접 편집 시 소실 |
-| 로드 | `SKILL.md`의 요지 | 요지로 부족한 규칙만 `rules/*.md` |
+정본과 생성물의 구분은 3절에 정리했습니다.
 
 ---
 
@@ -18,14 +12,13 @@
 
 1. [원칙](#1-원칙) — 판단 기준
 2. [Skill Types](#2-skill-types) — 대상과 로딩 방식
-3. [Structured Skill Artifact Contract](#3-structured-skill-artifact-contract) — 정본과 생성물
+3. [정본과 생성물](#3-정본과-생성물) — 편집 대상
 4. [Editing Rules](#4-editing-rules) — 수정 순서
-    - 4.1 [routing 키](#41-routing-키)
 5. [Commands](#5-commands) — 검증 명령
 6. [Guardrails](#6-guardrails) — 금지 사항
 
 사람용 문서는 [README.md](./README.md)와 [CONTRIBUTING.md](./CONTRIBUTING.md).
-규칙 산문의 문체, 낱말, `appliesWhen` 형태는 [CONTRIBUTING.md](./CONTRIBUTING.md) 3절을 따릅니다.
+규칙 산문의 문체와 낱말은 [CONTRIBUTING.md](./CONTRIBUTING.md) 3절을 따릅니다.
 `validate`가 막습니다.
 build tooling은 [docs/tooling.md](./docs/tooling.md).
 
@@ -44,7 +37,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 
 ## 2. Skill Types
 
-모든 skill은 structured skill입니다.
+모든 skill은 두 층입니다. 파일의 역할은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1절에 있습니다.
 
 - [skill/react](./skill/react/SKILL.md)
 - [skill/typescript](./skill/typescript/SKILL.md)
@@ -55,8 +48,6 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 - [skill/figma](./skill/figma/SKILL.md)
 - [skill/storybook](./skill/storybook/SKILL.md)
 - [skill/blueprint](./skill/blueprint/SKILL.md)
-
-`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`는 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
 
 `SKILL.md`의 `함께 여는 스킬`에 backtick으로 적은 `convention-<이름>`이 `required` 선언이고, 조건이 있는 skill은 backtick 없이 적습니다.
 계층은 이 선언이 정합니다.
@@ -74,56 +65,28 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 
 ---
 
-## 3. Structured Skill Artifact Contract
+## 3. 정본과 생성물
 
-| Artifact | Role |
-| --- | --- |
-| `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*` | Editable rule source of truth. 규칙은 `<<<` 줄로 예제 파일을 불러옵니다. |
-| `metadata.json` | Editable build and companion activation contract. |
-| `SKILL.md` | Editable activation/load router. |
-| `RULES_INDEX.md` | Generated compact index. |
-| `contracts/*.md` | Generated selected-rule contract; never edit directly. |
-| `routing-evals.json` | Editable test oracle; never runtime context. |
-| `sample/` | Editable finished example. `blueprint`만 두며 로드 경로 밖입니다. Markdown 설계서 셋과 근거 자료를 담습니다. |
-| `check.ts` | Editable checker. 로드 경로 밖입니다. `blueprint`는 의존 패키지 없이 설계서 폴더를, `comment`와 `typescript`는 `oxc-parser`로 주석의 상자와 `if`의 형식을 검사합니다. |
-| `check/NN-MM.ts`, `skill/check-kit/` | Editable rule checks와 검사들이 함께 쓰는 코드. `check.ts --rule`이 불러옵니다. 추가하는 방법은 CONTRIBUTING 1.2절입니다. |
-
-두 층 skill의 정본은 `rules/NN-MM-*.md`와 `SKILL.md`의 앞부분입니다.
-`SKILL.md`의 `<!-- rules:start -->`와 `<!-- rules:end -->` 사이는 build가 채우며,
-`RULES_INDEX.md`는 안내 한 줄이고 `metadata.json`, `_sections.md`, `contracts/`, `examples/`, `routing-evals.json`은 없습니다.
-
-`sample/`(`blueprint`만)과 `check.ts`(`blueprint`, `comment`, `typescript`)도 사람이 직접 수정합니다.
+파일별 역할과 생성물은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1절에 있습니다.
+생성물은 직접 편집하지 않고 `npm run build`로 갱신합니다.
 
 ---
 
 ## 4. Editing Rules
 
-두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`, `figma`, `storybook`, `blueprint`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
-틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
-
-1. `SKILL.md`, `metadata.json`, `rules/_sections.md`를 먼저 훑어 현재 구성을 확인합니다.
-2. 규칙 변경은 `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*`를 수정합니다.
-   활성화 흐름이 바뀌면 `SKILL.md`, 라우팅 조건이 바뀌면 rule frontmatter와
-   `routing-evals.json`도 함께 고칩니다.
+1. `SKILL.md`와 `rules/`를 먼저 훑어 현재 구성을 확인합니다.
+2. `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고칩니다.
+   틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 3. 공통 규칙은 companion skill로 보냅니다.
    framework, project 예외만 local overlay에 둡니다.
-4. `metadata.json.companions`의 mode가 현재 활성화 계약과 맞는지 확인합니다.
+4. `SKILL.md`의 `함께 여는 스킬`이 2절의 계층과 맞는지 확인합니다.
 5. 생성물은 직접 편집하지 않습니다.
 6. `validate` → `build` → `check` 순서로 검증합니다.
-7. skill 인벤토리나 artifact 역할이 바뀌면 [README.md](./README.md),
+7. skill 인벤토리나 파일 역할이 바뀌면 [README.md](./README.md),
    [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
    [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
 새 skill은 `typescript`를 템플릿으로 삼습니다.
-
-### 4.1 routing 키
-
-| 키 | 동작 |
-| --- | --- |
-| `appliesWhen` | 이 규칙이 걸리는 조건. 불릿 목록 또는 한 줄로 작성하며 합쳐진 라우팅 문장은 160자 이내 |
-| `requiresSelected` | 함께 적용하는 필수 관계. cross-skill이면 companion도 활성화 |
-| `reviewWith` | 재평가 힌트. 자동 적용 아님. 방향 있음. 역방향 추론 금지 |
-| `requiredOnCompletion` | 마무리 시 항상 적용. 인덱스에는 `completionGate`로 찍히고 `SKILL.md` 3절이 그 이름으로 안내합니다. 지금 쓰는 규칙은 없습니다 |
 
 ---
 
@@ -132,7 +95,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 ```bash
 npm install            # 최초 1회
 npm run validate       # 정본 검사. 한 skill만: -- --skill=react
-npm run build          # RULES_INDEX, contracts, 두 층 skill의 SKILL.md 생성
+npm run build          # SKILL.md의 규칙 목록 생성
 npm run check          # validate, 생성물 신선도, 흐름도 폭, typecheck, lint, test
 ```
 
@@ -146,20 +109,18 @@ buildable skill: `blueprint` `comment` `css` `figma` `react` `server` `storybook
    항상 `rules/*.md`부터 고칩니다.
 2. generic TypeScript 규칙은 `typescript` companion으로 보냅니다.
    framework skill에는 overlay만 둡니다.
-3. 진입점은 router와 인덱스입니다.
+3. 진입점은 `SKILL.md`입니다.
    전체 검토는 명시적 요청일 때만 `rules/*.md`를 차례로 읽습니다.
-4. `reviewWith`는 자동으로 적용하지 않습니다.
-   역방향으로 추론하지 않습니다.
-5. 수정 전에 실제 디렉터리를 확인합니다.
+4. 수정 전에 실제 디렉터리를 확인합니다.
    문서에 적힌 구조를 기억으로 대신하지 않습니다.
-6. 외부 레퍼런스 문장을 그대로 옮기지 않습니다.
+5. 외부 레퍼런스 문장을 그대로 옮기지 않습니다.
    이 저장소 구조에 맞게 다시 씁니다.
-7. 루트 문서 갱신 시 현재 지원 skill 목록을 실제 상태로 기록합니다.
-8. 이 저장소의 TypeScript 코드(`src/`, `script/`, `test/`)도 skill 규칙을 따릅니다.
+6. 루트 문서 갱신 시 현재 지원 skill 목록을 실제 상태로 기록합니다.
+7. 이 저장소의 TypeScript 코드(`src/`, `script/`, `test/`)도 skill 규칙을 따릅니다.
    주석은 [skill/comment](./skill/comment/SKILL.md)가 정합니다.
-9. 규칙에 근거 링크를 달 때는 열어서 확인한 문서만 `참고:` 줄로 답니다.
+8. 규칙에 근거 링크를 달 때는 열어서 확인한 문서만 `참고:` 줄로 답니다.
    공식 문서와 다르게 정한 규칙은 우리 선택으로 두고 맞는 부분만 링크로 받칩니다.
-10. 커밋 메시지는 영어 제목 한 줄 뒤에 ` | aa`를 붙입니다.
+9. 커밋 메시지는 영어 제목 한 줄 뒤에 ` | aa`를 붙입니다.
     ascada 노드 작업이면 제목 앞에 노드 ID와 ` | `를 붙입니다. 예: `CODE-001 | Add form error rules | aa`
     본문과 트레일러는 쓰지 않습니다.
 

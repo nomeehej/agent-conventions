@@ -14,7 +14,6 @@ const rootUrl = new URL("../", import.meta.url);
 const directories = ["skill", "docs", "src", "script", "test", "hooks", ".githooks"];
 const documentFile = /\.(?:md|markdown|txt)$/;
 const codeFile = /\.(?:[cm]?[jt]sx?|css|sh|py|grit)$|^(?:hooks|\.githooks)\/[^.]+$/;
-const metadataFile = /\/metadata\.json$/;
 const generatedFile = /(?:^|\/)node_modules\//;
 const lineComment = /(?:^[^"'`]*|[;,{}()[\]]\s+)(?<=^|\s)(?:\/\/|#)\s(.*)$/;
 const blockComment = /\/\*+\s?(.*?)(?:\*\/|$)/;
@@ -79,8 +78,6 @@ const readComment = (line: string) => line.match(blockComment)?.[1] ?? line.matc
 const readTexts = (path: string, source: string) => {
 	const lines = source.split("\n");
 
-	if (metadataFile.test(path)) return lines.map((line) => line.replaceAll('"', " "));
-
 	return documentFile.test(path) ? lines : lines.map(readComment);
 };
 
@@ -94,9 +91,9 @@ test("the tone check separates 합쇼체 from plain endings", () => {
 
 test("Korean documents and code comments end their sentences in 합쇼체", async () => {
 	const files = await collectFiles();
-	const targets = [documentFile, metadataFile, codeFile].flatMap((pattern) => {
+	const targets = [documentFile, codeFile].flatMap((pattern) => {
 		const paths = files.filter((path) => pattern.test(path));
-		assert.ok(paths.length > 0 || pattern === metadataFile, `${pattern} matches no file`);
+		assert.ok(paths.length > 0, `${pattern} matches no file`);
 
 		return paths;
 	});

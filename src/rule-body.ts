@@ -49,22 +49,14 @@ export interface ParsedRuleBody {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 제목과 Impact 줄의 제거
+// 제목의 제거
 //
-// @desc  규칙의 제목과 Impact 줄을 제외한 산문을 반환합니다.
+// @desc  규칙의 제목을 제외한 산문을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const stripLeadingHeading = (prose: RuleProseNode[]): RuleProseNode[] => {
-	let headingDropped = false;
+	const heading = prose.findIndex((node) => node.type === "line" && /^#{1,2} /.test(node.text));
 
-	return prose.filter((node) => {
-		if (node.type !== "line") return true;
-		if (!headingDropped && /^#{1,2} /.test(node.text)) {
-			headingDropped = true;
-			return false;
-		}
-
-		return !node.text.startsWith("**Impact:");
-	});
+	return prose.filter((_, index) => index !== heading);
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -91,7 +83,7 @@ const trimBlankEdges = (prose: RuleProseNode[]): RuleProseNode[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 본문의 해석
 //
-// @desc        규칙의 본문을 산문과 예시로 나누어 반환하며, 제목과 Impact 줄은 제외합니다.
+// @desc        규칙의 본문을 산문과 예시로 나누어 반환하며, 제목은 제외합니다.
 // @constraint  코드에 포함된 짧은 펜스에서 끊기지 않도록, 여는 펜스보다 짧은 펜스는 닫는 펜스로 처리하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const parseRuleBody = (body: string): ParsedRuleBody => {

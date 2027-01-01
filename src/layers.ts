@@ -46,7 +46,7 @@ interface ListUnknownRuleNumbersArgs {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 두 층 스킬의 판별
+// 규칙 목록 표시의 확인
 //
 // @desc  `SKILL.md`에 규칙 목록의 표시가 있는 경우 참을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -95,23 +95,23 @@ export const parseRuleGist = (body: string): RuleGist => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 규칙의 stable ID 변환
+//
+// @desc     규칙의 파일명에서 번호와 확장자를 제외한 이름을 반환합니다.
+// @example  ("03-02-name-things.md") → "name-things"
+// @example  ("name-things.md") → "name-things"
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const toRuleStableId = (fileName: string): string => fileName.replace(/\.md$/, "").replace(/^\d+-\d+-/, "");
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 층에 맞지 않는 항목의 조회
 //
-// @desc        층이나 요지가 없거나, 층에 쓰지 않는 항목이 있는 경우 문구를 반환합니다.
+// @desc        제목, 층, 요지가 없거나, `<<<` 줄이나 층에 쓰지 않는 항목이 있는 경우 문구를 반환합니다.
 // @constraint  에이전트가 원문을 열지 않아도 알 수 있도록, 층과 관계없이 요지를 요구합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const collectLayerViolations = (rule: SkillRule): string[] => {
-	const removedKeys = [
-		rule.impact && "impact",
-		rule.impactDescription && "impactDescription",
-		rule.appliesWhen && "appliesWhen",
-		rule.tags.length > 0 && "tags",
-		rule.requiresSelected.length > 0 && "requiresSelected",
-		rule.reviewWith.length > 0 && "reviewWith",
-		rule.requiredOnCompletion && "requiredOnCompletion",
-	].filter(Boolean);
-	if (removedKeys.length > 0) return [`a layered rule takes no ${removedKeys.join(", ")}`];
-	if (!rule.titleKo) return ['the "# " title is missing'];
+	if (/^<<< /m.test(rule.body)) return ['a "<<<" line loads nothing, so write the code block in the rule file'];
+	if (!rule.title) return ['the "# " title is missing'];
 	if (rule.layer === undefined) return ['frontmatter key "layer" is missing'];
 	if (!ruleLayers.some((layer) => layer === rule.layer)) return [`"layer" must be one of ${ruleLayers.join(", ")}, not "${rule.layer}"`];
 	if (rule.layer === "full" && !rule.readWhen) return ['layer "full" needs "readWhen"'];
@@ -130,16 +130,10 @@ const collectLayerViolations = (rule: SkillRule): string[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬의 층 확인
 //
-// @desc  두 층 스킬은 모든 규칙의 층과 요지를 확인하며, 아닌 스킬은 층의 항목이 있는 경우 오류를 발생시킵니다.
+// @desc  모든 규칙의 층과 요지를 확인하며, 맞지 않는 규칙이 있는 경우 오류를 발생시킵니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const assertRuleLayers = (document: LoadedSkillDocument): void => {
-	const failures = document.rules.flatMap((rule) => {
-		if (document.metadata.layered) return collectLayerViolations(rule).map((violation) => `  ${rule.fileName}: ${violation}`);
-
-		const hasLayerKey = [rule.layer, rule.checkedBy, rule.readWhen].some((value) => value !== undefined);
-
-		return hasLayerKey ? [`  ${rule.fileName}: layer keys need the rule list markers in SKILL.md`] : [];
-	});
+	const failures = document.rules.flatMap((rule) => collectLayerViolations(rule).map((violation) => `  ${rule.fileName}: ${violation}`));
 	if (failures.length > 0) throw new Error(`${document.skillName}: rule layer 위반 ${failures.length}건\n${failures.join("\n")}`);
 };
 

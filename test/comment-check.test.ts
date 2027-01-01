@@ -7,7 +7,6 @@ import test, {after} from "node:test";
 import {fileURLToPath} from "node:url";
 
 import {writeRuleExamples} from "../src/rule-examples.js";
-import {toFenceBody} from "../src/snippets.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 주석 검사 테스트의 기준
@@ -87,7 +86,7 @@ test("the comments of every Correct example and of the code of this repository p
 
 	const copies = files.map((file) => {
 		const copy = path.join(examplesDir, path.relative(corpusDir, file));
-		const lines = toFenceBody(readFileSync(file, "utf8")).split("\n");
+		const lines = readFileSync(file, "utf8").split("\n");
 		mkdirSync(path.dirname(copy), {recursive: true});
 		writeFileSync(copy, lines.map((line) => (pathComment.test(line) ? "" : line)).join("\n"));
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# CRITICAL 규칙을 마무리 때 다시 대조하는 Claude Code의 Stop 훅입니다.
+# 일부 규칙을 마무리 때 다시 대조하는 Claude Code의 Stop 훅입니다.
 # 작업 트리에서 HEAD 대비 추가된 줄과 추적하지 않는 새 파일만 검사합니다. 위반이 있으면 stderr에 목록을 쓰고 2로 끝냅니다.
 # Claude는 그 목록을 받아 고친 뒤 다시 마무리합니다. 같은 이유로 이어 가는 중(stop_hook_active)이면 한 번만 막고 0으로 끝냅니다.
 #
-# grep으로 잡히는 CRITICAL만 다룹니다.
+# grep으로 잡히는 규칙만 다룹니다.
 #   typescript/05-01  ??, || 오른쪽의 리터럴 폴백
 #   typescript/02-05  ../ 상대경로와 같은 폴더 심볼 가져오기(./ 는 심볼 없는 css 같은 파일만 허용)
 #   react/01-04       레이어 역방향 가져오기(ui→widget, page. widget→page. 루트 레이어→component, page)
@@ -13,7 +13,7 @@
 #   css/02-01         한 블록 이름을 두 파일 이상이 쓰는 것. 트리 전체 검사, 추적하지 않는 새 CSS 파일 포함
 #   css/07-02         블록__동작 형식이 아닌 @keyframes 이름
 # 응답 필드 이름 바꿔치기(react/02-04)나 래퍼 프롭 공개 범위(react/03-02)는 grep으로 못 잡아 문장으로만 남습니다.
-# MEDIUM 이름 규칙의 바닥도 함께 검사합니다.
+# 이름 규칙의 최소 기준도 함께 검사합니다.
 #   react/01-02       새로 만들거나 옮긴 컴포넌트 파일 이름이 진입 파일이 아닌데 역할 낱말 하나(header.tsx)인 것
 set -u
 
@@ -76,7 +76,7 @@ fi
 
 count=$(printf '%s\n' "$out" | grep -c .)
 {
-	echo "CRITICAL 규칙 마무리 재대조에서 위반 ${count}건. 고친 뒤 다시 마무리합니다."
+	echo "규칙 마무리 재대조에서 위반 ${count}건. 고친 뒤 다시 마무리합니다."
 	printf '%s\n' "$out"
 	echo "원문은 설치한 컨벤션 skill 폴더의 <skill>/rules/ 에서 해당 번호 파일입니다. 예외가 맞다면 선언의 상자에 @exception으로 근거를 적고 사용자에게 알립니다."
 } >&2

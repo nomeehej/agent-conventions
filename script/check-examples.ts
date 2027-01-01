@@ -17,7 +17,7 @@ import {writeRuleExamples} from "../src/rule-examples.js";
 // stylesByMode    `lint`는 Stylelint도 실행합니다. Stylelint는 TypeScript 7로 `.ts` 설정을 읽지 못하므로, Node API에 설정을 전달합니다.
 // reportPattern   도구의 출력에 적힌 예제 파일의 위치입니다. `경로:줄:칸`과 `경로(줄,칸)`을 모두 찾습니다.
 //
-// @desc  두 층 스킬의 예제를 옛 구조의 예제와 같은 경로의 파일로 꺼내, 같은 설정으로 확인합니다.
+// @desc  저장소를 복사한 폴더에 규칙의 코드 블록을 `<스킬>/examples/`의 파일로 꺼내 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const commandsByMode: Record<string, string[][]> = {
 	lint: [

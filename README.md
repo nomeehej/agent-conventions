@@ -55,7 +55,7 @@ Project-specific case IDs, folder numbering and report formats stay with the pro
 
 Every skill has two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
 
-An agent reads the router and the gists, and opens a rule file when the gist is not enough for the change at hand.
+An agent reads `SKILL.md` with its gists, and opens a rule file when the gist is not enough for the change at hand.
 
 | Document | Role |
 | --- | --- |
@@ -63,7 +63,7 @@ An agent reads the router and the gists, and opens a rule file when the gist is 
 | `rules/*.md` | Contains the full rule, its rationale and code examples |
 
 When the task's scope changes, the agent checks the list again.
-Related rules and required companions are declared as part of the same structure.
+`SKILL.md` names the companion skills to open, and a rule points to another rule by its number.
 
 ## Explain the decision, show the difference
 

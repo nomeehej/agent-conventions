@@ -1,10 +1,7 @@
-import {constants} from "node:fs";
-import {access, lstat, readFile, readdir, realpath} from "node:fs/promises";
+import {lstat, readdir, realpath} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
-import {assertValidSkillName} from "./dependencies.js";
-import {isLayeredEntrypoint} from "./layers.js";
 import type {CliArgs, PackagePaths, SkillPaths} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -55,6 +52,28 @@ export const parseCliArgs = (args: string[]): CliArgs => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 스킬 이름의 확인
+//
+// @desc  스킬 루트의 바로 아래 폴더를 가리키는 이름이 아닌 경우, 오류를 발생시킵니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const assertValidSkillName = (value: string): void => {
+	const valid =
+		value.length > 0 &&
+		value === value.trim() &&
+		value !== "." &&
+		value !== ".." &&
+		!value.includes("/") &&
+		!value.includes("\\") &&
+		!path.isAbsolute(value) &&
+		!path.win32.isAbsolute(value);
+	if (!valid) {
+		throw new Error(
+			`Skill: invalid skill name "${value}". Skill names must be non-empty, trimmed immediate-child names without path separators.`,
+		);
+	}
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬의 파일 경로 조회
 //
 // @desc     스킬의 이름으로 원본과 생성물의 절대 경로를 만들어 반환하며, 스킬 루트를 벗어나는 이름인 경우 오류를 발생시킵니다.
@@ -68,17 +87,7 @@ export const buildSkillPaths = (skillName: string, targetSkillRootDir: string = 
 		throw new Error(`Skill: invalid skill name "${skillName}". Resolved path must remain an immediate child of the skill root.`);
 	}
 
-	return {
-		skillName,
-		skillDir,
-		rulesDir: path.join(skillDir, "rules"),
-		metadataPath: path.join(skillDir, "metadata.json"),
-		skillEntrypointPath: path.join(skillDir, "SKILL.md"),
-		sectionsPath: path.join(skillDir, "rules", "_sections.md"),
-		rulesIndexPath: path.join(skillDir, "RULES_INDEX.md"),
-		ruleContractsDir: path.join(skillDir, "contracts"),
-		routingEvalsPath: path.join(skillDir, "routing-evals.json"),
-	};
+	return {skillName, skillDir, rulesDir: path.join(skillDir, "rules"), skillEntrypointPath: path.join(skillDir, "SKILL.md")};
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -130,7 +139,7 @@ export const loadTargetSkillPaths = async (args: string[]): Promise<SkillPaths[]
 		if (!(await isBuildableSkill(skillName, targetSkillRootDir))) {
 			if (all) continue;
 
-			throw new Error(`Skill "${skillName}" is not buildable yet. Expected rules/_sections.md and metadata.json under skill/${skillName}.`);
+			throw new Error(`Skill "${skillName}" is not buildable. Expected skill/${skillName}/SKILL.md and skill/${skillName}/rules.`);
 		}
 
 		targets.push(buildSkillPaths(skillName, targetSkillRootDir));
@@ -140,35 +149,19 @@ export const loadTargetSkillPaths = async (args: string[]): Promise<SkillPaths[]
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 두 층 스킬의 확인
-//
-// @desc  `SKILL.md`에 규칙 목록의 표시가 있는 경우 참을 반환하며, `SKILL.md`가 없는 경우 거짓을 반환합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-export const isLayeredSkill = async (skillPaths: SkillPaths): Promise<boolean> => {
-	try {
-		return isLayeredEntrypoint(await readFile(skillPaths.skillEntrypointPath, "utf8"));
-	} catch (error) {
-		if ((error as NodeJS.ErrnoException).code === "ENOENT") return false;
-
-		throw error;
-	}
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 빌드할 수 있는 스킬의 판정
 //
-// @desc  스킬 폴더에 `metadata.json`과 `rules/_sections.md`가 모두 있는 경우, 참을 반환합니다.
+// @desc        스킬 폴더에 `SKILL.md`나 `rules/`가 있는 경우 참을 반환합니다.
+// @constraint  둘 중 하나가 빠진 스킬이 `--all`에서 조용히 제외되지 않도록, 하나만 있어도 대상으로 봅니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const isBuildableSkill = async (skillName: string, targetSkillRootDir: string = skillRootDir): Promise<boolean> => {
 	const skillPaths = buildSkillPaths(skillName, targetSkillRootDir);
 
 	try {
 		await assertRealSkillDirectory(skillPaths);
-		if (await isLayeredSkill(skillPaths)) return true;
+		const entries = await readdir(skillPaths.skillDir);
 
-		await access(skillPaths.metadataPath, constants.F_OK);
-		await access(skillPaths.sectionsPath, constants.F_OK);
-		return true;
+		return entries.includes("SKILL.md") || entries.includes("rules");
 	} catch {
 		return false;
 	}

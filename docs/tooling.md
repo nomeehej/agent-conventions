@@ -1,39 +1,13 @@
 # Tooling
 
-validate, build, check 도구와 생성물 계약
+validate, build, check 도구
 
-`skill/*` 아래 structured convention skill을 build, validate, test하는 저장소 루트 `package.json`의 TypeScript 도구입니다.
+`skill/*` 아래 convention skill을 build, validate, test하는 저장소 루트 `package.json`의 TypeScript 도구입니다.
 라이브러리는 `src/`, 명령 진입점은 `script/`, 테스트는 `test/`입니다.
 
 ## Artifact Model
 
-| Artifact | Role |
-| --- | --- |
-| `rules/_sections.md`, `rules/_template.md`, `rules/*.md`, `examples/<rule-id>/*` | Editable rule source of truth. Rules load example files through `<<<` lines. |
-| `metadata.json` | Editable build and companion activation contract. |
-| `SKILL.md` | Editable activation/load router. |
-| `RULES_INDEX.md` | Generated compact index. |
-| `contracts/*.md` | Generated selected-rule contract; never edit directly. |
-| `routing-evals.json` | Editable test oracle; never runtime context. |
-| `sample/` | Editable finished example, `blueprint` only. Outside the load path. |
-| `check.ts` | Editable checker, outside the load path. `blueprint` checks design documents on Node with no dependencies; `comment` checks and aligns comment boxes and `typescript` checks the shape of `if` and its blank lines and lists local functions to review with `--notice`, both with `oxc-parser`. |
-| `check/NN-MM.ts` | Editable check of one rule, run by `check.ts --rule N.M`. Shared code is in `skill/check-kit/`. |
-
-모든 skill의 build는 `SKILL.md`의 규칙 목록과 안내 한 줄인 `RULES_INDEX.md`를 씁니다.
-
-rule frontmatter의 `reviewWith`는 조건부 재평가, `requiresSelected`는 source가 final Selected일 때 target도 반드시 Selected인 전이, `requiredOnCompletion: true`는 활성 skill의 완료 gate입니다.
-compact index에는 `completionGate` marker와 `reviewWith`만 렌더합니다.
-필수 target 목록은 selected/unknown contract에서만 로드해 초기 token 비용을 제한합니다.
-Unknown을 먼저 해소합니다.
-N/A contract의 필수 target은 전이하지 않습니다.
-
-`metadata.json.companions`는 companion 관계를 선언합니다.
-`required`는 owner와 항상 활성화합니다.
-`conditional`은 non-empty `appliesWhen`이 실제 변경 surface와 맞을 때만 활성화합니다.
-
-공통 rule은 companion skill이 소유합니다.
-framework/project 전용 규칙은 local overlay에 남깁니다.
-build 결과를 직접 편집해 overlay를 우회하지 않습니다.
+파일의 역할과 생성물은 [CONTRIBUTING.md](../CONTRIBUTING.md) 1절에 정리했습니다.
 
 ## Documents
 
@@ -44,12 +18,12 @@ build 결과를 직접 편집해 overlay를 우회하지 않습니다.
 
 | Script | Does |
 | --- | --- |
-| `npm run validate` | source, metadata, companion closure, index 입력, routing eval manifest, 규칙 문체를 검사합니다. `-- --skill=<name>`으로 하나만 봅니다. |
-| `npm run build` | 모든 buildable skill의 `SKILL.md` 규칙 목록과 `RULES_INDEX.md`를 다시 씁니다. |
+| `npm run validate` | 규칙의 층, 요지, 번호, 참조, 문체와 companion, `SKILL.md`의 크기를 검사합니다. `-- --skill=<name>`으로 하나만 봅니다. |
+| `npm run build` | 모든 skill의 `SKILL.md` 규칙 목록을 다시 씁니다. |
 | `npm run check` | `validate`, `check:generated`, `check:diagrams`, `typecheck`, `lint`, `lint:examples`, `typecheck:examples`, `test`를 차례로 실행합니다. 커밋 전 한 번에 돌리는 명령입니다. |
-| `npm run check:generated` | 파일을 수정하지 않고 `RULES_INDEX.md`, `contracts/*.md`가 renderer 결과와 byte 단위로 같은지, missing, stale, orphan, symlink와 companion closure를 확인합니다. |
+| `npm run check:generated` | 파일을 수정하지 않고 `SKILL.md`의 규칙 목록이 build 결과와 같은지 companion까지 확인합니다. 심볼릭 링크인 `SKILL.md`는 거부합니다. |
 | `npm run check:diagrams` | 규칙의 `mermaid` 흐름도가 격자 폭 125칸 안에 그려지는지와 라벨을 beautiful-mermaid의 문자 격자로 봅니다. |
-| `npm run test` | 라우터와 생성물 계약, 매니페스트 검증기, build, validate fixture, 규칙 문체, `Correct` 예제와 저장소 코드의 `if` 형식, 빈 줄, 주석의 상자, 문서와 주석의 합쇼체 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
+| `npm run test` | `SKILL.md`의 목록과 크기, build, validate의 fixture, 규칙 문체, `Correct` 예제와 저장소 코드의 `if` 형식, 빈 줄, 주석의 상자, 문서와 주석의 합쇼체 테스트를 실행합니다. 규칙 산문은 핀하지 않습니다. |
 | `npm run lint`, `npm run lint:fix` | 도구 소스의 Biome 검사와 자동 수정입니다. |
 | `npm run lint:examples` | `Correct` 예제 파일을 규칙이 보여 주는 설정 그대로 검사합니다. `skill/examples.biome.json`은 typescript 07-01의 예제 파일을 `extends`와 `plugins`로, react 13-01의 이펙트 이름 플러그인을 `plugins`로 읽고 예제에 필요한 예외(미사용 변수, 가져오기, 매개변수, 재선언, 훅 위치)만 더합니다. `skill/stylelint.config.ts`는 css 09-01의 예제 파일을 `extends`로 읽고 예제에만 필요한 예외를 더합니다. Stylelint CLI는 TypeScript 7로 `.ts` 설정을 읽지 못하므로 `script/check-examples.ts`가 설정을 Node API에 전달합니다. `Incorrect` 예제는 `skill/incorrect.biome.json`, `skill/incorrect.stylelint.config.ts`로 규칙 없이 문법만 검사합니다. 일부러 어기는 예제이기 때문입니다. |
 | `npm run typecheck` | `tsc --noEmit`입니다. |
@@ -61,7 +35,7 @@ build 결과를 직접 편집해 overlay를 우회하지 않습니다.
 `build` 뒤의 `check:generated`는 generated file을 다시 쓰는 단계가 아니라 stale 여부를 검증하는 단계입니다.
 CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니다.
 
-## Buildable Loading Topology
+## Loading Topology
 
 | Skill | Companion contract |
 | --- | --- |
@@ -75,7 +49,6 @@ CI에서는 build로 dirty output을 숨기지 말고 `check`를 gate로 둡니�
 | `testing` | required `typescript`; conditional `react`, `css`, `server` |
 | `blueprint` | conditional `figma`, `testing` |
 
-에이전트는 `SKILL.md`의 요지를 읽고, 요지로 부족한 규칙만 `rules/*.md`를 읽습니다.
 새 companion이 걸리면 그 `SKILL.md`도 읽습니다.
 현재 제공하는 skill은 위 표의 아홉 가지입니다.
 
@@ -116,15 +89,12 @@ Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제
 `oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
 
-`routing-evals.json`과 회귀 테스트는 예상 선택 목록, 필수 규칙 관계, 전체 규칙의 적용 사례 유무를 검사합니다.
-이 검사를 통과해도 실제 에이전트의 선택 정확도를 인증하지는 않습니다.
-적용 조건을 바꿀 때는 비적용 사례도 검토합니다.
+이 검사를 통과해도 에이전트가 규칙을 지키는지는 확인하지 않습니다.
 행동 평가를 했다면 사용한 모델, 입력, 결과를 별도로 기록합니다.
 
-## CRITICAL Stop hook
+## Stop hook
 
-`CRITICAL` 규칙은 작업 마무리에 결과 코드와 다시 대조합니다.
-`hooks/check-critical-rules.sh`는 HEAD 대비 추가된 줄과 새 파일에서 기계로 검사할 수 있는 `CRITICAL` 여덟 항목과 `MEDIUM` 이름 규칙 하나, 모두 아홉 항목을 확인합니다.
+`hooks/check-critical-rules.sh`는 작업 마무리에 HEAD 대비 추가된 줄과 새 파일을 아홉 항목으로 확인합니다.
 위반이 있으면 목록을 반환하고 마무리를 한 번 막습니다.
 
 | 항목 | 규칙 |

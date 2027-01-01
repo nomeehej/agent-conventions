@@ -7,7 +7,6 @@ import test, {after} from "node:test";
 import {fileURLToPath} from "node:url";
 
 import {writeRuleExamples} from "../src/rule-examples.js";
-import {toFenceBody} from "../src/snippets.js";
 
 const repoDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const skillDir = path.join(repoDir, "skill");
@@ -90,7 +89,7 @@ test("every Correct example and the code of this repository pass the check", asy
 	const copies = files.map((file) => {
 		const copy = path.join(examplesDir, path.relative(corpusDir, file));
 		mkdirSync(path.dirname(copy), {recursive: true});
-		writeFileSync(copy, toFenceBody(readFileSync(file, "utf8")));
+		writeFileSync(copy, readFileSync(file, "utf8"));
 
 		return copy;
 	});

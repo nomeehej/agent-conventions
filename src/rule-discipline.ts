@@ -15,12 +15,11 @@ import type {LoadedSkillDocument, SkillRule} from "./types.js";
 // fixturePath                `make`를 허용하는 fixture와 mock의 파일입니다.
 // lookupEmptyFallback        조회 바로 뒤에 허용하는 0과 빈 문자열입니다.
 // handRolledValueHelper      `.toSorted(`는 키로 적을 수 없는 비교에 사용하므로 제외합니다.
-// blockComment               줄 표기(`[!code …]`)만 있는 블록 주석은 제외합니다.
 // stringLiteral              `"**/api/**"`를 블록 주석으로 읽지 않도록, 주석을 찾기 전에 비웁니다.
 // serverSchemaPackage        서버 예제의 패키지입니다. foreignStackTerms를 찾기 전에 본문에서 제거합니다.
 // foreignStackTerms          예제에 사용하지 않는 라이브러리의 이름과 속성입니다.
 // spacedJosaAfterLatin       띄어 쓴 조사입니다. 조사는 앞말에 붙여 씁니다(한글 맞춤법 제41항).
-// sentenceFaults             CONTRIBUTING 3.5의 표에서 정규식으로 찾을 수 있는 항목만 포함합니다.
+// sentenceFaults             CONTRIBUTING 3.3의 표에서 정규식으로 찾을 수 있는 항목만 포함합니다.
 // wideCodePointRanges        Unicode East Asian Width의 Wide와 Fullwidth 범위입니다.
 //
 // @constraint  bannedTerms의 바꿀 말은 MDN, React, TypeScript의 한국어 문서에서 찾고, 없는 경우 널리 쓰는 외래어로 정합니다.
@@ -78,7 +77,7 @@ const nonButtonClick = /<(?:li|div|span|td|tr|section|article)\b[^>]*\bonClick=/
 const literalFallback = /(?:\?\?|\|\|)\s*(?:"[^"]*"|'[^']*'|\d+(?:\.\d+)?|\{\})/;
 const lookupEmptyFallback = /(?:\.(?:get|at|find)\(.*\)|\])\s*\?\?\s*(?:""|0(?![\d.]))/;
 const handRolledValueHelper = /(?<!to)\.sort\(|\.reduce\(|Array\.from\(new Set|\[\.\.\.new Set/;
-const blockComment = /\/\*(?!\s*\[!code [^\]]+\]\s*\*\/)/;
+const blockComment = /\/\*/;
 const stringLiteral = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`/g;
 const jsxBranchTernary = /\?\s*\(\n[\s\S]*?\n\s*\)\s*:\s*\(/;
 const coreTokenFallback = /var\(--app-[a-z0-9-]+\s*,/;
@@ -126,10 +125,10 @@ const displayWidth = (text: string): number => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 요지의 예를 예시로 변환
 //
-// @desc  두 층 스킬의 요지 아래 코드가 Correct 예제와 같은 기준을 지키도록, 예시로 반환합니다.
+// @desc  요지 아래의 코드가 Correct 예제와 같은 기준을 지키도록, 예시로 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listGistExamples = (rule: SkillRule): RuleExample[] => {
-	const example = rule.layer === undefined ? undefined : parseRuleGist(rule.body).example;
+	const example = parseRuleGist(rule.body).example;
 	if (example === undefined) return [];
 
 	return [{kind: "correct", label: "", blocks: [example]}];
@@ -138,7 +137,7 @@ const listGistExamples = (rule: SkillRule): RuleExample[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 하나의 위반 조회
 //
-// @desc        규칙의 산문, 적용 조건, 예시의 짝, 코드를 확인하며, 위반마다 문구를 반환합니다.
+// @desc        규칙의 산문, 예시의 짝, 코드를 확인하며, 위반마다 문구를 반환합니다.
 // @constraint  Incorrect 예제는 의도적으로 규칙을 위반하므로, 들여쓰기와 금지한 낱말을 제외한 코드의 내용은 Correct 예제만 확인합니다.
 // @constraint  Correct만 여러 파일로 나뉘는 짝이 있으므로, 짝의 블록 수는 확인하지 않습니다.
 // @constraint  클래스의 메서드는 축약형으로 적으므로, 클래스가 있는 코드에서는 objectLiteralMethod를 확인하지 않습니다.
@@ -147,16 +146,6 @@ const listGistExamples = (rule: SkillRule): RuleExample[] => {
 const collectRuleViolations = (rule: SkillRule): string[] => {
 	const violations: string[] = [];
 	const parsed = parseRuleBody(rule.body);
-
-	for (const bullet of rule.appliesWhenBullets ?? []) {
-		const trimmed = bullet.trim();
-
-		if (trimmed.startsWith("제외:")) {
-			if (!trimmed.endsWith("경우")) violations.push(`appliesWhen 제외 불렛은 "경우"로 끝맺는다: "${trimmed}"`);
-		} else if (!trimmed.endsWith("때")) {
-			violations.push(`appliesWhen 불렛은 "때"로 끝맺는다: "${trimmed}"`);
-		}
-	}
 
 	for (const node of parsed.prose) {
 		if (node.type !== "line" || node.text.startsWith("|")) continue;
@@ -329,9 +318,7 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 	}
 
 	const sentences = [
-		rule.titleKo,
-		rule.impactDescription,
-		...(rule.appliesWhenBullets ?? [rule.appliesWhen]),
+		rule.title,
 		...parsed.prose.flatMap((node) => (node.type === "line" ? [node.text] : [])),
 		...parsed.examples.map((example) => example.label),
 		rule.readWhen,
@@ -351,10 +338,9 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 쓰지 않는 말을 찾을 글의 조회
 //
-// @desc  규칙의 한국어 제목, Impact 설명, 적용 조건, 본문, 원문을 읽을 조건을 이은 글을 반환합니다.
+// @desc  규칙의 제목, 본문, 원문을 읽을 조건을 이은 글을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const searchableText = (rule: SkillRule): string =>
-	[rule.titleKo, rule.impactDescription, ...(rule.appliesWhenBullets ?? []), rule.body, rule.readWhen].join("\n");
+const searchableText = (rule: SkillRule): string => [rule.title, rule.body, rule.readWhen].join("\n");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 조사가 다른 식별자의 조회

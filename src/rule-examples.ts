@@ -1,9 +1,8 @@
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 
-import {buildSkillPaths, isLayeredSkill, listSkillNames} from "./config.js";
-import {toRuleStableId} from "./dependencies.js";
-import {gistLanguages} from "./layers.js";
+import {buildSkillPaths, isBuildableSkill, listSkillNames} from "./config.js";
+import {gistLanguages, toRuleStableId} from "./layers.js";
 import {readSkillRuleFileNames} from "./parser.js";
 
 const examplePattern = /^\*\*(Incorrect|Correct)\b/;
@@ -62,16 +61,17 @@ export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampl
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 두 층 스킬의 예제 작성
+// 규칙 예제의 작성
 //
-// @desc  두 층 스킬의 코드 블록을 `<스킬>/examples/`의 파일로 쓰며, 파일마다 원본의 위치를 반환합니다.
+// @desc  모든 스킬의 코드 블록을 `<스킬>/examples/`의 파일로 쓰며, 파일마다 원본의 위치를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const writeRuleExamples = async (skillRootDir: string): Promise<Map<string, {ruleFile: string; line: number}>> => {
 	const origins = new Map<string, {ruleFile: string; line: number}>();
 
 	for (const skillName of await listSkillNames(skillRootDir)) {
+		if (!(await isBuildableSkill(skillName, skillRootDir))) continue;
+
 		const skillPaths = buildSkillPaths(skillName, skillRootDir);
-		if (!(await isLayeredSkill(skillPaths))) continue;
 
 		for (const fileName of await readSkillRuleFileNames(skillPaths)) {
 			const source = await readFile(path.join(skillPaths.rulesDir, fileName), "utf8");

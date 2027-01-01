@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import {readFile, readdir} from "node:fs/promises";
+import {readFile} from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 
-import {buildSkillPaths, isBuildableSkill, isLayeredSkill, listSkillNames, packagePaths} from "../src/config.js";
-import {toRuleStableId} from "../src/dependencies.js";
+import {buildSkillPaths, isBuildableSkill, listSkillNames, packagePaths} from "../src/config.js";
+import {toRuleStableId} from "../src/layers.js";
 import {readSkillDocument, readSkillRuleFileNames} from "../src/parser.js";
 import {listRuleExampleFiles} from "../src/rule-examples.js";
 import {assertMentions, blockContaining, splitFrontmatter} from "./helpers/router-contract.js";
@@ -12,30 +12,21 @@ import {assertMentions, blockContaining, splitFrontmatter} from "./helpers/route
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 스킬의 예제 조회
 //
-// @desc  두 층 스킬은 규칙 파일의 코드 블록 전부를, 나머지 스킬은 `examples/`의 테스트 파일을 경로와 함께 반환합니다.
+// @desc  스킬의 규칙 파일에 있는 코드 블록 전부를 경로와 함께 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const readExamples = async (skillName: string): Promise<{path: string; source: string}[]> => {
-	const skillPaths = buildSkillPaths(skillName);
-
 	if (!(await isBuildableSkill(skillName))) return [];
-	if (await isLayeredSkill(skillPaths)) {
-		const examples = await Promise.all(
-			(await readSkillRuleFileNames(skillPaths)).map(async (fileName) => {
-				const source = await readFile(path.join(skillPaths.rulesDir, fileName), "utf8");
 
-				return listRuleExampleFiles(source, toRuleStableId(fileName));
-			}),
-		);
+	const skillPaths = buildSkillPaths(skillName);
+	const examples = await Promise.all(
+		(await readSkillRuleFileNames(skillPaths)).map(async (fileName) => {
+			const source = await readFile(path.join(skillPaths.rulesDir, fileName), "utf8");
 
-		return examples.flat().map((example) => ({path: example.filePath, source: example.code}));
-	}
-
-	const examplesDir = path.join(skillPaths.skillDir, "examples");
-	const filePaths = (await readdir(examplesDir, {recursive: true})).filter((filePath) => /\.(?:test|spec)\.tsx?$/.test(filePath));
-
-	return Promise.all(
-		filePaths.map(async (filePath) => ({path: filePath, source: await readFile(path.join(examplesDir, filePath), "utf8")})),
+			return listRuleExampleFiles(source, toRuleStableId(fileName));
+		}),
 	);
+
+	return examples.flat().map((example) => ({path: example.filePath, source: example.code}));
 };
 
 test("Testing always opens only TypeScript and opens React, CSS and server only on a change", async () => {
@@ -46,7 +37,7 @@ test("Testing always opens only TypeScript and opens React, CSS and server only 
 
 	assert.match(frontmatter, /^name: convention-testing$/m);
 	assert.match(frontmatter, /^description: Use when /m);
-	assert.deepEqual(document.metadata.companions, [{skill: "typescript", mode: "required"}]);
+	assert.deepEqual(document.companions, ["typescript"]);
 
 	for (const conditional of ["convention-react", "convention-css", "convention-server"]) {
 		assertMentions(blockContaining(body, conditional), [`바꿀 때만 ${conditional}`], "testing companions");
