@@ -10,7 +10,7 @@ import {version_current, version_none} from "../src/trial/_constant/version.js";
 import {parseCheckOutput, runChecks, selectSkills} from "../src/trial/checks.js";
 import {parseDiff, readAddedLines} from "../src/trial/diff.js";
 import {prepareTrial, readTasks} from "../src/trial/prepare.js";
-import {renderReport} from "../src/trial/report.js";
+import {mergeScores, renderReport} from "../src/trial/report.js";
 import {parseReviewAnswer} from "../src/trial/review.js";
 import {scoreTrial} from "../src/trial/score.js";
 import type {RunScore} from "../src/trial/score.js";
@@ -289,7 +289,7 @@ test("the session record gives the tokens, the convention text it read, and the 
 	assert.deepEqual([stream.input, stream.output, stream.costUsd, stream.isFinished], [6, 4, 0.5, true]);
 });
 
-test("the files that a shell command read are found by their lines, however the command names them", () => {
+test("a shell read is found by its lines, and the run counts its turns and check runs", () => {
 	const write = (name: string) => Array.from({length: 4}, (_value, index) => `${name} rule line ${index} that is long enough`);
 	const skillFiles = new Map([
 		["react/rules/01-01-a.md", write("first")],
@@ -421,7 +421,7 @@ test("the table keeps the two kinds of findings apart and leaves failed runs out
 		task: "style",
 		version: "none",
 		check: [finding],
-		review: [finding, finding],
+		review: [1, 2].map((line) => ({...finding, line, rule: "css 4.1"})),
 		other: [],
 		rejected: [],
 		usage,
@@ -431,6 +431,52 @@ test("the table keeps the two kinds of findings apart and leaves failed runs out
 	const failed: RunScore = {...base, id: "b", check: [], review: [], flags: ["실행 실패"]};
 	const report = renderReport([base, failed, {...base, id: "c", task: "test"}]);
 
-	assert.match(report, /\| none \| style \| 1\/2 \| 1 \| 2 \| 1,000 \| 100 \| 4 \| 0 \| 1 \| 1 \| - \| - \| 실행 실패 \|/);
-	assert.match(report, /\| none \| 과제 합계 \| 3 \| 2 \| 4 \| 2,000 \| 200 \| 8 \| 0 \| 2 \| 2 \|/);
+	assert.match(report, /\| 리뷰 위반 \| 어긴 규칙 \|/);
+	assert.match(report, /\| none \| style \| 1\/2 \| 1 \| 2 \| 2 \| 1,000 \| 100 \| 4 \| 0 \| 1 \| 1 \| - \| - \| 실행 실패 \|/);
+	assert.match(report, /\| none \| 과제 합계 \| 3 \| 2 \| 4 \| 4 \| 2,000 \| 200 \| 8 \| 0 \| 2 \| 2 \|/);
+});
+
+test("check output, box edges, and lines that the task files hold are not read as convention files", () => {
+	const edge = `// ${"-".repeat(137)}`;
+	const example = [edge, "// 제목", "//"];
+	const shared = Array.from({length: 4}, (_value, index) => `const shared_value_${index} = "that the task file also holds";`);
+	const skillFiles = new Map([
+		["comment/rules/02-01-a.md", example],
+		["server/rules/01-01-b.md", shared],
+	]);
+	const commands = [
+		"cat .claude/skills/comment/note.txt",
+		"for s in comment; do node .claude/skills/$s/check.ts src; done",
+		"(timeout 60 node .claude/skills/css/check.mjs src); node src/healthcheck.ts",
+		"cat .claude/skills/server/note.txt src/app.ts",
+	];
+	const outputs = [example.join("\n"), shared.join("\n"), "", shared.join("\n")];
+	const events = commands.flatMap((command, index) => [
+		{type: "assistant", message: {id: `m${index}`, content: [{type: "tool_use", id: String(index), name: "Bash", input: {command}}]}},
+		{type: "user", message: {content: [{type: "tool_result", tool_use_id: String(index), content: outputs[index]}]}},
+	]);
+	const source = events.map((event) => JSON.stringify(event)).join("\n");
+	const usage = readSession({source, workDir: "/work", skillFiles, sources: [shared.join("\n")]});
+
+	assert.deepEqual(usage.conventionFiles, []);
+	assert.equal(usage.checkRuns, 2);
+});
+
+test("a later result folder replaces the runs of the same version and task, and keeps the order", () => {
+	const score = (run: {id: string; task: string}): RunScore => ({
+		...run,
+		version: "none",
+		check: [],
+		other: [],
+		rejected: [],
+		conventionTokens: 0,
+		flags: [],
+	});
+	const first = [score({id: "a", task: "large"}), score({id: "b", task: "route"})];
+	const again = [score({id: "c", task: "large"}), score({id: "d", task: "large"})];
+
+	assert.deepEqual(
+		mergeScores([first, again]).map((item) => item.id),
+		["c", "d", "b"],
+	);
 });

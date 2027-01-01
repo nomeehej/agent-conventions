@@ -1,11 +1,11 @@
-import {mkdtemp, writeFile} from "node:fs/promises";
+import {mkdtemp, readFile, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {parseArgs} from "node:util";
 
 import {version_current, version_none} from "../src/trial/_constant/version.js";
 import {prepareTrial, readTasks, readTrial} from "../src/trial/prepare.js";
-import {renderReport} from "../src/trial/report.js";
+import {mergeScores, renderReport} from "../src/trial/report.js";
 import {runTrial} from "../src/trial/run.js";
 import {scoreTrial} from "../src/trial/score.js";
 import type {ReviewMode} from "../src/trial/score.js";
@@ -19,8 +19,9 @@ const usage = `쓰는 법:
   npm run trial -- [--version=<ref|worktree|none>]... [--task=<이름>]... [--repeat=1] [--out=<폴더>]
   npm run trial -- prepare [같은 선택]
   npm run trial -- run <결과 폴더> [--model=sonnet] [--effort=medium] [--parallel=3]
-  npm run trial -- score <결과 폴더> [--review=claude|file|none] [--review-model=opus] [--again]`;
-const steps = new Set(["prepare", "run", "score"]);
+  npm run trial -- score <결과 폴더> [--review=claude|file|none] [--review-model=opus] [--again]
+  npm run trial -- report <결과 폴더>...`;
+const steps = new Set(["prepare", "run", "score", "report"]);
 const review_modes: ReviewMode[] = ["claude", "file", "none"];
 
 const command = parseArgs({
@@ -109,9 +110,20 @@ const score = async (outDir: string): Promise<void> => {
 	console.log(`\n위반과 리뷰 요청: ${path.join(outDir, "score.json")}, ${path.join(outDir, "run")}`);
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 표를 다시 만드는 단계
+//
+// @desc  채점한 결과 폴더의 `score.json`을 합쳐 표를 출력하며, 다시 채점하지 않습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const report = async (outDirs: string[]): Promise<void> => {
+	const folders = await Promise.all(outDirs.map(async (dir) => JSON.parse(await readFile(path.join(dir, "score.json"), "utf8"))));
+
+	console.log(renderReport(mergeScores(folders)));
+};
+
 const [step, target] = command.positionals;
 if (step !== undefined && !steps.has(step)) throw new Error(usage);
-if ((step === "run" || step === "score") && target === undefined) throw new Error(usage);
+if (step !== undefined && step !== "prepare" && target === undefined) throw new Error(usage);
 
 if (step === "prepare") {
 	await prepare();
@@ -119,6 +131,8 @@ if (step === "prepare") {
 	await run(path.resolve(target ?? ""));
 } else if (step === "score") {
 	await score(path.resolve(target ?? ""));
+} else if (step === "report") {
+	await report(command.positionals.slice(1).map((dir) => path.resolve(dir)));
 } else {
 	const outDir = await prepare();
 

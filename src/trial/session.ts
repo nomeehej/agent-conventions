@@ -20,7 +20,7 @@ import type {RunUsage} from "./types.js";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const skill_folder = ".claude/skills";
 const skill_preface = "Base directory for this skill: ";
-const check_command = /(?:^|[;&|\n]\s*)node\s+(?:-\S+\s+)*\S*check\.(?:ts|mjs)/;
+const check_command = /\b(?:node|tsx)\s+(?:-\S+\s+)*\S*(?<![\w-])check\.(?:ts|mjs)/;
 const skill_read = /(?:^|[;&|\n]\s*)(?:cat|sed|head|tail|grep|rg|awk|nl|less)\s[^;&|\n]*(?:SKILL|\.md)\b/;
 const saved_output = /\/[^\s"']*\/tool-results\/[\w.-]+/g;
 const folder_move = /(?:^|[;&|(]\s*)cd\s+("[^"]*"|'[^']*'|[^\s;&|)]+)/g;
@@ -98,9 +98,9 @@ interface IsInsideParams {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 폴더 안 경로의 판정
+// 폴더를 기준으로 한 상대 경로
 //
-// @desc     대상이 폴더이거나 폴더 안에 있는 경우, 참을 반환합니다.
+// @desc     폴더에서 대상까지의 상대 경로를 반환합니다.
 // @caution  macOS의 임시 폴더는 `/var`와 `/private/var`가 같은 폴더이므로, 앞의 `/private`를 제거하고 비교합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const findRelative = (params: IsInsideParams): string => {
@@ -109,6 +109,11 @@ const findRelative = (params: IsInsideParams): string => {
 	return path.relative(strip(params.folder), strip(path.resolve(params.folder, params.target)));
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 폴더 안 경로의 판정
+//
+// @desc  대상이 폴더이거나 폴더 안에 있는 경우, 참을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const isInside = (params: IsInsideParams): boolean => {
 	const relative = findRelative(params);
 
@@ -263,6 +268,11 @@ const listReadFile = (params: ListReadFileParams): ConventionFile[] => {
 	return [{file, chars: params.text.length}];
 };
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 도구 결과의 글
+//
+// @desc  도구 결과에 담긴 글을 이어 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
 const joinText = (block: Block): string =>
 	listBlocks(block.content)
 		.map((part) => part.text ?? "")
@@ -274,11 +284,13 @@ const joinText = (block: Block): string =>
 // source      실행 기록의 글입니다.
 // workDir     에이전트가 작업한 폴더입니다.
 // skillFiles  작업 폴더에 설치한 스킬의 파일마다의 줄입니다.
+// sources     실행 전부터 작업 폴더에 있던 파일의 글입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface ReadSessionParams {
 	source: string;
 	workDir: string;
 	skillFiles?: Map<string, string[]>;
+	sources?: string[];
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -323,20 +335,21 @@ export const readSession = (params: ReadSessionParams): RunUsage => {
 	});
 	const skillDir = path.join(params.workDir, skill_folder);
 	const files = params.skillFiles ?? new Map<string, string[]>();
-	const counted = [...readResults, ...savedResults];
-	const resultChars = counted.reduce((sum, block) => sum + joinText(block).length, 0);
+	const counted = new Set([...readResults, ...savedResults]);
+	const resultChars = [...counted].reduce((sum, block) => sum + joinText(block).length, 0);
 	const matched = results.filter((block) => {
 		const item = calls.get(block.tool_use_id);
 		if (item === undefined) return false;
 		if (savedResults.includes(block)) return true;
 		if (item.call.name === "Grep") return readResults.includes(block);
 
-		return item.call.name === "Bash" && (readResults.includes(block) || String(item.call.input?.["command"]).includes(skill_folder));
+		const command = String(item.call.input?.["command"] ?? "");
+		const isCheckOnly = check_command.test(command) && !skill_read.test(command);
+
+		return item.call.name === "Bash" && !isCheckOnly && (readResults.includes(block) || command.includes(skill_folder));
 	});
-	const missedChars = findConventionFiles({texts: matched.filter((block) => !counted.includes(block)).map(joinText), files}).reduce(
-		(sum, item) => sum + item.chars,
-		0,
-	);
+	const findRead = (blocksWithText: Block[]) => findConventionFiles({texts: blocksWithText.map(joinText), files, sources: params.sources});
+	const missedChars = findRead(matched.filter((block) => !counted.has(block))).reduce((sum, item) => sum + item.chars, 0);
 	const readFiles = results.flatMap((block) => {
 		const placedCall = calls.get(block.tool_use_id);
 
@@ -403,7 +416,7 @@ export const readSession = (params: ReadSessionParams): RunUsage => {
 		output: usages.reduce((sum, usage) => sum + (usage[outputName] ?? 0), 0),
 		turns,
 		conventionChars: resultChars + missedChars + skillChars,
-		conventionFiles: mergeFiles([...readFiles, ...skillEntries, ...findConventionFiles({texts: matched.map(joinText), files})]),
+		conventionFiles: mergeFiles([...readFiles, ...skillEntries, ...findRead(matched)]),
 		checkRuns,
 		outside,
 		isFinished: result === undefined ? !isStream && messages.size > 0 : result.is_error !== true && result.subtype === "success",

@@ -1,7 +1,9 @@
 import {createHash} from "node:crypto";
-import {readFile, rm, writeFile} from "node:fs/promises";
+import {existsSync} from "node:fs";
+import {readdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 
+import {version_none} from "./_constant/version.js";
 import {runChecks, selectSkills} from "./checks.js";
 import {readSkillFiles} from "./conventions.js";
 import {collectDiff, readAddedLines} from "./diff.js";
@@ -81,6 +83,25 @@ interface ReadUsageParams {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 설치한 스킬의 폴더
+//
+// @desc  실행 폴더에 둔 스킬의 사본을 반환하며, 사본이 없는 옛 결과 폴더는 작업 폴더의 스킬을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const findSkillDir = (request: ReadUsageParams): string | undefined =>
+	[path.join(request.runDir, "skills"), path.join(request.workDir, ".claude", "skills")].find((dir) => existsSync(dir));
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 실행 전 파일의 조회
+//
+// @desc  실행 폴더의 `before/`에 있는 파일의 글을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readSources = async (runDir: string): Promise<string[]> => {
+	const entries = await readdir(path.join(runDir, "before"), {recursive: true, withFileTypes: true});
+
+	return Promise.all(entries.filter((entry) => entry.isFile()).map((entry) => readFile(path.join(entry.parentPath, entry.name), "utf8")));
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 실행 기록의 조회
 //
 // @desc  실행 기록의 사용량을 반환하며, 기록이 없는 경우 undefined를 반환합니다.
@@ -90,9 +111,10 @@ const readUsage = async (request: ReadUsageParams): Promise<RunUsage | undefined
 		const source = await readFile(path.join(request.runDir, name), "utf8").catch(() => "");
 		if (source === "") continue;
 
-		const skillFiles = await readSkillFiles(path.join(request.runDir, "skills"));
+		const skillDir = findSkillDir(request);
+		const skillFiles = skillDir === undefined ? undefined : await readSkillFiles(skillDir);
 
-		return readSession({source, workDir: request.workDir, skillFiles});
+		return readSession({source, workDir: request.workDir, skillFiles, sources: await readSources(request.runDir)});
 	}
 
 	return undefined;
@@ -166,6 +188,9 @@ const scoreRun = async (request: ScoreRunParams): Promise<RunScore> => {
 		...(files.length === 0 ? ["변경 없음"] : []),
 		...(checks.isBroken ? ["구문 오류"] : []),
 		...(usage !== undefined && usage.outside.length > 0 ? ["폴더 밖 접근"] : []),
+		...(request.run.version !== version_none && findSkillDir({runDir, workDir: request.run.workDir}) === undefined
+			? ["읽은 파일 확인 불가"]
+			: []),
 	];
 	const score: RunScore = {
 		id: request.run.id,
