@@ -76,7 +76,12 @@ export const useFilteredOrderRows = (rows: OrderRow[], keyword: string) =>
 **Correct (JSX의 예외를 컴포넌트의 상자에 적습니다):**
 
 ```tsx
-interface OrderDateFilterProps {
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 날짜 필터의 프롭스
+//
+// @desc  OrderDateFilter를 표시하는 화면이 날짜와 날짜의 변경 핸들러를 전달합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export interface OrderDateFilterProps {
 	value: string;
 	onChange: (value: string) => void;
 }

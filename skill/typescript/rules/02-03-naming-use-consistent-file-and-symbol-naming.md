@@ -51,7 +51,6 @@ API 응답, 요청, 생성 DTO, 라이브러리 인자, DOM 속성, 환경 변�
 const retryPolicy = {
 	maxAttempts: 3,
 } as const;
-
 const productStatus = {
 	draft: "draft",
 	waitingReview: "waiting_review",
@@ -65,7 +64,6 @@ const productStatus = {
 const retry_policy = {
 	max_attempts: 3,
 } as const;
-
 const product_status = {
 	draft: "draft",
 	waiting_review: "waiting_review",

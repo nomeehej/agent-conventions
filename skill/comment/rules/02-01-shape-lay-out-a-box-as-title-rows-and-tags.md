@@ -52,7 +52,7 @@ export interface PriceRangeFilter {
 // @constraint 할인 금액은 주문 금액을 초과하지 않습니다.
 // @desc 쿠폰의 할인율에 따라 할인 금액을 계산하며, 원 미만을 버린 금액을 반환합니다.
 // ----------------------------------------------------------------------------------------
-export const calculateCouponDiscount = (total: number, rate: number) => Math.min(Math.floor(total * rate), total);
+export const calculateCouponDiscount = (order: Order, rate: number) => Math.min(Math.floor(order.total * rate), order.total);
 ```
 
 **Correct 1 (제목, 빈 줄, 태그 줄의 차례로 적고 열을 맞춥니다):**
@@ -65,5 +65,5 @@ export const calculateCouponDiscount = (total: number, rate: number) => Math.min
 // @constraint  할인 금액은 주문 금액을 초과하지 않습니다.
 // @ref         PAY-210
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const calculateCouponDiscount = (total: number, rate: number) => Math.min(Math.floor(total * rate), total);
+export const calculateCouponDiscount = (order: Order, rate: number) => Math.min(Math.floor(order.total * rate), order.total);
 ```

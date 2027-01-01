@@ -105,7 +105,7 @@ export default preview;
 import {QueryClient, QueryClientProvider} from "@tanstack/react-query";
 import {type ReactNode, useState} from "react";
 
-interface StoryProvidersProps {
+export interface StoryProvidersProps {
 	children: ReactNode;
 }
 

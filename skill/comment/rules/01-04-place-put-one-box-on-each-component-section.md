@@ -63,10 +63,10 @@ export const OrderListPanel = () => {
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	// 주문 목록의 조회
 	//
-	// responseUnpaidCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
+	// responseUnpaidOrderCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	const responseOrderListSuspense = useGetOrderListSuspense();
-	const responseUnpaidCount = useGetUnpaidOrderCount();
+	const responseUnpaidOrderCount = useGetUnpaidOrderCount();
 
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	// 주문 목록의 핸들러
@@ -87,8 +87,8 @@ export const OrderListPanel = () => {
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	return (
 		<section className={clsx("orderListPanel__root")}>
-			{responseUnpaidCount.isSuccess && (
-				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidCount.data.count}건</p>
+			{responseUnpaidOrderCount.isSuccess && (
+				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidOrderCount.data.count}건</p>
 			)}
 			{selectedRows.length > 0 && <Button onClick={handleClearButtonClick}>선택 해제</Button>}
 			<div ref={tableRef} className={clsx("orderListPanel__table")} tabIndex={-1}>
@@ -120,10 +120,10 @@ export const OrderListPanel = () => {
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	// 주문 목록의 조회
 	//
-	// responseUnpaidCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
+	// responseUnpaidOrderCount  결제 대기 주문의 수입니다. 조회에 실패한 경우, 수만 표시되지 않고 표는 유지됩니다.
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	const responseOrderListSuspense = useGetOrderListSuspense();
-	const responseUnpaidCount = useGetUnpaidOrderCount();
+	const responseUnpaidOrderCount = useGetUnpaidOrderCount();
 
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	// 주문 목록의 핸들러
@@ -144,8 +144,8 @@ export const OrderListPanel = () => {
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	return (
 		<section className={clsx("orderListPanel__root")}>
-			{responseUnpaidCount.isSuccess && (
-				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidCount.data.count}건</p>
+			{responseUnpaidOrderCount.isSuccess && (
+				<p className={clsx("orderListPanel__unpaid")}>결제 대기 {responseUnpaidOrderCount.data.count}건</p>
 			)}
 			{selectedRows.length > 0 && <Button onClick={handleClearButtonClick}>선택 해제</Button>}
 			<div ref={tableRef} className={clsx("orderListPanel__table")} tabIndex={-1}>

@@ -58,7 +58,9 @@ interface OrderViewModel {
 	filters: OrderFilters;
 }
 
-const orderVM: OrderViewModel = response.data;
+interface OrderSummaryPanelProps {
+	orderVM: OrderViewModel;
+}
 ```
 
 **Correct 1 (한 조회 시점에 고정된 값이라는 역할을 이름에 표시합니다):**
@@ -71,5 +73,7 @@ interface SummarySnapshot {
 	filters: OrderFilters;
 }
 
-const summarySnapshot: SummarySnapshot = responseOrderSummarySuspense.data;
+interface OrderSummaryPanelProps {
+	summarySnapshot: SummarySnapshot;
+}
 ```
