@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 4.1`(인자가 없거나 비교 함수의 이름이나 식을 넘긴 `.sort`)
 ---
 
 # 원본을 바꾸지 않는 배열 정렬

@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 4.3`(객체 구조분해, 이름만 붙인 `const`. 나머지 요소의 분해, 타입을 적은 `const`, 바뀌는 값, 좁혀 콜백에 넘기는 값은 제외)
 ---
 
 # 객체 구조분해 대신 필드 체인 읽기
@@ -83,5 +84,11 @@ test("제목이 표시됩니다", async ({ page }) => {
 
 	Then("목록 제목이 표시됩니다");
 	await expect(page.getByRole("heading", { name: "주문 목록" })).toBeVisible();
+});
+
+test.use({
+	baseURL: async ({ browserName }, use) => {
+		await use(`http://localhost:3000/${browserName}`);
+	},
 });
 ```

@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.7`(객체 리터럴의 `type` 별칭, 호출 시그니처 하나만 둔 `interface`. 문자열 리터럴 필드로 구분하는 객체는 제외)
 ---
 
 # 객체 계약의 `interface`와 타입 조합의 `type` 구분

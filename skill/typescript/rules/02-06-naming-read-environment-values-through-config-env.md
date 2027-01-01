@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 2.6`(`config/env.ts` 밖의 읽기, 리터럴 대체값, 노출되는 비밀값. 테스트의 읽기, 운영체제와 CI의 값, 도구 설정 파일은 제외)
 ---
 
 # `config/env.ts`를 거치는 환경 값 읽기
@@ -8,6 +9,7 @@ layer: brief
 없는 키를 리터럴로 덮지 않고, 비밀값은 클라이언트에 노출되는 접두사로 읽지 않습니다.
 
 ```ts
+// config/env.ts
 if (!import.meta.env.VITE_API_URL) throw new Error("VITE_API_URL");
 
 export const env_api_url = import.meta.env.VITE_API_URL;

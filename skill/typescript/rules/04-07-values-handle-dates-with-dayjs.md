@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 4.7`(글과 밀리초를 넘긴 `new Date`, `getTime` 비교, `toLocaleDateString`, `moment`, 글 형식. 이름 인자와 오프셋까지 적은 시각은 제외)
 ---
 
 # `dayjs`를 사용한 날짜 처리

@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄)
+checkedBy: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄), `check.ts --rule 3.1`(`function` 선언과 메서드 축약형. 단정 함수와 `this`의 `@exception`은 제외)
 ---
 
 # 함수의 `const` 화살표 선언

@@ -74,46 +74,18 @@ const openSelectedRow: RowActions["onSelect"] = (row) => openRow(row.id);
 const ignoreSelect: RowActions["onSelect"] = (_row) => {};
 ```
 
-**1.7** 객체 계약은 `interface`, 유니언, 튜플, 함수 시그니처, 매핑, 조건부, 계산, 교차 타입은 `type`입니다.
-조합에서만 쓰는 객체도 `type`이며, 외부와 생성된 계약은 그대로 둡니다.
-
-```ts
-type UserRole = "admin" | "member";
-```
-
 **2.1** 프로젝트 전반의 상수는 루트 `constant/<주제>.ts`에 `<주제>_<이름>`으로 하나씩 내보냅니다.
 한 파일만 쓰면 그 파일 위쪽에 둡니다.
 원문: 상수를 옮기거나 상수 파일을 만들 때
-
-**2.2** 소유자의 여러 파일이 쓰는 상수는 `_constant/<주제>.ts`에, 한 파일용은 내보내지 않고 그 파일 위쪽에 둡니다.
-이름은 `<주제>_`로 시작하고 소유자를 반복하지 않으며,
-소유자 아래에 `config`, `constants`, `common` 폴더는 만들지 않습니다.
-
-```ts
-export const legend_hit_tolerance_px = 6;
-```
 
 **2.3** 파일과 단수 폴더는 `kebab-case`, 타입과 컴포넌트는 `PascalCase`입니다.
 모듈 최상위의 불변 데이터 상수와 그 안의 키는 `snake_case`, 함수와 지역 값은 `camelCase`입니다.
 외부 계약이 정한 이름과 키는 원래 표기를 둡니다.
 원문: 역할이 애매하거나 프레임워크가 정한 폴더, 파일 이름을 쓸 때
 
-**2.6** 환경 값은 `config/env.ts`에서만 읽어 `env_` 상수로 내보내고 플래그는 `config/feature.ts`에 둡니다.
-없는 키를 리터럴로 덮지 않고, 비밀값은 클라이언트에 노출되는 접두사로 읽지 않습니다.
-
-```ts
-if (!import.meta.env.VITE_API_URL) throw new Error("VITE_API_URL");
-
-export const env_api_url = import.meta.env.VITE_API_URL;
-```
-
 **2.7** 타입 이름은 값의 역할과 수명을 나타내고 폴더가 알려 주는 도메인은 반복하지 않습니다.
 `VM`, `ViewModel`, 막연한 `Model`은 쓰지 않습니다.
 원문: `Draft`, `Snapshot` 같은 역할어를 붙일 때
-
-**3.2** 매개변수가 셋을 넘거나 바꿔 넣어도 컴파일되는 인자가 이웃하면 이름 붙인 객체 타입 하나로 받습니다.
-뜻이 같은 계약이 있으면 그것을 쓰고 새 `*Params`, `*Args`를 만들지 않습니다.
-순서가 굳은 수학 함수와 React 프롭스는 제외합니다.
 
 **3.3** 보조 함수는 두 곳 이상에서 쓰거나, 분기 셋, 타입 가드, 재귀처럼 함수가 필수이거나,
 풀어 적으면 네 단계를 넘게 깊어질 때만 만듭니다.
@@ -130,14 +102,6 @@ export const env_api_url = import.meta.env.VITE_API_URL;
 **3.6** 루트 `util/<받는 값의 종류>/`에는 소유자를 지워도 남는 계산을 두며 호출부 수로 정하지 않습니다.
 원문: 함수를 `util`에 새로 두거나 옮기거나, 두 소유자가 함께 쓰게 될 때
 
-**3.7** 모듈과 함수의 최상위 변수를 `let` 재할당, `push`로 채우지 않고 삼항을 겹치지 않습니다.
-두 갈래는 삼항, 셋 이상은 `return`하는 함수, 조건부 항목은 조건부 스프레드나 `filter`로 쓰며,
-블록 안에서만 쓰는 누적은 괜찮습니다.
-
-```ts
-const roles = ["member", ...(user.role === "admin" ? ["admin"] : [])];
-```
-
 **3.8** 지역 `const`는 `await`, 훅, 시각처럼 호출 위치가 정해진 값, 재계산 방지, 여러 항의 판정에만 만듭니다.
 사용 횟수만으로는 만들지 않습니다.
 원문: 사유가 애매하거나 테스트의 실행 결과를 변수로 받을 때
@@ -146,22 +110,8 @@ const roles = ["member", ...(user.role === "admin" ? ["admin"] : [])];
 `process`, `select`, `convert` 같은 모호한 동사는 쓰지 않습니다.
 원문: 위에 없는 동작의 이름을 지을 때
 
-**4.1** `.sort()` 대신 `sortBy`, `orderBy`, `.toSorted`를 씁니다.
-원시값과 로케일 순서는 `.toSorted`입니다.
-
-```ts
-const rows = sortBy(orders, ["orderedAt", "id"]);
-```
-
 **4.2** 같은 목록을 루프나 콜백 안에서 조회하면 밖에서 `Set`이나 `Map`을 한 번 만들고, 짧은 상수 목록은 그대로 둡니다.
 원문: `find`나 객체 조회를 `Map`으로 바꿀 때
-
-**4.3** 객체 필드는 구조분해나 별칭 없이 `product.name`처럼 읽습니다.
-배열과 튜플, 러너의 fixture 매개변수만 풀어 씁니다.
-
-```ts
-const label = `${product.name} (${product.id})`;
-```
 
 **4.5** 조회표(객체, `Map`)는 대응 자체가 도메인이나 외부 계약일 때만 둡니다.
 라벨, 아이콘, 색처럼 그 밖의 값은 사용처에서 조건으로 선택합니다.
@@ -171,13 +121,6 @@ const label = `${product.name} (${product.id})`;
 중복 제거, 그룹, 복사, 최대와 최소는 표준 메서드가 있어도 `es-toolkit`을 씁니다.
 그 밖에 표준 메서드 하나로 끝나는 작업은 그대로 둡니다.
 원문: 값 보조(중복 제거, 그룹, 복사, 집계, 정렬)를 새로 쓰거나 바꿀 때
-
-**4.7** 날짜는 `dayjs`로 다루고 `new Date(text)`, `toLocaleDateString`, `moment`는 쓰지 않으며 형식은 상수로 둡니다.
-서버가 확정한 문자열은 그대로 보이며, 입력 검증, 타임존, 월 계산은 원문의 표를 따릅니다.
-
-```ts
-const dueDate = dayjs(order.orderedAt).add(1, "day");
-```
 
 **4.8** 같은 판정, 정규화, 포맷은 값이 들어오는 경계에서 한 번 해 필드로 전달합니다.
 사용처는 다시 하거나 공유 보조 함수로 빼지 않고 그 필드를 읽습니다.
@@ -217,6 +160,24 @@ const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 기존 `enum`을 옮기면 직렬화 값을 보존하고, 외부 패키지의 `enum`은 그대로 씁니다.
 검사: Biome(`enum`)
 
+**1.7** 객체 계약은 `interface`, 유니언, 튜플, 함수 시그니처, 매핑, 조건부, 계산, 교차 타입은 `type`입니다.
+조합에서만 쓰는 객체도 `type`이며, 외부와 생성된 계약은 그대로 둡니다.
+검사: `check.ts --rule 1.7`(객체 리터럴의 `type` 별칭, 호출 시그니처 하나만 둔 `interface`. 문자열 리터럴 필드로 구분하는 객체는 제외)
+
+```ts
+type UserRole = "admin" | "member";
+```
+
+**2.2** 소유자의 여러 파일이 쓰는 상수는 `_constant/<주제>.ts`에, 한 파일용은 내보내지 않고 그 파일 위쪽에 둡니다.
+이름은 `<주제>_`로 시작하고 소유자를 반복하지 않으며,
+소유자 아래에 `config`, `constants`, `common` 폴더는 만들지 않습니다.
+검사: `check.ts --rule 2.2`(금지한 폴더, 파일 이름의 낱말로 시작하지 않는 `_constant` 상수, 반복한 소유자, 상수 폴더 밖의 내보낸 상수. 몇 파일이 쓰는지는 제외)
+
+```ts
+// page/product-detail/_constant/legend.ts
+export const legend_hit_tolerance_px = 6;
+```
+
 **2.4** 파일에서 직접 가져오고 선언 앞의 `export`로 내보냅니다.
 `index.ts` 배럴과 파일 끝의 `export {…}` 목록은 만들지 않지만 부품을 모은 객체는 괜찮습니다.
 검사: Biome(배럴 파일, `default`, `import type`)
@@ -225,13 +186,62 @@ const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 `./`는 심볼 없이 같은 폴더의 파일을 불러올 때만 쓰며, `src` 바로 아래의 루트 폴더는 원문의 표를 따릅니다.
 검사: Biome(상대경로)
 
+**2.6** 환경 값은 `config/env.ts`에서만 읽어 `env_` 상수로 내보내고 플래그는 `config/feature.ts`에 둡니다.
+없는 키를 리터럴로 덮지 않고, 비밀값은 클라이언트에 노출되는 접두사로 읽지 않습니다.
+검사: `check.ts --rule 2.6`(`config/env.ts` 밖의 읽기, 리터럴 대체값, 노출되는 비밀값. 테스트의 읽기, 운영체제와 CI의 값, 도구 설정 파일은 제외)
+
+```ts
+// config/env.ts
+if (!import.meta.env.VITE_API_URL) throw new Error("VITE_API_URL");
+
+export const env_api_url = import.meta.env.VITE_API_URL;
+```
+
 **3.1** 함수는 `function`이나 메서드 축약형 대신 `const` 화살표로 쓰고 한 문장짜리 `if`는 중괄호 없이 한 줄에 씁니다.
 클래스 메서드, 제너레이터, 오버로드, 이름이 필요한 프레임워크 콜백은 예외입니다.
 `this`가 필요한 함수는 상자에 `@exception`을 적고 그대로 둡니다.
-검사: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄)
+검사: Biome(식 본문), `check.ts`(`if`의 형식과 빈 줄), `check.ts --rule 3.1`(`function` 선언과 메서드 축약형. 단정 함수와 `this`의 `@exception`은 제외)
+
+**3.2** 매개변수가 셋을 넘거나 바꿔 넣어도 컴파일되는 인자가 이웃하면 이름 붙인 객체 타입 하나로 받습니다.
+뜻이 같은 계약이 있으면 그것을 쓰고 새 `*Params`, `*Args`를 만들지 않습니다.
+순서가 굳은 수학 함수와 React 프롭스는 제외합니다.
+검사: `check.ts --rule 3.2`(이름 붙인 함수의 인자 수와 이웃한 같은 타입. 객체 타입의 이름, 생성자, 훅에 넘긴 함수는 직접 확인)
+
+**3.7** 모듈과 함수의 최상위 변수를 `let` 재할당, `push`로 채우지 않고 삼항을 겹치지 않습니다.
+두 갈래는 삼항, 셋 이상은 `return`하는 함수, 조건부 항목은 조건부 스프레드나 `filter`로 쓰며,
+블록 안에서만 쓰는 누적은 괜찮습니다.
+검사: `check.ts --rule 3.7`(겹친 삼항, 맨 위 변수의 `let` 재할당과 `push`. `await`하는 반복, 꺼내기도 하는 배열, 콜백이 읽는 값은 제외)
+
+```ts
+const roles = ["member", ...(user.role === "admin" ? ["admin"] : [])];
+```
+
+**4.1** `.sort()` 대신 `sortBy`, `orderBy`, `.toSorted`를 씁니다.
+원시값과 로케일 순서는 `.toSorted`입니다.
+검사: `check.ts --rule 4.1`(인자가 없거나 비교 함수의 이름이나 식을 넘긴 `.sort`)
+
+```ts
+const rows = sortBy(orders, ["orderedAt", "id"]);
+```
+
+**4.3** 객체 필드는 구조분해나 별칭 없이 `product.name`처럼 읽습니다.
+배열과 튜플, 러너의 fixture 매개변수만 풀어 씁니다.
+검사: `check.ts --rule 4.3`(객체 구조분해, 이름만 붙인 `const`. 나머지 요소의 분해, 타입을 적은 `const`, 바뀌는 값, 좁혀 콜백에 넘기는 값은 제외)
+
+```ts
+const label = `${product.name} (${product.id})`;
+```
 
 **4.4** 뜻이 있는 숫자는 작아도, 객체 속성과 기본 매개변수에서도 `<주제>_<이름>` 상수로 선언합니다.
 일반 연산의 `0`, `1`, `2`, 인덱스, 단위의 `10`, `24`, `60`, 테스트의 표본과 기대값은 그대로 적습니다.
 검사: Biome(`noMagicNumbers`)
+
+**4.7** 날짜는 `dayjs`로 다루고 `new Date(text)`, `toLocaleDateString`, `moment`는 쓰지 않으며 형식은 상수로 둡니다.
+서버가 확정한 문자열은 그대로 보이며, 입력 검증, 타임존, 월 계산은 원문의 표를 따릅니다.
+검사: `check.ts --rule 4.7`(글과 밀리초를 넘긴 `new Date`, `getTime` 비교, `toLocaleDateString`, `moment`, 글 형식. 이름 인자와 오프셋까지 적은 시각은 제외)
+
+```ts
+const dueDate = dayjs(order.orderedAt).add(1, "day");
+```
 
 <!-- rules:end -->

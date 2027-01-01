@@ -20,6 +20,15 @@ import {findFaults as findStartFaults} from "../skill/server/check/06-01.ts";
 import {findFaults as findLocatorFaults} from "../skill/testing/check/05-01.ts";
 import {findFaults as findRequestFaults} from "../skill/testing/check/06-02.ts";
 import {findFaults as findEndpointFaults} from "../skill/testing/check/10-01.ts";
+import {findFaults as findContractKindFaults} from "../skill/typescript/check/01-07.ts";
+import {findFaults as findOwnerFaults} from "../skill/typescript/check/02-02.ts";
+import {findFaults as findEnvironmentFaults} from "../skill/typescript/check/02-06.ts";
+import {findFaults as findArrowFaults} from "../skill/typescript/check/03-01.ts";
+import {findFaults as findParameterFaults} from "../skill/typescript/check/03-02.ts";
+import {findFaults as findAssemblyFaults} from "../skill/typescript/check/03-07.ts";
+import {findFaults as findSortFaults} from "../skill/typescript/check/04-01.ts";
+import {findFaults as findChainFaults} from "../skill/typescript/check/04-03.ts";
+import {findFaults as findDateFaults} from "../skill/typescript/check/04-07.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 사례
@@ -237,5 +246,102 @@ test("a name that a parameter, a local or a catch declares again is not the stat
 		"\t};",
 		"\tconst handleAddClick = () => setItems([...items, createItem()]); // hit",
 		"};",
+	]);
+});
+
+test("a type that a union tells apart by a literal field stays a type", () => {
+	assertHits(findContractKindFaults, "src/type/card.ts", [
+		'export type CardEvent = {kind: "card"; cardId: string};',
+		"export type Labelled = {(value: string): string; label: string};",
+		"type Summary = {id: string}; // hit",
+		"const findSummary = (id: string): Summary | undefined => summaries.get(id);",
+		"type Row = {id: string};",
+		"type Selection = Row | Group;",
+	]);
+});
+
+test("the config files of a project root and a URL folder are not owner folders", () => {
+	assertHits(findOwnerFaults, "app/web/config/env.ts", ["export const env_api_url = import.meta.env.VITE_API_URL;"]);
+});
+
+test("values that the system sets and a URL of a password page are not settings", () => {
+	assertHits(findEnvironmentFaults, "src/util/run.ts", [
+		"const color = process.env.FORCE_COLOR;",
+		"const repository = process.env.GITHUB_REPOSITORY;",
+		"process.env.API_URL = url;",
+		"const token = process.env.API_TOKEN; // hit",
+		"const port = Number(process.env.PORT) || 3000; // hit",
+		"const reset = import.meta.env.VITE_PASSWORD_RESET_URL; // hit",
+	]);
+});
+
+test("a function that a framework or a caller names keeps its shape", () => {
+	assertHits(findArrowFaults, "src/util/run.stories.tsx", [
+		"export const Basic = {render: function Render(args) { return <p>{args.label}</p>; }};",
+		"export function Legacy() { if (!new.target) return new Legacy(); }",
+		"export function readInput(call) { return JSON.parse(call.arguments); } // hit",
+	]);
+});
+
+test("a signature that another contract sets takes its parameters as they are", () => {
+	assertHits(findParameterFaults, "src/util/run.ts", [
+		"const computeDelay = (attemptCount: number, elapsedMs: number) => attemptCount * elapsedMs;",
+		"createClient({computeDelay});",
+		"const compareRows = (first: Row, second: Row) => first.order - second.order;",
+		"const join = (head: string[], ...rest: string[]) => head.concat(rest);",
+		"function over(left: string, right: string): void;",
+		"function over(left: unknown, right: unknown) {}",
+		"const rename = (from: string, to: string) => send(from, to); // hit",
+	]);
+});
+
+test("a field of another value with the same name is not the variable", () => {
+	assertHits(findAssemblyFaults, "src/util/run.ts", [
+		"const ids: string[] = [];",
+		"for (const order of orders) for (const id of order.ids) ids.push(id); // hit",
+	]);
+});
+
+test("a sort of search params and of a database query is not a sort of an array", () => {
+	assertHits(findSortFaults, "src/util/run.ts", [
+		"const query = new URLSearchParams(search);",
+		"query.sort();",
+		"collection.find().sort(sort_by_price);",
+		"orders.sort(); // hit",
+	]);
+});
+
+test("a const that keeps a value before it changes or narrows it for a callback stays", () => {
+	assertHits(findChainFaults, "src/util/run.ts", [
+		"const save = async (store: Store) => {",
+		"\tconst startedVersion = store.version;",
+		"\tawait store.write();",
+		"\tif (store.version !== startedVersion) return;",
+		"};",
+		"const drain = (entry: Entry | undefined) => {",
+		"\twhile (entry) { const title = entry.title; entry = entry.next; log(title); }",
+		"};",
+		"const listIds = (props: Props) => {",
+		"\tconst user = props.session.user;",
+		"\treturn user && props.rows.map((row) => row.owner === user.id);",
+		"};",
+		"const pageFixture = async ({page}, use) => { await use(page); };",
+		"const boardTest = base.extend({board: pageFixture});",
+		'Given("an open order", async ({page}) => { await page.goto("/"); });',
+		"const readName = (user: User, rows: Row[]) => {",
+		"\tconst name = user.name; // hit",
+		'\treturn name === "" ? [] : rows.map((row) => row.name);',
+		"};",
+	]);
+});
+
+test("a time that is written with its offset is not a text to parse", () => {
+	assertHits(findDateFaults, "src/util/run.test.ts", [
+		'const now = new Date("2026-03-01T09:05:00+09:00");',
+		'const since = Date.parse("2026-03-01T00:00:00Z");',
+		'const format = sql.format("ADD COLUMN");',
+		'const day = new Date("2026-03-01"); // hit',
+		'const at = new Date(day + "T00:00:00Z"); // hit',
+		'const label = dayjs(at).format("M월 D일"); // hit',
 	]);
 });

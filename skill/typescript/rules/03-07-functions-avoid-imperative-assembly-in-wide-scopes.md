@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.7`(겹친 삼항, 맨 위 변수의 `let` 재할당과 `push`. `await`하는 반복, 꺼내기도 하는 배열, 콜백이 읽는 값은 제외)
 ---
 
 # 넓은 스코프의 `let` 재할당과 `push` 누적 금지
