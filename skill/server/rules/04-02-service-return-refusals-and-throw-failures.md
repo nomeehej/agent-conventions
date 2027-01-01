@@ -1,23 +1,18 @@
 ---
-title: Return Refusals and Throw Failures
-titleKo: 돌려주는 거절과 던지는 오류
-impact: HIGH
-impactDescription: 부르는 쪽이 일어날 수 있는 거절을 타입으로 모두 봅니다
-appliesWhen:
-  - service가 요청을 들어주지 못하는 경우를 표현할 때
-  - 서버 코드에 `throw`, `try`, `catch`를 더하거나 지울 때
-reviewWith: route-answer-errors-in-one-shape, service-open-transactions-only-in-services
-tags: service, error
+layer: brief
 ---
 
-## Return Refusals and Throw Failures
+# 돌려주는 거절과 던지는 오류
 
-**Impact: HIGH (부르는 쪽이 일어날 수 있는 거절을 타입으로 모두 봅니다)**
+입력, 저장된 상태, 바깥의 답으로 정해지는 거절은 `{status: "no_order"} as const`로 돌려주고, 일어나면 안 되는 오류만
+던집니다.
+거절의 `status`는 응답의 `code`가 되는 `snake_case` 까닭(`error`, `failed` 금지)이고 성공에도 이름을 붙이되, 거절이
+없으면 값을 그대로 돌려줍니다.
+`catch`는 `onError`, 타이머, 실패해도 성공인 바깥 호출, 묶음의 한 건, `/health`에만 둡니다.
 
-일어날 줄 아는 거절은 `{status: "…"}`로 돌려주고 일어나면 안 되는 오류만 던집니다.
 던진 거절은 타입에 나타나지 않아서 부르는 쪽이 처리했는지 아무도 모릅니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -33,7 +28,7 @@ flowchart LR
 | 코드가 맞으면 생기지 않는 상태 | 던집니다 |
 | 거절이 없는 동작 | 값을 그대로 돌려줍니다. `status` 하나짜리 객체를 만들지 않습니다 |
 
-### `status`의 모양
+## `status`의 모양
 
 | 대상 | 기준 |
 | --- | --- |
@@ -43,11 +38,11 @@ flowchart LR
 | 성공과 함께 보낼 값 | 같은 객체의 필드로 둡니다. `{status: "placed", order}`입니다 |
 | 타입 | `as const`로 적고 반환 타입은 추론에 맡깁니다 |
 
-거절의 이름과 오류 코드가 같으면 핸들러가 이름을 짝짓지 않고 한 줄로 옮깁니다(`route-answer-errors-in-one-shape`).
+거절의 이름과 오류 코드가 같으면 핸들러가 이름을 짝짓지 않고 한 줄로 옮깁니다(3.4).
 판단하는 function도 거절에는 같은 코드를 돌려줍니다.
 service는 HTTP 상태를 알지 못하므로 코드의 이름만 돌려줍니다.
 
-### `catch`를 두는 자리
+## `catch`를 두는 자리
 
 | 자리 | 하는 일 |
 | --- | --- |
@@ -62,10 +57,81 @@ service에서 HTTP의 예외 클래스를 던지지 않습니다.
 
 **Incorrect 1 (거절을 던져서 어떤 거절이 있는지 부르는 쪽의 타입에 없습니다):**
 
-<<< ../examples/service-return-refusals-and-throw-failures/01-incorrect.ts
+```ts
+// src/module/order/_service/change-order-quantity.ts
+export const changeOrderQuantity = (database: Database, params: ChangeOrderQuantityParams) =>
+	database.transaction(async (transaction) => {
+		const order = await lockOrder(transaction, params.id);
+		if (order === undefined) throw new HTTPException(http_status.not_found);
+
+		const change = validateOrderQuantityChange({order, actor: params.actor, quantity: params.quantity});
+		if (change.status !== "accepted") throw new OrderNotChangeableError(change.status);
+
+		const stock = await saveStockChange(transaction, {productId: order.productId, change: change.stockChange});
+		if (stock === undefined) throw new NotEnoughStockError(order.productId);
+
+		await saveOrderQuantity(transaction, {id: order.id, quantity: params.quantity, total: change.total});
+	});
+```
 
 **Correct 1 (거절마다 오류 코드를 돌려줘서 핸들러가 빠짐없이 옮깁니다):**
 
-<<< ../examples/service-return-refusals-and-throw-failures/02-correct-1.ts
+```ts
+// src/module/order/_service/change-order-quantity.ts
+import {validateOrderQuantityChange} from "@/module/order/_function/validate-order-quantity-change";
+import {lockOrder} from "@/module/order/_query/lock-order";
+import {saveOrderQuantity} from "@/module/order/_query/save-order-quantity";
+import {saveStockChange} from "@/module/stock/_query/save-stock-change";
 
-<<< ../examples/service-return-refusals-and-throw-failures/02-correct-2.ts
+import type {Database} from "@/database/database";
+import type {Actor} from "@/module/session/_type/actor";
+
+interface ChangeOrderQuantityParams {
+	id: string;
+	quantity: number;
+	actor: Actor;
+}
+
+export const changeOrderQuantity = (database: Database, params: ChangeOrderQuantityParams) =>
+	database.transaction(async (transaction) => {
+		const order = await lockOrder(transaction, params.id);
+		if (order === undefined) return {status: "no_order"} as const;
+
+		const change = validateOrderQuantityChange({order, actor: params.actor, quantity: params.quantity});
+		if (change.status !== "accepted") return change;
+
+		const stock = await saveStockChange(transaction, {productId: order.productId, change: change.stockChange});
+		if (stock === undefined) return {status: "not_enough_stock"} as const;
+
+		await saveOrderQuantity(transaction, {id: order.id, quantity: params.quantity, total: change.total});
+
+		return {status: "changed"} as const;
+	});
+```
+
+```ts
+// src/module/order/_function/validate-order-quantity-change.ts
+import type {Order} from "@/module/order/_type/order";
+import type {Actor} from "@/module/session/_type/actor";
+
+interface OrderQuantityChangeParams {
+	order: Order;
+	actor: Actor;
+	quantity: number;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 주문 수량의 변경 가능 여부 확인
+//
+// @desc        주문의 소유자와 상태에 따라 수량을 변경할 수 있는지 확인하며, 재고의 변동량과 총 금액을 반환합니다.
+// @constraint  총 금액은 현재의 가격이 아니라 주문 시점의 단가로 계산합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const validateOrderQuantityChange = (params: OrderQuantityChangeParams) => {
+	if (params.order.owner !== params.actor.id) return {status: "not_owner"} as const;
+	if (params.order.status !== "placed") return {status: "not_changeable"} as const;
+
+	const price = params.order.total / params.order.quantity;
+
+	return {status: "accepted", stockChange: params.order.quantity - params.quantity, total: price * params.quantity} as const;
+};
+```

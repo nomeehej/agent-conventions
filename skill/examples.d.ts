@@ -1253,7 +1253,7 @@ declare module "@/module/order/_query/save-order-receipt" {
 	export const saveOrderReceipt: (database: import("@/database/database").Database, params: {id: string; receiptKey: string}) => Promise<void>;
 }
 declare module "@/module/order/_service/send-order-mail" {
-	export const sendOrderMail: typeof import("./server/examples/service-keep-outside-calls-out-of-transactions/03-correct").sendOrderMail;
+	export const sendOrderMail: typeof import("./server/examples/service-keep-outside-calls-out-of-transactions/05-correct").sendOrderMail;
 }
 declare module "@/module/order/_service/cancel-order" {
 	export const cancelOrder: typeof import("./server/examples/layer-divide-by-what-code-depends-on/02-correct-2").cancelOrder;

@@ -1,24 +1,18 @@
 ---
-title: Keep Role Folders Inside a Module
-titleKo: 모듈 바로 아래의 파일과 역할 폴더
-impact: HIGH
-impactDescription: 폴더 이름만 보고 그 안의 코드가 무엇에 의존하는지 압니다
-appliesWhen:
-  - 서버 모듈 안에 파일이나 폴더를 새로 만들거나 이름을 바꿀 때
-  - `_service`, `_query`, `_function`, `_constant`, `_type`, `_sql` 폴더를 만들 때
-reviewWith: module-group-files-by-concept-first
-tags: module, folders
+layer: full
+readWhen: route 주소에서 모듈 뒤에 다른 명사가 올 때
 ---
 
-## Keep Role Folders Inside a Module
+# 모듈 바로 아래의 파일과 역할 폴더
 
-**Impact: HIGH (폴더 이름만 보고 그 안의 코드가 무엇에 의존하는지 압니다)**
+모듈 바로 아래에는 `<모듈>.route.ts`, `<모듈>.schema.ts`와 테스트만 두고, 나머지는 파일이 하나여도 `_service`, `_query`,
+`_function`, `_constant`, `_type`에 둡니다.
+파일 이름은 내보낸 것(`_constant`는 주제)이며 `.service.ts` 접미사와 하위 폴더는 두지 않습니다.
 
-모듈 바로 아래에는 route와 schema, 그 테스트만 두고 나머지는 역할 폴더에 둡니다.
 HTTP에 닿는 두 파일은 이름의 접미사로, 나머지는 파일이 하나여도 폴더로 역할을 나타냅니다.
-역할 폴더 이름은 린트가 층을 알아보는 표시이기도 합니다(`tooling-block-layer-violations-with-lint`).
+역할 폴더 이름은 린트가 층을 알아보는 표시이기도 합니다(7.1).
 
-### 구성
+## 구성
 
 | 자리 | 담는 것 | 파일 이름 |
 | --- | --- | --- |
@@ -30,7 +24,7 @@ HTTP에 닿는 두 파일은 이름의 접미사로, 나머지는 파일이 하�
 | `_constant` | 모듈의 상수 | 주제. 하나뿐이면 모듈의 이름 |
 | `_type` | 여러 파일이 쓰는 모양 | 타입의 이름 |
 
-### 유의 사항
+## 유의 사항
 
 - route 파일은 하나가 기본입니다. 주소에서 모듈 뒤에 다른 명사가 오고 그 명사의 주소가 둘이 되면 나눕니다.
   `/orders/{id}/notes`는 `order-note.route.ts`와 `order-note.schema.ts`이고 `createOrderNoteRoute`를 내보냅니다.
@@ -42,8 +36,30 @@ HTTP에 닿는 두 파일은 이름의 접미사로, 나머지는 파일이 하�
 
 **Incorrect 1 (service와 판단 함수가 모듈 바로 아래에 있고 `_query`가 두 뜻으로 쓰입니다):**
 
-<<< ../examples/module-keep-role-folders-inside-a-module/01-incorrect.txt
+```text
+src/
+├── module/order/
+│   ├── order.route.ts
+│   ├── order.service.ts
+│   ├── validate-order-cancellation.ts
+│   └── _query/
+│       └── write/save-order.ts
+└── database/
+    └── _query/build-sale-condition.ts
+```
 
 **Correct 1 (route와 schema만 모듈 바로 아래에 두고 실행하는 query와 SQL 조각의 이름을 나눕니다):**
 
-<<< ../examples/module-keep-role-folders-inside-a-module/02-correct.txt
+```text
+src/
+├── module/order/
+│   ├── order.route.ts
+│   ├── order.route.integration.test.ts
+│   ├── order.schema.ts
+│   ├── _service/cancel-order.ts
+│   ├── _function/validate-order-cancellation.ts
+│   └── _query/save-order.ts
+└── database/
+    ├── table/order.table.ts
+    └── _sql/build-sale-condition.ts
+```

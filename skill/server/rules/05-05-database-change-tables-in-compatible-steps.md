@@ -1,24 +1,17 @@
 ---
-title: Change Tables in Compatible Steps
-titleKo: 앞 버전의 코드와 함께 도는 단계로 나눈 표 변경
-impact: HIGH
-impactDescription: 배포하는 동안에도 앞 버전의 코드가 멈추지 않고 되돌릴 수 있습니다
-appliesWhen:
-  - 표 정의를 만들거나 고칠 때
-  - migration 파일을 더하거나 고칠 때
-  - 열이나 표를 지우거나 이름을 바꿀 때
-reviewWith: database-guard-invariants-with-constraints
-tags: database, migration, drizzle
+layer: full
+readWhen: 비면 안 되는 열이나 제약을 더할 때, 열이나 표를 바꾸거나 지울 때
 ---
 
-## Change Tables in Compatible Steps
+# 앞 버전의 코드와 함께 도는 단계로 나눈 표 변경
 
-**Impact: HIGH (배포하는 동안에도 앞 버전의 코드가 멈추지 않고 되돌릴 수 있습니다)**
+표 변경은 지금 도는 코드가 그대로 도는 단계로 나눠 배포하고, migration은 새 코드보다 먼저 적용합니다.
+이름과 타입은 새 열에 함께 쓰기, 채우고 읽기, 옛 열을 코드에서 빼기, 지우기의 차례로 바꾸며, 적용한 migration은 고치지
+않습니다.
 
-표의 변경은 지금 돌고 있는 코드가 그대로 돌아가는 단계로 나누어 배포합니다.
 배포하는 동안에는 앞 버전과 새 버전의 코드가 같은 DB를 함께 씁니다.
 
-### 변경마다의 단계
+## 변경마다의 단계
 
 | 변경 | 단계 |
 | --- | --- |
@@ -38,7 +31,7 @@ tags: database, migration, drizzle
 멈추고 바꾸는 서버는 앞 버전이 함께 돌지 않으므로 이름과 타입을 한 번에 바꿔도 됩니다.
 지우는 단계는 그때도 따로 둡니다.
 
-### 표 정의와 열
+## 표 정의와 열
 
 Drizzle의 `select()`, `insert()`, `returning()`은 표 정의의 모든 열을 SQL에 적습니다.
 쓰지 않는 열도 표 정의에 남아 있으면, 그 열을 지우는 순간 돌고 있던 코드의 모든 쿼리가 실패합니다.
@@ -47,7 +40,7 @@ Drizzle의 `select()`, `insert()`, `returning()`은 표 정의의 모든 열을 
 스냅샷이 코드와 같아야 다음에 만드는 다른 migration에 지우는 문장이 섞이지 않습니다.
 지우는 문장은 다음 배포에서 빈 migration(`drizzle-kit generate --custom`)에 적습니다.
 
-### 행이 많은 표
+## 행이 많은 표
 
 지난 행을 채우는 문장과 제약을 더하는 문장은 다른 배포에 둡니다.
 한 트랜잭션에 있으면 채우면서 잠근 행을 쥔 채 표 전체의 잠금을 기다려서 도는 요청과 서로 막습니다.
@@ -55,7 +48,7 @@ Drizzle의 `select()`, `insert()`, `returning()`은 표 정의의 모든 열을 
 따로 하면 확인하는 동안 읽기와 쓰기가 멈추지 않습니다.
 밀린 migration은 한 트랜잭션으로 실행되므로 파일만 나누면 소용없습니다.
 
-### 파일
+## 파일
 
 | 대상 | 기준 |
 | --- | --- |
@@ -69,8 +62,33 @@ Drizzle의 `select()`, `insert()`, `returning()`은 표 정의의 모든 열을 
 
 **Incorrect 1 (열의 이름을 한 번에 바꿔서 배포하는 동안 앞 버전의 쿼리가 실패합니다):**
 
-<<< ../examples/database-change-tables-in-compatible-steps/01-incorrect.txt
+```text
+배포 하나에 함께 나가는 것
+
+0007_rename_owner.sql
+  ALTER TABLE "order" RENAME COLUMN "owner" TO "customer_id";
+
+order.table.ts
+  owner → customerId
+```
 
 **Correct 1 (배포 넷으로 나누어 어느 때든 앞 버전과 새 버전이 함께 돌아갑니다):**
 
-<<< ../examples/database-change-tables-in-compatible-steps/02-correct.txt
+```text
+배포 1: 새 열을 더하고 두 열에 함께 씁니다
+  0007_add_customer_id.sql      ALTER TABLE "order" ADD COLUMN "customer_id" text REFERENCES "user" ("id");
+  save-order.ts                 owner와 customer_id에 씁니다
+
+배포 2: 지난 행을 채우고 새 열을 읽습니다
+  0008_fill_customer_id.sql     UPDATE "order" SET "customer_id" = "owner" WHERE "customer_id" IS NULL;
+  find-order.ts, load-orders.ts customer_id로 찾습니다. save-order.ts는 아직 두 열에 씁니다
+
+배포 3: 옛 열을 코드에서 뺍니다
+  0009_require_customer_id.sql  ALTER TABLE "order" ALTER COLUMN "customer_id" SET NOT NULL;
+  0010_relax_owner.sql          ALTER TABLE "order" ALTER COLUMN "owner" DROP NOT NULL;
+                                도구가 적은 DROP COLUMN을 이 문장으로 바꾸고 스냅샷은 그대로 둡니다
+  order.table.ts, save-order.ts 표 정의와 쓰는 곳에서 owner를 뺍니다
+
+배포 4: 어느 코드에도 없는 열을 지웁니다
+  0011_drop_owner.sql           ALTER TABLE "order" DROP COLUMN "owner";
+```

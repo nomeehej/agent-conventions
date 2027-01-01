@@ -1,24 +1,19 @@
 ---
-title: Guard Invariants With Constraints
-titleKo: DB의 제약으로 지키는 늘 참인 조건
-impact: HIGH
-impactDescription: 요청 둘이 동시에 와도 중복과 음수가 저장되지 않습니다
-appliesWhen:
-  - 표나 열을 만들거나 고칠 때
-  - 있는지 보고 없으면 넣는 동작을 만들 때
-  - 개수, 잔액, 재고처럼 넘으면 안 되는 값을 바꿀 때
-reviewWith: service-open-transactions-only-in-services, database-change-tables-in-compatible-steps
-tags: database, constraint, drizzle
+layer: full
+readWhen: 정해진 값만 담는 열, 여러 행의 합, 고치다 겹치는 값을 다룰 때
 ---
 
-## Guard Invariants With Constraints
+# DB의 제약으로 지키는 늘 참인 조건
 
-**Impact: HIGH (요청 둘이 동시에 와도 중복과 음수가 저장되지 않습니다)**
+늘 참인 조건은 코드의 검사 대신 `unique`, `notNull`, `references`, `check`로 지키고, 두 번 올 수 있는 요청은 부르는 쪽이
+정한 ID를 `unique` 열에 저장합니다.
+있어서 못 넣는 것이 정상이면 `onConflictDoNothing({target})`으로 넣어 돌아온 행이 없을 때 service가 거절하고, 제약의
+오류를 `catch`로 읽지 않습니다.
+요청에서 온 ID의 행이 없는 것은 먼저 읽어 거절합니다.
 
-모든 행에서 늘 참이어야 하는 조건은 코드의 검사가 아니라 DB의 제약으로 지킵니다.
 읽고 나서 넣는 사이에 다른 요청이 같은 것을 넣을 수 있기 때문입니다.
 
-### 조건과 제약
+## 조건과 제약
 
 | 늘 참인 조건 | 제약 |
 | --- | --- |
@@ -30,9 +25,9 @@ tags: database, constraint, drizzle
 | 같은 요청이 두 번 와도 하나만 저장함(다시 누르기, 재시도) | 부르는 쪽이 정한 요청의 ID를 `unique` 열에 저장함 |
 
 여러 행을 더해야 아는 조건은 제약으로 적지 못합니다.
-그때는 그 행들이 가리키는 행을 잠근 뒤 더하고, 판단하고, 넣습니다(`service-open-transactions-only-in-services`).
+그때는 그 행들이 가리키는 행을 잠근 뒤 더하고, 판단하고, 넣습니다(4.3).
 
-### 제약에 걸린 결과
+## 제약에 걸린 결과
 
 | 경우 | 처리 |
 | --- | --- |
@@ -50,18 +45,139 @@ tags: database, constraint, drizzle
 
 **Incorrect 1 (신청이 있는지 본 뒤에 넣어서 동시에 온 두 요청이 모두 통과합니다):**
 
-<<< ../examples/database-guard-invariants-with-constraints/01-incorrect.ts
+```ts
+// src/module/stock/_service/request-restock-alert.ts
+export const requestRestockAlert = async (database: Database, params: RequestRestockAlertParams) => {
+	const stock = await findStock(database, params.productId);
+	if (stock === undefined) return {status: "no_product"} as const;
+
+	const isRequested = await hasRestockAlert(database, {productId: params.productId, userId: params.actor.id});
+	if (isRequested) return {status: "already_requested"} as const;
+
+	await saveRestockAlert(database, {productId: params.productId, userId: params.actor.id, requestedAt: params.now});
+
+	return {status: "requested"} as const;
+};
+```
 
 **Correct 1 (기본 키가 중복을 막고 넣지 못한 결과를 거절로 바꿉니다):**
 
-<<< ../examples/database-guard-invariants-with-constraints/02-correct-1.ts
+```ts
+// src/module/stock/_service/request-restock-alert.ts
+import {findStock} from "@/module/stock/_query/find-stock";
+import {saveRestockAlert} from "@/module/stock/_query/save-restock-alert";
 
-<<< ../examples/database-guard-invariants-with-constraints/02-correct-2.ts
+import type {Database} from "@/database/database";
+import type {Actor} from "@/module/session/_type/actor";
 
-<<< ../examples/database-guard-invariants-with-constraints/02-correct-3.ts
+interface RequestRestockAlertParams {
+	productId: string;
+	actor: Actor;
+	now: Date;
+}
+
+export const requestRestockAlert = async (database: Database, params: RequestRestockAlertParams) => {
+	const stock = await findStock(database, params.productId);
+	if (stock === undefined) return {status: "no_product"} as const;
+
+	const alert = await saveRestockAlert(database, {productId: params.productId, userId: params.actor.id, requestedAt: params.now});
+	if (alert === undefined) return {status: "already_requested"} as const;
+
+	return {status: "requested"} as const;
+};
+```
+
+```ts
+// src/module/stock/_query/save-restock-alert.ts
+import {restockAlertTable} from "@/database/table/restock-alert.table";
+
+import type {Database} from "@/database/database";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 재입고 알림 신청 저장
+//
+// @desc  재입고 알림의 신청을 저장하여 반환하며, 이미 신청한 경우 undefined를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const saveRestockAlert = async (database: Database, alert: typeof restockAlertTable.$inferInsert) => {
+	const alerts = await database
+		.insert(restockAlertTable)
+		.values(alert)
+		.onConflictDoNothing({target: [restockAlertTable.productId, restockAlertTable.userId]})
+		.returning();
+
+	return alerts.at(0);
+};
+```
+
+```ts
+// src/database/table/restock-alert.table.ts
+import {pgTable, primaryKey, text, timestamp} from "drizzle-orm/pg-core";
+
+import {stockTable} from "@/database/table/stock.table";
+import {userTable} from "@/database/table/user.table";
+
+export const restockAlertTable = pgTable(
+	"restock_alert",
+	{
+		productId: text("product_id")
+			.notNull()
+			.references(() => stockTable.productId),
+		userId: text("user_id")
+			.notNull()
+			.references(() => userTable.id),
+		requestedAt: timestamp("requested_at", {withTimezone: true}).notNull(),
+	},
+	(table) => [primaryKey({columns: [table.productId, table.userId]})],
+);
+```
 
 **Correct (음수가 되면 안 되는 개수와 가리키는 행을 표 정의에 적습니다):**
 
-<<< ../examples/database-guard-invariants-with-constraints/03-correct-1.ts
+```ts
+// src/database/table/stock.table.ts
+import {sql} from "drizzle-orm";
+import {check, integer, pgTable, text} from "drizzle-orm/pg-core";
 
-<<< ../examples/database-guard-invariants-with-constraints/03-correct-2.ts
+export const stockTable = pgTable(
+	"stock",
+	{
+		productId: text("product_id").primaryKey(),
+		price: integer("price").notNull(),
+		count: integer("count").notNull(),
+	},
+	(table) => [check("stock_price_not_negative", sql`${table.price} >= 0`), check("stock_count_not_negative", sql`${table.count} >= 0`)],
+);
+```
+
+```ts
+// src/database/table/order.table.ts
+import {sql} from "drizzle-orm";
+import {check, integer, pgTable, text, timestamp} from "drizzle-orm/pg-core";
+
+import {stockTable} from "@/database/table/stock.table";
+import {userTable} from "@/database/table/user.table";
+
+export const orderTable = pgTable(
+	"order",
+	{
+		id: text("id").primaryKey(),
+		owner: text("owner")
+			.notNull()
+			.references(() => userTable.id),
+		productId: text("product_id")
+			.notNull()
+			.references(() => stockTable.productId),
+		quantity: integer("quantity").notNull(),
+		total: integer("total").notNull(),
+		status: text("status", {enum: ["placed", "paid", "canceled"]}).notNull(),
+		placedAt: timestamp("placed_at", {withTimezone: true}).notNull(),
+		canceledAt: timestamp("canceled_at", {withTimezone: true}),
+		receiptKey: text("receipt_key"),
+	},
+	(table) => [
+		check("order_quantity_positive", sql`${table.quantity} > 0`),
+		check("order_total_not_negative", sql`${table.total} >= 0`),
+		check("order_status_known", sql`${table.status} in ('placed', 'paid', 'canceled')`),
+	],
+);
+```

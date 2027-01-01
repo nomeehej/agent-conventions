@@ -2,34 +2,19 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
 
-import {buildSkillPaths, isBuildableSkill} from "../src/config.js";
-import {readSkillDocument} from "../src/parser.js";
-import {assertRemovedApparatusStaysGone, assertRouterProtocol, assertRouterShape, splitFrontmatter} from "./helpers/router-contract.js";
-
-test("Server is discoverable with TypeScript as its only companion and the shared router protocol", async () => {
-	assert.equal(await isBuildableSkill("server"), true);
-	const skillPaths = buildSkillPaths("server");
-	const document = await readSkillDocument(skillPaths);
-	const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
-	const {body} = splitFrontmatter(source);
-
-	assertRouterShape(source, "convention-server");
-	assertRouterProtocol(body);
-	assertRemovedApparatusStaysGone(body);
-	assert.deepEqual(document.metadata.companions, [{skill: "typescript", mode: "required"}]);
-});
+import {buildSkillPaths} from "../src/config.js";
+import {readSkillRuleFileNames} from "../src/parser.js";
+import {listRuleExampleFiles} from "../src/rule-examples.js";
 
 test("Every server example names its path on the first line", async () => {
-	const document = await readSkillDocument(buildSkillPaths("server"));
-	const sources = await Promise.all(
-		document.rules.flatMap((rule) =>
-			[...rule.body.matchAll(/^<<< \.\.\/(examples\/\S+\.ts)$/gm)].map((match) =>
-				readFile(new URL(`../skill/server/${match[1]}`, import.meta.url), "utf8"),
-			),
-		),
-	);
+	const skillPaths = buildSkillPaths("server");
+	const fileNames = await readSkillRuleFileNames(skillPaths);
+	const sources = await Promise.all(fileNames.map((fileName) => readFile(`${skillPaths.rulesDir}/${fileName}`, "utf8")));
+	const examples = sources.flatMap((source, index) => listRuleExampleFiles(source, fileNames[index] ?? ""));
+	const typescriptExamples = examples.filter((example) => example.filePath.endsWith(".ts"));
 
-	for (const source of sources) {
-		assert.match(source, /^\/\/ (?:src|script)\/\S+\.ts\n/);
+	assert.ok(typescriptExamples.length > 0);
+	for (const example of typescriptExamples) {
+		assert.match(example.code, /^\/\/ (?:src|script)\/\S+\.ts\n/, `${example.filePath} at line ${example.line}`);
 	}
 });

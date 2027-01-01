@@ -1,24 +1,14 @@
 ---
-title: Declare Response Fields One by One
-titleKo: 필드를 하나씩 적는 응답
-impact: HIGH
-impactDescription: 표에 열을 더해도 응답으로 새지 않습니다
-appliesWhen:
-  - DB에서 읽은 행을 응답으로 내보낼 때
-  - 응답에 필드를 더하거나 뺄 때
-  - 응답에 들어가는 표에 열을 더할 때
-reviewWith: route-keep-handlers-to-http, route-describe-every-field-with-an-example
-tags: route, response, security
+layer: brief
 ---
 
-## Declare Response Fields One by One
+# 필드를 하나씩 적는 응답
 
-**Impact: HIGH (표에 열을 더해도 응답으로 새지 않습니다)**
+응답은 `build<이름>Response` function이 내보낼 필드를 하나씩 적어 만들고, 반환 타입은 응답 스키마에서 끌어냅니다.
+DB의 행과 그 전개, `omit`의 결과는 보내지 않고(이미 응답 모양으로 조립한 값은 그대로 보냄), 응답 스키마를 선언해도 남는
+필드는 그대로 나갑니다.
 
-응답은 내보낼 필드를 하나씩 적은 객체이고 DB에서 읽은 행을 그대로 넘기지 않습니다.
-응답 스키마를 선언해도 실행할 때 남는 필드가 지워지지 않습니다.
-
-### 판단 기준
+## 판단 기준
 
 | 보내려는 값 | 처리 |
 | --- | --- |
@@ -30,7 +20,7 @@ tags: route, response, security
 function의 반환 타입에는 응답 스키마에서 끌어낸 타입을 적습니다.
 옮기지 않고 빠뜨린 필드가 있으면 컴파일이 멈춥니다.
 
-### 도구가 잡지 못하는 것
+## 도구가 잡지 못하는 것
 
 `@hono/zod-openapi`에서 확인한 동작입니다.
 
@@ -47,10 +37,64 @@ function의 반환 타입에는 응답 스키마에서 끌어낸 타입을 적�
 
 **Incorrect 1 (표의 행을 그대로 보내서 비밀번호 해시까지 나갑니다):**
 
-<<< ../examples/route-declare-response-fields-one-by-one/01-incorrect.ts
+```ts
+// src/module/user/user.route.ts
+export const createUserRoute = (database: Database) =>
+	createApiRouter().openapi(
+		createApiRoute({
+			method: "get",
+			path: "/users/{id}",
+			access: "member",
+			tags: ["user"],
+			summary: "사용자 조회",
+			description: "사용자의 이름과 역할을 조회합니다.",
+			request: {params: userParamSchema},
+			responses: {
+				[http_status.ok]: {description: "사용자", content: {"application/json": {schema: userSchema}}},
+				[http_status.not_found]: {description: "사용자 없음", content: buildErrorContent(["no_user"])},
+			},
+		}),
+		async (context) => {
+			const result = await readUser(database, {id: context.req.valid("param").id, actor: getActor(context)});
+			if (result.status !== "found") return answerRefusal(context, result);
+
+			return context.json(result.user, http_status.ok);
+		},
+	);
+```
 
 **Correct 1 (내보낼 필드를 function에서 하나씩 적습니다):**
 
-<<< ../examples/route-declare-response-fields-one-by-one/02-correct-1.ts
+```ts
+// src/module/user/user.route.ts
+export const createUserRoute = (database: Database) =>
+	createApiRouter().openapi(
+		createApiRoute({
+			method: "get",
+			path: "/users/{id}",
+			access: "member",
+			tags: ["user"],
+			summary: "사용자 조회",
+			description: "사용자의 이름과 역할을 조회합니다.",
+			request: {params: userParamSchema},
+			responses: {
+				[http_status.ok]: {description: "사용자", content: {"application/json": {schema: userSchema}}},
+				[http_status.not_found]: {description: "사용자 없음", content: buildErrorContent(["no_user"])},
+			},
+		}),
+		async (context) => {
+			const result = await readUser(database, {id: context.req.valid("param").id, actor: getActor(context)});
+			if (result.status !== "found") return answerRefusal(context, result);
 
-<<< ../examples/route-declare-response-fields-one-by-one/02-correct-2.ts
+			return context.json(buildUserResponse(result.user), http_status.ok);
+		},
+	);
+```
+
+```ts
+// src/module/user/_function/build-user-response.ts
+import type {User} from "@/module/user/_type/user";
+import type {UserResponse} from "@/module/user/user.schema";
+
+export const buildUserResponse = (user: User): UserResponse => ({id: user.id, name: user.name, role: user.role});
+```

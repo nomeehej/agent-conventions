@@ -1,24 +1,21 @@
 ---
-title: Keep Queries Free of Judgment
-titleKo: 판단 없이 행만 다루는 query
-impact: HIGH
-impactDescription: 같은 행을 다루는 query를 여러 동작이 안심하고 함께 씁니다
-appliesWhen:
-  - "`_query`에 함수를 만들거나 고칠 때"
-  - SQL에 요청에서 온 값을 넣거나 조건을 선택적으로 붙일 때
-reviewWith: layer-keep-judgments-in-pure-functions, service-open-transactions-only-in-services
-tags: database, query, drizzle, security
+layer: full
+readWhen: 정렬할 열을 요청에서 받거나, 늘 함께 넣는 행이나 계산을 query에 둘 때
+checkedBy: Biome(`_query`의 `.transaction(`과 `return {status}`, `sql.raw`)
 ---
 
-## Keep Queries Free of Judgment
+# 판단 없이 행만 다루는 query
 
-**Impact: HIGH (같은 행을 다루는 query를 여러 동작이 안심하고 함께 씁니다)**
+query는 SQL을 실행해 행(`find`는 하나나 `undefined`, `load`는 배열), 개수, 있는지만 돌려주고, 트랜잭션을 열거나, 읽은
+값으로 갈려 다른 문장을 실행하거나, 거절 `{status}`를 만들지 않습니다.
+`where` 하나로 적을 수 있는 조건(`count + change >= 0`)은 적고, 고치거나 지우는 문장에는 선택 조건을 두지 않습니다.
+보이는 범위는 `owner: string | undefined`처럼 부르는 쪽이 꼭 적게 받고, 요청의 값은 매개변수로 넣으며 `sql.raw`는 쓰지
+않습니다.
 
-query는 받은 `database`로 SQL을 실행하고 행, 개수, 있는지를 돌려줍니다.
 되는지 안 되는지는 정하지 않습니다.
 판단이 든 query는 그 판단이 필요 없는 동작에서 쓸 수 없습니다.
 
-### 돌려주는 값
+## 돌려주는 값
 
 | query | 돌려주는 값 |
 | --- | --- |
@@ -31,7 +28,7 @@ query는 받은 `database`로 SQL을 실행하고 행, 개수, 있는지를 돌�
 `{status: "…"}`는 돌려주지 않습니다.
 행이 없다는 뜻의 `undefined`를 거절로 바꾸는 것은 service입니다.
 
-### 조건과 문장
+## 조건과 문장
 
 | 경우 | 처리 |
 | --- | --- |
@@ -43,7 +40,7 @@ query는 받은 `database`로 SQL을 실행하고 행, 개수, 있는지를 돌�
 | 볼 수 있는 범위를 좁히는 조건 | 선택으로 받지 않습니다. `owner: string \| undefined`로 받아 부르는 쪽이 꼭 적게 합니다 |
 | 고치거나 지우는 문장의 선택 조건 | 쓰지 않습니다. 값이 비면 `where`가 사라져서 표 전체가 바뀝니다 |
 
-### 요청에서 온 값
+## 요청에서 온 값
 
 | 넣을 값 | 방법 |
 | --- | --- |
@@ -55,24 +52,87 @@ query는 받은 `database`로 SQL을 실행하고 행, 개수, 있는지를 돌�
 
 **Incorrect 1 (query가 트랜잭션을 열고 거절의 까닭을 돌려줍니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/01-incorrect.ts
+```ts
+// src/module/order/_query/cancel-order.ts
+export const cancelOrder = (database: Database, params: {id: string; canceledAt: Date}) =>
+	database.transaction(async (transaction) => {
+		const orders = await transaction.select().from(orderTable).where(eq(orderTable.id, params.id)).for("no key update");
+		if (orders.at(0)?.status === "canceled") return {status: "already_canceled"} as const;
+
+		await transaction.update(orderTable).set({status: "canceled", canceledAt: params.canceledAt}).where(eq(orderTable.id, params.id));
+
+		return {status: "canceled"} as const;
+	});
+```
 
 **Correct 1 (행의 상태만 바꾸고 판단은 부르는 쪽에 둡니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/02-correct.ts
+```ts
+// src/module/order/_query/save-order-cancellation.ts
+import {eq} from "drizzle-orm";
+
+import {orderTable} from "@/database/table/order.table";
+
+import type {Database} from "@/database/database";
+
+interface OrderCancellation {
+	id: string;
+	canceledAt: Date;
+}
+
+export const saveOrderCancellation = async (database: Database, cancellation: OrderCancellation) => {
+	await database.update(orderTable).set({status: "canceled", canceledAt: cancellation.canceledAt}).where(eq(orderTable.id, cancellation.id));
+};
+```
 
 **Incorrect 2 (`productId`가 비면 모든 신청이 지워집니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/03-incorrect.ts
+```ts
+// src/module/stock/_query/remove-restock-alerts.ts
+export const removeRestockAlerts = async (database: Database, params: {productId?: string}) => {
+	const condition = params.productId === undefined ? undefined : eq(restockAlertTable.productId, params.productId);
+
+	await database.delete(restockAlertTable).where(condition);
+};
+```
 
 **Correct 2 (지울 대상을 반드시 받습니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/04-correct.ts
+```ts
+// src/module/stock/_query/remove-restock-alerts.ts
+import {eq} from "drizzle-orm";
+
+import {restockAlertTable} from "@/database/table/restock-alert.table";
+
+import type {Database} from "@/database/database";
+
+export const removeRestockAlerts = async (database: Database, productId: string) => {
+	await database.delete(restockAlertTable).where(eq(restockAlertTable.productId, productId));
+};
+```
 
 **Incorrect 3 (요청에서 온 글자를 SQL에 그대로 끼웁니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/05-incorrect.ts
+```ts
+// src/module/stock/_query/load-stocks.ts
+export const loadStocks = (database: Database, params: {sort: string}) =>
+	database.select().from(stockTable).orderBy(sql.raw(params.sort));
+```
 
 **Correct 3 (정해진 이름만 받고 열은 코드가 선택합니다):**
 
-<<< ../examples/database-keep-queries-free-of-judgment/06-correct.ts
+```ts
+// src/module/stock/_query/load-stocks.ts
+import {asc} from "drizzle-orm";
+
+import {stockTable} from "@/database/table/stock.table";
+
+import type {Database} from "@/database/database";
+
+interface LoadStocksParams {
+	sort: "count" | "price";
+}
+
+export const loadStocks = (database: Database, params: LoadStocksParams) =>
+	database.select().from(stockTable).orderBy(asc(params.sort === "count" ? stockTable.count : stockTable.price));
+```

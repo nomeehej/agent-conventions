@@ -1,5 +1,0 @@
-language js
-
-`await $value` as $found where {
-	register_diagnostic(span = $found, message = "_sql의 조각은 실행하지 않습니다. 실행하면 모듈의 _query에 둡니다.")
-}

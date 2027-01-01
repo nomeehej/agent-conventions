@@ -1,9 +1,0 @@
-language js
-
-or {
-	`dayjs()`,
-	`new Date()`,
-	`Date.now()`
-} as $found where {
-	register_diagnostic(span = $found, message = "시각은 params의 now로 받습니다.")
-}

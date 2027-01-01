@@ -1,25 +1,18 @@
 ---
-title: Group Server Files by Concept First
-titleKo: 제품의 개념을 첫 기준으로 하는 서버 폴더
-impact: HIGH
-impactDescription: 기능 하나를 읽고 고치고 지울 때 여는 폴더가 하나입니다
-appliesWhen:
-  - 서버 코드의 `src` 바로 아래나 `src/module` 아래에 폴더를 새로 만들거나 옮길 때
-  - 서버에 새 개념을 더하거나 기능 하나를 통째로 지울 때
-  - 제외: 화면만 있는 앱의 폴더를 바꾸는 경우
-reviewWith: module-place-files-by-what-they-depend-on
-tags: module, folders
+layer: full
+readWhen: 모듈 이름이 주소에서 안 나올 때
 ---
 
-## Group Server Files by Concept First
+# 제품의 개념을 첫 기준으로 하는 서버 폴더
 
-**Impact: HIGH (기능 하나를 읽고 고치고 지울 때 여는 폴더가 하나입니다)**
+서버 코드는 개념의 모듈 `src/module/<단수>`에 한 단계로 묶고, 모듈 이름은 API 주소의 첫 명사(`/api`, `/v1`, `/admin`,
+`/webhooks`는 건너뜀)입니다.
+`src` 아래 폴더는 `module`, `http`, `database`, `util`, `constant`, `type`, `config`뿐입니다.
 
-서버 코드는 층이 아니라 제품의 개념으로 먼저 묶습니다.
 층을 먼저 나누면 기능 하나가 `route`, `service`, `query` 세 나무에 흩어져서 지울 때 하나를 빠뜨립니다.
 TypeScript 규칙에서 말하는 소유자는 서버에서 모듈입니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -31,7 +24,7 @@ flowchart LR
 첫 마디를 셀 때 버전(`/v1`), 통로(`/api`, `/webhooks`), 역할(`/admin`)을 나타내는 마디는 건너뜁니다.
 첫 마디가 명사가 아니거나 부르는 사람을 가리키면(`/sign-up`, `/me`) 그 주소가 바꾸는 표의 모듈입니다.
 바꾸는 표가 없으면 읽는 표의 모듈입니다.
-표의 모듈과 딸린 표의 뜻은 `database-write-tables-from-the-owner-module`이 정합니다.
+표의 모듈과 딸린 표의 뜻은 5.3이 정합니다.
 
 | 후보 | 모듈 |
 | --- | --- |
@@ -45,11 +38,11 @@ flowchart LR
 | 주문 취소, 주문 통계처럼 다른 개념의 동작 하나 | 모듈이 아닙니다. 그 개념의 모듈에 파일로 둡니다 |
 | 층이나 성격의 이름(`common`, `shared`, `core`) | 모듈이 아닙니다 |
 
-### `src` 아래 루트
+## `src` 아래 루트
 
 | `src` 아래 | 담는 것 |
 | --- | --- |
-| `main.ts`, `app.ts` | 시작과 조립. `entry-assemble-in-app-and-start-in-main`이 정합니다 |
+| `main.ts`, `app.ts` | 시작과 조립. 6.1이 정합니다 |
 | `module` | 모듈마다 폴더 하나 |
 | `http` | HTTP 프레임워크를 쓰면서 여러 모듈의 route가 함께 쓰는 것. 오류 응답의 스키마는 `http/api-error.schema.ts`, 오류 코드의 목록은 `http/_constant`, 타입은 `http/_type` |
 | `database` | 연결, 표 정의(`table`), SQL 조각(`_sql`) |
@@ -61,7 +54,7 @@ flowchart LR
 `service`, `route`, `query`, `common`, `shared`, `helper`, `lib`가 그 예입니다.
 루트 폴더의 파일 이름도 내보낸 것의 이름이고, 스크립트는 `src` 옆의 `script`에 둡니다.
 
-### 유의 사항
+## 유의 사항
 
 - 모듈은 한 단계로 나열합니다. `module/sales/order`처럼 묶는 폴더를 두지 않습니다. 어느 묶음인지 판단할 일이 늘어납니다.
 - 모듈 이름은 제품에서 부르는 말의 단수입니다. 주소의 `orders`는 `order`입니다.
@@ -73,16 +66,51 @@ flowchart LR
 
 **Incorrect 1 (층을 먼저 나누어 주문 기능이 네 나무에 흩어집니다):**
 
-<<< ../examples/module-group-files-by-concept-first/01-incorrect.txt
+```text
+src/
+├── route/order/order.route.ts
+├── service/order/cancel-order.ts
+├── query/order/lock-order.ts
+├── function/order/validate-order-cancellation.ts
+└── route/coupon/coupon.route.ts
+```
 
 **Correct 1 (개념을 먼저 나누어 주문 기능이 폴더 하나에 모입니다):**
 
-<<< ../examples/module-group-files-by-concept-first/02-correct.txt
+```text
+src/
+├── main.ts
+├── app.ts
+├── module/
+│   ├── order/
+│   │   ├── order.route.ts
+│   │   ├── order.schema.ts
+│   │   ├── _service/cancel-order.ts
+│   │   ├── _query/lock-order.ts
+│   │   └── _function/validate-order-cancellation.ts
+│   └── coupon/
+│       └── coupon.route.ts
+├── http/
+└── database/
+```
 
 **Incorrect 2 (성격으로 지은 이름과 묶음 폴더는 새 파일의 자리를 정해 주지 못합니다):**
 
-<<< ../examples/module-group-files-by-concept-first/03-incorrect.txt
+```text
+src/module/
+├── common/send-mail.ts
+├── sales/
+│   ├── order/
+│   └── coupon/
+└── order-cancel/cancel-order.ts
+```
 
 **Correct 2 (모듈은 제품과 바깥 기능의 이름으로 한 단계에 나열합니다):**
 
-<<< ../examples/module-group-files-by-concept-first/04-correct.txt
+```text
+src/module/
+├── coupon/
+├── mail/_service/create-mail-sender.ts
+└── order/
+    └── _service/cancel-order.ts
+```

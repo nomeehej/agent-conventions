@@ -1,23 +1,16 @@
 ---
-title: Log Failures Once at the Edge
-titleKo: 바깥 경계에서 한 번만 남기는 오류 기록
-impact: MEDIUM
-impactDescription: 오류 하나가 로그 한 줄이 되고 그 줄에 사용자의 값이 없습니다
-appliesWhen:
-  - 서버에서 오류를 로그로 남기거나 `console`을 쓸 때
-  - 로그에 적는 필드를 더하거나 바꿀 때
-reviewWith: service-return-refusals-and-throw-failures
-tags: entry, log, security
+layer: brief
 ---
 
-## Log Failures Once at the Edge
+# 바깥 경계에서 한 번만 남기는 오류 기록
 
-**Impact: MEDIUM (오류 하나가 로그 한 줄이 되고 그 줄에 사용자의 값이 없습니다)**
+처리하지 못한 오류는 잡는 자리에서 `logError({place, error})`로 한 번만 남기며, 거절은 남기지 않습니다.
+비밀값, 요청 본문, `params` 전체, DB 오류 메시지는 적지 않고, `console`은 `log` 모듈에서만 씁니다.
+`place`는 요청이면 주소의 틀(`DELETE /orders/:id`), 그 밖에는 하던 일의 이름입니다.
 
-처리하지 못한 오류는 잡는 자리에서 `logError`로 한 번 남깁니다.
 층마다 잡아서 남기고 다시 던지면 오류 하나가 여러 줄이 되어 몇 번 났는지 모릅니다.
 
-### 남기는 것
+## 남기는 것
 
 | 일 | 로그 |
 | --- | --- |
@@ -25,7 +18,7 @@ tags: entry, log, security
 | service가 돌려준 거절 | 오류로 남기지 않습니다. 정상인 답입니다 |
 | 업무에서 나중에 찾아볼 일(누가 취소했는지) | 로그가 아니라 표에 저장합니다 |
 
-### 적지 않는 것
+## 적지 않는 것
 
 | 값 | 까닭 |
 | --- | --- |
@@ -48,10 +41,55 @@ tags: entry, log, security
 
 **Incorrect 1 (service가 받은 값 전체를 남기고 다시 던져서 `onError`가 또 남깁니다):**
 
-<<< ../examples/entry-log-failures-once-at-the-edge/01-incorrect.ts
+```ts
+// src/module/coupon/_service/end-coupon.ts
+export const endCoupon = async (database: Database, params: EndCouponParams) => {
+	try {
+		const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
+		if (coupon === undefined) return {status: "no_coupon"} as const;
+
+		return {status: "ended"} as const;
+	} catch (error) {
+		console.error("endCoupon failed", params, error);
+		throw error;
+	}
+};
+```
 
 **Correct 1 (service는 잡지 않고, 기록은 `logError` 하나가 값 없이 남깁니다):**
 
-<<< ../examples/entry-log-failures-once-at-the-edge/02-correct-1.ts
+```ts
+// src/module/coupon/_service/end-coupon.ts
+export const endCoupon = async (database: Database, params: EndCouponParams) => {
+	const coupon = await saveCouponExpiry(database, {code: params.code, expiresAt: params.now});
+	if (coupon === undefined) return {status: "no_coupon"} as const;
 
-<<< ../examples/entry-log-failures-once-at-the-edge/02-correct-2.ts
+	return {status: "ended"} as const;
+};
+```
+
+```ts
+// src/module/log/_service/log-error.ts
+const log_frame_count = 5;
+
+interface LogErrorParams {
+	place: string;
+	error: unknown;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 오류 기록
+//
+// @desc     오류가 발생한 위치, 원인, 호출 경로를 한 줄의 JSON으로 기록합니다.
+// @caution  Drizzle과 DB의 오류 메시지에는 쿼리의 값이 포함되므로, code가 있는 경우 메시지 대신 code를 기록합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const logError = (params: LogErrorParams) => {
+	const error = params.error instanceof Error ? params.error : new Error("Error가 아닌 값");
+	const source = error.cause instanceof Error ? error.cause : error;
+	const reason = "code" in source ? String(source.code) : source.message;
+	const lines = error.stack === undefined ? [] : error.stack.split("\n").map((line) => line.trim());
+	const frames = lines.filter((line) => line.startsWith("at ")).slice(0, log_frame_count);
+
+	console.error(JSON.stringify({level: "error", place: params.place, reason, frames}));
+};
+```
