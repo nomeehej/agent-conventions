@@ -13,6 +13,7 @@ import type {DependencyDeclaration} from "./dependencies.js";
 import {
 	assertRuleLayers,
 	checkedSectionHeading,
+	listEndMarker,
 	listStartMarker,
 	listUnknownRuleNumbers,
 	maxSkillBodyChars,
@@ -194,7 +195,8 @@ const assertRoutingMetadata = (skillName: string, rule: SkillRule): void => {
 const assertEntrypointSize = async (skillPaths: SkillPaths): Promise<void> => {
 	const source = await readFile(skillPaths.skillEntrypointPath, "utf8");
 	const body = source.replace(/^---\n[\s\S]*?\n---\n/, "");
-	const judgedLength = body.indexOf(checkedSectionHeading);
+	const checkedStart = body.indexOf(checkedSectionHeading);
+	const judgedLength = checkedStart === -1 ? body.indexOf(listEndMarker) : checkedStart;
 	if (judgedLength > maxSkillBodyChars) {
 		throw new Error(
 			`${skillPaths.skillName}: SKILL.md puts ${judgedLength} characters before the checked rules, over ${maxSkillBodyChars}.`,

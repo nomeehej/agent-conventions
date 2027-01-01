@@ -1,29 +1,23 @@
 ---
-title: Keep Snapshots Stable Small and Reviewed
-titleKo: 골든과 snapshot 기준값의 크기, 정규화, 갱신 검토
-impact: HIGH
-impactDescription: 변경의 의미를 확인할 수 있고 정규화로 중요한 차이를 숨기지 않습니다
-appliesWhen:
-  - JSON 골든, snapshot, serializer, 기준값 갱신을 추가하거나 바꿀 때
-tags: testing, baseline
+layer: full
+readWhen: 기준값을 만들거나 정규화할 때
 ---
 
-## Keep Snapshots Stable Small and Reviewed
+# 골든과 snapshot 기준값의 크기, 정규화, 갱신 검토
 
-**Impact: HIGH (변경의 의미를 확인할 수 있고 정규화로 중요한 차이를 숨기지 않습니다)**
+snapshot과 골든은 손으로 적기 어려운 큰 구조에만 쓰고, 일괄 갱신 없이 diff를 검토해 갱신합니다.
 
 기준값은 안정된 입력에서 만든 검토 가능한 크기의 결과를 저장합니다.
-기준값은 출력이 커서 손으로 적기 어려운 구조에만 씁니다.
 손으로 적어 읽을 수 있는 크기의 기대값은 `toStrictEqual`로 적습니다.
 큰 snapshot만으로 핵심 경계값의 구체적인 단언을 대신하지 않습니다.
 
-### 정규화
+## 정규화
 
 무작위 값, 생성 시각, 무관한 런타임 정보는 통제하고 계약에 필요한 필드는 비교에 남깁니다.
 정규화는 계약과 무관한 차이만 제거하고 숨겨지는 중요한 속성은 별도 단언으로 보완합니다.
 긴 문자열을 길이로 바꾸거나 필드를 지우면 같은 길이의 잘못된 결과도 통과할 수 있기 때문입니다.
 
-### 기준값 갱신
+## 기준값 갱신
 
 ```mermaid
 flowchart LR
@@ -41,8 +35,61 @@ flowchart LR
 
 **Incorrect 1 (결과 문자열의 길이만 비교해 내용 변경을 놓칩니다):**
 
-<<< ../examples/baseline-keep-snapshots-stable-small-and-reviewed/01-incorrect.test.ts
+```ts
+// test/_golden/order-rows.test.ts
+import { expect, test } from "vitest";
+
+import type { OrderDto } from "@/service/orders";
+
+import { buildOrderRow } from "@/page/orders/_function/build-order-row";
+
+test("주문 행이 기준값과 같습니다", () => {
+	const orders = [
+		{ id: "order-1", quantity: 2, status: "open" },
+		{ id: "order-2", quantity: 0, status: "closed" },
+		{ id: "order-3", quantity: 1234, status: "open" },
+	] satisfies OrderDto[];
+
+	const rows = orders.map(buildOrderRow);
+
+	expect(JSON.stringify(rows).length).toMatchInlineSnapshot("125");
+});
+```
 
 **Correct 1 (계약에 필요한 구조와 값을 기준값에 남깁니다):**
 
-<<< ../examples/baseline-keep-snapshots-stable-small-and-reviewed/02-correct.test.ts
+```ts
+// test/_golden/order-rows.test.ts
+import { expect, test } from "vitest";
+
+import type { OrderDto } from "@/service/orders";
+
+import { buildOrderRow } from "@/page/orders/_function/build-order-row";
+
+test("주문 행이 기준값과 같습니다", () => {
+	const orders = [
+		{ id: "order-1", quantity: 2, status: "open" },
+		{ id: "order-2", quantity: 0, status: "closed" },
+		{ id: "order-3", quantity: 1234, status: "open" },
+	] satisfies OrderDto[];
+
+	const rows = orders.map(buildOrderRow);
+
+	expect(rows).toMatchInlineSnapshot(`
+		[
+		  {
+		    "id": "order-1",
+		    "quantityLabel": "2.00",
+		  },
+		  {
+		    "id": "order-2",
+		    "quantityLabel": "0.00",
+		  },
+		  {
+		    "id": "order-3",
+		    "quantityLabel": "1,234.00",
+		  },
+		]
+	`);
+});
+```

@@ -1,22 +1,13 @@
 ---
-title: Mock Dependencies Without Replacing the Subject
-titleKo: 필요한 의존성만 대체하는 mock 범위
-impact: HIGH
-impactDescription: mock 자체의 동작을 검증하다 실제 결함을 놓치는 일을 막습니다
-appliesWhen:
-  - Vitest의 모듈 mock, spy, 의존성 주입을 추가하거나 mock 범위를 바꿀 때
-  - 제외: 네트워크 응답을 MSW handler나 page.route로 바꾸는 경우
-reviewWith: network-override-transport-and-keep-owned-logic-real
-tags: testing, vitest
+layer: brief
 ---
 
-## Mock Dependencies Without Replacing the Subject
+# 필요한 의존성만 대체하는 mock 범위
 
-**Impact: HIGH (mock 자체의 동작을 검증하다 실제 결함을 놓치는 일을 막습니다)**
+검증 대상과 그 계약의 로직은 실제로 실행하고 시간, 파일, 네트워크 응답 같은 경계만 타입이 맞는 mock으로 대체합니다.
+호출 순서는 단언하지 않으며, 인자와 횟수는 callback이나 외부 부수효과처럼 호출이 결과인 곳에만 단언합니다.
 
-검증 대상 함수와 그 계약에 포함된 로직을 실제로 실행합니다.
-시간, 파일처럼 통제가 필요한 경계만 대체하고 내부 함수의 호출 순서에 기대값을 묶지 않습니다.
-네트워크 응답은 `network-override-transport-and-keep-owned-logic-real`대로 응답 경계에서 바꿉니다.
+네트워크 응답은 6.1대로 응답 경계에서 바꿉니다.
 
 ```mermaid
 flowchart LR
@@ -37,8 +28,34 @@ flowchart LR
 
 **Incorrect 1 (검증할 함수 자체를 대체하고 대체값을 확인합니다):**
 
-<<< ../examples/vitest-mock-dependencies-without-replacing-the-subject/01-incorrect.test.ts
+```ts
+// src/page/orders/_function/build-order-row.test.ts
+import { expect, test, vi } from "vitest";
+
+import { buildOrderRow } from "@/page/orders/_function/build-order-row";
+
+vi.mock(import("@/page/orders/_function/build-order-row"), () => ({
+	buildOrderRow: vi.fn(() => ({ id: "order-1", quantityLabel: "2.00" })),
+}));
+
+test("수량을 표시용 행으로 변환합니다", () => {
+	const row = buildOrderRow({ id: "order-1", quantity: 2, status: "open" });
+
+	expect(row).toStrictEqual({ id: "order-1", quantityLabel: "2.00" });
+});
+```
 
 **Correct 1 (검증 대상 모듈의 mock을 지우고 실제 변환을 실행합니다):**
 
-<<< ../examples/vitest-mock-dependencies-without-replacing-the-subject/02-correct.test.ts
+```ts
+// src/page/orders/_function/build-order-row.test.ts
+import { expect, test } from "vitest";
+
+import { buildOrderRow } from "@/page/orders/_function/build-order-row";
+
+test("수량을 표시용 행으로 변환합니다", () => {
+	const row = buildOrderRow({ id: "order-1", quantity: 2, status: "open" });
+
+	expect(row).toStrictEqual({ id: "order-1", quantityLabel: "2.00" });
+});
+```

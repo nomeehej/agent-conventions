@@ -1,21 +1,13 @@
 ---
-title: Wait for State and Register Events Before Actions
-titleKo: 화면 상태 대기와 액션 전 이벤트 대기 등록
-impact: HIGH
-impactDescription: 임의의 대기 시간과 이벤트 등록 순서로 생기는 불안정한 실패를 줄입니다
-appliesWhen:
-  - 브라우저 테스트의 대기, 상태 단언, 요청, 다운로드, 팝업 이벤트 검사를 바꿀 때
-tags: testing, playwright
+layer: brief
 ---
 
-## Wait for State and Register Events Before Actions
+# 화면 상태 대기와 액션 전 이벤트 대기 등록
 
-**Impact: HIGH (임의의 대기 시간과 이벤트 등록 순서로 생기는 불안정한 실패를 줄입니다)**
+화면 상태는 `await expect`의 재시도 matcher로 기다리고, 요청, 다운로드, 팝업은 액션 전에 대기를 등록합니다.
+sleep, `networkidle`, `force`로 대신하지 않으며 그 밖의 값은 `expect.poll`로 기다립니다.
 
-화면 상태는 `await expect`와 locator의 재시도 가능한 matcher로 기다립니다.
-요청, 다운로드, 팝업처럼 놓칠 수 있는 이벤트는 그 이벤트를 발생시키는 액션 전에 대기를 등록합니다.
-
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -25,7 +17,7 @@ flowchart LR
 	q3 -- 아니요 --> r4("locator, page의<br>재시도 matcher")
 ```
 
-### 상태 대기
+## 상태 대기
 
 표시, 문구, 개수, URL은 그 locator나 page의 재시도 matcher로 기다립니다.
 web-first matcher가 없는 관측값은 상한이 있는 `expect.poll`로 기다립니다.
@@ -35,7 +27,7 @@ web-first matcher가 없는 관측값은 상한이 있는 `expect.poll`로 기�
 제품이 정한 지연 시간(2초 안에 사라져야 하는 조건 등)은 그 값을 `timeout`으로 적은 별도 단언으로 둡니다.
 실패하면 마지막 관측값이 남도록 단언 메시지를 씁니다.
 
-### 이벤트 등록
+## 이벤트 등록
 
 `page.waitForEvent`, `page.waitForResponse`가 돌려준 Promise를 액션 전에 만들고 액션 뒤에 `await`합니다.
 액션 뒤에 등록하면 그 사이에 끝난 이벤트를 놓칠 수 있습니다.
@@ -46,12 +38,57 @@ web-first matcher가 없는 관측값은 상한이 있는 `expect.poll`로 기�
 
 **Incorrect 1 (고정 시간 뒤에 한 번만 문구를 읽습니다):**
 
-<<< ../examples/playwright-wait-for-state-and-register-events-before-actions/01-incorrect.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Then, When } from "@test/_fixture/scenario";
+
+test("조회가 끝나면 완료 문구가 표시됩니다", async ({ page }) => {
+	When("주문 화면에 진입하고 1초를 기다립니다");
+	await page.goto("/orders");
+	await page.waitForTimeout(1000);
+
+	Then("조회 완료 문구가 표시됩니다");
+	expect(await page.getByRole("status").textContent()).toBe("조회했습니다");
+});
+```
 
 **Correct 1 (문구가 계약을 만족할 때까지 제한 시간 안에서 재시도합니다):**
 
-<<< ../examples/playwright-wait-for-state-and-register-events-before-actions/02-correct.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Then, When } from "@test/_fixture/scenario";
+
+test("조회가 끝나면 완료 문구가 표시됩니다", async ({ page }) => {
+	When("주문 화면에 진입합니다");
+	await page.goto("/orders");
+
+	Then("조회 완료 문구가 표시됩니다");
+	await expect(page.getByRole("status")).toHaveText("조회했습니다");
+});
+```
 
 **Correct (액션 전에 등록한 대기로 다운로드 이벤트를 놓치지 않습니다):**
 
-<<< ../examples/playwright-wait-for-state-and-register-events-before-actions/03-correct.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Given, Then, When } from "@test/_fixture/scenario";
+
+test("다운로드를 클릭하면 주문 파일을 받습니다", async ({ page }) => {
+	Given("주문 목록을 열었습니다");
+	await page.goto("/orders");
+
+	When("다운로드 버튼을 누릅니다");
+	const pendingDownload = page.waitForEvent("download");
+	await page.getByRole("button", { name: "다운로드", exact: true }).click();
+	const download = await pendingDownload;
+
+	Then("orders.xlsx 파일을 받습니다");
+	expect(download.suggestedFilename()).toBe("orders.xlsx");
+});
+```

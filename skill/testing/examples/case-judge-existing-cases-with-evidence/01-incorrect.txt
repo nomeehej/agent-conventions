@@ -1,2 +1,0 @@
-order-list.integration.spec.ts에서 사례 3개 삭제
-이유: 커버리지가 91% 그대로이고 1년 동안 실패한 적이 없음

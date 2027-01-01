@@ -182,6 +182,7 @@ const renderListItem = (rule: SkillRule): string => {
 //
 // @desc        두 표시 사이를 규칙의 목록으로 바꾼 글을 반환하며, 표시 밖은 그대로 둡니다.
 // @constraint  압축 뒤에 잘려도 되도록, 도구가 없는 규칙, 일부를 확인하는 규칙, 전부 확인하는 규칙의 차례로 적습니다.
+// @constraint  도구가 확인하는 규칙이 없으면, 읽을 내용이 없는 제목과 안내를 적지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): string => {
 	const [head = "", afterStart = ""] = source.split(listStartMarker);
@@ -189,6 +190,11 @@ export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): strin
 	const judged = rules.filter((rule) => rule.checkedBy === undefined);
 	const partlyChecked = rules.filter((rule) => rule.checkedBy !== undefined && rule.layer !== "check");
 	const fullyChecked = rules.filter((rule) => rule.layer === "check");
+	const checked = [...partlyChecked, ...fullyChecked];
+	const checkedIntro = [
+		checkedSectionHeading,
+		"`검사:`에 적힌 부분만 도구가 확인하므로 나머지는 직접 확인합니다.\n프로젝트에 그 도구가 없으면 전부 직접 확인합니다.",
+	];
 	const blocks = [
 		listStartMarker,
 		"## 판단하는 규칙",
@@ -198,9 +204,8 @@ export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): strin
 			"`원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다.",
 		].join("\n"),
 		...judged.map(renderListItem),
-		checkedSectionHeading,
-		"`검사:`에 적힌 부분만 도구가 확인하므로 나머지는 직접 확인합니다.\n프로젝트에 그 도구가 없으면 전부 직접 확인합니다.",
-		...[...partlyChecked, ...fullyChecked].map(renderListItem),
+		...(checked.length > 0 ? checkedIntro : []),
+		...checked.map(renderListItem),
 		listEndMarker,
 	];
 

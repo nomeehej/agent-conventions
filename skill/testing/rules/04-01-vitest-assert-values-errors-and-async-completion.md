@@ -1,16 +1,11 @@
 ---
-title: Assert Values Errors and Async Completion
-titleKo: 계약에 맞는 matcher 선택과 비동기 단언의 완료 대기
-impact: HIGH
-impactDescription: 느슨한 비교와 완료되지 않은 비동기 작업으로 생기는 거짓 통과를 막습니다
-appliesWhen:
-  - Vitest 단언, 예외 검사, Promise 반환이나 비동기 테스트 본문을 추가, 변경할 때
-tags: testing, vitest
+layer: brief
 ---
 
-## Assert Values Errors and Async Completion
+# 계약에 맞는 matcher 선택과 비동기 단언의 완료 대기
 
-**Impact: HIGH (느슨한 비교와 완료되지 않은 비동기 작업으로 생기는 거짓 통과를 막습니다)**
+matcher는 계약(`toStrictEqual`, 부분 비교, `toThrow`)에 맞추고 Promise 단언은 `await`합니다.
+단언이 실행되지 않을 수 있는 `catch` 블록으로 예외를 검사하지 않습니다.
 
 값과 오류는 계약에 맞는 matcher로 확인합니다.
 비동기 단언은 완료까지 기다립니다.
@@ -32,8 +27,32 @@ Jest 전역이나 다른 러너의 API를 섞지 않고 `vitest`에서 가져온
 
 **Incorrect 1 (Promise가 성공해도 catch의 단언이 실행되지 않아 통과합니다):**
 
-<<< ../examples/vitest-assert-values-errors-and-async-completion/01-incorrect.test.ts
+```ts
+// src/service/orders.test.ts
+import { expect, test } from "vitest";
+
+import { getOrder } from "@/service/orders";
+
+test("없는 주문은 오류로 거부됩니다", async () => {
+	const request = getOrder("missing");
+
+	await request.catch((error: unknown) => {
+		expect(error).toBeDefined();
+	});
+});
+```
 
 **Correct 1 (거부와 오류 문구를 await한 matcher로 확인합니다):**
 
-<<< ../examples/vitest-assert-values-errors-and-async-completion/02-correct.test.ts
+```ts
+// src/service/orders.test.ts
+import { expect, test } from "vitest";
+
+import { getOrder } from "@/service/orders";
+
+test("없는 주문은 오류로 거부됩니다", async () => {
+	const request = getOrder("missing");
+
+	await expect(request).rejects.toThrow("주문이 없습니다");
+});
+```

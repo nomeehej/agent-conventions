@@ -1,18 +1,13 @@
 ---
-title: Prove Regressions Detect the Original Failure
-titleKo: 회귀 테스트의 원래 결함 검출 확인
-impact: HIGH
-impactDescription: 수정한 구현에서 통과만 하는 테스트와 결함을 검출하는 테스트를 구분합니다
-appliesWhen:
-  - 버그 재현 테스트를 추가하거나 기존 실패 테스트와 기준값을 수정할 때
-tags: testing, verification
+layer: full
+readWhen: 고친 결함을 재현할 때
 ---
 
-## Prove Regressions Detect the Original Failure
+# 회귀 테스트의 원래 결함 검출 확인
 
-**Impact: HIGH (수정한 구현에서 통과만 하는 테스트와 결함을 검출하는 테스트를 구분합니다)**
+버그를 막는 테스트는 결함이 있는 상태에서 그 결함 때문에 실패하고 수정 뒤 통과하는지 확인합니다.
+재현하지 못하면 그대로 보고하고, 이를 모든 변경의 TDD 의무로 넓히지 않습니다.
 
-버그를 막는 테스트는 원래 결함이 있는 상태에서 그 결함 때문에 실패하고 수정 후 통과하는지 확인합니다.
 가져오기 오류, 서버 시작 실패처럼 다른 원인의 실패를 재현 근거로 삼지 않습니다.
 
 ```mermaid
@@ -32,8 +27,28 @@ flowchart LR
 
 **Incorrect 1 (호출이 예외를 던지지 않는지만 확인합니다):**
 
-<<< ../examples/verification-prove-regressions-detect-the-original-failure/01-incorrect.test.ts
+```ts
+// src/util/number/format-quantity.test.ts
+import { expect, test } from "vitest";
+
+import { formatQuantity } from "@/util/number/format-quantity";
+
+test("0도 수량으로 처리합니다", () => {
+	expect(() => formatQuantity(0)).not.toThrow();
+});
+```
 
 **Correct 1 (원래 결함인 0의 빈 값 처리를 구체적인 결과로 검출합니다):**
 
-<<< ../examples/verification-prove-regressions-detect-the-original-failure/02-correct.test.ts
+```ts
+// src/util/number/format-quantity.test.ts
+import { expect, test } from "vitest";
+
+import { formatQuantity } from "@/util/number/format-quantity";
+
+test("0도 수량으로 처리합니다", () => {
+	const label = formatQuantity(0);
+
+	expect(label).toBe("0.00");
+});
+```

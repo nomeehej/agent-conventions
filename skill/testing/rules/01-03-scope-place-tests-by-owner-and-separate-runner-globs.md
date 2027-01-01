@@ -1,21 +1,17 @@
 ---
-title: Place Tests by Owner and Separate Runner Globs
-titleKo: 테스트 파일의 소유자별 배치와 러너 수집 범위 분리
-impact: MEDIUM
-impactDescription: 테스트 위치를 예측할 수 있고 다른 러너의 파일이 잘못 실행되지 않습니다
-appliesWhen:
-  - 테스트 파일, fixture의 위치나 이름을 정하거나 러너의 수집 패턴, project, 스크립트를 바꿀 때
-tags: testing, scope
+layer: full
+readWhen: 파일의 자리, 이름, 수집 범위를 정할 때
 ---
 
-## Place Tests by Owner and Separate Runner Globs
+# 테스트 파일의 소유자별 배치와 러너 수집 범위 분리
 
-**Impact: MEDIUM (테스트 위치를 예측할 수 있고 다른 러너의 파일이 잘못 실행되지 않습니다)**
+함수 테스트는 대상 옆, fixture는 `test/_fixture/`, 화면과 여정은 프로젝트에 구조가 없으면 `test/<화면>/`에 둡니다.
+앱, 저장소, 프로세스, 화면을 시작하는 테스트는 이름에 경계를 적고 러너의 수집 범위를 나눕니다.
 
 함수 테스트는 대상 함수 가까이에, 화면과 여정 테스트는 소유 화면을 찾기 쉬운 위치에 둡니다.
 여러 러너가 있으면 파일 이름과 수집 패턴을 함께 정해 서로의 테스트를 실행하지 않게 합니다.
 
-### 파일 배치
+## 파일 배치
 
 | 파일 | 배치 기준 |
 | --- | --- |
@@ -26,13 +22,13 @@ tags: testing, scope
 | 실제 브라우저의 부품 테스트 | 부품 옆 `<부품>.browser.test.tsx`로 둡니다 |
 | 흉내 낸 DOM의 부품 테스트 | 부품 옆 `<부품>.test.tsx`로 둡니다 |
 | 흉내 낸 DOM의 화면 테스트 | `test/<화면>/<화면>-<주제>.screen.test.ts`로 둡니다 |
-| 화면, 앱 여정 | 프로젝트에 구조가 없으면 `test/<화면>/<화면>-<주제>.integration.spec.ts`, `<화면>-<주제>.e2e.spec.ts`로 둡니다. 파일 하나의 범위는 `playwright-keep-one-subject-per-spec-file-and-group-by-setup`이 정합니다. `test/`의 폴더는 화면이나 여정의 이름을 따르고 부품 이름 폴더를 두지 않습니다 |
-| fixture, 지원 파일 | 여러 테스트가 쓰므로 `test/_fixture/`에 모읍니다. 파일 하나의 범위는 `playwright-keep-one-subject-per-support-file`이 정합니다 |
+| 화면, 앱 여정 | 프로젝트에 구조가 없으면 `test/<화면>/<화면>-<주제>.integration.spec.ts`, `<화면>-<주제>.e2e.spec.ts`로 둡니다. 파일 하나의 범위는 5.5가 정합니다. `test/`의 폴더는 화면이나 여정의 이름을 따르고 부품 이름 폴더를 두지 않습니다 |
+| fixture, 지원 파일 | 여러 테스트가 쓰므로 `test/_fixture/`에 모읍니다. 파일 하나의 범위는 5.6이 정합니다 |
 
 폴더 번호, 케이스 ID, 별칭, 실제 폴더 이름은 프로젝트 문서가 정합니다.
 단순 이동을 이유로 무관한 테스트와 프로덕션 파일을 재배치하지 않습니다.
 
-### 파일 이름과 수집 패턴
+## 파일 이름과 수집 패턴
 
 파일 이름은 사례가 시작하는 것을 나타냅니다.
 앱 조립, 저장소, 프로세스, 화면을 시작하는 테스트는 이름에 경계를 적고 `<대상>.test.ts`에 두지 않습니다.
@@ -44,7 +40,7 @@ tags: testing, scope
 | `src/**/*.test.tsx` | `*.browser.test.tsx` | 흉내 낸 DOM project에서 뺍니다 |
 | Playwright의 `testMatch` | `test/`의 `*.screen.test.ts` | Vitest만 수집하도록 `testMatch`를 `*.spec.ts` 파일로 좁힙니다 |
 
-### Vitest project
+## Vitest project
 
 Vitest의 project는 루트 vite 설정의 `test.projects`에 나란히 둡니다.
 `extends: true`인 project는 루트의 `test` 설정도 물려받습니다.
@@ -58,8 +54,28 @@ unit 전용 `setupFiles`, `environment`는 unit project 안에 둡니다.
 
 **Incorrect 1 (역할이 섞여 어떤 러너가 읽는지 알기 어렵습니다):**
 
-<<< ../examples/scope-place-tests-by-owner-and-separate-runner-globs/01-incorrect.txt
+```text
+test/
+  format-quantity.spec.ts
+  reports.spec.ts
+  helpers.spec.ts
+
+Vitest include: test/**/*.spec.ts
+Playwright testMatch: test/**/*.spec.ts
+```
 
 **Correct 1 (파일 위치와 수집 범위를 함께 정합니다):**
 
-<<< ../examples/scope-place-tests-by-owner-and-separate-runner-globs/02-correct.txt
+```text
+src/util/number/format-quantity.test.ts
+src/service/msw/handlers.test.ts
+src/component/ui/date-picker/date-picker.browser.test.tsx
+test/_golden/order-rows.test.ts
+test/reports/reports.integration.spec.ts
+test/reports/reports.e2e.spec.ts
+test/_fixture/reports.ts
+
+Vitest projects(루트 vite.config.ts의 test.projects): unit src/**/*.test.ts, golden test/_golden/**/*.test.ts, browser src/component/**/*.browser.test.tsx
+Vitest scripts: test:unit vitest run --project unit, test:component vitest run --project browser
+Playwright testMatch: test/**/*.integration.spec.ts, test/**/*.e2e.spec.ts
+```

@@ -52,7 +52,7 @@ export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampl
 	return groups.flatMap((group, order) =>
 		group.blocks.map((block, position) => {
 			const suffix = group.blocks.length > 1 ? `-${position + 1}` : "";
-			const testSuffix = /^\/\/ \S+(\.(?:test|spec))\.tsx?$/m.exec(block.code.split("\n")[0] ?? "")?.[1] ?? "";
+			const testSuffix = /^\/\/ \S+(\.(?:test|spec|config))\.tsx?$/m.exec(block.code.split("\n")[0] ?? "")?.[1] ?? "";
 			const extension = extensionByLanguage[block.lang] ?? block.lang;
 			const name = `${String(order).padStart(2, "0")}-${group.kind}${suffix}${testSuffix}.${extension}`;
 

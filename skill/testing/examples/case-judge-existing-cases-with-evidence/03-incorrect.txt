@@ -1,4 +1,0 @@
-지움  order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'
-  잡던 고장  방향키를 눌러도 선택이 바뀌지 않음
-# [!code error]
-  남은 사례  order-list.e2e.spec.ts의 '거른 목록에서 상세를 보고 돌아옵니다'

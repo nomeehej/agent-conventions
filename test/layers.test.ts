@@ -120,6 +120,19 @@ test("the entrypoint list replaces only the text between the markers and ends wi
 	assert.equal(renderSkillEntrypoint(rendered, rules), rendered);
 });
 
+test("the entrypoint list has no checked section when no rule is checked", () => {
+	const source = "<!-- rules:start -->\n<!-- rules:end -->\n";
+	const rules = [
+		buildRule({fileName: "01-01-a.md", layer: "brief"}),
+		buildRule({fileName: "01-02-b.md", layer: "full", readWhen: "표를 볼 때"}),
+	];
+	const rendered = renderSkillEntrypoint(source, rules);
+
+	assert.equal(rendered.includes("## 검사가 보는 규칙"), false);
+	assert.equal(rendered.includes("`검사:`"), false);
+	assert.match(rendered, /원문: 표를 볼 때\n\n```ts\nconst value = 1;\n```\n\n<!-- rules:end -->/);
+});
+
 test("a number in prose must be a rule, and code, links and versions are not numbers", () => {
 	const source =
 		"3.8을 따르고 comment 4.1을 봅니다. 없는 9.9와 comment 7.7, `comment` 6.6.\n`1.5px`와 [문서](https://x.dev/2.3) v4.2.1\n```ts\n8.8\n```";

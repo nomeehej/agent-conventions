@@ -939,7 +939,7 @@ declare module "@/service/__kubb/msw/handlers" {
 	export const handlers: import("msw").RequestHandler[];
 }
 declare module "@/service/mock/make-orders" {
-	export const makeOrders: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct").makeOrders;
+	export const makeOrders: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct-1").makeOrders;
 }
 declare module "@/service/__kubb/mock/coupons/get-coupons" {
 	export const createGetCouponsStatus200: (data?: Partial<import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200>) => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
@@ -951,13 +951,13 @@ declare module "@/service/mock/make-coupons" {
 	export const makeCoupons: () => import("@/service/__kubb/type/orders/get-orders").GetOrdersStatus200;
 }
 declare module "@/service/msw/orders/get-orders" {
-	export const getOrdersMockHandler: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/03-correct").getOrdersMockHandler;
+	export const getOrdersMockHandler: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct-2").getOrdersMockHandler;
 }
 declare module "@/service/msw/handlers" {
-	export const mockHandlers: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/04-correct").mockHandlers;
+	export const mockHandlers: typeof import("./testing/examples/network-compose-generated-contracts-through-owned-builders/02-correct-3").mockHandlers;
 }
 declare module "@/service/msw/_constant/mock" {
-	export const mock_unhandled_api_prefix: typeof import("./testing/examples/network-detect-unhandled-api-requests/03-correct").mock_unhandled_api_prefix;
+	export const mock_unhandled_api_prefix: typeof import("./testing/examples/network-detect-unhandled-api-requests/03-correct-1").mock_unhandled_api_prefix;
 }
 declare module "@test/_fixture/create-mock-route" {
 	export const createMockRoute: typeof import("./testing/examples/network-share-handlers-across-browser-and-node/03-correct").createMockRoute;

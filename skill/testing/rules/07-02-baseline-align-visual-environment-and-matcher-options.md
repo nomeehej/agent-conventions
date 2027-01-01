@@ -1,19 +1,14 @@
 ---
-title: Align Visual Environment and Matcher Options
-titleKo: 시각 비교의 렌더 환경과 matcher 설정 일치
-impact: HIGH
-impactDescription: 렌더 환경 차이를 통제하고 허용치가 실제 비교에 적용되게 합니다
-appliesWhen:
-  - 이미지 기준값, 캡처 대상, 렌더 안정화, 비교 허용치나 matcher 설정을 바꿀 때
-tags: testing, baseline
+layer: full
+readWhen: 허용치나 기준 이미지를 바꿀 때
 ---
 
-## Align Visual Environment and Matcher Options
+# 시각 비교의 렌더 환경과 matcher 설정 일치
 
-**Impact: HIGH (렌더 환경 차이를 통제하고 허용치가 실제 비교에 적용되게 합니다)**
+시각 비교는 기준값과 같은 렌더 환경에서 데이터와 시각을 고정하고, 안정된 필요한 영역만 비교합니다.
 
-시각 비교는 기준값과 같은 브라우저, OS, 폰트, 뷰포트 등 필요한 렌더 환경에서 실행합니다.
-데이터와 시각을 통제하고 이미지가 안정된 뒤 필요한 영역만 비교합니다.
+기준값과 같은 브라우저, OS, 폰트, 뷰포트처럼 필요한 렌더 환경에서 실행합니다.
+이미지가 안정된 뒤 비교합니다.
 
 | 실제 비교 | 적용할 설정 |
 | --- | --- |
@@ -31,12 +26,56 @@ canvas의 사용자 액션이나 레이아웃 자체가 대상이면 이미지 �
 
 **Incorrect 1 (Buffer 비교도 쓰는 프로젝트에서 `toHaveScreenshot`에만 허용치를 설정합니다):**
 
-<<< ../examples/baseline-align-visual-environment-and-matcher-options/01-incorrect.config.ts
+```ts
+// playwright.config.ts
+import { defineConfig } from "@playwright/test";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Playwright의 설정
+//
+// @constraint  이 프로젝트에서는 이미지 Buffer를 expect(buffer).toMatchSnapshot()으로도 비교합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export default defineConfig({
+	expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
+	use: { viewport: { width: 1280, height: 720 }, timezoneId: "Asia/Seoul" },
+});
+```
 
 **Correct 1 (Buffer 비교도 쓰는 프로젝트에서 `toMatchSnapshot`에도 같은 허용치를 설정합니다):**
 
-<<< ../examples/baseline-align-visual-environment-and-matcher-options/02-correct.config.ts
+```ts
+// playwright.config.ts
+import { defineConfig } from "@playwright/test";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// Playwright의 설정
+//
+// @constraint  이 프로젝트에서는 이미지 Buffer를 expect(buffer).toMatchSnapshot()으로도 비교합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export default defineConfig({
+	expect: {
+		toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
+		toMatchSnapshot: { maxDiffPixelRatio: 0.01 },
+	},
+	use: { viewport: { width: 1280, height: 720 }, timezoneId: "Asia/Seoul" },
+});
+```
 
 **Correct (데이터와 렌더 완료를 확인한 locator를 toHaveScreenshot으로 비교합니다):**
 
-<<< ../examples/baseline-align-visual-environment-and-matcher-options/03-correct.test.ts
+```ts
+// test/orders/chart.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Given, Then } from "@test/_fixture/scenario";
+
+test("차트 이미지가 기준값과 같습니다", async ({ page }) => {
+	Given("고정 데이터로 그린 수량 차트가 렌더를 마쳤습니다");
+	await page.goto("/orders/chart");
+	const chart = page.getByTestId("quantity-chart");
+	await expect(chart).toHaveAttribute("data-state", "ready");
+
+	Then("차트 이미지가 기준값과 같습니다");
+	await expect(chart).toHaveScreenshot("quantity-chart.png");
+});
+```

@@ -1,24 +1,18 @@
 ---
-title: Choose the Smallest Reliable Test Boundary
-titleKo: 계약이 실행되는 가장 작은 테스트 층 선택
-impact: HIGH
-impactDescription: 검증에 필요한 실제 경계를 유지하면서 실행 비용과 실패 원인을 줄입니다
-appliesWhen:
-  - 새 테스트의 실행 환경이나 unit, component, integration, E2E 범위를 정할 때
-  - 제외: 기존 테스트의 기대 문구만 고치는 경우
-tags: testing, scope
+layer: full
+readWhen: 층이나 실행 환경을 정할 때
 ---
 
-## Choose the Smallest Reliable Test Boundary
+# 계약이 실행되는 가장 작은 테스트 층 선택
 
-**Impact: HIGH (검증에 필요한 실제 경계를 유지하면서 실행 비용과 실패 원인을 줄입니다)**
+층은 사례가 시작하는 것으로 나누고 계약이 실행되는 가장 작은 층에 둡니다.
+화면 하나 안에서 끝나는 계약은 integration입니다.
 
-테스트의 층은 사례가 시작하는 것으로 나눕니다.
-검증할 계약을 먼저 적고 그 계약이 실제로 실행되는 가장 작은 층을 선택합니다.
+검증할 계약을 먼저 적습니다.
 러너 이름이나 화면 수로 층을 정하지 않습니다.
 타입이나 린터가 막는 규칙은 테스트로 쓰지 않습니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -37,14 +31,14 @@ flowchart LR
 | 프로세스 안의 앱, DB, 임시 폴더 | integration | 앱 조립, 미들웨어, 쿼리, 저장 결과를 봅니다 |
 | 실제 프로세스 | E2E | 종료 코드, 출력, 신호 처리, 디스크에 남은 파일, 포트와 전송을 봅니다 |
 | 브라우저의 앱 | 앱 E2E | 앱 진입, 라우팅, 세션 전달, 파일 처리의 실제 여정을 통과합니다. 화면 하나 안에서 끝나는 계약은 integration으로 둡니다 |
-| 브라우저의 앱과 실제 서버 | 실제 시스템 E2E | 서버 인증, 저장까지 주장할 때 해당 서버와 저장 경계를 포함합니다. 선택 층입니다(`network-state-real-and-mocked-system-boundaries`) |
+| 브라우저의 앱과 실제 서버 | 실제 시스템 E2E | 서버 인증, 저장까지 주장할 때 해당 서버와 저장 경계를 포함합니다. 선택 층입니다(6.3) |
 
 작은 층부터 묻고 처음 '예'가 나온 층에 둡니다.
 큰 층부터 물으면 큰 층에 사례가 모입니다.
 앱을 열면 다 보인다는 이유로 큰 층을 선택하기 때문입니다.
-층마다 남기는 사례는 `case-keep-cases-that-need-what-the-layer-starts`가 정합니다.
+층마다 남기는 사례는 2.5가 정합니다.
 
-### 실행 환경
+## 실행 환경
 
 층과 실행 환경은 따로 정합니다.
 층은 사례가 시작하는 것으로, 실행 환경은 계약이 읽는 내용으로 정합니다.
@@ -58,7 +52,7 @@ flowchart LR
 실제 브라우저가 필요하다는 이유로 층을 올리지 않습니다.
 부품 하나의 브라우저 동작은 component에서 봅니다.
 
-### 화면 integration과 앱 E2E
+## 화면 integration과 앱 E2E
 
 브라우저의 앱을 시작하는 사례는 검증 대상으로 다시 나눕니다.
 화면이 열려 있는 상태가 준비이고 계약이 그 화면 안에서 끝나면 integration입니다.
@@ -73,11 +67,11 @@ flowchart LR
 | mock 모드의 앱을 브라우저로 엽니다 | service worker를 막고 테스트의 mock API가 공유 handler 목록으로 정합니다 |
 | 화면을 흉내 낸 DOM에 렌더합니다 | Node의 mock 서버가 같은 공유 handler 목록으로 정합니다 |
 
-두 방법을 함께 쓰는 프로젝트는 브라우저가 필요한 사례만 앱을 열어 확인합니다(`scope-state-why-a-case-needs-a-browser`).
+두 방법을 함께 쓰는 프로젝트는 브라우저가 필요한 사례만 앱을 열어 확인합니다(1.7).
 부품을 따로 mount하는 테스트 전용 페이지(gallery)는 두지 않습니다.
 구역의 상태는 응답과 주소로 만들고 화면에 보이는 결과로 확인합니다.
 
-### 층별 분담
+## 층별 분담
 
 | 검증할 내용 | 층 |
 | --- | --- |
@@ -88,18 +82,18 @@ flowchart LR
 
 단순 래퍼나 서드파티 자체의 동작을 반복하는 테스트는 추가하지 않습니다.
 
-### UI가 없는 코드
+## UI가 없는 코드
 
 UI가 없는 코드도 같은 질문으로 나눕니다.
 실제 프로세스를 띄운 테스트는 출력이 명령과 이어졌는지를 대표 사례로 확인합니다.
 인자의 판정과 출력할 글의 조립은 그 함수의 unit 테스트로 봅니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `scope-assign-one-runner-to-each-boundary`: 층마다의 기본 러너
-- `vitest-assert-only-what-a-simulated-dom-computes`: 흉내 낸 DOM이 계산하지 못하는 결과
-- `network-share-handlers-across-browser-and-node`: 공유 handler 목록을 함께 쓰는 방법
-- `network-state-real-and-mocked-system-boundaries`: mock 서버를 쓰는 앱 E2E가 증명하는 범위
+- 1.5: 층마다의 기본 러너
+- 4.3: 흉내 낸 DOM이 계산하지 못하는 결과
+- 6.5: 공유 handler 목록을 함께 쓰는 방법
+- 6.3: mock 서버를 쓰는 앱 E2E가 증명하는 범위
 
 참고: [Ham Vocke: 실용적인 테스트 피라미드](https://martinfowler.com/articles/practical-test-pyramid.html),
 [Kent C. Dodds: 테스트 층별 비용과 신뢰](https://kentcdodds.com/blog/write-tests),
@@ -107,8 +101,35 @@ UI가 없는 코드도 같은 질문으로 나눕니다.
 
 **Incorrect 1 (브라우저 전체에서 숫자 포맷만 확인합니다):**
 
-<<< ../examples/scope-choose-the-smallest-reliable-boundary/01-incorrect.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Given, Then, When } from "@test/_fixture/scenario";
+
+test("수량은 소수 두 자리로 표시됩니다", async ({ page }) => {
+	Given("주문 등록 화면을 열었습니다");
+	await page.goto("/orders/new");
+
+	When("수량에 1234를 입력합니다");
+	await page.getByLabel("수량").fill("1234");
+
+	Then("수량이 1,234.00으로 표시됩니다");
+	await expect(page.getByRole("status")).toHaveText("1,234.00");
+});
+```
 
 **Correct 1 (실제 포맷 함수만 실행합니다):**
 
-<<< ../examples/scope-choose-the-smallest-reliable-boundary/02-correct.test.ts
+```ts
+// src/util/number/format-quantity.test.ts
+import { expect, test } from "vitest";
+
+import { formatQuantity } from "@/util/number/format-quantity";
+
+test("수량은 소수 두 자리로 표시됩니다", () => {
+	const label = formatQuantity(1234);
+
+	expect(label).toBe("1,234.00");
+});
+```

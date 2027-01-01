@@ -1,33 +1,28 @@
 ---
-title: Assign a Primary Layer and Check Wiring
-titleKo: 테스트 층별 책임과 상위 층의 연결 확인
-impact: HIGH
-impactDescription: 중복 비용을 줄이면서 함수와 화면 사이의 연결 누락을 검출합니다
-appliesWhen:
-  - 같은 기능의 unit, component, integration, E2E 테스트 책임을 나누거나 중복을 정리할 때
-tags: testing, scope
+layer: full
+readWhen: 층 사이의 중복을 정리할 때
 ---
 
-## Assign a Primary Layer and Check Wiring
+# 테스트 층별 책임과 상위 층의 연결 확인
 
-**Impact: HIGH (중복 비용을 줄이면서 함수와 화면 사이의 연결 누락을 검출합니다)**
+입력 조합은 책임이 있는 한 층에서 검증하고, 상위 층에는 화면, 엔드포인트,
+명령마다 연결을 확인하는 대표 사례 하나를 둡니다.
+계약이 다르면 입력이 같아도 두 사례를 남깁니다.
 
-상세한 입력 조합은 주된 책임이 있는 층에서 검증하고 상위 층에는 실제 연결을 확인하는 대표 사례를 둡니다.
-
-### 판단 기준
+## 판단 기준
 
 | 계약 | 주된 층 |
 | --- | --- |
 | 부품 하나의 프롭스에 따른 모양, 입력, 키보드와 마우스 조작, 접근성 | component |
 | 화면 구역의 응답, URL, 화면이 만드는 주소 | integration |
 | 화면에 도착하는 일, 화면 사이의 이동, 히스토리 | 앱 E2E |
-| HTTP 엔드포인트의 응답, 권한, 남은 상태 | integration. 앱을 프로세스 안에 올리고 자기 DB를 실제 엔진으로 실행합니다(`server-call-the-app-in-process`, `server-run-the-owned-database-for-real`) |
+| HTTP 엔드포인트의 응답, 권한, 남은 상태 | integration. 앱을 프로세스 안에 올리고 자기 DB를 실제 엔진으로 실행합니다(10.1, 10.2) |
 
 같은 상태를 두 층에서 보지 않습니다.
 부품의 선택, 열림, 오류 표시는 component에서 단언합니다.
 integration은 구역이 그 부품에 값을 연결했는지만 확인합니다.
 
-### 상위 층의 대표 사례
+## 상위 층의 대표 사례
 
 상위 층에서는 함수의 전체 경우의 수를 다시 순회하는 대신 연결이 끊겼을 때 실패할 사례를 선택합니다.
 아래 층의 규칙이 이어졌는지 보는 대표 사례는 화면, 엔드포인트, 명령마다 하나입니다.
@@ -37,7 +32,7 @@ integration은 구역이 그 부품에 값을 연결했는지만 확인합니다
 두 사례를 유지합니다.
 함수가 맞아도 바인딩이 틀릴 수 있기 때문입니다.
 
-### 이동
+## 이동
 
 | 이동에서 확인할 내용 | 층 |
 | --- | --- |
@@ -50,8 +45,42 @@ integration은 구역이 그 부품에 값을 연결했는지만 확인합니다
 
 **Incorrect 1 (화면에서 함수의 입력 조합을 모두 반복합니다):**
 
-<<< ../examples/scope-assign-a-primary-layer-and-check-wiring/01-incorrect.test.ts
+```ts
+// test/reports/reports.integration.spec.ts
+import { Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+const ranges = [
+	{ start: "2026-03-01", end: "2026-01-01" },
+	{ start: "2026-04-01", end: "2026-02-01" },
+	{ start: "2026-05-01", end: "2026-03-01" },
+];
+
+for (const range of ranges) {
+	test(`뒤집힌 기간 ${range.start}를 보정합니다`, async ({ page }) => {
+		When("뒤집힌 기간이 있는 URL로 보고서 화면에 진입합니다");
+		await page.goto(`/reports?startDate=${range.start}&endDate=${range.end}`);
+
+		Then("시작일과 종료일이 제 순서로 표시됩니다");
+		await expect(page.getByLabel("시작일")).toHaveValue(range.end);
+		await expect(page.getByLabel("종료일")).toHaveValue(range.start);
+	});
+}
+```
 
 **Correct 1 (화면에서는 URL과 입력란의 연결을 대표 사례로 확인합니다):**
 
-<<< ../examples/scope-assign-a-primary-layer-and-check-wiring/02-correct.test.ts
+```ts
+// test/reports/reports.integration.spec.ts
+import { Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+test("뒤집힌 URL 기간이 입력란에 보정돼 표시됩니다", async ({ page }) => {
+	When("뒤집힌 기간이 있는 URL로 보고서 화면에 진입합니다");
+	await page.goto("/reports?startDate=2026-03-01&endDate=2026-01-01");
+
+	Then("시작일과 종료일이 제 순서로 표시됩니다");
+	await expect(page.getByLabel("시작일")).toHaveValue("2026-01-01");
+	await expect(page.getByLabel("종료일")).toHaveValue("2026-03-01");
+});
+```

@@ -1,19 +1,10 @@
 ---
-title: Prepare State and Exercise the Target Journey
-titleKo: 사전조건의 직접 준비와 검증할 여정의 실제 수행
-impact: HIGH
-impactDescription: 불필요한 탐색을 줄이면서 라우팅과 상태 전달의 연결을 실제로 검증합니다
-appliesWhen:
-  - 브라우저 테스트의 초기 URL, 인증 준비, 이동 경로, 업로드나 다운로드 여정을 바꿀 때
-tags: testing, playwright
+layer: brief
 ---
 
-## Prepare State and Exercise the Target Journey
+# 사전조건의 직접 준비와 검증할 여정의 실제 수행
 
-**Impact: HIGH (불필요한 탐색을 줄이면서 라우팅과 상태 전달의 연결을 실제로 검증합니다)**
-
-검증 전 사전조건은 fixture, API, 딥링크로 직접 준비합니다.
-검증 대상인 클릭, 이동, URL 상태 전달은 실제 UI와 앱 진입점을 통과합니다.
+사전조건은 fixture, API, 딥링크로 바로 만들고, 검증 대상인 클릭, 이동, URL 전달은 실제 UI와 앱 진입점을 통과합니다.
 
 ```mermaid
 flowchart LR
@@ -30,8 +21,41 @@ flowchart LR
 
 **Incorrect 1 (상세 URL로 바로 열어 목록 링크의 연결을 건너뜁니다):**
 
-<<< ../examples/playwright-prepare-state-and-exercise-the-target-journey/01-incorrect.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Then, When } from "@test/_fixture/scenario";
+
+test("목록의 주문 링크로 상세에 진입합니다", async ({ page }) => {
+	When("주문 order-1의 상세에 바로 진입합니다");
+	await page.goto("/orders/order-1");
+
+	Then("그 주문의 상세 화면이 표시됩니다");
+	await expect(
+		page.getByRole("heading", { name: "주문 order-1" }),
+	).toBeVisible();
+});
+```
 
 **Correct 1 (사전조건인 목록 URL부터 검증할 링크로 이동합니다):**
 
-<<< ../examples/playwright-prepare-state-and-exercise-the-target-journey/02-correct.test.ts
+```ts
+// test/orders/orders.e2e.spec.ts
+import { expect, test } from "@playwright/test";
+
+import { Given, Then, When } from "@test/_fixture/scenario";
+
+test("목록의 주문 링크로 상세에 진입합니다", async ({ page }) => {
+	Given("주문 목록을 열었습니다");
+	await page.goto("/orders");
+
+	When("주문 order-1의 링크를 누릅니다");
+	await page.getByRole("link", { name: "주문 order-1", exact: true }).click();
+
+	Then("그 주문의 상세 화면이 표시됩니다");
+	await expect(
+		page.getByRole("heading", { name: "주문 order-1" }),
+	).toBeVisible();
+});
+```

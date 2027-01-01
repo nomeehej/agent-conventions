@@ -1,22 +1,16 @@
 ---
-title: Judge Existing Cases with Evidence
-titleKo: 기존 사례의 네 판정과 지우기 전에 적는 증거
-impact: HIGH
-impactDescription: 사례를 줄여도 그 사례가 잡던 고장을 남은 사례가 계속 잡습니다
-appliesWhen:
-  - 기존 사례를 지우거나 합치거나 더 가벼운 층으로 옮길 때
-  - 겹치는 사례나 기한이 지난 사례를 정리할 때
-tags: testing, case, evidence
+layer: full
+readWhen: 기존 사례를 정리할 때
 ---
 
-## Judge Existing Cases with Evidence
+# 기존 사례의 네 판정과 지우기 전에 적는 증거
 
-**Impact: HIGH (사례를 줄여도 그 사례가 잡던 고장을 남은 사례가 계속 잡습니다)**
+기존 사례는 남김, 합침, 내림, 지움으로 판정하고, 지우거나 합치면 사례 이름, 잡던 고장, 남은 사례를 적습니다.
+판정이 갈리면 남기며, 커버리지가 같거나 실패한 적이 없다는 것은 증거가 아닙니다.
 
-기존 사례는 남김, 합침, 내림, 지움 가운데 하나로 판정합니다.
 판정과 증거는 변경 설명의 사례 대조표에 적습니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -42,7 +36,7 @@ unit으로 내리려면 확인할 계산이 함수로 나뉘어 있어야 합니
 이미 있는 함수나 스키마에 export만 더하는 것은 괜찮습니다.
 정리하면서 사례가 없는 분기나 상태를 찾으면 사례를 더합니다.
 
-### 증거
+## 증거
 
 지우거나 합치는 사례마다 사례의 이름, 잡던 고장, 그 고장을 잡는 남은 사례의 이름을 적습니다.
 잡을 고장이 없는 사례와 기한이 지난 사례는 그 이유만 적습니다.
@@ -57,7 +51,7 @@ unit으로 내리려면 확인할 계산이 함수로 나뉘어 있어야 합니
 
 일부러 넣은 고장은 확인한 뒤 되돌립니다.
 
-### 변경 알림의 사례
+## 변경 알림의 사례
 
 변경 알림을 받아 다시 조회하는 사례를 지우거나 내리기 전에 대응을 확인하는 사례를 찾습니다.
 대응은 알림의 종류마다 어느 조회를 다시 읽는지입니다.
@@ -65,7 +59,7 @@ unit으로 내리려면 확인할 계산이 함수로 나뉘어 있어야 합니
 대응의 사례는 알림이 화면까지 닿는지를 확인하지 못하므로, 닿는지 보는 대표 사례 하나를 남깁니다.
 빠진 알림은 화면의 값이 늦게 바뀌는 고장이라 다른 사례의 실패로 드러나지 않습니다.
 
-### 여럿이 함께 지우는 경우
+## 여럿이 함께 지우는 경우
 
 한 사람이 증거로 적은 사례를 다른 사람이 지우면 그 고장을 잡는 사례가 없어집니다.
 각자의 변경만 보는 리뷰는 이것을 찾지 못합니다.
@@ -77,32 +71,65 @@ unit으로 내리려면 확인할 계산이 함수로 나뉘어 있어야 합니
 
 목록은 합치기 전에도 모두가 읽을 수 있는 곳에 둡니다.
 각자의 브랜치에 두면 서로 보이지 않습니다.
-자리는 프로젝트 계약이 정합니다(`scope-record-boundaries-in-the-project-contract`).
+자리는 프로젝트 계약이 정합니다(1.6).
 
-### 관련 규칙
+## 관련 규칙
 
-- `case-keep-cases-that-need-what-the-layer-starts`: 층마다 남기는 사례와 남기지 않는 사례
-- `case-count-cases-by-rule-and-skip-useless-ones`: 어느 층에서도 쓰지 않는 사례와 기한이 있는 사례
-- `verification-prove-regressions-detect-the-original-failure`: 고장을 넣어 실패를 확인하는 방법
+- 2.5: 층마다 남기는 사례와 남기지 않는 사례
+- 2.4: 어느 층에서도 쓰지 않는 사례와 기한이 있는 사례
+- 8.1: 고장을 넣어 실패를 확인하는 방법
 
 참고: [Stryker 문서: 넣은 고장을 테스트가 잡는지 보는 mutation testing](https://stryker-mutator.io/docs/).
 
 **Incorrect 1 (커버리지와 실패 이력만 보고 사례를 지웁니다):**
 
-<<< ../examples/case-judge-existing-cases-with-evidence/01-incorrect.txt
+```text
+order-list.integration.spec.ts에서 사례 3개 삭제
+이유: 커버리지가 91% 그대로이고 1년 동안 실패한 적이 없음
+```
 
 **Correct 1 (사례마다 판정, 잡던 고장, 남은 사례를 대조표에 적습니다):**
 
-<<< ../examples/case-judge-existing-cases-with-evidence/02-correct.txt
+```text
+order-list.integration.spec.ts의 사례 대조표
+
+지움  주문 1000건의 건수 표시
+  잡던 고장  999건을 넘는 건수를 그대로 표시함
+  남은 사례  format-order-count.test.ts의 '주문 1000건은 '주문 999건 이상'로 표시합니다'
+합침  상태로 거른 뒤의 건수 표시
+  잡던 고장  목록만 바뀌고 건수는 그대로임
+  남은 사례  '주문을 상태로 거르면 목록과 건수 표시가 함께 바뀝니다'로 단언을 옮김
+내림  방향키로 상태를 선택
+  잡던 고장  방향키를 눌러도 선택이 바뀌지 않음
+  새 사례    order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'
+  확인       방향키 처리를 지우면 새 사례가 실패함
+남김  주문이 없을 때의 안내
+  확인       안내를 지워도 다른 사례가 실패하지 않음
+```
 
 **Incorrect 2 (앱 E2E의 사례를 증거로 부품의 사례를 지웁니다):**
 
-<<< ../examples/case-judge-existing-cases-with-evidence/03-incorrect.txt
+```text
+지움  order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'
+  잡던 고장  방향키를 눌러도 선택이 바뀌지 않음
+  남은 사례  order-list.e2e.spec.ts의 '거른 목록에서 상세를 보고 돌아옵니다'
+```
 
 **Correct 2 (부품의 사례를 남기고 앱 E2E의 겹친 단언을 지웁니다):**
 
-<<< ../examples/case-judge-existing-cases-with-evidence/04-correct.txt
+```text
+남김  order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'
+지움  order-list.e2e.spec.ts의 방향키 단언
+  잡던 고장  방향키를 눌러도 선택이 바뀌지 않음
+  남은 사례  order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'
+```
 
 **Correct (여럿이 함께 지우는 동안 맡은 범위 밖의 증거를 한 목록에 적습니다):**
 
-<<< ../examples/case-judge-existing-cases-with-evidence/05-correct.txt
+```text
+증거로 적힌 사례. 여기에 있는 사례는 지우지 않습니다.
+
+증거가 된 사례                                                      적은 변경       지운 사례
+order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'        배송 화면 정리  shipment-list.integration.spec.ts의 '방향키로 상태를 선택합니다'
+format-order-count.test.ts의 '주문 1000건은 …'                      반품 화면 정리  return-list.integration.spec.ts의 '반품 1000건의 건수 표시'
+```

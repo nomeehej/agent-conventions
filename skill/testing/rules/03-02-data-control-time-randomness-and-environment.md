@@ -1,26 +1,17 @@
 ---
-title: Control Time Randomness and Environment
-titleKo: 결과에 영향을 주는 시각, 난수, 실행 환경의 고정
-impact: HIGH
-impactDescription: 실행 날짜와 실행 위치가 바뀌어도 같은 입력이 같은 결과를 냅니다
-appliesWhen:
-  - 테스트가 현재 시각, 타이머, 난수를 쓰는 코드를 추가하거나 바꿀 때
-  - 러너의 타임존, 로케일, 뷰포트 설정을 바꿀 때
-  - 제외: 날짜 리터럴만 함수 인자로 넘기는 경우
-  - 제외: 시각 비교의 렌더 환경이나 화면 상태의 대기만 바꾸는 경우
-requiresSelected: data-isolate-and-restore-test-state
-tags: testing, data
+layer: full
+readWhen: 시각이나 난수가 결과를 바꿀 때
 ---
 
-## Control Time Randomness and Environment
+# 결과에 영향을 주는 시각, 난수, 실행 환경의 고정
 
-**Impact: HIGH (실행 날짜와 실행 위치가 바뀌어도 같은 입력이 같은 결과를 냅니다)**
+결과에 영향을 주는 시각, 난수, 타임존, 로케일은 입력으로 고정하고 끝나면 복구합니다.
+제품이 기다리는 시간은 가짜 타이머로 진행합니다.
 
-결과에 영향을 주는 시각과 환경을 테스트 입력으로 고정합니다.
 날짜 경계는 오프셋이 있는 기준 시각과 표시 타임존을 함께 정하고 모듈이 처음 값을 읽기 전에 적용합니다.
 모듈 최상위가 시각을 읽으면 `vi.hoisted`나 setup 파일에서 그 모듈을 가져오기 전에 적용합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -38,12 +29,12 @@ flowchart LR
 | 브라우저 날짜 | `page.clock.setFixedTime`으로 고정합니다. 타이머는 그대로 흐릅니다 |
 | 브라우저 타이머 | `page.clock.install` 뒤 `runFor`, `fastForward`로 진행합니다 |
 | Node에서 만드는 브라우저 테스트 응답 | 같은 기준 시각을 생성기에 전달합니다. 브라우저 clock이 Node의 `Date`를 바꾸지는 않습니다 |
-| 로케일, 타임존, 뷰포트 | 계약에 영향을 줄 때 러너 설정으로 명시합니다 |
+| 로케일, 타임존, 뷰포트 | 계약에 영향을 줄 때 러너 설정(Playwright의 `locale`, `timezoneId`)으로 명시합니다 |
 
 타이머 동작 자체를 검증할 때만 시간을 수동으로 진행합니다.
 공유 프로세스의 타임존이나 전역 난수 상태를 병렬 테스트가 서로 바꾸지 않게 합니다.
 
-### 기다리는 시간
+## 기다리는 시간
 
 제품이 기다리는 시간을 테스트가 그대로 기다리지 않습니다.
 
@@ -53,8 +44,8 @@ flowchart LR
 | 실제로 띄운 프로세스가 기다린 뒤의 동작 | 가짜 타이머가 닿지 않으므로 인자나 설정으로 짧은 시간을 넘깁니다 |
 | 시간을 계산하는 규칙(재시도 횟수에 따른 간격 등) | 계산하는 함수의 unit 테스트로 봅니다 |
 
-화면의 상태를 기다리는 방법은 `playwright-wait-for-state-and-register-events-before-actions`가 정합니다.
-고정된 시간의 상수를 그대로 다시 적는 사례는 쓰지 않습니다(`case-count-cases-by-rule-and-skip-useless-ones`).
+화면의 상태를 기다리는 방법은 5.2가 정합니다.
+고정된 시간의 상수를 그대로 다시 적는 사례는 쓰지 않습니다(2.4).
 그 시간은 가짜 타이머로 진행한 사례가 확인합니다.
 
 참고: [Playwright 문서: clock으로 시간 고정과 진행](https://playwright.dev/docs/clock),
@@ -63,20 +54,89 @@ flowchart LR
 
 **Incorrect 1 (실행하는 날의 날짜를 입력과 기대값에서 함께 읽습니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/01-incorrect.test.ts
+```ts
+// src/util/date/normalize-date-range.test.ts
+import dayjs from "dayjs";
+import { expect, test } from "vitest";
+
+import { normalizeDateRange } from "@/util/date/normalize-date-range";
+
+test("빈 기간의 종료일은 오늘입니다", () => {
+	const range = normalizeDateRange({ startDate: "", endDate: "" });
+
+	expect(range.endDate).toBe(dayjs().format("YYYY-MM-DD"));
+});
+```
 
 **Correct 1 (Date만 고정하고 종료 시 원래 시간으로 복구합니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/02-correct.test.ts
+```ts
+// src/util/date/normalize-date-range.test.ts
+import dayjs from "dayjs";
+import { afterEach, expect, test, vi } from "vitest";
+
+import { normalizeDateRange } from "@/util/date/normalize-date-range";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 테스트의 시각 초기화
+//
+// @constraint  Node의 시간대는 러너를 시작하기 전에 TZ=Asia/Seoul로 지정합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+afterEach(() => {
+	vi.useRealTimers();
+});
+
+test("빈 기간의 종료일은 오늘입니다", () => {
+	vi.useFakeTimers({ toFake: ["Date"] });
+	vi.setSystemTime(dayjs("2026-03-01T12:00:00+09:00").toDate());
+
+	const range = normalizeDateRange({ startDate: "", endDate: "" });
+
+	expect(range.endDate).toBe("2026-03-01");
+});
+```
 
 **Incorrect 2 (재시도 간격이 지나기를 실제 시간으로 기다립니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/03-incorrect.test.ts
+```ts
+// src/util/request/retry-request.test.ts
+import { expect, test, vi } from "vitest";
+
+import { retryRequest } from "@/util/request/retry-request";
+
+test("첫 요청이 실패하면 3초 뒤에 다시 요청합니다", async () => {
+	const request = vi.fn().mockRejectedValueOnce(new Error("연결 실패")).mockResolvedValue("주문 목록");
+
+	const response = retryRequest(request);
+	await new Promise((resolve) => setTimeout(resolve, 3100));
+
+	expect(request).toHaveBeenCalledTimes(2);
+	expect(await response).toBe("주문 목록");
+});
+```
 
 **Correct 2 (가짜 타이머를 재시도 간격만큼 진행합니다):**
 
-<<< ../examples/data-control-time-randomness-and-environment/04-correct.test.ts
+```ts
+// src/util/request/retry-request.test.ts
+import { afterEach, expect, test, vi } from "vitest";
 
-**Correct (브라우저 날짜와 `page.route` 응답에 같은 시나리오 기준 날짜를 전달합니다):**
+import { retryRequest } from "@/util/request/retry-request";
 
-<<< ../examples/data-control-time-randomness-and-environment/05-correct.test.ts
+afterEach(() => {
+	vi.useRealTimers();
+});
+
+test("첫 요청이 실패하면 3초 뒤에 다시 요청합니다", async () => {
+	vi.useFakeTimers();
+	const request = vi.fn().mockRejectedValueOnce(new Error("연결 실패")).mockResolvedValue("주문 목록");
+
+	const response = retryRequest(request);
+	await vi.advanceTimersByTimeAsync(2999);
+	expect(request).toHaveBeenCalledTimes(1);
+	await vi.advanceTimersByTimeAsync(1);
+
+	expect(request).toHaveBeenCalledTimes(2);
+	expect(await response).toBe("주문 목록");
+});
+```

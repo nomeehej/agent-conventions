@@ -1,18 +1,12 @@
 ---
-title: Cover Relevant States and Boundaries
-titleKo: 계약에 해당하는 상태와 경계값 선택
-impact: HIGH
-impactDescription: 정상 경로만 통과하는 테스트에서 빠지기 쉬운 회귀를 검출합니다
-appliesWhen:
-  - 새 기능의 테스트 사례를 선택하거나 입력 범위, 비동기 상태, 오류 처리를 변경할 때
-tags: testing, case
+layer: brief
 ---
 
-## Cover Relevant States and Boundaries
+# 계약에 해당하는 상태와 경계값 선택
 
-**Impact: HIGH (정상 경로만 통과하는 테스트에서 빠지기 쉬운 회귀를 검출합니다)**
+바꾼 계약에 해당하는 상태와 경계값(범위의 안팎, 빈 결과, 오류, 마지막 항목)을 사례로 둡니다.
+0건 성공과 요청 실패는 다른 사례이며, 처리 분기가 없는 상태 코드는 넣지 않습니다.
 
-변경한 계약에 해당하는 상태와 경계값을 선택합니다.
 가능한 모든 값을 늘어놓거나 타입이 보장하는 내부 입력에 임의의 잘못된 값을 넣지 않습니다.
 
 | 계약 | 검토할 사례 |
@@ -30,8 +24,34 @@ tags: testing, case
 
 **Incorrect 1 (양수 정상 입력만 확인합니다):**
 
-<<< ../examples/case-cover-relevant-states-and-boundaries/01-incorrect.test.ts
+```ts
+// src/util/number/format-quantity.test.ts
+import { expect, test } from "vitest";
+
+import { formatQuantity } from "@/util/number/format-quantity";
+
+test("양수 수량을 표시합니다", () => {
+	const label = formatQuantity(1234);
+
+	expect(label).toBe("1,234.00");
+});
+```
 
 **Correct 1 (0과 빈 값의 서로 다른 계약을 이름별로 확인합니다):**
 
-<<< ../examples/case-cover-relevant-states-and-boundaries/02-correct.test.ts
+```ts
+// src/util/number/format-quantity.test.ts
+import { expect, test } from "vitest";
+
+import { formatQuantity } from "@/util/number/format-quantity";
+
+test.each([
+	{ name: "양수", value: 1234, expected: "1,234.00" },
+	{ name: "0", value: 0, expected: "0.00" },
+	{ name: "빈 값", value: null, expected: "-" },
+])("$name 수량은 $expected로 표시합니다", (input) => {
+	const label = formatQuantity(input.value);
+
+	expect(label).toBe(input.expected);
+});
+```

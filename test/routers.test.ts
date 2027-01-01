@@ -66,6 +66,7 @@ const layeredMentions: Record<string, string[]> = {
 	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
 	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],
 	server: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**모듈**"],
+	testing: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**층**"],
 	typescript: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
 };
 
@@ -78,12 +79,13 @@ for (const [skillName, mentions] of Object.entries(layeredMentions)) {
 		const listed = [...body.matchAll(/^\*\*(\d+)\.(\d+)\*\* /gm)].map(([, section = "", order = ""]) => `${section}.${order}`);
 		const numbers = fileNames.map((fileName) => fileName.split("-", 2).map(Number).join("."));
 		const checkedStart = body.indexOf("## 검사가 보는 규칙");
+		const judgedEnd = checkedStart === -1 ? body.indexOf("<!-- rules:end -->") : checkedStart;
 
 		assert.deepEqual([...listed].sort(), [...numbers].sort());
 		assert.ok(body.indexOf("## 마무리 확인") < body.indexOf("## 판단하는 규칙"));
-		assert.ok(body.indexOf("## 판단하는 규칙") < checkedStart);
-		assert.ok(checkedStart <= maxSkillBodyChars, `${checkedStart} characters before the checked rules`);
-		assert.equal(body.includes("검사: ") && body.slice(0, checkedStart).includes("\n검사: "), false);
+		assert.ok(body.indexOf("## 판단하는 규칙") < judgedEnd);
+		assert.ok(judgedEnd <= maxSkillBodyChars, `${judgedEnd} characters before the checked rules`);
+		assert.equal(body.slice(0, judgedEnd).includes("\n검사: "), false);
 		assertMentions(body, mentions, `${skillName} SKILL.md`);
 	});
 }

@@ -56,7 +56,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 - [skill/storybook](./skill/storybook/SKILL.md)
 - [skill/blueprint](./skill/blueprint/SKILL.md)
 
-`typescript`, `react`, `css`, `comment`, `server`는 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
+`typescript`, `react`, `css`, `comment`, `server`, `testing`은 두 층입니다. `SKILL.md`에 모든 규칙의 요지가 있고, 조건에 맞는 경우에만 `rules/NN-MM-*.md`를 읽습니다.
 나머지 skill은 `SKILL.md` → `RULES_INDEX.md` → 걸린 `contracts/*.md`로 좁힙니다.
 
 `metadata.json.companions`가 `required`와 `conditional` 활성화를 선언합니다.
@@ -68,7 +68,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 `css`는 `comment`를 항상 켜고 TSX 클래스 계약을 함께 바꾸면 `typescript`를 켭니다.
 `react`는 `typescript`를 항상 켜고 클래스 계약이나 스타일시트를 바꾸면 `css`를 켜는 그 위 계층입니다.
 `server`는 `typescript`를 항상 켜는 그 위 계층입니다.
-`testing`은 변경 범위에 따라 `react`, `css`, `server`를 켭니다.
+`testing`은 `typescript`를 항상 켜고 변경 범위에 따라 `react`, `css`, `server`를 켜는 그 위 계층입니다.
 `storybook`은 story가 렌더하는 JSX나 문맥 CSS를 고치면 `react`, `css`를, `play` 단언, 접근성 설정, story 테스트 project, `tags`의 `!test`를 고치면 `testing`을 켜는 그 위 계층입니다.
 `figma`는 구현 범위에 따라 `react`, `css`를, story나 design 링크를 고치면 `storybook`을 켭니다.
 `blueprint`는 Figma를 근거 자료로 읽을 때 `figma`를, 설계서에서 테스트 케이스를 뽑을 때 `testing`을 켜는 가장 위 계층입니다.
@@ -104,7 +104,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 
 ## 4. Editing Rules
 
-두 층 skill(`typescript`, `react`, `css`, `comment`, `server`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
+두 층 skill(`typescript`, `react`, `css`, `comment`, `server`, `testing`)은 `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고치고 6번부터 따릅니다.
 틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 
 1. `SKILL.md`, `metadata.json`, `rules/_sections.md`를 먼저 훑어 현재 구성을 확인합니다.
@@ -120,7 +120,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
    [CONTRIBUTING.md](./CONTRIBUTING.md), [docs/tooling.md](./docs/tooling.md),
    [docs/usage.md](./docs/usage.md)도 갱신합니다. 갱신 대상은 CONTRIBUTING 6절 표에 있습니다.
 
-새 routed skill은 이미 정리된 `testing`, `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
+새 routed skill은 이미 정리된 `figma`, `storybook`, `blueprint`를 템플릿으로 삼습니다.
 
 ### 4.1 routing 키
 

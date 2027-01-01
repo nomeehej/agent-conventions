@@ -1,5 +1,0 @@
-증거로 적힌 사례. 여기에 있는 사례는 지우지 않습니다.
-
-증거가 된 사례                                                      적은 변경       지운 사례
-order-filter.browser.test.tsx의 '방향키로 상태를 선택합니다'        배송 화면 정리  shipment-list.integration.spec.ts의 '방향키로 상태를 선택합니다'
-format-order-count.test.ts의 '주문 1000건은 …'                      반품 화면 정리  return-list.integration.spec.ts의 '반품 1000건의 건수 표시'

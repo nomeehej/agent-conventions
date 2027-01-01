@@ -1,22 +1,16 @@
 ---
-title: Keep One Subject per Spec File and Group by Setup
-titleKo: spec 파일의 화면 주제별 구성과 describe 사용 기준
-impact: MEDIUM
-impactDescription: 파일 이름으로 사례의 위치를 찾고 변경과 무관한 사례를 다시 실행하지 않습니다
-appliesWhen:
-  - spec 파일을 추가하거나 나누거나 합칠 때
-  - 사례를 `test.describe`로 묶거나 그 묶음을 바꿀 때
-tags: testing, playwright
+layer: full
+readWhen: spec 파일이나 describe를 새로 쓸 때
 ---
 
-## Keep One Subject per Spec File and Group by Setup
+# spec 파일의 화면 주제별 구성과 describe 사용 기준
 
-**Impact: MEDIUM (파일 이름으로 사례의 위치를 찾고 변경과 무관한 사례를 다시 실행하지 않습니다)**
+spec 파일 하나에 화면의 주제 하나를 `<화면>-<주제>.<층>.spec.ts`(주제가 하나면 `<화면>`만)로 담고 사례는 맨 위에 둡니다.
+`test.describe`는 준비가 다른 사례를 묶을 때만 한 단계 쓰고 파일 전체를 감싸지 않습니다.
 
-spec 파일 하나에는 화면의 주제 하나를 담고 사례는 파일 맨 위에 둡니다.
-Playwright가 실행할 사례를 파일 단위로 선택하고 리포트의 제목 앞에 파일 경로를 붙이기 때문입니다.
+Playwright가 실행할 사례를 파일 단위로 선택하고 리포트의 제목 앞에 파일 경로를 붙이므로 파일을 주제로 나눕니다.
 
-### 파일의 단위
+## 파일의 단위
 
 폴더는 화면이고 파일은 그 화면의 주제입니다.
 주제는 화면의 기능 하나이거나 사용자의 흐름 하나입니다.
@@ -32,7 +26,7 @@ Playwright가 실행할 사례를 파일 단위로 선택하고 리포트의 제
 
 줄 수와 사례 수로 파일을 나누지 않습니다.
 
-### describe
+## describe
 
 `test.describe`는 한 파일 안에서 준비가 다른 사례를 묶을 때만 씁니다.
 준비만 다르고 주제가 같은 사례는 파일을 나누지 않고 describe로 묶습니다.
@@ -45,10 +39,10 @@ describe 안에 describe를 넣지 않습니다.
 파일 이름이 이미 주제를 나타내기 때문입니다.
 `test.use`와 훅은 파일 맨 위에 두어도 파일의 모든 사례에 적용됩니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `scope-place-tests-by-owner-and-separate-runner-globs`: `test/`의 폴더와 러너의 수집 패턴
-- `scope-separate-test-level-from-suite-purpose`: 태그로 선택하는 실행 묶음
+- 1.3: `test/`의 폴더와 러너의 수집 패턴
+- 1.4: 태그로 선택하는 실행 묶음
 
 참고: [Playwright 문서: 파일 단위의 병렬 실행](https://playwright.dev/docs/test-parallel),
 [Playwright 문서: 테스트 묶음](https://playwright.dev/docs/test-annotations#group-tests),
@@ -57,21 +51,157 @@ describe 안에 describe를 넣지 않습니다.
 
 **Incorrect 1 (한 화면의 두 기능을 한 파일에 담고 describe로 나눕니다):**
 
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/01-incorrect.test.ts
+```ts
+// test/orders/orders.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+test.describe("주문 필터", () => {
+	test("상태를 선택하면 주소에 그 상태가 남습니다", async ({ page }) => {
+		Given("주문 목록을 열었습니다");
+		await page.goto("/orders");
+
+		When("상태 필터에서 결제 완료를 선택합니다");
+		await page
+			.getByRole("combobox", { name: "상태", exact: true })
+			.selectOption({ label: "결제 완료" });
+
+		Then("주소에 결제 완료 상태가 남습니다");
+		await expect(page).toHaveURL("/orders?status=paid");
+	});
+});
+
+test.describe("주문 등록", () => {
+	test("저장하면 완료 안내가 표시됩니다", async ({ page }) => {
+		Given("주문 등록 모달을 열었습니다");
+		await page.goto("/orders/new");
+
+		When("주문을 저장합니다");
+		await page
+			.getByRole("dialog", { name: "주문 등록" })
+			.getByRole("button", { name: "저장", exact: true })
+			.click();
+
+		Then("저장 완료 안내가 표시됩니다");
+		await expect(page.getByRole("status")).toHaveText("저장했습니다");
+	});
+});
+```
 
 **Correct 1 (기능마다 파일을 나누고 사례를 파일 맨 위에 둡니다):**
 
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/02-correct-1.test.ts
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/02-correct-2.test.ts
+```ts
+// test/orders/orders-filter.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+test("상태를 선택하면 주소에 그 상태가 남습니다", async ({ page }) => {
+	Given("주문 목록을 열었습니다");
+	await page.goto("/orders");
+
+	When("상태 필터에서 결제 완료를 선택합니다");
+	await page
+		.getByRole("combobox", { name: "상태", exact: true })
+		.selectOption({ label: "결제 완료" });
+
+	Then("주소에 결제 완료 상태가 남습니다");
+	await expect(page).toHaveURL("/orders?status=paid");
+});
+```
+```ts
+// test/orders/orders-form.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+test("저장하면 완료 안내가 표시됩니다", async ({ page }) => {
+	Given("주문 등록 모달을 열었습니다");
+	await page.goto("/orders/new");
+
+	When("주문을 저장합니다");
+	await page
+		.getByRole("dialog", { name: "주문 등록" })
+		.getByRole("button", { name: "저장", exact: true })
+		.click();
+
+	Then("저장 완료 안내가 표시됩니다");
+	await expect(page.getByRole("status")).toHaveText("저장했습니다");
+});
+```
 
 **Incorrect 2 (파일의 모든 사례를 주제 이름의 describe로 감쌉니다):**
 
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/03-incorrect.test.ts
+```ts
+// test/orders/orders-filter.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
+
+test.describe("주문 필터", () => {
+	test("상태를 선택하면 주소에 그 상태가 남습니다", async ({ page }) => {
+		Given("주문 목록을 열었습니다");
+		await page.goto("/orders");
+
+		When("상태 필터에서 결제 완료를 선택합니다");
+		await page
+			.getByRole("combobox", { name: "상태", exact: true })
+			.selectOption({ label: "결제 완료" });
+
+		Then("주소에 결제 완료 상태가 남습니다");
+		await expect(page).toHaveURL("/orders?status=paid");
+	});
+
+	test.describe("좁은 창", () => {
+		test.use({ viewport: { width: 390, height: 844 } });
+
+		test("필터 버튼을 누르면 상태 필터가 표시됩니다", async ({ page }) => {
+			Given("좁은 창에서 주문 목록을 열었습니다");
+			await page.goto("/orders");
+
+			When("필터 버튼을 누릅니다");
+			await page.getByRole("button", { name: "필터", exact: true }).click();
+
+			Then("상태 필터가 표시됩니다");
+			await expect(
+				page.getByRole("combobox", { name: "상태", exact: true }),
+			).toBeVisible();
+		});
+	});
+});
+```
 
 **Correct 2 (창 크기가 다른 사례만 describe로 묶습니다):**
 
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/04-correct.test.ts
+```ts
+// test/orders/orders-filter.integration.spec.ts
+import { Given, Then, When } from "@test/_fixture/scenario";
+import { expect, test } from "@test/_fixture/test";
 
-**Correct (기능이 둘인 화면은 파일을 나누고 주제가 하나인 화면은 화면 이름만 씁니다):**
+test("상태를 선택하면 주소에 그 상태가 남습니다", async ({ page }) => {
+	Given("주문 목록을 열었습니다");
+	await page.goto("/orders");
 
-<<< ../examples/playwright-keep-one-subject-per-spec-file-and-group-by-setup/05-correct.txt
+	When("상태 필터에서 결제 완료를 선택합니다");
+	await page
+		.getByRole("combobox", { name: "상태", exact: true })
+		.selectOption({ label: "결제 완료" });
+
+	Then("주소에 결제 완료 상태가 남습니다");
+	await expect(page).toHaveURL("/orders?status=paid");
+});
+
+test.describe("좁은 창", () => {
+	test.use({ viewport: { width: 390, height: 844 } });
+
+	test("필터 버튼을 누르면 상태 필터가 표시됩니다", async ({ page }) => {
+		Given("좁은 창에서 주문 목록을 열었습니다");
+		await page.goto("/orders");
+
+		When("필터 버튼을 누릅니다");
+		await page.getByRole("button", { name: "필터", exact: true }).click();
+
+		Then("상태 필터가 표시됩니다");
+		await expect(
+			page.getByRole("combobox", { name: "상태", exact: true }),
+		).toBeVisible();
+	});
+});
+```
