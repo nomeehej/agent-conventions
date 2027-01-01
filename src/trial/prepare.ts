@@ -175,6 +175,7 @@ export interface PrepareTrialParams {
 //
 // @desc        과제, 판, 반복마다 원본 파일, 판의 스킬, 요청의 글을 담은 폴더를 만들고 `trial.json`을 저장합니다.
 // @constraint  다른 실행의 결과를 읽을 수 없도록, 작업 폴더는 결과 폴더 밖의 임시 폴더에 하나씩 만듭니다.
+// @constraint  임시 폴더가 지워진 뒤에도 읽은 파일을 가릴 수 있도록, 설치한 스킬을 실행 폴더의 `skills/`에도 둡니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const prepareTrial = async (params: PrepareTrialParams): Promise<Trial> => {
 	await mkdir(params.outDir, {recursive: true});
@@ -203,6 +204,7 @@ export const prepareTrial = async (params: PrepareTrialParams): Promise<Trial> =
 
 		if (combination.version !== version_none) {
 			await installSkills(commit, workDir);
+			await cp(path.join(workDir, ".claude", "skills"), path.join(runDir, "skills"), {recursive: true});
 			await writeFile(path.join(workDir, "AGENTS.md"), skill_guide, "utf8");
 			await writeFile(path.join(workDir, "CLAUDE.md"), "@AGENTS.md\n", "utf8");
 		}

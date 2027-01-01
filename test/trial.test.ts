@@ -250,6 +250,11 @@ test("the session record gives the tokens, the convention text it read, and the 
 
 	assert.equal(transcript.input, 222);
 	assert.equal(transcript.output, 10);
+	assert.deepEqual([transcript.turns, transcript.checkRuns], [2, 1]);
+	assert.deepEqual(transcript.conventionFiles, [
+		{file: "react/SKILL.md", chars: "12345".length},
+		{file: "x/SKILL.md", chars: "Base directory for this skill: x".length},
+	]);
 	assert.equal(transcript.conventionChars, "12345".length + "Base directory for this skill: x".length);
 	assert.deepEqual(transcript.outside, ["Bash /etc/hosts", "Bash ../x"]);
 
@@ -262,6 +267,35 @@ test("the session record gives the tokens, the convention text it read, and the 
 	const stream = readSession({source: [...events, result].map((event) => JSON.stringify(event)).join("\n"), workDir: work});
 
 	assert.deepEqual([stream.input, stream.output, stream.costUsd, stream.isFinished], [6, 4, 0.5, true]);
+});
+
+test("the files that a shell command read are found by their lines, however the command names them", () => {
+	const write = (name: string) => Array.from({length: 4}, (_value, index) => `${name} rule line ${index} that is long enough`);
+	const skillFiles = new Map([
+		["react/rules/01-01-a.md", write("first")],
+		["react/rules/01-02-b.md", write("second")],
+		["typescript/check.mjs", write("check")],
+	]);
+	const commands = [
+		'for f in .claude/skills/react/rules/*; do cat "$f"; done',
+		"node .claude/skills/typescript/check.mjs src && node .claude/skills/css/check.ts src",
+		"cat src/copy.ts",
+	];
+	const shown = [...write("first"), ...write("second")].join("\n");
+	const outputs = [shown, "파일 1개, 위반 0개", shown];
+	const events = commands.flatMap((command, index) => [
+		{type: "assistant", message: {id: `m${index}`, content: [{type: "tool_use", id: String(index), name: "Bash", input: {command}}]}},
+		{type: "user", message: {content: [{type: "tool_result", tool_use_id: String(index), content: outputs[index]}]}},
+	]);
+	const usage = readSession({source: events.map((event) => JSON.stringify(event)).join("\n"), workDir: "/work", skillFiles});
+	const chars = (name: string) => write(name).join("\n").length + 1;
+
+	assert.deepEqual(usage.conventionFiles, [
+		{file: "react/rules/01-01-a.md", chars: chars("first")},
+		{file: "react/rules/01-02-b.md", chars: chars("second")},
+	]);
+	assert.equal(usage.conventionChars, shown.length);
+	assert.deepEqual([usage.turns, usage.checkRuns], [3, 2]);
 });
 
 test("a relative path follows the folder that the shell moved to, and a denied call reads nothing", () => {
@@ -360,7 +394,8 @@ test("a rule written in another form is still read in the review answer", () => 
 
 test("the table keeps the two kinds of findings apart and leaves failed runs out of the means", () => {
 	const finding = {skill: "css", file: "a.css", line: 1, message: "m"};
-	const usage = {input: 1000, output: 100, conventionChars: 0, outside: [], isFinished: true};
+	const conventionFiles = ["react/SKILL.md", "react/rules/01-01-a.md"].map((file) => ({file, chars: 1}));
+	const usage = {input: 1000, output: 100, turns: 4, conventionChars: 0, conventionFiles, checkRuns: 1, outside: [], isFinished: true};
 	const base: RunScore = {
 		id: "a",
 		task: "style",
@@ -376,6 +411,6 @@ test("the table keeps the two kinds of findings apart and leaves failed runs out
 	const failed: RunScore = {...base, id: "b", check: [], review: [], flags: ["실행 실패"]};
 	const report = renderReport([base, failed, {...base, id: "c", task: "test"}]);
 
-	assert.match(report, /\| none \| style \| 1\/2 \| 1 \| 2 \| 1,000 \| 100 \| 0 \| - \| - \| 실행 실패 \|/);
-	assert.match(report, /\| none \| 과제 합계 \| 3 \| 2 \| 4 \| 2,000 \| 200 \| 0 \|/);
+	assert.match(report, /\| none \| style \| 1\/2 \| 1 \| 2 \| 1,000 \| 100 \| 4 \| 0 \| 1 \| 1 \| - \| - \| 실행 실패 \|/);
+	assert.match(report, /\| none \| 과제 합계 \| 3 \| 2 \| 4 \| 2,000 \| 200 \| 8 \| 0 \| 2 \| 2 \|/);
 });

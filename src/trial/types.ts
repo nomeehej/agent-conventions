@@ -1,3 +1,5 @@
+import type {ConventionFile} from "./conventions.js";
+
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 시험의 과제
 //
@@ -64,7 +66,10 @@ export type AddedLines = Map<string, Set<number>>;
 // 실행의 사용량과 접근
 //
 // input            캐시를 읽고 쓴 토큰을 포함한 입력 토큰입니다.
+// turns            모델에 보낸 요청의 수입니다. 요청마다 앞의 글을 다시 읽습니다.
 // conventionChars  실행이 읽은 컨벤션 파일의 글자 수입니다.
+// conventionFiles  실행이 읽은 컨벤션 파일의 이름과 글자 수입니다.
+// checkRuns        실행이 스킬의 검사를 실행한 수입니다.
 // outside          작업 폴더 밖을 가리킨 도구 호출입니다.
 // isFinished       실행이 오류 없이 끝났는지 나타냅니다.
 // costUsd          실행의 비용입니다. 세션 기록에서 읽은 경우에는 없습니다.
@@ -72,7 +77,10 @@ export type AddedLines = Map<string, Set<number>>;
 export interface RunUsage {
 	input: number;
 	output: number;
+	turns: number;
 	conventionChars: number;
+	conventionFiles: ConventionFile[];
+	checkRuns: number;
 	outside: string[];
 	isFinished: boolean;
 	costUsd?: number;

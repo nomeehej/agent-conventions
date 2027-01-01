@@ -3,6 +3,7 @@ import {readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 
 import {runChecks, selectSkills} from "./checks.js";
+import {readSkillFiles} from "./conventions.js";
 import {collectDiff, readAddedLines} from "./diff.js";
 import {askReviewer, buildReviewPrompt, dropCounted, parseReviewAnswer, readReviewRules} from "./review.js";
 import type {ReviewReply} from "./review.js";
@@ -87,7 +88,11 @@ interface ReadUsageParams {
 const readUsage = async (request: ReadUsageParams): Promise<RunUsage | undefined> => {
 	for (const name of record_files) {
 		const source = await readFile(path.join(request.runDir, name), "utf8").catch(() => "");
-		if (source !== "") return readSession({source, workDir: request.workDir});
+		if (source === "") continue;
+
+		const skillFiles = await readSkillFiles(path.join(request.runDir, "skills"));
+
+		return readSession({source, workDir: request.workDir, skillFiles});
 	}
 
 	return undefined;

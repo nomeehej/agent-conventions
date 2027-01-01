@@ -1,6 +1,8 @@
 import {existsSync} from "node:fs";
 import path from "node:path";
 
+import {findConventionFiles, mergeFiles} from "./conventions.js";
+import type {ConventionFile} from "./conventions.js";
 import type {RunUsage} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -8,7 +10,7 @@ import type {RunUsage} from "./types.js";
 //
 // skill_folder   작업 폴더에서 스킬을 설치한 위치입니다.
 // skill_preface  `Skill` 도구로 켠 스킬의 본문이 시작하는 글입니다.
-// check_command  스킬의 검사를 실행한 명령입니다. 컨벤션 글을 함께 읽지 않으면 그 출력은 세지 않습니다.
+// check_command  스킬의 검사를 실행한 명령이며, 옛 판의 검사는 `.mjs`입니다. 컨벤션 글을 함께 읽지 않으면 그 출력은 세지 않습니다.
 // skill_read     컨벤션 글을 읽는 셸 명령입니다.
 // saved_output   긴 출력을 세션이 저장한 파일의 경로입니다.
 // folder_move    셸 명령의 `cd`와 그 대상입니다.
@@ -18,7 +20,7 @@ import type {RunUsage} from "./types.js";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const skill_folder = ".claude/skills";
 const skill_preface = "Base directory for this skill: ";
-const check_command = /(?:^|[;&|\n]\s*)node\s+(?:-\S+\s+)*\S*check\.ts/;
+const check_command = /(?:^|[;&|\n]\s*)node\s+(?:-\S+\s+)*\S*check\.(?:ts|mjs)/;
 const skill_read = /(?:^|[;&|\n]\s*)(?:cat|sed|head|tail|grep|rg|awk|nl|less)\s[^;&|\n]*(?:SKILL|\.md)\b/;
 const saved_output = /\/[^\s"']*\/tool-results\/[\w.-]+/g;
 const folder_move = /(?:^|[;&|(]\s*)cd\s+("[^"]*"|'[^']*'|[^\s;&|)]+)/g;
@@ -101,9 +103,14 @@ interface IsInsideParams {
 // @desc     대상이 폴더이거나 폴더 안에 있는 경우, 참을 반환합니다.
 // @caution  macOS의 임시 폴더는 `/var`와 `/private/var`가 같은 폴더이므로, 앞의 `/private`를 제거하고 비교합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const isInside = (params: IsInsideParams): boolean => {
+const findRelative = (params: IsInsideParams): string => {
 	const strip = (value: string) => value.replace(/^\/private(?=\/)/, "");
-	const relative = path.relative(strip(params.folder), strip(path.resolve(params.folder, params.target)));
+
+	return path.relative(strip(params.folder), strip(path.resolve(params.folder, params.target)));
+};
+
+const isInside = (params: IsInsideParams): boolean => {
+	const relative = findRelative(params);
 
 	return !(relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative));
 };
@@ -230,20 +237,54 @@ const isConventionRead = (params: ConventionReadParams): boolean => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 읽은 파일을 가리는 입력
+//
+// placed    위치를 정한 도구 호출입니다.
+// text      도구가 반환한 글입니다.
+// skillDir  설치한 스킬의 폴더입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface ListReadFileParams {
+	placed: PlacedCall;
+	text: string;
+	skillDir: string;
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// `Read` 도구로 읽은 스킬 파일
+//
+// @desc  `Read` 도구가 스킬 폴더의 파일을 읽은 경우, 그 파일과 읽은 글자 수를 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listReadFile = (params: ListReadFileParams): ConventionFile[] => {
+	const target = params.placed.call.name === "Read" ? listTargets(params.placed)[0]?.target : undefined;
+	if (target === undefined || !isInside({folder: params.skillDir, target})) return [];
+
+	const file = findRelative({folder: params.skillDir, target}).split(path.sep).join("/");
+
+	return [{file, chars: params.text.length}];
+};
+
+const joinText = (block: Block): string =>
+	listBlocks(block.content)
+		.map((part) => part.text ?? "")
+		.join("");
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 실행 기록을 읽는 입력
 //
-// source   실행 기록의 글입니다.
-// workDir  에이전트가 작업한 폴더입니다.
+// source      실행 기록의 글입니다.
+// workDir     에이전트가 작업한 폴더입니다.
+// skillFiles  작업 폴더에 설치한 스킬의 파일마다의 줄입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface ReadSessionParams {
 	source: string;
 	workDir: string;
+	skillFiles?: Map<string, string[]>;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 실행 기록의 사용량과 접근
 //
-// @desc        토큰, 읽은 컨벤션 파일의 글자 수, 작업 폴더 밖을 가리킨 호출을 반환합니다.
+// @desc        토큰, 턴의 수, 읽은 컨벤션 파일, 검사 실행의 수, 작업 폴더 밖을 가리킨 호출을 반환합니다.
 // @constraint  `result` 줄이 있으면 그 줄의 모델별 합계를 사용하며, 없는 세션 기록은 메시지마다의 사용량을 합칩니다.
 // @caution     `result` 줄이 없는 `claude -p`의 기록은 끊긴 실행이며, 그 메시지의 출력 토큰은 실제 값이 아닙니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -280,14 +321,41 @@ export const readSession = (params: ReadSessionParams): RunUsage => {
 
 		return !readResults.includes(block) && conventionSaved.some((file) => input.includes(file));
 	});
-	const resultChars = [...readResults, ...savedResults]
-		.flatMap((block) => listBlocks(block.content))
-		.reduce((sum, block) => sum + (block.text?.length ?? 0), 0);
+	const skillDir = path.join(params.workDir, skill_folder);
+	const files = params.skillFiles ?? new Map<string, string[]>();
+	const counted = [...readResults, ...savedResults];
+	const resultChars = counted.reduce((sum, block) => sum + joinText(block).length, 0);
+	const matched = results.filter((block) => {
+		const item = calls.get(block.tool_use_id);
+		if (item === undefined) return false;
+		if (savedResults.includes(block)) return true;
+		if (item.call.name === "Grep") return readResults.includes(block);
+
+		return item.call.name === "Bash" && (readResults.includes(block) || String(item.call.input?.["command"]).includes(skill_folder));
+	});
+	const missedChars = findConventionFiles({texts: matched.filter((block) => !counted.includes(block)).map(joinText), files}).reduce(
+		(sum, item) => sum + item.chars,
+		0,
+	);
+	const readFiles = results.flatMap((block) => {
+		const placedCall = calls.get(block.tool_use_id);
+
+		return placedCall === undefined || block.is_error === true ? [] : listReadFile({placed: placedCall, text: joinText(block), skillDir});
+	});
 	const skillTexts = events
 		.filter((event) => event.type === "user")
 		.flatMap((event) => listBlocks(event.message?.content))
 		.flatMap((block) => (block.text?.startsWith(skill_preface) ? [block.text] : []));
 	const skillChars = skillTexts.reduce((sum, text) => sum + text.length, 0);
+	const skillEntries = skillTexts.map((text) => {
+		const folder = text.slice(skill_preface.length).split("\n")[0] ?? "";
+
+		return {file: `${path.basename(folder)}/SKILL.md`, chars: text.length};
+	});
+	const checkRuns = placed
+		.filter((item) => item.call.name === "Bash")
+		.reduce((sum, item) => sum + (String(item.call.input?.["command"] ?? "").match(new RegExp(check_command, "g"))?.length ?? 0), 0);
+	const turns = new Set(events.filter((event) => event.type === "assistant").map((event) => event.message?.id)).size;
 
 	const isOutside = (entry: Target): boolean => {
 		if (entry.text === "/dev/null" || saved.has(entry.text)) return false;
@@ -333,7 +401,10 @@ export const readSession = (params: ReadSessionParams): RunUsage => {
 	return {
 		input: usages.reduce((sum, usage) => sum + inputNames.reduce((part, name) => part + (usage[name] ?? 0), 0), 0),
 		output: usages.reduce((sum, usage) => sum + (usage[outputName] ?? 0), 0),
-		conventionChars: resultChars + skillChars,
+		turns,
+		conventionChars: resultChars + missedChars + skillChars,
+		conventionFiles: mergeFiles([...readFiles, ...skillEntries, ...findConventionFiles({texts: matched.map(joinText), files})]),
+		checkRuns,
 		outside,
 		isFinished: result === undefined ? !isStream && messages.size > 0 : result.is_error !== true && result.subtype === "success",
 		costUsd: result?.total_cost_usd,

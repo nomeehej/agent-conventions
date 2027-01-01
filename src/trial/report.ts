@@ -5,6 +5,7 @@ import type {RunScore} from "./score.js";
 //
 // incomplete_flags  위반 수와 토큰을 평균에 넣지 않는 실행의 표시입니다.
 // table_head        결과 표의 머리입니다. 검사의 위반과 리뷰의 위반은 다른 열입니다.
+// rule_file         규칙 원문의 파일입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const incomplete_flags = new Set(["실행 기록 없음", "실행 실패", "변경 없음", "구문 오류"]);
 const table_head = [
@@ -15,11 +16,15 @@ const table_head = [
 	"리뷰 위반",
 	"입력 토큰",
 	"출력 토큰",
+	"턴",
 	"컨벤션 글 토큰",
+	"규칙 원문",
+	"검사 실행",
 	"실행 USD",
 	"리뷰 USD",
 	"표시",
 ];
+const rule_file = /(?:^|\/)rules\/[^/]+\.md$/;
 const cost_digits = 2;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -32,7 +37,10 @@ interface Means {
 	review?: number;
 	input?: number;
 	output?: number;
+	turns?: number;
 	convention?: number;
+	rules?: number;
+	checkRuns?: number;
 	cost?: number;
 	reviewCost?: number;
 }
@@ -59,7 +67,10 @@ const readMeans = (scores: RunScore[]): Means => ({
 	review: average(scores.map((score) => score.review?.length)),
 	input: average(scores.map((score) => score.usage?.input)),
 	output: average(scores.map((score) => score.usage?.output)),
+	turns: average(scores.map((score) => score.usage?.turns)),
 	convention: average(scores.map((score) => score.conventionTokens)),
+	rules: average(scores.map((score) => score.usage?.conventionFiles.filter((item) => rule_file.test(item.file)).length)),
+	checkRuns: average(scores.map((score) => score.usage?.checkRuns)),
 	cost: average(scores.map((score) => score.usage?.costUsd)),
 	reviewCost: average(scores.map((score) => score.reviewCostUsd)),
 });
@@ -82,7 +93,10 @@ const renderMeans = (means: Means): string[] => [
 	showCount(means.review),
 	showTokens(means.input),
 	showTokens(means.output),
+	showCount(means.turns),
 	showTokens(means.convention),
+	showCount(means.rules),
+	showCount(means.checkRuns),
 	showCost(means.cost),
 	showCost(means.reviewCost),
 ];
@@ -104,7 +118,10 @@ const sumMeans = (rows: Means[]): Means => {
 		review: sum(rows.map((row) => row.review)),
 		input: sum(rows.map((row) => row.input)),
 		output: sum(rows.map((row) => row.output)),
+		turns: sum(rows.map((row) => row.turns)),
 		convention: sum(rows.map((row) => row.convention)),
+		rules: sum(rows.map((row) => row.rules)),
+		checkRuns: sum(rows.map((row) => row.checkRuns)),
 		cost: sum(rows.map((row) => row.cost)),
 		reviewCost: sum(rows.map((row) => row.reviewCost)),
 	};
