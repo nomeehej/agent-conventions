@@ -1,6 +1,7 @@
 ---
 layer: full
 readWhen: route 주소에서 모듈 뒤에 다른 명사가 올 때
+checkedBy: `check.ts --rule 1.2`(역할 폴더 밖의 파일, 하위 폴더, 접미사, 하나만 내보내는 파일의 이름)
 ---
 
 # 모듈 바로 아래의 파일과 역할 폴더
@@ -62,4 +63,18 @@ src/
 └── database/
     ├── table/order.table.ts
     └── _sql/build-sale-condition.ts
+```
+
+**Incorrect 2 (service가 접미사를 붙인 파일로 모듈 바로 아래에 있습니다):**
+
+```ts
+// src/module/order/order.service.ts
+export const isCancelable = (status: string) => status === "placed";
+```
+
+**Correct 2 (내보낸 것의 이름을 파일 이름으로 쓰고 역할 폴더에 둡니다):**
+
+```ts
+// src/module/order/_function/is-cancelable.ts
+export const isCancelable = (status: string) => status === "placed";
 ```

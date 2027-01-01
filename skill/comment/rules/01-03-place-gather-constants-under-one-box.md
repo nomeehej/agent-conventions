@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.3`(상수 사이의 빈 줄과 상자)
 ---
 
 # 상수 묶음의 상자 하나

@@ -3,7 +3,7 @@ import {findParser, missing_parser} from "./parser.ts";
 import {fail_code, printSummary} from "./report.ts";
 import {loadRules, runRules} from "./rules.ts";
 
-const usage = "쓰는 법: node check.ts [--rule 3.8,4.3] <파일이나 폴더>";
+const usage = "쓰는 법: node check.ts --rule 3.8,4.3 <파일이나 폴더>";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 검사만 있는 스킬의 실행 값
@@ -19,15 +19,17 @@ interface RunRuleCommandParams {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 검사의 명령 실행
 //
-// @desc  `--rule`의 검사를 전달된 파일에 실행하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// @desc        `--rule`의 검사를 전달된 파일에 실행하여 위반을 출력하며, 위반이 있는 경우 종료 코드를 1로 설정합니다.
+// @constraint  `--rule`이나 파일이 없으면 검사한 것이 없으므로, 쓰는 법을 출력하고 종료 코드를 1로 설정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const runRuleCommand = async (params: RunRuleCommandParams): Promise<void> => {
 	const selected = await loadRules(process.argv.slice(2), params.skillUrl);
 	if (selected === undefined) return;
 
 	const parser = await findParser();
-	if (selected.rest.length === 0 || parser === undefined) {
-		console.error(selected.rest.length === 0 ? usage : missing_parser);
+	const isIncomplete = selected.rules.length === 0 || selected.rest.length === 0;
+	if (isIncomplete || parser === undefined) {
+		console.error(isIncomplete ? usage : missing_parser);
 		process.exitCode = fail_code;
 
 		return;

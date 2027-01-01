@@ -37,7 +37,7 @@ skill/<이름>/
   SKILL.md            앞부분은 손으로 쓰고, 표시 사이의 규칙 목록은 build가 채웁니다
   rules/NN-MM-*.md    규칙 정본. 요지, 기준, 예제의 코드가 한 파일에 있습니다
   sample/             완성된 결과물 한 벌. blueprint만 둡니다. 로드 경로 밖입니다
-  check.ts            검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 로드 경로 밖입니다
+  check.ts            검사 스크립트. blueprint는 설계서 폴더, comment는 주석의 상자, typescript는 if의 형식을 봅니다. 다른 스킬의 것은 `--rule`의 검사만 돕니다. 로드 경로 밖입니다
   check/NN-MM.ts      규칙 하나의 검사. `--rule`로 켭니다
 ```
 
@@ -106,8 +106,8 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 
 ### 1.2 검사 추가
 
-comment와 typescript의 `check.ts`에 `--rule 3.8,4.3`을 주면 번호마다 `check/NN-MM.ts`의 검사를 더합니다.
-`--rule`이 없으면 새 검사는 돌지 않습니다.
+`check/` 폴더를 쓰는 `check.ts`는 `--rule 3.8,4.3`의 번호마다 `check/NN-MM.ts`의 검사를 더합니다.
+`--rule`이 없으면 새 검사는 돌지 않으며, 규칙 검사만 있는 `check.ts`는 쓰는 법을 출력하고 종료 코드 1로 끝납니다.
 
 1. `skill/<종류>/check/03-08.ts`에서 `findFaults`를 내보냅니다. 타입은 `skill/check-kit/rules.ts`의 `RuleCheck`입니다.
 2. `findFaults`는 파일 하나(`path`, `source`, `program`, `comments`)를 받아 위반마다 `start`와 `message`를 반환합니다.

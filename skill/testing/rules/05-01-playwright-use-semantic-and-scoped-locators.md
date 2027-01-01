@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.1`(조작할 요소를 `last`, `nth`, CSS 클래스로 고른 코드)
 ---
 
 # 의미와 소유 구역 기준의 Playwright locator 선택

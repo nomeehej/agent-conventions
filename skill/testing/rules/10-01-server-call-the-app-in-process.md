@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 10.1`(앱을 조립한 테스트가 연 HTTP 포트, handler의 직접 호출)
 ---
 
 # HTTP 엔드포인트 테스트의 프로세스 안 앱 조립과 호출

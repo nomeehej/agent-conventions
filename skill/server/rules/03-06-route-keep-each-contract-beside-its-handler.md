@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.6`(상수로 뺀 계약, 나눈 주소, 이어 부르기, 함수 이름, route 파일의 `z.object`)
 ---
 
 # 핸들러 바로 앞에 적는 HTTP 계약

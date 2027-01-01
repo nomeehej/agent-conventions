@@ -251,7 +251,7 @@ test("a skill with rule checks only runs them over the files that it names", () 
 	const rule = ".claude/skills/convention-react/rules/99-01-values-read-fields.md";
 	const fault = `src/order.ts:2 99.1 객체를 풀지 않고 읽습니다. 예: order.id (${rule})`;
 
-	assert.deepEqual(run(check, ["src"], linked.project), {status: 0, output: "파일 3개, 위반 0개\n"});
+	assert.deepEqual(run(check, ["src"], linked.project), {status: 1, output: "쓰는 법: node check.ts --rule 3.8,4.3 <파일이나 폴더>\n"});
 	assert.deepEqual(run(check, ["--rule", "99.1", "src"], linked.project), {status: 1, output: `${fault}\n파일 3개, 위반 1개\n`});
 	assert.equal(run(check, [], linked.project).status, 1);
 });

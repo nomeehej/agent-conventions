@@ -1,5 +1,5 @@
 import {existsSync, readFileSync, writeFileSync} from "node:fs";
-import {join} from "node:path";
+import {join, relative} from "node:path";
 import type {Comment} from "oxc-parser";
 
 import {listFiles} from "../check-kit/files.ts";
@@ -34,6 +34,8 @@ import type {SyntaxNode} from "../check-kit/tree.ts";
 // record_id             노드, 결정, 티켓의 ID입니다. `SHA-256` 같은 표준의 이름과 `GPT-4` 같은 두 자리까지의 수는 제외합니다.
 // quoted_text           값이나 문구를 그대로 옮긴 글입니다. 그 안의 마침표와 ID는 문장의 것으로 처리하지 않습니다.
 // second_sentence       문장이 끝난 뒤에 이어지는 다른 문장입니다. 줄 끝의 부연 표기는 제외합니다.
+// box_hint              고치는 방법에 상자의 모양이 필요한 위반입니다. 이 위반이 있으면 box_example을 한 번 출력합니다.
+// box_example           제목, 이름 줄, 태그 줄이 하나씩 있는 올바른 상자입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const box_width = 140;
 const inner_box_limit = 5;
@@ -80,6 +82,18 @@ const unit_names = ["ms", "sec", "min", "hour", "day", "px", "byte", "micro USD"
 const korean_letter = /[가-힣]/;
 const wrong_place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
 const usage = "쓰는 법: node check.ts [--fix] <파일이나 폴더>";
+const box_hint = /^(?:한 행에는|상자의 폭|주석은 상자에만|CSS의 주석은)/;
+const box_example_edge = `// ${"-".repeat(box_width - "// ".length)}`;
+const box_example = [
+	"올바른 상자의 예입니다. CSS는 줄마다 /* */로 적습니다.",
+	box_example_edge,
+	"// 가격 범위 필터",
+	"//",
+	"// min  조회할 상품의 최소 가격입니다.",
+	"//",
+	"// @caution  최소 가격은 최대 가격을 넘지 않아야 합니다.",
+	box_example_edge,
+];
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 탭의 너비 조회
@@ -204,7 +218,9 @@ const findTextFaults = (box: Box, lines: string[]): string[] => {
 
 	if (title === "" || title.startsWith("@") || sentence_end.test(title)) faults.push("상자의 첫 줄은 명사로 끝나는 제목입니다");
 	if (rows.length + tags.length === 0) faults.push("제목만 있는 상자는 두지 않습니다. 이름 줄이나 태그 줄을 적습니다");
-	if (rows.some(isSplitRow)) faults.push("한 행에는 이름 하나와 설명 한 줄을 적습니다");
+	if (rows.some(isSplitRow)) {
+		faults.push("한 행에는 이름 하나와 설명 한 줄을 적습니다. 이름마다 `min  최소 가격입니다.`처럼 쓰고 다음 줄로 잇지 않습니다");
+	}
 	if (unknown !== undefined) faults.push(`태그는 ${tag_names.join(", ")}입니다(${unknown.name ?? unknown.line})`);
 	else if (tags.some((tag) => tag.text === undefined)) faults.push("태그의 설명을 같은 줄에 적습니다");
 	if (repeated !== undefined) faults.push(`${repeated}는 상자마다 한 줄입니다`);
@@ -718,8 +734,10 @@ const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams):
 		const text = lines.join(`${/\r?\n/.exec(current)?.[0]}${indent}`);
 		if (widest > box_width || text === current) return;
 
+		const command = `node ${relative(process.cwd(), process.argv[1] ?? "check.ts")} --fix '${relative(process.cwd(), path)}'`;
+
 		edits.push({start: run.start, end: run.end, text});
-		report(run.start, "상자의 폭, 열, 줄의 차례가 맞지 않습니다. --fix로 맞춥니다");
+		report(run.start, `상자의 폭, 열, 줄의 차례가 맞지 않습니다. \`${command}\`로 ${box_width}열에 맞춥니다`);
 	};
 
 	const checkPlace = (run: Run, box: Box): string[] => {
@@ -757,7 +775,9 @@ const checkSource = ({path, source, indentWidth, parseSync}: CheckSourceParams):
 	for (const run of runs) {
 		if (!run.isBox && run === runs[0] && legal_notice.test(run.lines.join("\n"))) continue;
 		if (!run.isBox) {
-			report(run.start, isStyle ? "CSS의 주석은 파일 맨 위의 상자에만 씁니다" : "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다");
+			const place = isStyle ? "CSS의 주석은 파일 맨 위의 상자에만 씁니다. 그" : "주석은 상자에만 씁니다. 위";
+
+			report(run.start, `${place} 상자의 \`@caution  사실 한 문장\` 같은 태그 줄로 옮깁니다`);
 			continue;
 		}
 		if (!run.isClosed) {
@@ -819,9 +839,11 @@ const main = async () => {
 	};
 
 	const files = paths.flatMap((path) => listFiles(path, checked_file));
-	const violations = [...files.flatMap(checkFile).map(formatViolation), ...runRules(selected.rules, files, parser.parseSync)];
+	const found = files.flatMap(checkFile);
+	const violations = [...found.map(formatViolation), ...runRules(selected.rules, files, parser.parseSync)];
 
 	for (const line of violations) console.log(line);
+	if (found.some(({message}) => box_hint.test(message))) console.log(box_example.join("\n"));
 
 	printSummary(files.length, violations.length);
 };

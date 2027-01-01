@@ -1,6 +1,7 @@
 ---
 layer: full
 readWhen: 미처리 요청의 정책을 정할 때
+checkedBy: `check.ts --rule 6.2`(`bypass`, `warn`, 설정 없는 `listen`)
 ---
 
 # mock에서 빠진 API 요청 검출

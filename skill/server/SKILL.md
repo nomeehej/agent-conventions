@@ -53,11 +53,6 @@ lint, typecheck, build, 테스트 통과는 컨벤션을 지켰다는 근거가 
 `src` 아래 폴더는 `module`, `http`, `database`, `util`, `constant`, `type`, `config`뿐입니다.
 원문: 모듈 이름이 주소에서 안 나올 때
 
-**1.2** 모듈 바로 아래에는 `<모듈>.route.ts`, `<모듈>.schema.ts`와 테스트만 두고, 나머지는 파일이 하나여도 `_service`, `_query`,
-`_function`, `_constant`, `_type`에 둡니다.
-파일 이름은 내보낸 것(`_constant`는 주제)이며 `.service.ts` 접미사와 하위 폴더는 두지 않습니다.
-원문: route 주소에서 모듈 뒤에 다른 명사가 올 때
-
 **1.3** 새 코드의 자리는 의존하는 것이 정합니다. 표 정의는 `database/table`, HTTP는 route(공용이면 `http`), 요청과 응답의 모양은
 `<모듈>.schema.ts`, 실행하는 SQL은 `_query`, 안 하는 조각은 `database/_sql`(한 query용은 그 안), `database`, 바깥, 난수,
 상태 객체는 `_service`, 나머지 함수는 `_function`입니다.
@@ -107,10 +102,6 @@ DB의 행과 그 전개, `omit`의 결과는 보내지 않고(이미 응답 모�
 거절을 더하면 계약의 `buildErrorContent` 코드도 고치고, 어느 주소나 같은 400, 401, 415, 429, 500과 `access`의 403은
 `responses`에 적지 않습니다.
 원문: `onError`, `notFound`, 검증 실패나 오류 코드 목록을 바꿀 때
-
-**3.6** HTTP 계약은 상수로 빼지 않고 `.openapi(createApiRoute({…}), 핸들러)`의 첫 인자에 적고, 여러 주소는 같은 router에 이어
-부릅니다.
-`path`는 `/orders/{id}`처럼 주소 전체를 적고 `app.ts`는 앞부분 없이 연결합니다.
 
 **3.7** `summary`는 프로젝트의 동작 명사(`조회`, `생성`, `수정`, `삭제`, `전송`)로 끝나는 30자 이하 명사구이고, `description`은
 하는 일과 범위, 호출 뒤의 일, 필드 둘 이상의 규칙만 다섯 문장 안에 적습니다.
@@ -163,11 +154,6 @@ DB의 행과 그 전개, `omit`의 결과는 보내지 않고(이미 응답 모�
 않습니다.
 원문: 비면 안 되는 열이나 제약을 더할 때, 열이나 표를 바꾸거나 지울 때
 
-**6.1** `app.ts`는 `createApp`만 내보내고 DB 연결, 포트, 타이머, 종료 신호는 `main.ts`, 한 번 도는 일은 `script`에 둡니다.
-타이머와 스크립트는 `now`를 넘겨 service 하나만 부르고, 타이머는 실패를 잡아 기록하며, 두 번 실행해도 결과가 같게
-합니다.
-원문: 타이머, 스크립트, 종료 처리를 바꿀 때
-
 **6.2** 처리하지 못한 오류는 잡는 자리에서 `logError({place, error})`로 한 번만 남기며, 거절은 남기지 않습니다.
 비밀값, 요청 본문, `params` 전체, DB 오류 메시지는 적지 않고, `console`은 `log` 모듈에서만 씁니다.
 `place`는 요청이면 주소의 틀(`DELETE /orders/:id`), 그 밖에는 하던 일의 이름입니다.
@@ -182,6 +168,12 @@ DB의 행과 그 전개, `omit`의 결과는 보내지 않고(이미 응답 모�
 
 `검사:`에 적힌 부분만 도구가 확인하므로 나머지는 직접 확인합니다.
 프로젝트에 그 도구가 없으면 전부 직접 확인합니다.
+
+**1.2** 모듈 바로 아래에는 `<모듈>.route.ts`, `<모듈>.schema.ts`와 테스트만 두고, 나머지는 파일이 하나여도 `_service`, `_query`,
+`_function`, `_constant`, `_type`에 둡니다.
+파일 이름은 내보낸 것(`_constant`는 주제)이며 `.service.ts` 접미사와 하위 폴더는 두지 않습니다.
+원문: route 주소에서 모듈 뒤에 다른 명사가 올 때
+검사: `check.ts --rule 1.2`(역할 폴더 밖의 파일, 하위 폴더, 접미사, 하나만 내보내는 파일의 이름)
 
 **2.2** 가져오기는 route, service, query, function, 바탕(스키마, 상수, 타입)의 아래로만 가고 `import type`도 셉니다.
 route는 query, 표, ORM, 다른 route를, service는 HTTP, 표, ORM을, query는 HTTP와 service를, function은 DB와 위층을
@@ -198,6 +190,11 @@ query의 조건으로 넘깁니다.
 남의 대상은 프로젝트가 404로 정하지 않았으면 403이며, 행 하나의 판단과 목록의 조건은 같은 변경에서 함께 고칩니다.
 원문: 역할이나 `access` 값을 더하거나, 볼 수 있는 대상의 조건을 바꿀 때
 검사: Biome(`createRoute`와 계약 없는 `router.get`)
+
+**3.6** HTTP 계약은 상수로 빼지 않고 `.openapi(createApiRoute({…}), 핸들러)`의 첫 인자에 적고, 여러 주소는 같은 router에 이어
+부릅니다.
+`path`는 `/orders/{id}`처럼 주소 전체를 적고 `app.ts`는 앞부분 없이 연결합니다.
+검사: `check.ts --rule 3.6`(상수로 뺀 계약, 나눈 주소, 이어 부르기, 함수 이름, route 파일의 `z.object`)
 
 **4.3** 트랜잭션은 service만 열며, 쓰는 문장이 둘 이상이거나 읽은 값으로 판단해 쓰면 열어 `lock…` query로 잠그고, 판단하고,
 씁니다(있는지, 누구의 것인지만 보면 잠그지 않습니다).
@@ -227,5 +224,11 @@ service가 만듭니다.
 query만 쓰면 그 안에 적습니다.
 조각은 실행하지 않고 서브쿼리를 만들 때만 `database`를 받으며, 모양이 같아도 뜻이 다르면 따로 둡니다.
 검사: Biome(`_sql`의 `await`)
+
+**6.1** `app.ts`는 `createApp`만 내보내고 DB 연결, 포트, 타이머, 종료 신호는 `main.ts`, 한 번 도는 일은 `script`에 둡니다.
+타이머와 스크립트는 `now`를 넘겨 service 하나만 부르고, 타이머는 실패를 잡아 기록하며, 두 번 실행해도 결과가 같게
+합니다.
+원문: 타이머, 스크립트, 종료 처리를 바꿀 때
+검사: `check.ts --rule 6.1`(`app.ts`의 내보내기, 시작하는 호출의 위치, 타이머의 SQL과 실패)
 
 <!-- rules:end -->

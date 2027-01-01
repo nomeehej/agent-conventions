@@ -1,6 +1,7 @@
 ---
 layer: full
 readWhen: 타이머, 스크립트, 종료 처리를 바꿀 때
+checkedBy: `check.ts --rule 6.1`(`app.ts`의 내보내기, 시작하는 호출의 위치, 타이머의 SQL과 실패)
 ---
 
 # 조립하는 `app.ts`와 시작하는 `main.ts`

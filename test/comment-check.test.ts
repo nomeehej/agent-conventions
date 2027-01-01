@@ -104,7 +104,7 @@ test("the comments of every Correct example and of the code of this repository p
 });
 
 test("a comment stands only in a box over a declaration", () => {
-	const outside = "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다";
+	const outside = "주석은 상자에만 씁니다. 위 상자의 `@caution  사실 한 문장` 같은 태그 줄로 옮깁니다";
 	const place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
 	const overTest = "테스트와 describe의 위에는 상자를 두지 않습니다";
 
@@ -175,7 +175,7 @@ test("an overload has one box over its first signature, and a global type may ha
 });
 
 test("tool comments, license notices and generated files stay as they are, and a box may name a tool", () => {
-	const outside = "주석은 상자에만 씁니다. 위 상자의 태그 줄로 옮깁니다";
+	const outside = "주석은 상자에만 씁니다. 위 상자의 `@caution  사실 한 문장` 같은 태그 줄로 옮깁니다";
 	const read = "const readRow = () => 5;";
 
 	assert.deepEqual(readFaults(["// Copyright 2026 Shop", "// Licensed under MIT", "", ...box(desc), read]), []);
@@ -313,8 +313,19 @@ test("an expression with thousands of terms is checked to its end", () => {
 	assert.equal(runCheck([file]).output, "파일 1개, 위반 0개\n");
 });
 
+test("a fault that needs the shape of a box shows one right box before the last line", () => {
+	const file = path.join(workDir, "shape.ts");
+	writeFileSync(file, "// 이유입니다.\n// 다른 이유입니다.\n\n// 또 다른 이유입니다.\n");
+
+	const lines = runCheck([file]).output.trimEnd().split("\n");
+
+	assert.equal(lines.filter((line) => line.startsWith("올바른 상자의 예입니다.")).length, 1);
+	assert.equal(lines.at(-1), "파일 1개, 위반 2개");
+	assert.equal(lines.at(-2), edge());
+});
+
 test("a row holds one name of the code in its order", () => {
-	const split = "한 행에는 이름 하나와 설명 한 줄을 적습니다";
+	const split = "한 행에는 이름 하나와 설명 한 줄을 적습니다. 이름마다 `min  최소 가격입니다.`처럼 쓰고 다음 줄로 잇지 않습니다";
 
 	assert.deepEqual(readFaults([...box("onHand     가", "available  나"), ...type]), []);
 	assert.deepEqual(readFaults([...box("Variant=Fill  가"), ...type]), []);
@@ -429,11 +440,17 @@ test("a CSS file has one box at its top with closed lines of one width", () => {
 		"상자의 이름이 아래 코드에 없습니다(row__root)",
 	]);
 	assert.deepEqual(readFaults([...css, "", ...css, ...rule], "body.css"), ["CSS의 상자는 파일 맨 위에 하나를 둡니다"]);
-	assert.deepEqual(readFaults(["/* 고정됩니다. */", ...rule], "body.css"), ["CSS의 주석은 파일 맨 위의 상자에만 씁니다"]);
+	assert.deepEqual(readFaults(["/* 고정됩니다. */", ...rule], "body.css"), [
+		"CSS의 주석은 파일 맨 위의 상자에만 씁니다. 그 상자의 `@caution  사실 한 문장` 같은 태그 줄로 옮깁니다",
+	]);
 	assert.deepEqual(readFaults(['@charset "utf-8";', "", "/*! shop.css, MIT */", "", ...css, ...rule], "body.css"), []);
 	assert.deepEqual(
 		readFaults([...css, ...rule, ".a {", "\tbackground: url(http://a.com/*.png);", "}", ".b {", "\tcolor: red;", "}"], "body.css"),
 		[],
 	);
-	assert.deepEqual(readFaults([...ragged, ...rule], "body.css"), ["상자의 폭, 열, 줄의 차례가 맞지 않습니다. --fix로 맞춥니다"]);
+	const command = `node ${path.relative(repoDir, checkScript)} --fix '${path.relative(repoDir, path.join(workDir, "body.css"))}'`;
+
+	assert.deepEqual(readFaults([...ragged, ...rule], "body.css"), [
+		`상자의 폭, 열, 줄의 차례가 맞지 않습니다. \`${command}\`로 ${boxWidth}열에 맞춥니다`,
+	]);
 });
