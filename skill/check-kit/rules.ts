@@ -1,5 +1,5 @@
-import {existsSync, readdirSync, readFileSync} from "node:fs";
-import {dirname, join, relative, sep} from "node:path";
+import {existsSync, readdirSync, readFileSync, realpathSync} from "node:fs";
+import {dirname, isAbsolute, join, relative, sep} from "node:path";
 
 import {readCheckedFile} from "./parser.ts";
 import type {CheckedFile, ParseSync} from "./parser.ts";
@@ -8,16 +8,25 @@ import {fail_code} from "./report.ts";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 검사의 상수
 //
-// rule_number     규칙의 번호입니다. 앞의 수는 섹션이고, 뒤의 수는 섹션 안의 차례입니다.
-// check_file      `check/` 폴더에서 규칙 하나의 검사인 파일입니다.
-// generated_line  생성된 파일의 머리글입니다. 상자 안의 글에서는 찾지 않습니다.
-// leading_box     파일의 머리글에 포함된 상자입니다.
+// rule_number       규칙의 번호입니다. 앞의 수는 섹션이고, 뒤의 수는 섹션 안의 차례입니다.
+// check_file        `check/` 폴더에서 규칙 하나의 검사인 파일입니다.
+// generated_line    생성된 파일의 머리글입니다. 상자 안의 글에서는 찾지 않습니다.
+// generated_folder  코드 생성 도구가 소유한 폴더의 이름입니다. 그 안의 파일은 머리글이 없어도 생성된 파일입니다.
+// leading_box       파일의 머리글에 포함된 상자입니다.
+//
+// @caution  `__generated__`는 Relay, `.gen`은 CDKTF, `generated`는 Prisma Client의 출력 폴더에 쓰는 이름입니다.
+// @caution  `__kubb`는 이 저장소의 testing 규칙 예제가 Kubb의 출력 폴더로 정한 이름입니다.
+// @caution  `generated`는 사람도 지을 수 있지만, 생성 도구가 가장 흔히 쓰는 이름이므로 넣습니다.
+// @caution  `gen`은 출력 폴더로 쓰기도 하지만 사람이 general이나 generation의 줄임으로도 지으므로 넣지 않습니다.
+// @caution  `api`, `client`, `types`, `sdk`는 생성 도구의 출력 위치로도 쓰이지만 사람이 짓는 이름이므로 넣지 않습니다.
+// @caution  `// @ts-nocheck`는 사람도 적으므로 생성된 파일의 근거가 아닙니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const rule_option = "--rule";
 const rule_number = /^(\d{1,2})\.(\d{1,2})$/;
 const check_file = /^(\d{2})-(\d{2})\.ts$/;
 const generated_line =
 	/@generated\b|^[\s/*]*(?:code |this (?:file|is)\b.*)?(?:auto-?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
+const generated_folder = /^(?:__generated__|__kubb|\.gen|generated)$/;
 const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -50,12 +59,28 @@ export interface SelectedRule {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 생성된 파일인지 판정할 파일
+//
+// path    폴더를 확인할 파일의 경로입니다.
+// source  머리글을 확인할 파일의 내용이며, BOM은 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface SourceFile {
+	path: CheckedFile["path"];
+	source: CheckedFile["source"];
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 생성된 파일의 판정
 //
-// @desc  파일의 첫머리에서 상자를 제외한 주석에 생성된 파일이라는 글이 있는 경우, 참을 반환합니다.
+// @desc     파일이 생성 도구의 폴더에 있거나 머리글의 주석에 생성된 파일이라는 글이 있는 경우, 참을 반환합니다.
+// @caution  작업 폴더의 상위 폴더 이름으로 파일이 빠지지 않도록, 작업 폴더 안에 있는 파일의 폴더만 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const isGenerated = (source: string): boolean => {
-	const [head = ""] = /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*/.exec(source) ?? [];
+export const isGenerated = (file: SourceFile): boolean => {
+	const local = relative(process.cwd(), realpathSync(file.path));
+	const folders = isAbsolute(local) || local.startsWith(`..${sep}`) ? [] : local.split(sep).slice(0, -1);
+	if (folders.some((folder) => generated_folder.test(folder))) return true;
+
+	const [head = ""] = /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*/.exec(file.source) ?? [];
 
 	return generated_line.test(head.replace(leading_box, ""));
 };
@@ -135,7 +160,7 @@ export const runRules = (rules: SelectedRule[], paths: string[], parseSync: Pars
 
 	return paths.flatMap((path) => {
 		const source = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
-		if (isGenerated(source)) return [];
+		if (isGenerated({path, source})) return [];
 
 		const shownPath = relative(process.cwd(), path).split(sep).join("/");
 		const file = readCheckedFile(shownPath, source, parseSync);

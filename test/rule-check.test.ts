@@ -256,6 +256,22 @@ test("a skill with rule checks only runs them over the files that it names", () 
 	assert.equal(run(check, [], linked.project).status, 1);
 });
 
+test("a rule check skips a file in a folder of a code generator", () => {
+	const source = "// @ts-nocheck\nconst {id} = order;\n";
+
+	for (const folder of ["made/__generated__", "made/written"]) {
+		mkdirSync(path.join(linked.project, folder), {recursive: true});
+		writeFileSync(path.join(linked.project, folder, "order.ts"), source);
+	}
+
+	const {output} = run(".claude/skills/convention-react/check.ts", ["--rule", "99.1", "made"], linked.project);
+
+	assert.deepEqual(
+		[...output.matchAll(/^(\S+?):\d+ /gm)].map(([, file]) => file),
+		["made/written/order.ts"],
+	);
+});
+
 test("a file that does not parse is reported and not counted as clean", () => {
 	const broken = run(".claude/skills/convention-react/check.ts", ["--rule", "99.1", "broken"], linked.project);
 

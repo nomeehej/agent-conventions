@@ -828,7 +828,7 @@ const main = async () => {
 	const checkFile = (path: string): Violation[] => {
 		const raw = readFileSync(path, "utf8");
 		const source = raw.replace(/^\ufeff/, "");
-		if (isGenerated(source)) return [];
+		if (isGenerated({path, source})) return [];
 
 		const result = checkSource({path, source, indentWidth, parseSync: parser.parseSync});
 		if (!selected.rest.includes("--fix") || result.fixed === source) return result.violations;

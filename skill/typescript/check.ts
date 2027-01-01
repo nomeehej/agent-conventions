@@ -6,7 +6,7 @@ import {findParser, missing_parser} from "../check-kit/parser.ts";
 import type {ParseSync} from "../check-kit/parser.ts";
 import {fail_code, formatViolation, printSummary} from "../check-kit/report.ts";
 import type {Violation} from "../check-kit/report.ts";
-import {loadRules, runRules} from "../check-kit/rules.ts";
+import {isGenerated, loadRules, runRules} from "../check-kit/rules.ts";
 import {isNode, visitNodes, walkTree} from "../check-kit/tree.ts";
 import type {SyntaxNode} from "../check-kit/tree.ts";
 
@@ -552,9 +552,12 @@ const main = async () => {
 
 	const files = paths.flatMap((path) => listFiles(path, checked_file));
 	const widthSettings = listWidthSettings();
-	const results = files.map((path) =>
-		checkSource(parser.parseSync, {path, source: readFileSync(path, "utf8"), lineWidth: resolveLineWidth(path, widthSettings), isNoticed}),
-	);
+	const results = files.flatMap((path) => {
+		const source = readFileSync(path, "utf8");
+		if (isGenerated({path, source: source.replace(/^\uFEFF/, "")})) return [];
+
+		return [checkSource(parser.parseSync, {path, source, lineWidth: resolveLineWidth(path, widthSettings), isNoticed})];
+	});
 
 	const violations = [
 		...results.flatMap((result) => result.violations).map(formatViolation),

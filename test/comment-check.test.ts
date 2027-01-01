@@ -44,9 +44,9 @@ after(() => rmSync(workDir, {recursive: true, force: true}));
 //
 // @desc  저장소의 루트에서 대상을 검사하며, 종료 코드와 출력을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const runCheck = (targets: string[]): {status: number | null; output: string} => {
+const runCheck = (targets: string[], cwd = repoDir): {status: number | null; output: string} => {
 	const result = spawnSync(process.execPath, [checkScript, ...targets], {
-		cwd: repoDir,
+		cwd,
 		encoding: "utf8",
 		timeout: checkTimeoutMs,
 		maxBuffer: 64 * 1024 * 1024,
@@ -188,6 +188,18 @@ test("tool comments, license notices and generated files stay as they are, and a
 		readFaults([...box("@desc     재고를 반환합니다.", "@caution  Do not edit the order of the keys."), read, "// 이유입니다."]),
 		[outside],
 	);
+});
+
+test("the comments of a file in a folder of a code generator stay as they are", () => {
+	const source = ["// @ts-nocheck", "const readRow = () => 5;", "// 이유입니다."];
+
+	for (const folder of ["generated", "written"]) {
+		mkdirSync(path.join(workDir, folder), {recursive: true});
+		writeFileSync(path.join(workDir, folder, "body.ts"), [...source, ""].join("\n"));
+	}
+
+	assert.equal(runCheck(["generated/body.ts"], workDir).status, 0);
+	assert.equal(runCheck(["written/body.ts"], workDir).status, 1);
 });
 
 test("a component holds five boxes at most, and each names only what its section declares", () => {

@@ -85,6 +85,7 @@ Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제
 `--notice`를 붙이면 합치거나 옮길 지역 함수의 후보도 표시하며, 종료 코드는 바뀌지 않습니다.
 사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.ts src`로 실행합니다. `comment`의 검사도 같습니다.
 검사는 `.ts` 파일이라 Node 22.18.0 이상에서 실행합니다.
+머리말에 생성 안내가 있는 파일과 `__generated__`, `__kubb`, `.gen`, `generated` 폴더의 파일은 `comment`, `typescript`의 검사와 `--rule`의 검사에서 빠집니다.
 `--rule 3.8,4.3`은 그 번호의 규칙 검사를 더합니다.
 `oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.
 이 저장소 도구의 회귀 테스트는 기존 `node:test`와 `tsx` 명령으로 실행합니다.
