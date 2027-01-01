@@ -25,7 +25,7 @@ const rule_option = "--rule";
 const rule_number = /^(\d{1,2})\.(\d{1,2})$/;
 const check_file = /^(\d{2})-(\d{2})\.ts$/;
 const generated_line =
-	/@generated\b|^[\s/*]*(?:code |this (?:file|is)\b.*)?(?:auto-?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
+	/@generated\b|^[\s/*]*(?:code |this (?:file |code |module )?(?:(?:is|was|has been|contains) )?(?:an? )?)?(?:auto[- ]?|automatically )?generated (?:by|from|file|code)\b|\bdo not (?:edit|modify)(?: (?:this file|manually|directly|by hand)|[\s.*/]*$)/im;
 const generated_folder = /^(?:__generated__|__kubb|\.gen|generated)$/;
 const leading_box = /^[^\S\n]*(?:\/\/|\/\*) ?-{20,}[\s\S]*?\n[^\S\n]*(?:\/\/|\/\*) ?-{20,}.*$/gm;
 
