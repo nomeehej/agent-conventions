@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.6`(같은 파일에 선언한 타입의 이름, 형식, `export`, 위치)
 ---
 
 # 컴포넌트 바로 위 프롭스 `interface` 선언

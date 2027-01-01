@@ -5,6 +5,15 @@ import {parseSync} from "oxc-parser";
 import {readCheckedFile} from "../skill/check-kit/parser.ts";
 import type {RuleCheck} from "../skill/check-kit/rules.ts";
 import {findFaults as findConstantFaults} from "../skill/comment/check/01-03.ts";
+import {findFaults as findNameFaults} from "../skill/react/check/01-02.ts";
+import {findFaults as findHookFaults} from "../skill/react/check/01-06.ts";
+import {findFaults as findBindingFaults} from "../skill/react/check/02-01.ts";
+import {findFaults as findOriginFaults} from "../skill/react/check/02-04.ts";
+import {findFaults as findWrapperFaults} from "../skill/react/check/03-02.ts";
+import {findFaults as findInlineFaults} from "../skill/react/check/05-03.ts";
+import {findFaults as findPropsFaults} from "../skill/react/check/05-06.ts";
+import {findFaults as findUpdaterFaults} from "../skill/react/check/08-04.ts";
+import {findFaults as findHandlerFaults} from "../skill/react/check/09-01.ts";
 import {findFaults as findModuleFaults} from "../skill/server/check/01-02.ts";
 import {findFaults as findContractFaults} from "../skill/server/check/03-06.ts";
 import {findFaults as findStartFaults} from "../skill/server/check/06-01.ts";
@@ -139,5 +148,94 @@ test("a value with a one-word name is not a constant, and an upper-case referenc
 		"const day_ms = 5;",
 		"",
 		"const WEEK_MS = 7 * DAY_MS; // hit",
+	]);
+});
+
+test("a routed screen in a page folder and a handler of two events keep their names", () => {
+	assertHits(findNameFaults, "src/page/order/order-history-page.tsx", ["export const OrderHistoryPage = () => <main />;"]);
+	assertHits(findHandlerFaults, "src/component/ui/drop-area/_hook/use-drop.ts", [
+		'import {useEffect} from "react";',
+		"export const useDrop = (zone: HTMLElement) => {",
+		"\tuseEffect(function watchDrag() {",
+		"\t\tconst handleCardDragEnd = () => {};",
+		"\t\tconst handleZoneOut = () => {}; // hit",
+		'\t\tzone.addEventListener("dragend", handleCardDragEnd);',
+		'\t\tzone.addEventListener("pointerdown", handleCardDragEnd);',
+		'\t\tzone.addEventListener("pointerout", handleZoneOut);',
+		"\t}, [zone]);",
+		"};",
+	]);
+});
+
+test("a function that does nothing and a call that gets no function are not inline handlers", () => {
+	assertHits(findInlineFaults, "src/page/order/order-form.tsx", [
+		"export const OrderForm = () => (",
+		"\t<Form",
+		"\t\tonClose={() => {}}",
+		"\t\tonDiscard={() => undefined}",
+		"\t\tonSubmit={form.handleSubmit(handleOrderSubmit)}",
+		"\t\tonReset={form.handleSubmit((values) => save(values))} // hit",
+		"\t/>",
+		");",
+	]);
+});
+
+test("a support file of a test and a wrapper of a query hook are not reported", () => {
+	assertHits(findHookFaults, "src/hook/_fixture/use-order.ts", ["export const useOrder = (id: string) => id;"]);
+	assertHits(findBindingFaults, "src/hook/use-order-query.ts", [
+		"export const useOrderQuery = (id: string) => {",
+		"\tconst result = useQuery(readOrderOptions(id));",
+		"\treturn result;",
+		"};",
+	]);
+});
+
+test("a constant of an import and a value that changes later are not aliases of a response", () => {
+	assertHits(findOriginFaults, "src/page/order/order-page.tsx", [
+		'import {mutationKeys} from "@/constant/mutation-keys";',
+		"const removeKey = mutationKeys.productRemove;",
+		"export const OrderPage = () => {",
+		"\tconst responseOrderList = useGetOrderList();",
+		"\tlet nextPage = responseOrderList.data.page;",
+		"\tnextPage += 1;",
+		"\tconst orders = responseOrderList.data.items; // hit",
+		"};",
+	]);
+});
+
+test("a contract of the router and a type of the route module are not checked as ours", () => {
+	assertHits(findWrapperFaults, "src/component/ui/route-error/route-error.tsx", [
+		'import type {ErrorComponentProps} from "@tanstack/react-router";',
+		"export const RouteError = (props: ErrorComponentProps) => <p />;",
+	]);
+	assertHits(findPropsFaults, "src/page/order/order-page.tsx", [
+		'import type {Route} from "./+types/order";',
+		"export default function OrderPage(props: Route.ComponentProps) {",
+		"\treturn <main />;",
+		"}",
+	]);
+	assertHits(findPropsFaults, "src/component/ui/card/card.tsx", [
+		"export interface CardProps {label: string}",
+		"const CardBase = (props: CardProps) => <p />;",
+		"export const Card = memo(CardBase);",
+	]);
+});
+
+test("a name that a parameter, a local or a catch declares again is not the state", () => {
+	assertHits(findUpdaterFaults, "src/page/order/order-page.tsx", [
+		"export const OrderPage = () => {",
+		"\tconst [items, setItems] = useState<Item[]>([]);",
+		'\tconst [error, setError] = useState("");',
+		"\tconst handleItemsLoad = (items: Item[]) => setItems(items);",
+		"\tconst handleReloadClick = async () => {",
+		"\t\ttry {",
+		"\t\t\tconst items = await fetchItems();",
+		"\t\t\tsetItems(items);",
+		"\t\t} catch (error) {",
+		"\t\t\tsetError(String(error));",
+		"\t\t}",
+		"\t};",
+		"\tconst handleAddClick = () => setItems([...items, createItem()]); // hit",
+		"};",
 	]);
 });

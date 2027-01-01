@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 2.1`(`useGet…`, `…Suspense`, react-query 훅과 `mutate`를 부르는 바인딩의 이름)
 ---
 
 # 쿼리와 뮤테이션 바인딩의 `response`, `mutation` 접두사

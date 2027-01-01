@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.8`(자식 자리의 삼항, `&&` 왼쪽의 `length`, 전체를 숨기는 반환)
 ---
 
 # JSX 분기별 `&&` 조건 표기와 삼항 제한

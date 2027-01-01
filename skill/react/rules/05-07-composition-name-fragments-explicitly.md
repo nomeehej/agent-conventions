@@ -1,5 +1,6 @@
 ---
-layer: brief
+layer: check
+checkedBy: `check.ts --rule 5.7`
 ---
 
 # `<>` 단축 문법 대신 `Fragment` 사용

@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.6`(훅을 하나도 부르지 않는 `use…` 함수)
 ---
 
 # 순수 계산을 감싸는 화면 전용 훅 금지

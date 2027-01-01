@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 8.4`(`useState`의 갱신 함수에 같은 상태를 읽는 값)
 ---
 
 # 이전 상태 기반 갱신의 함수형 `setState` 사용
@@ -17,6 +18,8 @@ layer: brief
 **Incorrect 1 (오래 유지되는 콜백이 등록 시점의 상태를 계속 참조합니다):**
 
 ```tsx
+const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
+
 useEffect(function watchUserJoined() {
 	return subscribeToUserJoined((joinedUserId) => {
 		setSelectedUserIds([...selectedUserIds, joinedUserId]);
@@ -27,6 +30,8 @@ useEffect(function watchUserJoined() {
 **Correct 1 (함수형 업데이터로 항상 최신 상태를 기준으로 갱신합니다):**
 
 ```tsx
+const [selectedUserIds, setSelectedUserIds] = useState<string[]>([]);
+
 useEffect(function watchUserJoined() {
 	return subscribeToUserJoined((joinedUserId) => {
 		setSelectedUserIds((currentUserIds) => [...currentUserIds, joinedUserId]);

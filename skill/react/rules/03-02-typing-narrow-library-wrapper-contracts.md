@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 3.2`(UI 라이브러리의 직접 사용, 원본 프롭스 전체, 스타일 주입 프롭)
 ---
 
 # 라이브러리 래퍼의 공개 프롭 제한

@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 9.1`(`on*` 선언, `handle`이 없거나 대상이 없는 이름, 이벤트로 끝나지 않는 이름)
 ---
 
 # 핸들러 이름의 `handle` 접두사

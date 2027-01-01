@@ -1,5 +1,6 @@
 ---
-layer: brief
+layer: check
+checkedBy: `check.ts --rule 5.3`
 ---
 
 # JSX 안 로직의 이름 붙인 핸들러 분리

@@ -1,6 +1,6 @@
 ---
 layer: brief
-checkedBy: Biome(13.1의 플러그인: 이름 없는 이펙트)
+checkedBy: Biome(13.1의 플러그인: 이름 없는 이펙트), `check.ts --rule 8.7`(이름 없는 이펙트, 역할만 말하는 이름, 자기 호출)
 ---
 
 # 이펙트에 넘기는 함수의 이름

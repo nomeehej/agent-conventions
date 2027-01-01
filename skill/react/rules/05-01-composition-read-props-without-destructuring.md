@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 5.1`(컴포넌트의 매개변수와 본문, 객체의 소문자 속성에 둔 컴포넌트 제외)
 ---
 
 # 프롭스 구조분해 대신 `props` 체인 읽기

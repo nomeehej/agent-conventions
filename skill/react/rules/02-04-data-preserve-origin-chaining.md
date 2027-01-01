@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 2.4`(`response…`, `mutation…`, 스토어의 구조분해와 별칭)
 ---
 
 # JSX까지 유지하는 응답, 뮤테이션, 스토어의 원본 이름

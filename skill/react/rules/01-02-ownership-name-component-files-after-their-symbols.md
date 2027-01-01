@@ -1,5 +1,6 @@
 ---
 layer: brief
+checkedBy: `check.ts --rule 1.2`(컴포넌트 이름과 파일 이름, 레이어 접두사, 역할 낱말 하나, `NiceModal`의 `-modal`, `component/`의 `-page`)
 ---
 
 # 심볼 이름을 따르는 컴포넌트 파일 이름
