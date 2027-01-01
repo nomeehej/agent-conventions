@@ -1,19 +1,12 @@
 ---
-title: Defer Heavy Renders Only With Measured Evidence
-titleKo: 트랜지션과 `useDeferredValue`를 쓰는 조건
-impact: MEDIUM
-impactDescription: 측정한 렌더 병목과 `Suspense` 키 갱신에만 트랜지션과 지연 값을 적용합니다
-appliesWhen:
-  - `startTransition`, `useTransition`, `useDeferredValue`를 추가, 삭제할 때
-  - 목록이나 표가 커져 입력 반응이 늦다는 보고를 받았을 때
-  - `Suspense` 쿼리의 키가 되는 search 파라미터나 상태 갱신을 추가할 때
-reviewWith: perf-avoid-defensive-memoization
-tags: perf, state
+layer: full
+readWhen: 트랜지션, 지연 값, `Suspense` 쿼리 키 갱신을 다룰 때
 ---
 
-## Defer Heavy Renders Only With Measured Evidence
+# 트랜지션과 `useDeferredValue`를 쓰는 조건
 
-**Impact: MEDIUM (측정한 렌더 병목과 `Suspense` 키 갱신에만 트랜지션과 지연 값을 적용합니다)**
+트랜지션과 `useDeferredValue`는 렌더 비용을 측정한 뒤에 씁니다.
+`Suspense` 쿼리 키를 바꾸는 갱신은 측정 없이 `startTransition`으로 감쌉니다.
 
 `startTransition`, `useTransition`, `useDeferredValue`는 렌더 비용을 측정한 뒤 사용합니다.
 목록 행 수와 조작별 소요 시간을 확인합니다.
@@ -21,7 +14,7 @@ tags: perf, state
 `Suspense` 쿼리의 키를 바꾸는 갱신만 예외입니다.
 이 갱신은 측정 없이 `startTransition`으로 감쌉니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -39,14 +32,14 @@ flowchart LR
 | 갱신 함수를 호출할 수 없고 프롭, 훅 반환값만 받음 | `useDeferredValue`를 씁니다 |
 | 트랜지션 진행 표시가 필요함 | 대기 상태를 주지 않는 `startTransition` 대신 `useTransition`의 `isPending`을 씁니다 |
 
-### URL 상태 라이브러리의 `startTransition` 옵션
+## URL 상태 라이브러리의 `startTransition` 옵션
 
 URL 상태 라이브러리에 넘기는 `startTransition` 옵션은 갱신 호출을 감싸는 일을 대신하지 않습니다.
 그 옵션이 서버나 로더를 기다리는 동안의 진행 표시용이면 훅 자신의 상태 갱신은 감싸지 않습니다.
 옵션만 넘기면 `isPending`만 바뀝니다.
 이때 대체 화면은 그대로 나옵니다.
 
-### 최적화 조건
+## 최적화 조건
 
 | 무거운 작업 | 최적화 조건 |
 | --- | --- |
@@ -54,7 +47,7 @@ URL 상태 라이브러리에 넘기는 `startTransition` 옵션은 갱신 호�
 | 함께 전달하는 객체, 콜백 | 참조를 확인합니다. 매번 달라지면 `memo`가 있어도 다시 렌더되기 때문입니다 |
 | 지연 값에서 파생되는 계산 | 컴포넌트 `memo` 대신 `useMemo`로 지연 값이 바뀔 때만 재계산합니다. 측정 근거를 `@exception`으로 적습니다 |
 
-### 유의 사항
+## 유의 사항
 
 - 입력값 자체, 폼 오류, 즉시 비활성화 같은 급한 반응은 트랜지션에 넣지 않습니다.
 - `await` 뒤에는 상태 갱신을 다시 `startTransition`으로 감쌉니다. React가 트랜지션 문맥을 이어 가지 못하기 때문입니다.
@@ -69,36 +62,131 @@ URL 상태 라이브러리에 넘기는 `startTransition` 옵션은 갱신 호�
 
 **Incorrect 1 (행 20개 목록을 다시 렌더하는 갱신까지 트랜지션으로 감쌉니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/01-incorrect.tsx
+```tsx
+const [selectedCategoryId, setSelectedCategoryId] = useState("all");
+const categoryRows = responseCategoryListSuspense.data.categories.slice(0, 20);
+
+const handleCategoryClick = (nextCategoryId: string) => {
+	startTransition(() => {
+		setSelectedCategoryId(nextCategoryId);
+	});
+};
+
+return <CategoryRows rows={categoryRows} selectedCategoryId={selectedCategoryId} />;
+```
 
 **Correct 1 (측정 근거가 있는 갱신만 트랜지션으로 감싸고 행 20개 목록은 그대로 둡니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/02-correct.tsx
+```tsx
+const handleCategoryClick = (nextCategoryId: string) => {
+	setSelectedCategoryId(nextCategoryId);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상태 필터의 변경 처리
+//
+// @desc     선택된 상태에 따라 상품 목록의 필터를 변경합니다.
+// @caution  행 12,000개에서 필터의 변경 시간이 320ms로 측정되어, 트랜지션을 제거하면 클릭의 반응이 지연됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const handleStatusFilterChange = (nextStatus: ProductStatusFilter) => {
+	startTransition(() => {
+		setStatusFilter(nextStatus);
+	});
+};
+```
 
 **Incorrect 2 (입력과 무거운 파생 렌더를 같은 값에 묶습니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/03-incorrect.tsx
+```tsx
+const [keyword, setKeyword] = useState("");
+const filteredRows = rows.filter((row) => fuzzyMatchRow(row, keyword));
+```
 
 **Correct 2 (입력은 즉시 반응하고 무거운 파생 계산만 늦춥니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/04-correct.tsx
+```tsx
+const [keyword, setKeyword] = useState("");
+const deferredKeyword = useDeferredValue(keyword);
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 검색어로 필터링된 행
+//
+// @desc       지연된 검색어와 일치하는 행을 반환합니다.
+// @exception  행 12,000개의 필터링 시간이 180ms로 측정되어, 지연된 검색어가 변경된 경우에만 다시 계산합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const filteredRows = useMemo(() => {
+	return rows.filter((row) => fuzzyMatchRow(row, deferredKeyword));
+}, [deferredKeyword, rows]);
+
+return <ProductListRows rows={filteredRows} />;
+```
 
 **Incorrect 3 (`Suspense` 쿼리의 키인 search 파라미터를 일반 갱신으로 바꿉니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/08-incorrect.tsx
+```tsx
+const [urlParams, setUrlParams] = useQueryStates(urlParsers);
+
+const responseProductListSuspense = useProductListSuspense({page: urlParams.page});
+
+const handleNextPageButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+	void setUrlParams({page: urlParams.page + 1});
+};
+
+<Button onClick={handleNextPageButtonClick}>다음</Button>;
+```
 
 **Correct 3 (키를 바꾸는 search 파라미터는 `setUrlParams` 호출을 `startTransition`으로 감쌉니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/09-correct.tsx
+```tsx
+const [isPending, startTransition] = useTransition();
+const [urlParams, setUrlParams] = useQueryStates(urlParsers);
 
-**Correct (진행 표시가 필요하면 `useTransition`의 `isPending`을 씁니다):**
+const responseProductListSuspense = useProductListSuspense({page: urlParams.page});
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/05-correct.tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 다음 페이지 버튼의 클릭 처리
+//
+// @desc     URL의 페이지 번호를 다음 페이지로 변경합니다.
+// @caution  트랜지션을 제거하면, 다음 페이지를 조회하는 동안 표시 중인 목록이 로딩 화면으로 교체됩니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const handleNextPageButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+	startTransition(() => {
+		void setUrlParams({page: urlParams.page + 1});
+	});
+};
+
+<Button disabled={isPending} onClick={handleNextPageButtonClick}>다음</Button>;
+```
 
 **Correct (`await` 뒤의 상태 갱신은 다시 `startTransition`으로 감쌉니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/06-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상태 필터의 변경 처리
+//
+// @desc     상품 목록을 미리 조회한 후, 선택된 상태에 따라 목록의 필터를 변경합니다.
+// @caution  행 12,000개에서 필터의 변경 시간이 320ms로 측정되어, 트랜지션을 제거하면 클릭의 반응이 지연됩니다.
+// @caution  await 이후의 갱신은 트랜지션에 포함되지 않으므로, startTransition을 다시 호출합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const handleStatusFilterChange = (nextStatus: ProductStatusFilter) => {
+	startTransition(async () => {
+		await queryClient.prefetchQuery(productListQueryOptions());
+
+		startTransition(() => {
+			setStatusFilter(nextStatus);
+		});
+	});
+};
+```
 
 **Correct (지연 값을 받는 무거운 하위 트리는 `memo`로 감쌉니다):**
 
-<<< ../examples/perf-defer-heavy-renders-with-measured-evidence/07-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 목록의 행
+//
+// @desc       전달된 상품을 표로 표시합니다.
+// @exception  행 12,000개의 표가 검색어를 입력할 때마다 다시 렌더링되므로, 프롭스가 같은 경우 렌더링을 생략합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const ProductListRows = memo((props: ProductListRowsProps) => <Table rows={props.products} />);
+```

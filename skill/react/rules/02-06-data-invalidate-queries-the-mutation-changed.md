@@ -1,24 +1,17 @@
 ---
-title: Invalidate the Queries a Mutation Changed
-titleKo: 뮤테이션이 바꾼 쿼리의 `invalidateQueries` 갱신
-impact: HIGH
-impactDescription: 저장으로 바뀐 서버 상태를 관련 쿼리에 반영합니다
-appliesWhen:
-  - 뮤테이션 성공 뒤 서버 상태를 다시 맞추는 코드를 추가, 변경할 때
-  - 저장 결과를 캐시에 직접 쓰거나 `refetch`로 맞추는 코드를 넣을 때
-  - 제외: 사용자 새로 고침 버튼이나 요청 전 낙관적 갱신만 바꾸는 경우
-reviewWith: data-handle-mutation-failure-where-it-is-called
-tags: data, mutation
+layer: full
+readWhen: 뮤테이션 뒤 캐시를 갱신할 때
 ---
 
-## Invalidate the Queries a Mutation Changed
+# 뮤테이션이 바꾼 쿼리의 `invalidateQueries` 갱신
 
-**Impact: HIGH (저장으로 바뀐 서버 상태를 관련 쿼리에 반영합니다)**
+뮤테이션이 바꾼 데이터를 소유한 키를 모두 `invalidateQueries`합니다.
+`setQueryData`나 현재 키의 `refetch`로 대신하지 않으며, 낙관적 갱신은 대상이 아닙니다.
 
 뮤테이션이 바꾼 서버 상태는 해당 데이터를 소유한 쿼리 키로 `invalidateQueries`하여 다시 맞춥니다.
 낙관적 갱신과 사용자가 누르는 새로 고침 버튼은 이 규칙의 대상이 아닙니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 sequenceDiagram
@@ -44,14 +37,14 @@ sequenceDiagram
 `invalidateQueries`는 일치하는 쿼리를 오래된 상태로 표시합니다.
 다만 비활성 쿼리까지 즉시 다시 요청한다고 가정하지 않습니다.
 
-### 무효화 호출 조건
+## 무효화 호출 조건
 
 | 호출 조건 | 처리 |
 | --- | --- |
 | 쿼리 키 지정 | 문자열을 직접 적지 않고 쿼리 훅이 내보낸 키를 씁니다 |
 | 무효화 대상이 여럿임 | 성공 콜백에서 나란히 호출합니다 |
 | 다시 읽기를 마쳐야 저장 중 표시나 후속 동작을 끝낼 수 있음 | 성공 콜백에서 무효화 Promise를 반환하거나 `await`합니다 |
-| 호출 위치 | `data-handle-mutation-failure-where-it-is-called`를 따릅니다. 이펙트로 옮기지 않습니다 |
+| 호출 위치 | 2.5를 따릅니다. 이펙트로 옮기지 않습니다 |
 
 참고: [TanStack Query 문서: 뮤테이션 뒤
 무효화](https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations),
@@ -60,12 +53,44 @@ sequenceDiagram
 
 **Incorrect 1 (현재 목록 키만 다시 읽어 다른 목록 조건과 요약 키를 놓칩니다):**
 
-<<< ../examples/data-invalidate-queries-the-mutation-changed/01-incorrect.tsx
+```tsx
+const mutationProductSave = useProductSave({
+	mutation: {
+		onSuccess: (_data, _variables, _onMutateResult, _context) => {
+			void responseProductListSuspense.refetch();
+		},
+	},
+});
+```
 
 **Correct 1 (바뀐 데이터를 소유한 키를 무효화합니다):**
 
-<<< ../examples/data-invalidate-queries-the-mutation-changed/02-correct.tsx
+```tsx
+const queryClient = useQueryClient();
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 저장 요청
+//
+// @caution  상품을 저장하면 요약 집계도 변경되므로, 목록과 요약의 쿼리를 함께 무효화합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const mutationProductSave = useProductSave({
+	mutation: {
+		onSuccess: (_data, _variables, _onMutateResult, _context) => {
+			void queryClient.invalidateQueries({queryKey: productListQueryKey()});
+			void queryClient.invalidateQueries({queryKey: productSummaryQueryKey()});
+		},
+	},
+});
+```
 
 **Incorrect (캐시를 손으로 조립하고 키를 문자열로 적습니다):**
 
-<<< ../examples/data-invalidate-queries-the-mutation-changed/03-incorrect.tsx
+```tsx
+const mutationProductSave = useProductSave({
+	mutation: {
+		onSuccess: (saved, _variables, _onMutateResult, _context) => {
+			queryClient.setQueryData(["products"], (previous = []) => [...previous, saved]);
+		},
+	},
+});
+```

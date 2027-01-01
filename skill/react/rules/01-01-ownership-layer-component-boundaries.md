@@ -1,23 +1,15 @@
 ---
-title: Keep UI, Widget, and Page Ownership Separate
-titleKo: 의존 대상에 따른 컴포넌트의 `ui`, `widget`, `page` 구분
-impact: CRITICAL
-impactDescription: 공용 책임과 화면 전용 책임이 같은 레이어에 섞이지 않습니다
-appliesWhen:
-  - 컴포넌트를 `ui`, `widget`, `page` 중 어느 소유 레이어에 둘지 정할 때
-  - 컴포넌트를 레이어 사이에서 옮기거나 공용화할 때
-  - `ui`나 `widget` 컴포넌트가 쿼리, 뮤테이션, 라우터 훅, 화면 스토어를 새로 호출하거나 화면 타입을 참조할 때
-reviewWith: ownership-place-owner-files-in-role-folders
-tags: ownership, widget, naming
+layer: full
+readWhen: 컴포넌트의 레이어를 정하거나 옮길 때
 ---
 
-## Keep UI, Widget, and Page Ownership Separate
+# 의존 대상에 따른 컴포넌트의 `ui`, `widget`, `page` 구분
 
-**Impact: CRITICAL (공용 책임과 화면 전용 책임이 같은 레이어에 섞이지 않습니다)**
+레이어는 횟수나 규모가 아니라 의존 대상으로 나눕니다.
+화면의 타입, 조회, 뮤테이션, 라우터, 스토어, 경계, 모달 열기, 모양에 의존하면 `page`,
+그 밖에 도메인에 의존하면 `widget`, 아니면 `ui`입니다.
 
-컴포넌트의 레이어는 사용 횟수나 조립 규모가 아니라 **무엇에 의존하는지**로 나눕니다.
-
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -37,13 +29,13 @@ flowchart LR
 | 위 네 조건에 하나도 걸리지 않고 도메인에 의존함 | `widget` |
 | 위 네 조건에 하나도 걸리지 않고 도메인에 의존하지 않음 | `ui` |
 
-### 유의 사항
+## 유의 사항
 
 - 도메인에 의존한다는 말은 도메인 타입(`Product`, `ProductStatus`)을 프롭스로 받거나 도메인 낱말을 렌더한다는 뜻입니다.
 - 좌표 배열처럼 도메인이 정해지지 않은 입력만 받으면 도메인에 의존하지 않습니다.
 - 여러 `ui` 부품을 조립해도 도메인에 의존하지 않으면 `ui`입니다.
 - 범용 틀이거나 한 화면에서만 쓴다는 사실은 `page`의 근거가 아닙니다.
-- 파일 이름과 심볼에는 `ownership-name-component-files-after-their-symbols`를 적용합니다.
+- 파일 이름과 심볼에는 1.2를 적용합니다.
 
 참고: [TkDodo: React Query와 컴포넌트 계층의 관심사
 분리](https://tkdodo.eu/blog/react-query-as-a-state-manager#a-note-on-separation-of-concerns),
@@ -51,28 +43,119 @@ flowchart LR
 
 **Incorrect 1 (라우터 훅을 부르는 화면 전용 로직이 `widget`에 남아 있습니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/01-incorrect.tsx
+```tsx
+// component/widget/product-toolbar/product-toolbar-delete-button.tsx
+export const ProductToolbarDeleteButton = () => {
+	const navigate = useNavigate();
+
+	const handleDeleteButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		void navigate("/products");
+	};
+
+	return <Button onClick={handleDeleteButtonClick}>삭제</Button>;
+};
+```
 
 **Correct 1 (라우터 훅을 호출하는 코드는 화면 레이어에 둡니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/02-correct.tsx
+```tsx
+// page/products/delete-product-button.tsx
+export const DeleteProductButton = () => {
+	const navigate = useNavigate();
+
+	const handleDeleteButtonClick: MouseEventHandler<HTMLButtonElement> = (_event) => {
+		void navigate("/products");
+	};
+
+	return <Button onClick={handleDeleteButtonClick}>삭제</Button>;
+};
+```
 
 **Incorrect 2 (화면 타입, 훅과 무관한 부품을 사용 횟수만으로 화면 레이어에 둡니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/03-incorrect.tsx
+```tsx
+// page/product-detail/product-status-badge.tsx
+export interface ProductStatusBadgeProps {
+	status: ProductStatus;
+	children: ReactNode;
+}
+
+export const ProductStatusBadge = (props: ProductStatusBadgeProps) => {
+	return (
+		<span
+			className={clsx(
+				"productDetailPage__statusBadge",
+				props.status === "hidden" && "productDetailPage__statusBadge--hidden",
+			)}
+		>
+			{props.children}
+		</span>
+	);
+};
+```
 
 **Correct 2 (화면 타입, 훅과 무관한 도메인 부품은 `widget`에 둡니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/04-correct.tsx
+```tsx
+// component/widget/product-status-badge/product-status-badge.tsx
+export interface ProductStatusBadgeProps {
+	status: ProductStatus;
+	children: ReactNode;
+}
+
+export const ProductStatusBadge = (props: ProductStatusBadgeProps) => (
+		<span
+			className={clsx(
+				"productStatusBadge__root",
+				props.status === "hidden" && "productStatusBadge__root--hidden",
+			)}
+		>
+			{props.children}
+		</span>
+	);
+```
 
 **Incorrect 3 (도메인에 의존하지 않는 그래프 그리기를 조립 규모만 보고 `widget`에 둡니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/05-incorrect.tsx
+```tsx
+// component/widget/line-chart/line-chart.tsx
+export interface LineChartProps {
+	title: string;
+	points: ChartPoint[];
+}
+
+export const LineChart = (props: LineChartProps) => {
+	return (
+		<svg className={clsx("lineChart__root")} viewBox="0 0 100 40">
+			<title>{props.title}</title>
+			<polyline points={props.points.map((point) => `${point.x},${point.y}`).join(" ")} />
+		</svg>
+	);
+};
+```
 
 **Correct 3 (도메인에 의존하지 않는 조합은 `ui`에 둡니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/06-correct.tsx
+```tsx
+// component/ui/line-chart/line-chart.tsx
+export interface LineChartProps {
+	title: string;
+	points: ChartPoint[];
+}
+
+export const LineChart = (props: LineChartProps) => (
+		<svg className={clsx("lineChart__root")} viewBox="0 0 100 40">
+			<title>{props.title}</title>
+			<polyline points={props.points.map((point) => `${point.x},${point.y}`).join(" ")} />
+		</svg>
+	);
+```
 
 **Correct (도메인에 의존하는 조립은 `widget`에 두고 `ui` 부품을 씁니다):**
 
-<<< ../examples/ownership-layer-component-boundaries/07-correct.tsx
+```tsx
+// component/widget/chart-card/chart-card.tsx
+import {LineChart} from "@/component/ui/line-chart/line-chart";
+
+export const ChartCard = (props: ChartCardProps) => <LineChart title="일별 주문 수" points={props.dailyCounts.map(buildChartPoint)} />;
+```

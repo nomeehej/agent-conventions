@@ -1,24 +1,16 @@
 ---
-title: Choose State Tools by Source of Truth
-titleKo: 값의 소유자와 수명에 따른 상태 도구 선택
-impact: HIGH
-impactDescription: 로컬, 공유, 서버, URL 상태의 소유자를 구분합니다
-appliesWhen:
-  - 화면에 필터, 정렬, 페이지, 선택 같은 새 상태를 추가할 때
-  - 로컬 UI, 전역 클라이언트, 서버 데이터를 새 상태 도구로 옮길 때
-  - 합성 컴포넌트나 컴포넌트 묶음에 공유 상태를 넣을 때
-  - 서로 다른 진짜 출처 사이에 값을 복제하거나 동기화할 때
-reviewWith: state-store-derived-authority, strategy-choose-single-composition-compound-and-variants
-tags: state, react-query, zustand
+layer: full
+readWhen: 상태를 새로 두거나 옮길 때
 ---
 
-## Choose State Tools by Source of Truth
+# 값의 소유자와 수명에 따른 상태 도구 선택
 
-**Impact: HIGH (로컬, 공유, 서버, URL 상태의 소유자를 구분합니다)**
+서버 값은 react-query, 링크로 같아야 할 값은 search 파라미터에 둡니다.
+묶음 안 UI는 `useState`와 `Context`, 묶음 밖에서도 읽는 UI는 `Zustand`입니다.
 
 상태 도구는 값의 수명과 소유자로 선택합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -36,7 +28,7 @@ flowchart LR
 | 서버 | `@tanstack/react-query` |
 | 링크를 공유해도 같은 화면이 열려야 하는 값 | 라우트 search 파라미터. 라우터의 search API나 URL 상태 라이브러리로 읽고 씁니다 |
 
-### 혼동하기 쉬운 상태
+## 혼동하기 쉬운 상태
 
 | 혼동하기 쉬운 상태 | 소유 기준 |
 | --- | --- |
@@ -55,28 +47,67 @@ flowchart LR
 
 **Incorrect 1 (전역 값과 서버 값까지 `useState`가 소유합니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/01-incorrect.ts
+```ts
+const [isOpen, setIsOpen] = useState(false);
+const [theme, setTheme] = useState<Theme>("light");
+
+const responseUserGetItemSuspense = useUserGetItemSuspense();
+const [userName, setUserName] = useState(responseUserGetItemSuspense.data.name);
+```
 
 **Correct 1 (값의 소유자에 맞는 도구를 씁니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/02-correct.ts
+```ts
+const [isOpen, setIsOpen] = useState(false);
+const themeStore = useThemeStore();
+
+const responseUserGetItemSuspense = useUserGetItemSuspense();
+```
 
 **Incorrect 2 (링크 공유로 유지할 목록 필터를 `useState`에 둡니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/03-incorrect.ts
+```ts
+const [keyword, setKeyword] = useState("");
+const [page, setPage] = useState(1);
+```
 
 **Correct 2 (주소가 소유한 값은 search 파라미터로 읽고 씁니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/04-correct.ts
+```ts
+const [urlParams, setUrlParams] = useQueryStates(urlParsers);
+```
 
 **Incorrect 3 (묶음 밖의 화면이 읽는 값을 `Context`로 앱 루트까지 올려 전역 스토어처럼 씁니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/05-incorrect.ts
+```ts
+const ThemeContext = createContext<Theme>("light");
+```
 
 **Correct 3 (묶음 밖에서도 읽는 값은 전역 스토어가 소유합니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/06-correct.ts
+```ts
+const themeStore = useThemeStore();
+```
 
 **Correct (합성 컴포넌트 안에서 부품끼리 나눠 쓰는 상태는 `Context`로 내려보냅니다):**
 
-<<< ../examples/state-choose-state-tools-by-source-of-truth/07-correct.tsx
+```tsx
+// component/ui/tabs/tabs-root.tsx
+interface TabsContextValue {
+	selectedId: string;
+	onSelect: (id: string) => void;
+}
+
+export const TabsContext = createContext<TabsContextValue | null>(null);
+
+export interface TabsRootProps {
+	defaultId: string;
+	children: ReactNode;
+}
+
+export const TabsRoot = (props: TabsRootProps) => {
+	const [selectedId, setSelectedId] = useState(props.defaultId);
+
+	return <TabsContext value={{ selectedId, onSelect: setSelectedId }}>{props.children}</TabsContext>;
+};
+```

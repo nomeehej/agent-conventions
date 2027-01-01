@@ -1,19 +1,12 @@
 ---
-title: Name Query and Mutation Bindings Consistently
-titleKo: 쿼리와 뮤테이션 바인딩의 `response`, `mutation` 접두사
-impact: MEDIUM
-impactDescription: 지역 바인딩 이름으로 생성된 API 훅을 쉽게 찾을 수 있습니다
-appliesWhen:
-  - React Query 쿼리, 뮤테이션 훅의 지역 바인딩을 추가하거나 이름을 바꿀 때
-  - 쿼리나 뮤테이션 훅의 반환값을 새 지역 변수에 담을 때
-requiresSelected: typescript/naming-use-consistent-file-and-symbol-naming
-reviewWith: data-preserve-origin-chaining
-tags: data, state, naming
+layer: brief
 ---
 
-## Name Query and Mutation Bindings Consistently
+# 쿼리와 뮤테이션 바인딩의 `response`, `mutation` 접두사
 
-**Impact: MEDIUM (지역 바인딩 이름으로 생성된 API 훅을 쉽게 찾을 수 있습니다)**
+조회 바인딩은 훅 이름의 `use`(`useGet…`은 `useGet`)를 `response`로,
+뮤테이션 바인딩은 `use`를 `mutation`으로 바꿔 짓습니다.
+합친 쿼리는 `response` 뒤에 결과 이름을 쓰고 `useSuspenseQueries`면 끝에 `Suspense`를 둡니다.
 
 쿼리와 뮤테이션의 지역 바인딩 이름은 생성된 훅 이름에서 만듭니다.
 TanStack Query 문서의 `query`, `mutation` 같은 이름으로는 생성된 훅을 찾을 수 없습니다.
@@ -30,8 +23,14 @@ TanStack Query 문서의 `query`, `mutation` 같은 이름으로는 생성된 �
 
 **Incorrect 1 (쿼리와 뮤테이션 바인딩 이름이 제각각입니다):**
 
-<<< ../examples/data-name-query-and-mutation-bindings-consistently/01-incorrect.ts
+```ts
+const responseGetProductListSuspense = useGetProductListSuspense();
+const removeApi = useProductRemove();
+```
 
 **Correct 1 (지역 바인딩 접두사를 통일합니다):**
 
-<<< ../examples/data-name-query-and-mutation-bindings-consistently/02-correct.ts
+```ts
+const responseProductListSuspense = useGetProductListSuspense();
+const mutationProductRemove = useProductRemove();
+```

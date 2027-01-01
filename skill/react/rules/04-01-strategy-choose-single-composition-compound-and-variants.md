@@ -1,21 +1,11 @@
 ---
-title: Choose Single Components, Compound Components, and Variants Deliberately
-titleKo: 공용 컴포넌트의 단일, 합성, 변형 구조 선택
-impact: MEDIUM
-impactDescription: 필요한 확장 범위에 맞춰 단순한 컴포넌트 구조를 선택합니다
-appliesWhen:
-  - 내보낸 공용 컴포넌트에 슬롯, 공개 부품, 공용 컨텍스트나 동작을 추가할 때
-  - 반복되는 기본 설정이나 모드 API를 추가할 때
-  - 공용 컴포넌트의 조립 구조를 재설계할 때
-reviewWith: >-
-  strategy-expose-only-assembled-compound-parts, strategy-avoid-boolean-prop-proliferation,
-  strategy-prefer-children-over-render-props, screen-avoid-premature-abstraction
-tags: strategy, composition, variants, components
+layer: full
+readWhen: 공용 컴포넌트의 구조를 정할 때
 ---
 
-## Choose Single Components, Compound Components, and Variants Deliberately
+# 공용 컴포넌트의 단일, 합성, 변형 구조 선택
 
-**Impact: MEDIUM (필요한 확장 범위에 맞춰 단순한 컴포넌트 구조를 선택합니다)**
+공용 컴포넌트는 단일, `{Root, …}` 객체의 합성, 컨텍스트를 쓰는 합성, 이름 붙인 변형 중 지금 필요한 단계까지만 씁니다.
 
 공용 컴포넌트는 프롭스보다 구조를 먼저 선택하고 현재 필요한 단계까지만 적용합니다.
 
@@ -43,24 +33,128 @@ flowchart LR
 
 **Incorrect 1 (단일, 합성, 변형을 구분하지 않고 한 컴포넌트에 모두 구현합니다):**
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/01-incorrect.tsx
+```tsx
+export interface ProfileDialogProps {
+	isCompact?: boolean;
+	showActivity?: boolean;
+	showFocus?: boolean;
+	dialogTitle?: string;
+	renderFooter?: () => ReactNode;
+}
+
+export const ProfileDialog = (props: ProfileDialogProps) => {
+	return (
+		<section className={props.isCompact ? "dialog dialog--compact" : "dialog"}>
+			<header>
+				<h3>{props.dialogTitle}</h3>
+			</header>
+			<ProfileSummary />
+			{props.showActivity && <ProfileActivityPanel />}
+			{props.showFocus && <ProfileFocusPanel />}
+			<footer>{props.renderFooter?.()}</footer>
+		</section>
+	);
+};
+```
 
 **Correct 1 (1단계. 확장이 필요 없으면 단일 컴포넌트로 둡니다):**
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/02-correct.tsx
+```tsx
+export interface ProfileDialogProps {
+	title: string;
+	profile: Profile;
+}
+
+export const ProfileDialog = (props: ProfileDialogProps) => (
+		<section className={clsx("profileDialog__root")}>
+			<header className={clsx("profileDialog__header")}>
+				<h3>{props.title}</h3>
+			</header>
+			<ProfileSummary profile={props.profile} />
+		</section>
+	);
+```
 
 **Correct (2단계. 사용처가 부품을 조립해야 하면 상태 없는 합성으로 엽니다):**
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/03-correct-1.txt
+```text
+component/widget/profile-dialog/
+├── profile-dialog.tsx                 진입. 부품을 모아 공개
+├── profile-dialog-root.tsx           부품마다 자기 파일에 프롭스를 선언
+├── profile-dialog-header.tsx
+└── profile-dialog-body.tsx
+```
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/03-correct-2.tsx
+```tsx
+// component/widget/profile-dialog/profile-dialog-root.tsx
+import {clsx} from "clsx";
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/03-correct-3.tsx
+export interface ProfileDialogRootProps {
+	children: ReactNode;
+}
+
+export const ProfileDialogRoot = (props: ProfileDialogRootProps) => <section className={clsx("profileDialog__root")}>{props.children}</section>;
+```
+
+```tsx
+// component/widget/profile-dialog/profile-dialog.tsx
+import {ProfileDialogBody} from "@/component/widget/profile-dialog/profile-dialog-body";
+import {ProfileDialogHeader} from "@/component/widget/profile-dialog/profile-dialog-header";
+import {ProfileDialogRoot} from "@/component/widget/profile-dialog/profile-dialog-root";
+
+export const ProfileDialog = {
+	Root: ProfileDialogRoot,
+	Header: ProfileDialogHeader,
+	Body: ProfileDialogBody,
+} as const;
+```
 
 **Correct (3단계. 부품이 같은 상태를 읽으면 공개 이름을 그대로 두고 컨텍스트만 더합니다):**
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/04-correct.tsx
+```tsx
+// component/widget/profile-dialog/profile-dialog-root.tsx
+
+interface ProfileDialogContextValue {
+	isBodyOpen: boolean;
+	toggleBody: () => void;
+}
+
+export const ProfileDialogContext = createContext<ProfileDialogContextValue | null>(null);
+
+export interface ProfileDialogRootProps {
+	children: ReactNode;
+}
+
+export const ProfileDialogRoot = (props: ProfileDialogRootProps) => {
+	const [isBodyOpen, setIsBodyOpen] = useState(true);
+
+	const toggleBody = () => {
+		setIsBodyOpen((previous) => !previous);
+	};
+
+	return (
+		<ProfileDialogContext value={{isBodyOpen, toggleBody}}>
+			<section className={clsx("profileDialog__root")}>{props.children}</section>
+		</ProfileDialogContext>
+	);
+};
+```
 
 **Correct (4단계. 같은 조합이 반복되면 이름 붙인 변형으로 감쌉니다):**
 
-<<< ../examples/strategy-choose-single-composition-compound-and-variants/05-correct.tsx
+```tsx
+// component/widget/read-only-profile-dialog/read-only-profile-dialog.tsx
+
+export interface ReadOnlyProfileDialogProps {
+	profile: Profile;
+}
+
+export const ReadOnlyProfileDialog = (props: ReadOnlyProfileDialogProps) => (
+		<ProfileDialog.Root>
+			<ProfileDialog.Header>프로필 보기</ProfileDialog.Header>
+			<ProfileDialog.Body>
+				<ProfileSummary profile={props.profile} />
+			</ProfileDialog.Body>
+		</ProfileDialog.Root>
+	);
+```

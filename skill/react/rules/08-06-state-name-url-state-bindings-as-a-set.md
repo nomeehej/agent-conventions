@@ -1,20 +1,11 @@
 ---
-title: Name URL State Bindings as a Set
-titleKo: URL 파서, 파싱 결과, 플랫폼 객체의 이름 구분
-impact: MEDIUM
-impactDescription: 주소가 소유한 상태, 플랫폼 객체, 서버 응답이 이름만으로 구분됩니다
-appliesWhen:
-  - 라우트 search 파라미터를 읽거나 쓰는 바인딩을 추가, 변경할 때
-  - search 파라미터 파서 묶음을 만들거나 옮길 때
-  - 제외: 서버 요청 쿼리, 뮤테이션 바인딩만 바꾸는 경우
-requiresSelected: typescript/naming-place-owner-constants-in-the-owner-constant-folder
-reviewWith: state-choose-state-tools-by-source-of-truth
-tags: state, naming, url
+layer: full
+readWhen: 파서 묶음을 두거나 옮길 때
 ---
 
-## Name URL State Bindings as a Set
+# URL 파서, 파싱 결과, 플랫폼 객체의 이름 구분
 
-**Impact: MEDIUM (주소가 소유한 상태, 플랫폼 객체, 서버 응답이 이름만으로 구분됩니다)**
+파서 묶음은 `urlParsers`, 파싱 결과는 `urlParams`, 갱신은 `setUrlParams`, `URLSearchParams` 객체는 `searchParams`입니다.
 
 라우트 search 파라미터는 파싱 전 원본, 파싱 결과, 서버 응답이 구분되도록 이름을 고정합니다.
 파서를 앱이 소유할지 라우트 정의가 소유할지는 쓰는 라우터와 URL 상태 라이브러리가 정합니다.
@@ -28,8 +19,8 @@ tags: state, naming, url
 | 갱신 함수 | `setUrlParams` | 라우터의 이동 API에 `search`를 넘겨 바꾸면 따로 이름 붙일 함수가 없습니다 |
 | 플랫폼 `URLSearchParams` 객체 | `searchParams` | 파싱 결과에는 쓰지 않습니다 |
 
-`query`가 들어간 이름은 `data-name-query-and-mutation-bindings-consistently`에 따라 서버 요청 바인딩에만 씁니다.
-값을 주소에 둘지는 `state-choose-state-tools-by-source-of-truth`로 판단합니다.
+`query`가 들어간 이름은 2.1에 따라 서버 요청 바인딩에만 씁니다.
+값을 주소에 둘지는 8.2로 판단합니다.
 
 참고: [nuqs 문서: 어댑터](https://nuqs.dev/docs/adapters),
 [TanStack Router 문서: search
@@ -37,24 +28,57 @@ tags: state, naming, url
 
 **Incorrect 1 (파서 묶음의 역할이 이름에 드러나지 않습니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/01-incorrect.ts
+```ts
+// page/products/_constant/product-search.ts
+export const productSearch = {
+	page: parseAsInteger.withDefault(pagination_default_page),
+	keyword: parseAsString,
+};
+```
 
 **Correct 1 (두 파일이 읽는 파서 묶음은 `urlParsers`로 소유자 `_constant` 폴더에 둡니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/02-correct.ts
+```ts
+// page/products/_constant/url-parsers.ts
+export const urlParsers = {
+	page: parseAsInteger.withDefault(pagination_default_page),
+	keyword: parseAsString,
+};
+```
 
 **Incorrect 2 (파싱 결과에 플랫폼 객체와 서버 요청용 이름을 섞어 씁니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/03-incorrect.tsx
+```tsx
+const [searchParams, setSearchParams] = useQueryStates(urlParsers);
+const query = searchParams.keyword;
+
+<SearchInput value={query} />;
+```
 
 **Correct 2 (파싱을 거친 값은 `urlParams`로 받고 별칭 없이 체인으로 읽습니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/04-correct.tsx
+```tsx
+const [urlParams, setUrlParams] = useQueryStates(urlParsers);
+
+<SearchInput value={urlParams.keyword} />;
+```
 
 **Correct (플랫폼 `URLSearchParams` 객체만 `searchParams`입니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/05-correct.tsx
+```tsx
+const [searchParams] = useSearchParams();
+
+<ShareLinkButton href={`/products?${searchParams.toString()}`} />;
+```
 
 **Correct (한 파일만 읽는 파서 묶음은 그 파일 위쪽에 둡니다):**
 
-<<< ../examples/state-name-url-state-bindings-as-a-set/06-correct.ts
+```ts
+// page/products/products-page.tsx
+const urlParsers = {
+	page: parseAsInteger.withDefault(pagination_default_page),
+	keyword: parseAsString,
+};
+
+const [urlParams] = useQueryStates(urlParsers);
+```

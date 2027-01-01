@@ -1,23 +1,17 @@
 ---
-title: Use Activity Only to Preserve Mounted Subtrees
-titleKo: 상태 보존을 위한 `Activity` 사용 기준
-impact: HIGH
-impactDescription: 상태 보존과 초기화 요구에 맞는 렌더 방식을 선택합니다
-appliesWhen:
-  - 조건부 렌더링과 `Activity` 사이를 오갈 때
-  - `<Activity>`를 추가, 삭제하거나 `mode`를 계산하는 표현식을 바꿀 때
-reviewWith: composition-do-not-define-components-inside-components
-tags: composition, jsx
+layer: full
+readWhen: `<Activity>`를 쓰거나 뺄 때
 ---
 
-## Use Activity Only to Preserve Mounted Subtrees
-
-**Impact: HIGH (상태 보존과 초기화 요구에 맞는 렌더 방식을 선택합니다)**
+# 상태 보존을 위한 `Activity` 사용 기준
 
 기본은 조건부 렌더링입니다.
-`<Activity>`는 React 19.2 이상이고 다시 보일 때 하위 트리의 상태를 보존해야 하는 경우에만 씁니다.
+`<Activity>`(React `19.2` 이상)는 다시 보일 때 하위 트리의 상태를 보존해야 할 때만 씁니다.
 
-### 판단 기준
+기본은 조건부 렌더링입니다.
+`<Activity>`는 React `19.2` 이상이고 다시 보일 때 하위 트리의 상태를 보존해야 하는 경우에만 씁니다.
+
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -34,7 +28,7 @@ flowchart LR
 | 동영상 재생 등 DOM 자체 동작을 멈춰야 함 | 이펙트 정리에서 직접 멈춥니다. DOM 보존으로 계속될 수 있기 때문입니다 |
 | 하위 트리가 무거움 | 습관적으로 보존하지 않습니다. 숨겨도 업데이트 시 렌더되기 때문입니다 |
 
-### 두 방식의 차이
+## 두 방식의 차이
 
 | 비교 항목 | 조건부 렌더링으로 제거 | `<Activity mode="hidden">` |
 | --- | --- | --- |
@@ -50,20 +44,72 @@ flowchart LR
 
 **Incorrect 1 (초기화해야 할 폼을 숨겨 상태를 보존합니다):**
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/01-incorrect.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 편집의 화면 구성
+//
+// @constraint  편집을 취소하고 다시 시작한 경우, 입력란은 비어 있어야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+return (
+	<Fragment>
+		<Activity mode={isEditing ? "visible" : "hidden"}>
+			<ProductEditorForm />
+		</Activity>
+		<Activity mode={isEditing ? "hidden" : "visible"}>
+			<ProductPreviewPane />
+		</Activity>
+	</Fragment>
+);
+```
 
 **Correct 1 (폼 초기화가 필요하면 조건부 렌더링을 유지합니다):**
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/02-correct.tsx
+```tsx
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 상품 편집의 화면 구성
+//
+// @constraint  편집을 취소하고 다시 시작한 경우, 입력란은 비어 있어야 합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+return (
+	<Fragment>
+		{isEditing && <ProductEditorForm />}
+		{!isEditing && <ProductPreviewPane />}
+	</Fragment>
+);
+```
 
 **Incorrect 2 (다시 보여 줄 때 필요한 상태를 조건부 렌더링으로 잃습니다):**
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/03-incorrect-1.tsx
+```tsx
+// page/products/product-sidebar.tsx
+export const ProductSidebar = () => {
+	const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/03-incorrect-2.tsx
+	return <Tree expandedItems={expandedItems} onExpandedItemsChange={setExpandedItems} />;
+};
+```
+
+```tsx
+// page/products/products-page.tsx
+return isSidebarOpen && <ProductSidebar />;
+```
 
 **Correct 2 (다시 보여 줄 때 하위 트리 상태를 보존해야 할 때만 씁니다):**
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/04-correct-1.tsx
+```tsx
+// page/products/product-sidebar.tsx
+export const ProductSidebar = () => {
+	const [expandedItems, setExpandedItems] = useState<string[]>([]);
 
-<<< ../examples/composition-use-activity-only-to-preserve-mounted-subtrees/04-correct-2.tsx
+	return <Tree expandedItems={expandedItems} onExpandedItemsChange={setExpandedItems} />;
+};
+```
+
+```tsx
+// page/products/products-page.tsx
+return (
+	<Activity mode={isSidebarOpen ? "visible" : "hidden"}>
+		<ProductSidebar />
+	</Activity>
+);
+```

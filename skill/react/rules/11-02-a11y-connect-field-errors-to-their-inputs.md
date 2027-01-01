@@ -1,19 +1,11 @@
 ---
-title: Connect Field Errors to Their Inputs
-titleKo: 입력과 오류 문구의 연결
-impact: HIGH
-impactDescription: 스크린 리더 사용자가 입력에 들어섰을 때 무엇이 틀렸는지 듣습니다
-appliesWhen:
-  - 입력의 검증 오류나 도움말 문구를 추가, 변경할 때
-  - 제출이 검증에 걸렸을 때의 처리를 추가, 변경할 때
-  - 제외: 문구의 글자만 바꾸는 경우
-reviewWith: a11y-announce-status-changes-in-a-live-region
-tags: accessibility, form
+layer: brief
 ---
 
-## Connect Field Errors to Their Inputs
+# 입력과 오류 문구의 연결
 
-**Impact: HIGH (스크린 리더 사용자가 입력에 들어섰을 때 무엇이 틀렸는지 듣습니다)**
+입력 오류는 `aria-describedby`와 `aria-invalid`로 입력에 연결합니다.
+제출이 검증에 걸리면 첫 오류 입력으로 포커스를 옮기고(폼 라이브러리가 하면 생략) 건수를 알립니다.
 
 입력의 오류 문구는 `aria-describedby`로 그 입력에 연결하고 `aria-invalid`를 함께 지정합니다.
 문구를 입력 옆에 그리기만 하면 화면을 보지 않는 사용자는 어느 입력의 오류인지 알 수 없기 때문입니다.
@@ -29,7 +21,7 @@ tags: accessibility, form
 - 폼 라이브러리가 첫 오류 입력으로 포커스를 옮기면 같은 처리를 다시 쓰지 않습니다.
 - 알림 영역에 건수를 함께 쓰는 이유는 입력에서 Enter로 제출하는 경우 때문입니다.
   포커스가 이미 그 입력에 있으면 `focus()`를 불러도 포커스가 움직이지 않아 연결된 문구를 다시 읽지 않습니다.
-- 알림 영역을 두는 방법은 `a11y-announce-status-changes-in-a-live-region`을 따릅니다.
+- 알림 영역을 두는 방법은 11.3을 따릅니다.
 
 참고: [W3C WAI: 폼 알림](https://www.w3.org/WAI/tutorials/forms/notifications/),
 [WCAG 기법 ARIA21: aria-invalid로 오류 입력 표시](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21),
@@ -37,16 +29,65 @@ tags: accessibility, form
 
 **Incorrect 1 (오류 문구를 그리지만 입력과 연결하지 않습니다):**
 
-<<< ../examples/a11y-connect-field-errors-to-their-inputs/01-incorrect.tsx
+```tsx
+<Fragment>
+	<label htmlFor={productNameInputId}>상품 이름</label>
+	<input
+		id={productNameInputId}
+		value={props.productName}
+		onChange={props.onProductNameChange}
+	/>
+
+	{props.productNameError !== undefined && <p>{props.productNameError}</p>}
+</Fragment>
+```
 
 **Correct 1 (입력에 오류 상태와 문구의 `id`를 지정합니다):**
 
-<<< ../examples/a11y-connect-field-errors-to-their-inputs/02-correct.tsx
+```tsx
+<Fragment>
+	<label htmlFor={productNameInputId}>상품 이름</label>
+	<input
+		id={productNameInputId}
+		value={props.productName}
+		aria-invalid={props.productNameError !== undefined}
+		aria-describedby={props.productNameError === undefined ? undefined : productNameErrorId}
+		onChange={props.onProductNameChange}
+	/>
+
+	{props.productNameError !== undefined && <p id={productNameErrorId}>{props.productNameError}</p>}
+</Fragment>
+```
 
 **Incorrect 2 (제출이 검증에 걸려도 포커스가 제출 버튼에 남습니다):**
 
-<<< ../examples/a11y-connect-field-errors-to-their-inputs/03-incorrect.tsx
+```tsx
+const handleProductFormSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
+	event.preventDefault();
+
+	if (productName === "") {
+		setProductNameError("상품 이름을 입력해 주세요.");
+		setSubmitErrorMessage("입력 오류가 1건 있습니다.");
+		return;
+	}
+
+	props.onProductNameSubmit(productName);
+};
+```
 
 **Correct 2 (오류가 있는 입력으로 포커스를 옮깁니다):**
 
-<<< ../examples/a11y-connect-field-errors-to-their-inputs/04-correct.tsx
+```tsx
+const handleProductFormSubmit: SubmitEventHandler<HTMLFormElement> = (event) => {
+	event.preventDefault();
+
+	if (productName === "") {
+		setProductNameError("상품 이름을 입력해 주세요.");
+		setSubmitErrorMessage("입력 오류가 1건 있습니다.");
+		productNameInputRef.current?.focus();
+		return;
+	}
+
+	props.onProductNameSubmit(productName);
+};
+```

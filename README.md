@@ -53,7 +53,7 @@ Project-specific case IDs, folder numbering and report formats stay with the pro
 
 ## From a task to the relevant rules
 
-TypeScript, CSS, Comment and Server have two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
+TypeScript, React, CSS, Comment and Server have two layers: `SKILL.md` states the gist of every rule, and one file per rule holds its criteria and examples.
 The other skills still use the routed structure described below, and move to two layers one at a time.
 
 An agent starts with the skill router, identifies the scope of the change and scans the complete rule index.

@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 import {buildSkillPaths, isBuildableSkill, listSkillNames} from "../src/config.js";
-import {maxSkillBodyChars} from "../src/layers.js";
+import {maxSkillBodyChars, parseEntrypointCompanions} from "../src/layers.js";
 import {readSkillRuleFileNames} from "../src/parser.js";
 import {readSkillDocument} from "../src/parser.js";
 import {toCanonicalRoutingRuleIds} from "../src/routing.js";
@@ -64,6 +64,7 @@ test("every generated index lists exactly the local rules in canonical order wit
 const layeredMentions: Record<string, string[]> = {
 	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.mjs"],
 	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
+	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],
 	server: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**모듈**"],
 	typescript: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
 };
@@ -87,19 +88,9 @@ for (const [skillName, mentions] of Object.entries(layeredMentions)) {
 	});
 }
 
-test("React SKILL.md is a compact router with required TypeScript and conditional CSS", async () => {
+test("React SKILL.md opens CSS only when a class or a style changes", async () => {
 	const source = await readFile(buildSkillPaths("react").skillEntrypointPath, "utf8");
-	const {body} = splitFrontmatter(source);
 
-	assertRouterShape(source, "convention-react");
-	assertRouterProtocol(body);
-	assertRemovedApparatusStaysGone(body);
-
-	const reactScope = extractSection(body, 1);
-
-	assertMentions(reactScope, ["`convention-typescript`", "`convention-css`", "class contract"], "react 1절");
-	assert.match(reactScope, /(때|경우)만/, "react 1절: `convention-css` 조건부 경계가 없다");
-	assert.equal(isNegated(blockContaining(reactScope, "`convention-css`")), true, "react 1절: css 미적용 조건이 없다");
-
-	assertMentions(extractSection(body, 2), ["SKILL.md", "RULES_INDEX.md"], "react 2절");
+	assert.deepEqual(parseEntrypointCompanions(source), ["typescript"]);
+	assertMentions(splitFrontmatter(source).body, ["바뀔 때만 convention-css"], "react SKILL.md");
 });

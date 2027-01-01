@@ -1,17 +1,12 @@
 ---
-title: Give Interactive Elements an Accessible Name
-titleKo: 클릭과 입력 요소의 접근 가능한 이름
-impact: HIGH
-impactDescription: 스크린 리더와 테스트가 요소를 이름으로 찾을 수 있습니다
-appliesWhen:
-  - 클릭이나 입력을 받는 요소를 추가, 변경할 때
-  - 글자 없이 아이콘만 있는 버튼을 추가할 때
-tags: composition, accessibility
+layer: brief
+checkedBy: Biome(`a11y` 권장 검사. 이름 붙이기는 제외)
 ---
 
-## Give Interactive Elements an Accessible Name
+# 클릭과 입력 요소의 접근 가능한 이름
 
-**Impact: HIGH (스크린 리더와 테스트가 요소를 이름으로 찾을 수 있습니다)**
+동작은 `button`, 이동은 `a`나 라우터 링크를 씁니다.
+아이콘만 있는 버튼은 `aria-label`, 입력은 `<label>`로 이름을 붙입니다.
 
 클릭, 입력을 받는 요소에는 접근 가능한 이름을 붙입니다.
 동작에 맞는 HTML 요소를 씁니다.
@@ -36,8 +31,32 @@ tags: composition, accessibility
 
 **Incorrect 1 (클릭 가능한 `div`와 이름 없는 아이콘 버튼을 씁니다):**
 
-<<< ../examples/a11y-give-interactive-elements-an-accessible-name/01-incorrect.tsx
+```tsx
+<Fragment>
+	<div className={clsx("productsPage__filterToggle")} onClick={handleFilterToggleClick}>
+		<FilterIcon />
+	</div>
+
+	<input value={props.keyword} onChange={props.onKeywordChange} />
+</Fragment>
+```
 
 **Correct 1 (`button`으로 만들고 이름을 붙입니다):**
 
-<<< ../examples/a11y-give-interactive-elements-an-accessible-name/02-correct.tsx
+```tsx
+<Fragment>
+	<button
+		type="button"
+		className={clsx("productsPage__filterToggle")}
+		aria-label="필터 열기"
+		onClick={handleFilterToggleClick}
+	>
+		<FilterIcon />
+	</button>
+
+	<label className={clsx("productsPage__keywordLabel")} htmlFor="product-keyword">
+		검색어
+	</label>
+	<input id="product-keyword" value={props.keyword} onChange={props.onKeywordChange} />
+</Fragment>
+```

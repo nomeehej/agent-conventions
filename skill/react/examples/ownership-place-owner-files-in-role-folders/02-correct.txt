@@ -1,4 +1,0 @@
-component/ui/button/
-├── button.tsx
-# [!code ++]
-└── button.css

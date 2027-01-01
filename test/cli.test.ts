@@ -330,23 +330,14 @@ test("validate script succeeds for the react skill", () => {
 	assert.match(result.stdout, /Validated react:/);
 });
 
-test("build script regenerates RULES_INDEX.md for the react skill", async () => {
+test("build script leaves the RULES_INDEX.md of the layered react skill as one pointer to SKILL.md", async () => {
 	const result = runPackageCommand(["--prefix", packageDir, "run", "build", "--", "--skill=react"]);
 
 	assert.equal(result.status, 0, result.stderr);
 	await access(reactIndexPath);
 
 	const indexSource = await readFile(reactIndexPath, "utf8");
-	assert.match(indexSource, /^# React 컨벤션 Rule Index$/m);
-	assert.match(indexSource, /^## Direct Companions$/m);
-	assert.match(indexSource, /^- `typescript` \(`required`\) · \[SKILL\.md\]\(\.\.\/typescript\/SKILL\.md\)/m);
-	assert.match(
-		indexSource,
-		/^- `css` \(`conditional`\) · Applies when: 클래스 계약, 스타일시트, 스타일 표면을 변경합니다\. · \[SKILL\.md\]/m,
-	);
-	assert.match(indexSource, /^## Local Rules$/m);
-	assert.match(indexSource, /^- R01-01 \| ownership-layer-component-boundaries \| /m);
-	assert.doesNotMatch(indexSource, /TypeScript Convention Base/);
+	assert.equal(indexSource, "# React Convention\n\n모든 규칙의 요지는 [SKILL.md](./SKILL.md)에 있습니다.\n");
 });
 
 test("build script regenerates every buildable skill", () => {

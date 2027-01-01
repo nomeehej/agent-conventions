@@ -1,24 +1,16 @@
 ---
-title: Combine Multiple Queries With `combine`
-titleKo: `combine`을 사용한 여러 쿼리 결과 조합
-impact: MEDIUM
-impactDescription: 여러 응답의 가공 위치를 통일하고 화면 본문의 별칭을 줄입니다
-appliesWhen:
-  - 쿼리 결과 둘 이상을 하나의 값으로 합치는 코드를 추가, 변경할 때
-  - 화면 본문에서 두 `data`를 꺼내 함께 계산하는 코드를 넣거나 뺄 때
-  - 여러 쿼리의 병렬 실행과 앞 응답에 의존하는 순차 실행을 바꿀 때
-reviewWith: data-shape-query-data-with-select, screen-keep-derived-values-close
-tags: data, query
+layer: full
+readWhen: 쿼리를 둘 이상 쓸 때
 ---
 
-## Combine Multiple Queries With `combine`
+# `combine`을 사용한 여러 쿼리 결과 조합
 
-**Impact: MEDIUM (여러 응답의 가공 위치를 통일하고 화면 본문의 별칭을 줄입니다)**
+여러 쿼리의 결과는 값을 렌더하는 컴포넌트에서 `useQueries`, `useSuspenseQueries`의 인라인 `combine`으로 합칩니다.
 
 둘 이상의 쿼리 결과를 하나로 합칠 때는 값을 렌더하는 내용물에서 `combine`을 인라인으로 씁니다.
 결과를 합칠 필요와 요청을 병렬로 시작할 필요는 따로 판단합니다.
 
-### 판단 기준
+## 판단 기준
 
 ```mermaid
 flowchart LR
@@ -39,19 +31,19 @@ flowchart LR
 필수 입력이 없으면 쿼리를 호출하는 자식의 렌더를 보류합니다.
 독립적인 Suspense 쿼리도 같은 컴포넌트에서 따로 호출하면 앞 요청부터 순서대로 실행됩니다.
 
-### 인라인 `combine`의 참조
+## 인라인 `combine`의 참조
 
 인라인 `combine`은 렌더마다 다시 실행됩니다.
 그래도 `useCallback`을 더하지 않습니다.
 결과는 구조 공유로 안정적이기 때문입니다.
 공식 문서에서는 안정 참조를 권합니다.
-다만 이 규칙은 `perf-avoid-defensive-memoization`을 따릅니다.
+다만 이 규칙은 10.1을 따릅니다.
 무거운 `combine`만 실측 뒤에 안정 참조로 뺍니다.
 
-### 관련 규칙
+## 관련 규칙
 
-- `data-shape-query-data-with-select`: 한 쿼리만 가공하는 경우
-- `ownership-prefer-plain-ts-for-local-react-helpers`: 조합을 커스텀 훅으로 옮기는 기준
+- 2.2: 한 쿼리만 가공하는 경우
+- 1.6: 조합을 커스텀 훅으로 옮기는 기준
 
 참고: [TanStack Query 문서: `useQueries`의
 `combine`](https://tanstack.com/query/latest/docs/framework/react/reference/functions/useQueries),
@@ -59,8 +51,37 @@ flowchart LR
 
 **Incorrect 1 (화면 본문에서 두 응답을 꺼내 합칩니다):**
 
-<<< ../examples/data-combine-multiple-queries-with-combine/01-incorrect.tsx
+```tsx
+const responseProductListSuspense = useProductListSuspense();
+const responseCategoryListSuspense = useCategoryListSuspense();
+
+const rows = responseProductListSuspense.data.items.map((product) => ({
+	id: product.id,
+	categoryName: responseCategoryListSuspense.data.categories.find(
+		(category) => category.id === product.categoryId,
+	)?.name,
+}));
+```
 
 **Correct 1 (값을 렌더하는 내용물이 인라인 `combine`으로 합칩니다):**
 
-<<< ../examples/data-combine-multiple-queries-with-combine/02-correct.tsx
+```tsx
+export const ProductTableSection = () => {
+	const responseProductRowsSuspense = useSuspenseQueries({
+		queries: [productListQueryOptions(), categoryListQueryOptions()],
+		combine: ([productResult, categoryResult]) => {
+			const categoryById = new Map(categoryResult.data.categories.map((category) => [category.id, category]));
+
+			return {
+				rows: productResult.data.items.map((product) => ({
+					id: product.id,
+					name: product.name,
+					categoryName: categoryById.get(product.categoryId)?.name,
+				})),
+			};
+		},
+	});
+
+	return <Table rows={responseProductRowsSuspense.rows} />;
+};
+```

@@ -1,18 +1,10 @@
 ---
-title: Prefer Children Over Render Props for Static Composition
-titleKo: 정적 조립의 렌더 프롭 대신 `children` 사용
-impact: MEDIUM
-impactDescription: 실행 문맥이 필요 없는 조립을 JSX 구조로 바로 읽을 수 있습니다
-appliesWhen:
-  - 공용 컴포넌트에 헤더, 푸터, 동작 같은 정적 슬롯을 추가, 변경할 때
-  - 렌더 프롭을 추가, 변경하면서 실행 환경 데이터 주입이 꼭 필요한지 불분명할 때
-  - `ReactNode` 슬롯이나 렌더 함수 계약에 이름을 붙이거나 바꿀 때
-tags: strategy, composition, components
+layer: brief
 ---
 
-## Prefer Children Over Render Props for Static Composition
+# 정적 조립의 렌더 프롭 대신 `children` 사용
 
-**Impact: MEDIUM (실행 문맥이 필요 없는 조립을 JSX 구조로 바로 읽을 수 있습니다)**
+정적 조립은 렌더 프롭 대신 `children`으로 열고, 항목이나 상태를 자식에게 넘길 때만 렌더 프롭을 씁니다.
 
 상태 없는 합성으로 충분한 공용 컴포넌트는 렌더 프롭보다 `children`을 우선합니다.
 
@@ -36,14 +28,77 @@ flowchart LR
 
 **Incorrect 1 (정적인 구조를 렌더 프롭으로 조립합니다):**
 
-<<< ../examples/strategy-prefer-children-over-render-props/01-incorrect.tsx
+```tsx
+// component/ui/panel/panel.tsx
+export interface PanelProps {
+	renderHeader?: () => ReactNode;
+	renderFooter?: () => ReactNode;
+}
+
+export const Panel = (props: PanelProps) => {
+	return (
+		<section className={clsx("panel__root")}>
+			{props.renderHeader?.()}
+			<ItemList />
+			{props.renderFooter?.()}
+		</section>
+	);
+};
+```
 
 **Correct 1 (틀 부품이 `children`으로 사용처가 넣을 자리를 엽니다):**
 
-<<< ../examples/strategy-prefer-children-over-render-props/02-correct.tsx
+```tsx
+// component/ui/panel/panel-root.tsx
+import {clsx} from "clsx";
+
+export interface PanelRootProps {
+	children: ReactNode;
+}
+
+export const PanelRoot = (props: PanelRootProps) => <section className={clsx("panel__root")}>{props.children}</section>;
+```
 
 **Correct (진입 파일과 화면 조립을 파일마다 나눕니다):**
 
-<<< ../examples/strategy-prefer-children-over-render-props/03-correct-1.tsx
+```tsx
+// component/ui/panel/panel.tsx
+import {PanelFooter} from "@/component/ui/panel/panel-footer";
+import {PanelHeader} from "@/component/ui/panel/panel-header";
+import {PanelRoot} from "@/component/ui/panel/panel-root";
 
-<<< ../examples/strategy-prefer-children-over-render-props/03-correct-2.tsx
+export const Panel = {
+	Root: PanelRoot,
+	Header: PanelHeader,
+	Footer: PanelFooter,
+} as const;
+```
+
+```tsx
+// page/products/products-page.tsx
+import {Fragment} from "react";
+
+import {Panel} from "@/component/ui/panel/panel";
+
+export const ProductsPage = () => (
+		<Fragment>
+			<Panel.Root>
+				<Panel.Header>
+					<h2>제품</h2>
+					<ProductSearchField />
+				</Panel.Header>
+				<ProductList />
+				<Panel.Footer>
+					<Pagination />
+				</Panel.Footer>
+			</Panel.Root>
+
+			<Panel.Root>
+				<Panel.Header>
+					<h2>제품 등록</h2>
+				</Panel.Header>
+				<ProductCreateForm />
+			</Panel.Root>
+		</Fragment>
+	);
+```

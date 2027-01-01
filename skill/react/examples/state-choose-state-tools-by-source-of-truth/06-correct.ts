@@ -1,1 +1,0 @@
-const themeStore = useThemeStore();

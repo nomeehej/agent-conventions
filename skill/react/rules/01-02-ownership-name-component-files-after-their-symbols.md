@@ -1,25 +1,16 @@
 ---
-title: Name Component Files After Their Symbols
-titleKo: 심볼 이름을 따르는 컴포넌트 파일 이름
-impact: MEDIUM
-impactDescription: 파일 이름, 심볼, CSS 블록 이름이 한 이름으로 이어집니다
-appliesWhen:
-  - 컴포넌트 파일이나 심볼 이름을 새로 지을 때
-  - 컴포넌트 파일을 다른 레이어나 소유자 폴더로 옮길 때
-  - 진입 파일이 아닌 컴포넌트의 이름을 짓거나 바꿀 때
-reviewWith: ownership-layer-component-boundaries, typescript/naming-use-consistent-file-and-symbol-naming
-tags: ownership, naming
+layer: brief
 ---
 
-## Name Component Files After Their Symbols
+# 심볼 이름을 따르는 컴포넌트 파일 이름
 
-**Impact: MEDIUM (파일 이름, 심볼, CSS 블록 이름이 한 이름으로 이어집니다)**
+파일 이름은 컴포넌트 이름의 kebab-case이며 `ui-` 같은 레이어 접두사를 붙이지 않습니다.
+진입 파일이 아닌 컴포넌트는 `panel`처럼 역할 낱말 하나로 짓지 않고, `Page` 접미사는 화면 진입에만 붙입니다.
+로딩 대체 화면, 모달, 새 창은 `-skeleton`, `-modal`, `-window`로 끝냅니다.
 
-파일 이름은 내보내는 컴포넌트 이름을 kebab-case로 옮겨 씁니다.
-파일 이름과 심볼에 `ui-`, `Wg` 같은 레이어 접두사를 붙이지 않습니다.
-레이어는 폴더로 드러나기 때문입니다.
+레이어는 폴더로 드러나기 때문에 파일 이름과 심볼에 `ui-`, `Wg` 같은 접두사를 붙이지 않습니다.
 
-### 이름 형태
+## 이름 형태
 
 | 대상 | 파일 | 심볼 | CSS 블록 이름 |
 | --- | --- | --- | --- |
@@ -37,7 +28,7 @@ tags: ownership, naming
 | 라이브러리와 같은 이름 | 라이브러리 쪽을 `import {Button as MuiButton}`처럼 라이브러리 이름을 앞에 붙인 별칭으로 가져옵니다 |
 | 데이터 타입과 같은 이름 | 컴포넌트 쪽에 역할 낱말을 더해 `ProductSummarySection`처럼 짓습니다 |
 
-### 진입 파일이 아닌 컴포넌트의 이름
+## 진입 파일이 아닌 컴포넌트의 이름
 
 폴더 안의 다른 컴포넌트는 이름만 보고 무엇인지 알 수 있게 짓습니다.
 
@@ -54,34 +45,64 @@ tags: ownership, naming
 | 새 창 내용 | `-window` | `driver-stats-window` |
 | 경계 아래 내용물, 오류 대체 화면 | 고정 접미사가 없습니다. 보여 주는 내용으로 이름을 짓습니다 | — |
 
-### 관련 규칙
+## 관련 규칙
 
-- `ownership-layer-component-boundaries`: 레이어 판정
-- `ownership-place-owner-files-in-role-folders`: 진입 파일의 기준
+- 1.1: 레이어 판정
+- 1.3: 진입 파일의 기준
 
 참고: [Angular 스타일 가이드: 파일 이름은 안의 식별자를
 따릅니다](https://angular.dev/style-guide#match-file-names-to-the-typescript-identifier-within).
 
 **Incorrect 1 (심볼이 파일 이름과 다릅니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/01-incorrect.tsx
+```tsx
+// page/product-detail/product-table-section.tsx
+export const ProductTable = (props: ProductTableProps) => {
+	return <section className={clsx("productTableSection__root")}>{props.children}</section>;
+};
+```
 
 **Correct 1 (심볼을 파일 이름과 맞춥니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/02-correct.tsx
+```tsx
+// page/product-detail/product-table-section.tsx
+export const ProductTableSection = (props: ProductTableSectionProps) => <section className={clsx("productTableSection__root")}>{props.children}</section>;
+```
 
 **Incorrect 2 (폴더로 이미 드러난 레이어를 파일 이름과 심볼에 되풀이합니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/03-incorrect.tsx
+```tsx
+// component/ui/button/ui-button.tsx
+export const UiButton = (props: UiButtonProps) => {
+	return <button type="button">{props.children}</button>;
+};
+```
 
 **Correct 2 (레이어는 폴더에 맡기고 파일 이름과 심볼에는 컴포넌트 이름만 씁니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/04-correct.tsx
+```tsx
+// component/ui/button/button.tsx
+export const Button = (props: ButtonProps) => <button type="button">{props.children}</button>;
+```
 
 **Incorrect 3 (역할 낱말 하나로 지어 무엇의 컴포넌트인지 알 수 없습니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/05-incorrect.txt
+```text
+component/widget/chatbot/
+├── chatbot.tsx      # Chatbot. 진입
+├── launcher.tsx     # Launcher. 닫혀 있을 때만 렌더하고 열기 훅이 있음
+├── panel.tsx        # Panel. Suspense 아래 내용물
+├── item.tsx         # Item. 여러 번 렌더하고 항목마다 툴팁 상태가 있음
+└── modal.tsx        # Modal. NiceModal.create
+```
 
 **Correct 3 (이름만 보고 뜻을 알 수 있게 짓고 소유자 이름은 필요할 때만 넣습니다):**
 
-<<< ../examples/ownership-name-component-files-after-their-symbols/06-correct.txt
+```text
+component/widget/chatbot/
+├── chatbot.tsx                 # Chatbot. 진입
+├── chatbot-launcher.tsx        # ChatbotLauncher. 닫혀 있을 때만 렌더하고 열기 훅이 있음
+├── chat-panel.tsx              # ChatPanel. Suspense 아래 내용물
+├── chat-message.tsx            # ChatMessage. 여러 번 렌더하고 메시지마다 툴팁 상태가 있음
+└── history-modal.tsx           # HistoryModal. NiceModal.create. history가 뜻을 만들어 소유자 이름이 필요 없음
+```

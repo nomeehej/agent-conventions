@@ -1,23 +1,13 @@
 ---
-title: Place Suspense Boundaries at the Section Owner
-titleKo: 쿼리를 부르는 내용물 바로 위 `Suspense` 경계 배치
-impact: HIGH
-impactDescription: 초기 로딩을 쿼리를 부르는 내용물 바로 위의 경계에서 처리합니다
-appliesWhen:
-  - `Suspense` 쿼리를 쓰는 화면에서 로딩 대체 화면의 위치를 정할 때
-  - `Suspense` 경계를 추가하거나 옮길 때
-  - 모달, 탭, 펼친 행, 옆 패널을 열 때 쿼리를 부르는 내용물을 추가할 때
-requiresSelected: runtime-avoid-ad-hoc-loading-branches
-reviewWith: >-
-  composition-create-components-only-when-required,
-  runtime-place-error-boundaries-by-blast-radius,
-  css/layout-keep-layout-intent-explicit
-tags: screen, suspense, loading
+layer: full
+readWhen: `Suspense` 경계를 두거나 옮길 때
 ---
 
-## Place Suspense Boundaries at the Section Owner
+# 쿼리를 부르는 내용물 바로 위 `Suspense` 경계 배치
 
-**Impact: HIGH (초기 로딩을 쿼리를 부르는 내용물 바로 위의 경계에서 처리합니다)**
+`Suspense`는 쿼리를 부르는 내용물 바로 위와 나중에 열리는 모달, 패널에 두고,
+스켈레톤은 디자인이나 정책이 정할 때만 만듭니다.
+남길 제목, 필터, 전용 대체 화면이 모두 없으면 라우트 진입이 쿼리를 부르고 프레임의 경계에 맡깁니다.
 
 `Suspense` 쿼리를 부르는 내용물 바로 위에 경계와 대체 화면을 둡니다.
 대기는 위쪽의 가장 가까운 경계가 받습니다.
@@ -42,24 +32,68 @@ flowchart LR
 `fallback`에는 기본으로 `ui`의 공용 로딩 컴포넌트를 넣습니다.
 스켈레톤은 디자인이나 프로젝트의 정책이 정했을 때만 만들고, 경계 하나에 그 구역 전체를 그린 컴포넌트 하나를 둡니다.
 스켈레톤의 요소마다 경계를 나누지 않습니다.
-대체 화면의 컨테이너, 높이는 `css/layout-keep-layout-intent-explicit`을 따릅니다.
-조건을 바꿀 때 보이던 내용을 남기는 방법은 `perf-defer-heavy-renders-with-measured-evidence`를 따릅니다.
+대체 화면의 컨테이너, 높이는 css 6.3을 따릅니다.
+조건을 바꿀 때 보이던 내용을 남기는 방법은 10.3을 따릅니다.
 
 참고: [React 문서: Suspense, 중첩 경계로 로딩 순서 만들기](https://react.dev/reference/react/Suspense),
 [TanStack Query 문서: Suspense](https://tanstack.com/query/latest/docs/framework/react/guides/suspense).
 
 **Incorrect 1 (필터가 있는 진입이 쿼리를 직접 불러 첫 로딩에 필터까지 가려집니다):**
 
-<<< ../examples/runtime-place-suspense-boundaries-at-the-section-owner/01-incorrect.tsx
+```tsx
+// page/orders/orders-page.tsx
+export const OrdersPage = () => {
+	const responseOrderListSuspense = useGetOrderListSuspense();
+
+	return (
+		<Fragment>
+			<OrderFilterPanel />
+			<Table rows={responseOrderListSuspense.data.items} />
+		</Fragment>
+	);
+};
+```
 
 **Correct 1 (필터는 경계 밖에 남기고, 전용 스켈레톤이 없어 공용 로딩 컴포넌트를 씁니다):**
 
-<<< ../examples/runtime-place-suspense-boundaries-at-the-section-owner/02-correct.tsx
+```tsx
+// page/orders/orders-page.tsx
+export const OrdersPage = () => (
+	<Fragment>
+		<OrderFilterPanel />
+		<Suspense fallback={<Spinner />}>
+			<OrderListSection />
+		</Suspense>
+	</Fragment>
+);
+```
 
 **Correct (남길 것도 전용 대체 화면도 없으면 진입이 쿼리를 부르고 라우트 프레임의 경계에 맡깁니다):**
 
-<<< ../examples/runtime-place-suspense-boundaries-at-the-section-owner/03-correct.tsx
+```tsx
+// page/products/products-page.tsx
+export const ProductsPage = () => {
+	const responseProductListSuspense = useProductListSuspense();
+
+	return <Table rows={responseProductListSuspense.data.items} />;
+};
+```
 
 **Correct (나중에 열리는 모달은 틀 안에 자기 경계를 둡니다):**
 
-<<< ../examples/runtime-place-suspense-boundaries-at-the-section-owner/04-correct.tsx
+```tsx
+// page/orders/order-detail-modal.tsx
+export const OrderDetailModal = NiceModal.create((props: OrderDetailModalProps) => {
+	const modal = useModal();
+
+	return (
+		<Modal title="주문 상세" isOpen={modal.visible} onClose={modal.hide}>
+			<ErrorBoundary fallback={<InlineErrorState />}>
+				<Suspense fallback={<Spinner />}>
+					<OrderDetailSection orderId={props.orderId} />
+				</Suspense>
+			</ErrorBoundary>
+		</Modal>
+	);
+});
+```

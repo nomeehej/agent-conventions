@@ -1,17 +1,10 @@
 ---
-title: Write Fragments as `Fragment`, Not the Shorthand
-titleKo: `<>` 단축 문법 대신 `Fragment` 사용
-impact: MEDIUM
-impactDescription: Fragment를 검색하고 변경 내역에서 식별하기 쉽습니다
-appliesWhen:
-  - JSX에서 여러 요소를 `Fragment`나 `<>`로 감싸는 문법을 추가, 변경할 때
-  - `Fragment`에 `key`를 붙이거나 떼어 낼 때
-tags: composition, jsx
+layer: brief
 ---
 
-## Write Fragments as `Fragment`, Not the Shorthand
+# `<>` 단축 문법 대신 `Fragment` 사용
 
-**Impact: MEDIUM (Fragment를 검색하고 변경 내역에서 식별하기 쉽습니다)**
+`<>` 대신 `react`의 `<Fragment>`를 씁니다.
 
 여러 요소를 감쌀 때는 `react`에서 가져온 `<Fragment>`를 쓰고 `<>`, `</>`는 쓰지 않습니다.
 빈 `<>`가 Fragment라는 사실을 `<Fragment>`가 이름으로 드러냅니다.
@@ -22,16 +15,52 @@ tags: composition, jsx
 
 **Incorrect 1 (`Fragment` 단축 문법을 씁니다):**
 
-<<< ../examples/composition-name-fragments-explicitly/01-incorrect.tsx
+```tsx
+export const ProductScreen = () => {
+	return (
+		<>
+			<ProductFilterBar />
+			<ProductTableSection />
+		</>
+	);
+};
+```
 
 **Correct 1 (`Fragment`를 그대로 씁니다):**
 
-<<< ../examples/composition-name-fragments-explicitly/02-correct.tsx
+```tsx
+import {Fragment} from "react";
+
+export const ProductScreen = () => (
+	<Fragment>
+		<ProductFilterBar />
+		<ProductTableSection />
+	</Fragment>
+);
+```
 
 **Incorrect 2 (목록에서도 짧은 문법을 써서 `key`를 붙일 자리가 없습니다):**
 
-<<< ../examples/composition-name-fragments-explicitly/03-incorrect.tsx
+```tsx
+export const ProductListRows = (props: ProductListRowsProps) => {
+	return props.products.map((product) => (
+		<>
+			<ProductListRow product={product} />
+			<ProductListRowDivider />
+		</>
+	));
+};
+```
 
 **Correct 2 (`key`가 필요해도 같은 형태를 씁니다):**
 
-<<< ../examples/composition-name-fragments-explicitly/04-correct.tsx
+```tsx
+import {Fragment} from "react";
+
+export const ProductListRows = (props: ProductListRowsProps) => props.products.map((product) => (
+	<Fragment key={product.id}>
+		<ProductListRow product={product} />
+		<ProductListRowDivider />
+	</Fragment>
+));
+```

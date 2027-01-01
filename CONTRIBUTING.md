@@ -9,7 +9,7 @@
 라우터, 메타데이터, 라우팅 오라클도 직접 수정하는 입력입니다.
 역할은 1절에 정리했습니다.
 
-`typescript`, `css`, `comment`, `server`는 두 층 구조라 아래 1.1절을 따릅니다.
+`typescript`, `react`, `css`, `comment`, `server`는 두 층 구조라 아래 1.1절을 따릅니다.
 
 ---
 
@@ -32,7 +32,7 @@
 ## 1. 스킬 구조
 
 ```text
-skill/react/
+skill/<이름>/
   SKILL.md            에이전트 라우터. 변경 판정 후 규칙 선택
   metadata.json       버전, 개요, companion 활성화 계약
   rules/
@@ -115,6 +115,7 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 `npm run lint:examples`와 `npm run typecheck:examples`는 코드 블록을 임시 폴더에 꺼내 확인합니다.
 3절의 `appliesWhen`, 시나리오, `**Impact:**` 항목은 두 층 스킬에 없습니다.
 요지 아래의 짧은 예는 `ts`, `tsx`, `css`, `sql`, `json`, `html` 코드 블록이며, 계층은 `SKILL.md`의 `함께 여는 스킬`이 정합니다.
+그 절에서 backtick으로 적은 `convention-<이름>`은 항상 여는 스킬이고, 조건이 있는 스킬은 backtick 없이 적습니다.
 
 ---
 
@@ -129,7 +130,7 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
    `NN`은 섹션 번호, `MM`은 섹션 안 규칙 번호로 둘 다 0을 채운 두 자리입니다.
    규칙 ID 참조는 중간 삽입으로 번호가 밀려도 깨지지 않습니다.
    규칙 ID가 번호를 뺀 `<prefix>-<설명>`이기 때문입니다.
-   react처럼 번호를 쓰는 skill은 섹션 안에서 1부터 연속해야 합니다.
+   번호는 섹션 안에서 1부터 연속해야 합니다.
    `validate`가 검사합니다.
 3. frontmatter를 채웁니다.
    `appliesWhen`은 관찰 가능한 변경으로 씁니다.

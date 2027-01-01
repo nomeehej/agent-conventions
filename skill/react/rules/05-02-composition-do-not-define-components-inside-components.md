@@ -1,25 +1,16 @@
 ---
-title: Do Not Define Components Inside Components
-titleKo: 컴포넌트 안 컴포넌트 정의 금지
-impact: HIGH
-impactDescription: 렌더마다 컴포넌트 타입을 다시 만들어 생기는 재마운트와 상태 초기화를 막습니다
-appliesWhen:
-  - 컴포넌트 본문 안에 JSX를 반환하는 지역 함수, 컴포넌트를 추가하거나 옮길 때
-  - 다시 렌더 시 재마운트, 포커스 초기화 징후를 다룰 때
-reviewWith: composition-create-components-only-when-required, screen-avoid-premature-abstraction
-tags: composition, perf
+layer: brief
+checkedBy: Biome(`noNestedComponentDefinitions`, 컴포넌트 정의만)
 ---
 
-## Do Not Define Components Inside Components
+# 컴포넌트 안 컴포넌트 정의 금지
 
-**Impact: HIGH (렌더마다 컴포넌트 타입을 다시 만들어 생기는 재마운트와 상태 초기화를 막습니다)**
+컴포넌트 본문 안에는 다른 컴포넌트나 `renderRow(row)`처럼 JSX를 반환하는 함수를 정의하지 않습니다.
 
-컴포넌트 본문 안에서 다른 컴포넌트를 새로 정의하지 않습니다.
 부모가 다시 렌더될 때마다 자식 컴포넌트 타입이 새로 만들어져
 재마운트, 포커스 초기화, 애니메이션 재시작, 이펙트 재실행이 생깁니다.
-`renderRow(row)`처럼 JSX를 반환하는 지역 함수도 본문 안에 두지 않습니다.
 JSX 조각은 쓰는 자리에 그대로 적고 두 곳에서 쓰면 두 자리에 적습니다.
-컴포넌트로 만들지는 `composition-create-components-only-when-required`가 정합니다.
+컴포넌트로 만들지는 5.10이 정합니다.
 
 참고: [React 문서: 컴포넌트 정의를 중첩하지
 않습니다](https://react.dev/learn/your-first-component#nesting-and-organizing-components),
@@ -28,8 +19,44 @@ JSX 조각은 쓰는 자리에 그대로 적고 두 곳에서 쓰면 두 자리�
 
 **Incorrect 1 (렌더마다 새 컴포넌트 타입을 만듭니다):**
 
-<<< ../examples/composition-do-not-define-components-inside-components/01-incorrect.tsx
+```tsx
+// component/widget/user-card/user-card.tsx
+export const UserCard = (props: UserCardProps) => {
+	const Avatar = () => {
+		return (
+			<img
+				className={clsx(
+					"userCard__avatar",
+					props.theme === "dark" && "userCard__avatar--dark",
+				)}
+				src={props.user.avatarUrl}
+				alt={props.user.name}
+			/>
+		);
+	};
+
+	return (
+		<section>
+			<Avatar />
+		</section>
+	);
+};
+```
 
 **Correct 1 (한 곳에서만 쓰는 JSX 조각은 쓰는 자리에 그대로 적습니다):**
 
-<<< ../examples/composition-do-not-define-components-inside-components/02-correct.tsx
+```tsx
+// component/widget/user-card/user-card.tsx
+export const UserCard = (props: UserCardProps) => (
+	<section>
+		<img
+			className={clsx(
+				"userCard__avatar",
+				props.theme === "dark" && "userCard__avatar--dark",
+			)}
+			src={props.user.avatarUrl}
+			alt={props.user.name}
+		/>
+	</section>
+);
+```

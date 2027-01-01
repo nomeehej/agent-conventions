@@ -1,18 +1,10 @@
 ---
-title: Use Lazy State Initializers for Expensive Defaults
-titleKo: 무거운 `useState` 초기값의 초기화 함수 전달
-impact: MEDIUM
-impactDescription: 무거운 초기 상태 계산이 이후 렌더에서 반복되지 않습니다
-appliesWhen:
-  - `useState` 초기값에 `JSON.parse`, `localStorage` 읽기, 목록 전체 변환, 인덱스 생성 같은 비용이 큰 계산을 넣을 때
-  - 제외: 숫자, 문자열 같은 단순 값이나 프롭을 그대로 초기값에 넣는 경우
-reviewWith: perf-avoid-defensive-memoization
-tags: perf, state
+layer: brief
 ---
 
-## Use Lazy State Initializers for Expensive Defaults
+# 무거운 `useState` 초기값의 초기화 함수 전달
 
-**Impact: MEDIUM (무거운 초기 상태 계산이 이후 렌더에서 반복되지 않습니다)**
+`useState`의 무거운 초기값은 `useState(() => buildIndex(list))`처럼 초기화 함수로 넘깁니다.
 
 `useState`의 초기값 계산이 무거우면 값을 직접 넣지 않고 초기화 함수로 전달합니다.
 별도 측정 근거는 요구하지 않습니다.
@@ -32,8 +24,14 @@ tags: perf, state
 
 **Incorrect 1 (무거운 초기값 계산이 렌더마다 반복됩니다):**
 
-<<< ../examples/perf-use-lazy-state-initializers-for-expensive-defaults/01-incorrect.tsx
+```tsx
+const [searchIndex] = useState(buildSearchIndex(product_list));
+const [draftFilter] = useState(parseStoredProductFilter(localStorage.getItem("product-filter")));
+```
 
 **Correct 1 (초기화 함수로 넘겨 이후 렌더에서 다시 계산하지 않습니다):**
 
-<<< ../examples/perf-use-lazy-state-initializers-for-expensive-defaults/02-correct.tsx
+```tsx
+const [searchIndex] = useState(() => buildSearchIndex(product_list));
+const [draftFilter] = useState(() => parseStoredProductFilter(localStorage.getItem("product-filter")));
+```

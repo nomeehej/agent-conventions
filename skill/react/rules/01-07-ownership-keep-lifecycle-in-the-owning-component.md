@@ -1,22 +1,11 @@
 ---
-title: Keep Library Lifecycle in the Owning Component
-titleKo: 라이브러리 생명주기의 소유 컴포넌트 배치
-impact: MEDIUM
-impactDescription: 외부 라이브러리의 생명주기와 실행 흐름을 소유 컴포넌트에서 확인할 수 있습니다
-appliesWhen:
-  - 외부 라이브러리 인스턴스 생성, 크기 변경, 구독, 정리를 한 컴포넌트가 소유할 때
-  - 생명주기 코드를 커스텀 훅으로 옮겨 파일을 줄이려 할 때
-  - 제외: 여러 소유자가 같은 생명주기 계약을 실제로 호출하는 경우
-reviewWith: ownership-prefer-plain-ts-for-local-react-helpers
-tags: ownership, hooks
+layer: brief
 ---
 
-## Keep Library Lifecycle in the Owning Component
+# 라이브러리 생명주기의 소유 컴포넌트 배치
 
-**Impact: MEDIUM (외부 라이브러리의 생명주기와 실행 흐름을 소유 컴포넌트에서 확인할 수 있습니다)**
-
-외부 라이브러리의 인스턴스 생성, 크기 변경, 이벤트 구독, 정리는 하위 트리를 소유한 컴포넌트에 둡니다.
-파일 분량을 줄이려고 생명주기를 커스텀 훅으로 옮기지 않습니다.
+라이브러리 인스턴스의 생성, 크기 변경, 구독, 정리는 그것을 소유한 컴포넌트에 둡니다.
+파일 길이를 이유로 훅으로 옮기지 않고, 여러 소유자가 같은 계약을 부를 때만 뺍니다.
 
 | 상황 | 처리 |
 | --- | --- |
@@ -31,8 +20,57 @@ tags: ownership, hooks
 
 **Incorrect 1 (파일 분량을 줄이려고 생명주기를 훅으로 옮깁니다):**
 
-<<< ../examples/ownership-keep-lifecycle-in-the-owning-component/01-incorrect.tsx
+```tsx
+// component/widget/chart-card/chart-card.tsx
+export const ChartCard = (props: ChartCardProps) => {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const chart = useChartInstance(containerRef);
+
+	useEffect(function applyChartOption() {
+		chart?.setOption(props.option);
+	}, [chart, props.option]);
+
+	return <div ref={containerRef} className={clsx("chartCard__canvas")} />;
+};
+```
 
 **Correct 1 (생명주기를 소유 컴포넌트가 직접 관리합니다):**
 
-<<< ../examples/ownership-keep-lifecycle-in-the-owning-component/02-correct.tsx
+```tsx
+// component/widget/chart-card/chart-card.tsx
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 차트 카드
+//
+// @desc     전달된 옵션에 따라 차트를 표시합니다.
+// @caution  차트는 외부 라이브러리의 인스턴스이므로, 크기 변경과 해제를 이 컴포넌트에서 처리합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const ChartCard = (props: ChartCardProps) => {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const chartRef = useRef<ChartInstance | null>(null);
+
+	useEffect(function attachChart() {
+		if (!containerRef.current) return;
+
+		const instance = mountChart(containerRef.current);
+		const handleWindowResize = (_event: UIEvent) => {
+			instance.resize();
+		};
+
+		window.addEventListener("resize", handleWindowResize);
+		chartRef.current = instance;
+
+		return () => {
+			chartRef.current = null;
+			window.removeEventListener("resize", handleWindowResize);
+			instance.dispose();
+		};
+	}, []);
+
+	useEffect(function applyChartOption() {
+		chartRef.current?.setOption(props.option);
+	}, [props.option]);
+
+	return <div ref={containerRef} className={clsx("chartCard__canvas")} />;
+};
+```

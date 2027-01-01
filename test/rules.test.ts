@@ -338,13 +338,22 @@ test("parseFrontmatter rejects an appliesWhen block list without items", () => {
 });
 
 test("readSkillRules joins appliesWhen bullets into one routing sentence", async () => {
-	const rules = await readSkillRules(buildSkillPaths("react"));
-	const sample = rules.find((rule) => rule.fileName.endsWith("composition-do-not-define-components-inside-components.md"));
+	const temporaryDir = await mkdtemp(path.join(tmpdir(), "agent-conventions-bullets-"));
 
-	assert.ok(sample, "expected react composition-do-not-define-components-inside-components rule");
-	assert.ok((sample.appliesWhenBullets ?? []).length > 0, "expected condition bullets");
-	assert.equal(sample.appliesWhen, `${(sample.appliesWhenBullets ?? []).map((b) => b.replace(/\.$/, "")).join(". ")}.`);
-	assert.equal(/[\r\n]/.test(sample.appliesWhen ?? ""), false, "routing sentence must stay one line");
+	try {
+		const skillPaths = buildSkillPaths("sample", temporaryDir);
+		const source = ["---", "title: Sample", "appliesWhen:", "  - 조건 하나를 바꿀 때.", "  - 제외: 표현만 바꾸는 경우", "---", "", "본문"];
+
+		await mkdir(skillPaths.rulesDir, {recursive: true});
+		await writeFile(path.join(skillPaths.rulesDir, "01-01-sample-rule.md"), source.join("\n"));
+
+		const [sample] = await readSkillRules(skillPaths);
+
+		assert.equal(sample?.appliesWhen, "조건 하나를 바꿀 때. 제외: 표현만 바꾸는 경우.");
+		assert.deepEqual(sample?.appliesWhenBullets, ["조건 하나를 바꿀 때.", "제외: 표현만 바꾸는 경우"]);
+	} finally {
+		await rm(temporaryDir, {recursive: true, force: true});
+	}
 });
 
 test("parseSections reads TitleKo placed before Description", () => {

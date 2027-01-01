@@ -1,29 +1,21 @@
 ---
-title: Do Not Memoize Without a Confirmed Reason
-titleKo: `useMemo`, `useCallback`, `memo`의 허용 근거
-impact: HIGH
-impactDescription: 효과를 확인하지 않은 방어적 `useMemo`, `useCallback`, `memo`를 막습니다
-appliesWhen:
-  - `useMemo`, `useCallback`을 추가하거나 제거할 때
-  - `memo`로 컴포넌트를 감싸거나 벗길 때
-  - 참조 동일성, 실측 병목, 무거운 지연 계산을 이유로 수동 메모이제이션을 검토할 때
-reviewWith: perf-defer-heavy-renders-with-measured-evidence
-tags: perf, state
+layer: brief
 ---
 
-## Do Not Memoize Without a Confirmed Reason
+# `useMemo`, `useCallback`, `memo`의 허용 근거
 
-**Impact: HIGH (효과를 확인하지 않은 방어적 `useMemo`, `useCallback`, `memo`를 막습니다)**
+`useMemo`, `useCallback`, `memo`는 외부 참조 계약, 이펙트 재구독, 실측 병목, 지연 값 하위 트리에만 이유를 적고 씁니다.
+React Compiler를 쓰면 더하지 않습니다.
 
 `useMemo`, `useCallback`, `memo`는 아래 네 경우에만 씁니다.
-어느 경우든 `comment/tag-justify-exceptions-with-a-checkable-reason`에 따라 이유를 남깁니다.
+어느 경우든 comment 3.3에 따라 이유를 남깁니다.
 
 | 허용 근거 | 확인할 내용 |
 | --- | --- |
 | 외부 라이브러리의 참조 계약 | 참조 변경이 상태 초기화나 구독 재설치로 이어짐 |
 | 불필요한 이펙트 재구독 | 객체, 배열이 이펙트 밖에서도 필요하고 재구독이 확인됐고 의존성을 더 줄일 수 없음 |
 | 실측 병목 | 계산이나 렌더 비용을 실제로 측정했음 |
-| 지연 값을 받는 하위 트리 | `perf-defer-heavy-renders-with-measured-evidence`가 `memo`를 요구함 |
+| 지연 값을 받는 하위 트리 | 10.3이 `memo`를 요구함 |
 
 계산이나 함수가 다시 실행된다는 사실만으로 메모이제이션하지 않습니다.
 이펙트에서만 쓰는 객체, 배열은 이펙트 안에서 만들고 원본 값에 의존합니다.
@@ -38,16 +30,34 @@ React Compiler를 쓰는 프로젝트에서는 수동 메모이제이션을 더�
 
 **Incorrect 1 (단순 가공을 습관적으로 메모이제이션합니다):**
 
-<<< ../examples/perf-avoid-defensive-memoization/01-incorrect.ts
+```ts
+const columns = useMemo(() => {
+	return buildTableColumns(props.columns);
+}, [props.columns]);
+```
 
 **Correct 1 (근거가 없으면 감싸지 않고 그대로 계산합니다):**
 
-<<< ../examples/perf-avoid-defensive-memoization/02-correct.ts
+```ts
+const columns = buildTableColumns(props.columns);
+```
 
 **Correct (측정한 계산 비용을 근거로 메모이제이션합니다):**
 
-<<< ../examples/perf-avoid-defensive-memoization/03-correct.ts
+```ts
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 표에 표시되는 열
+//
+// @desc       열의 정의를 표에 전달하는 형식으로 변환합니다.
+// @exception  열 2,000개의 변환 시간이 45ms로 측정되어, 열의 정의가 같은 경우 이전 결과를 사용합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const columns = useMemo(() => buildTableColumns(props.columns), [props.columns]);
+```
 
 **Correct (이펙트에서만 쓰는 배열은 안에서 만들고 원본 값에 의존합니다):**
 
-<<< ../examples/perf-avoid-defensive-memoization/04-correct.ts
+```ts
+useEffect(function watchProducts() {
+	return subscribeToProductChanges(props.products.map((product) => product.id));
+}, [props.products]);
+```

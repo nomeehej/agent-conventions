@@ -1,20 +1,10 @@
 ---
-title: Avoid Boolean Prop Proliferation in Shared Components
-titleKo: 공용 컴포넌트의 모드별 불리언 프롭 제한
-impact: MEDIUM
-impactDescription: 모드별 분기와 조합을 컴포넌트 구조에서 확인할 수 있습니다
-appliesWhen:
-  - `ui`나 `widget` 컴포넌트에 불리언 모드, 표시 프롭을 추가할 때
-  - 기존 불리언 프롭 조합과 JSX 분기가 늘어날 때
-  - 제외: 라우트 진입 파일 안에서만 쓰는 일회성 분기인 경우
-  - 제외: `disabled`, `checked` 같은 독립 상태 프롭만 여는 경우
-reviewWith: strategy-expose-only-assembled-compound-parts
-tags: strategy, composition, props, variants, components
+layer: brief
 ---
 
-## Avoid Boolean Prop Proliferation in Shared Components
+# 공용 컴포넌트의 모드별 불리언 프롭 제한
 
-**Impact: MEDIUM (모드별 분기와 조합을 컴포넌트 구조에서 확인할 수 있습니다)**
+공용 컴포넌트의 서로 배타적인 모드는 불리언 조합 대신 변형이나 합성으로 나누고, `disabled` 같은 독립 상태는 둡니다.
 
 여러 파일, 레이어에서 재사용하는 공용 `ui`, `widget`은 모드별 불리언 조합 대신 구조를 드러냅니다.
 `isCompact`, `isEditing`, `showSearch`가 늘어나면 가능한 조합과 JSX, 스타일 분기도 함께 늘어납니다.
@@ -26,20 +16,66 @@ tags: strategy, composition, props, variants, components
 | `disabled`, `checked`, `selected`, `open`처럼 독립 상태를 나타내거나 `isLoading`, `fullWidth`처럼 다른 프롭과 조합해도 모양이 갈리지 않음 | 유지합니다. 불리언이라는 이유만으로 없애지 않습니다 |
 
 불리언 개수가 아니라 서로 배타적인 모드를 조합으로 표현하는지 확인합니다.
-공개 부품을 `.Root`처럼 묶는 형태는 `strategy-choose-single-composition-compound-and-variants`를 따릅니다.
+공개 부품을 `.Root`처럼 묶는 형태는 4.1을 따릅니다.
 
 참고: [Kyle Shevlin: 여러 불리언 프롭은 코드 냄새](https://kyleshevlin.com/multiple-boolean-props-are-a-code-smell/).
 
 **Incorrect 1 (불리언 프롭 조합으로 공용 컴포넌트가 커지고 복잡해집니다):**
 
-<<< ../examples/strategy-avoid-boolean-prop-proliferation/01-incorrect.tsx
+```tsx
+// component/widget/product-toolbar/product-toolbar.tsx
+export interface ProductToolbarProps {
+	isCompact?: boolean;
+	isEditing?: boolean;
+	showSearch?: boolean;
+}
+
+export const ProductToolbar = (props: ProductToolbarProps) => {
+	return (
+		<header>
+			{props.showSearch && <ProductSearchField />}
+			{props.isEditing ? (
+				<ProductEditActions compact={props.isCompact} />
+			) : (
+				<ProductBrowseActions compact={props.isCompact} />
+			)}
+		</header>
+	);
+};
+```
 
 **Correct 1 (모드마다 조합을 고정한 변형 컴포넌트를 둡니다):**
 
-<<< ../examples/strategy-avoid-boolean-prop-proliferation/02-correct.tsx
+```tsx
+// component/widget/product-browse-toolbar/product-browse-toolbar.tsx
+import {ProductToolbar} from "@/component/widget/product-toolbar/product-toolbar";
+
+export const ProductBrowseToolbar = () => (
+		<ProductToolbar>
+			<ProductSearchField />
+			<ProductBrowseActions />
+		</ProductToolbar>
+	);
+```
 
 **Correct (변형이 조립하는 틀과 나머지 변형입니다):**
 
-<<< ../examples/strategy-avoid-boolean-prop-proliferation/03-correct-1.tsx
+```tsx
+// component/widget/product-toolbar/product-toolbar.tsx
+export interface ProductToolbarProps {
+	children: ReactNode;
+}
 
-<<< ../examples/strategy-avoid-boolean-prop-proliferation/03-correct-2.tsx
+export const ProductToolbar = (props: ProductToolbarProps) => <header className={clsx("productToolbar__root")}>{props.children}</header>;
+```
+
+```tsx
+// component/widget/product-edit-toolbar/product-edit-toolbar.tsx
+import {ProductToolbar} from "@/component/widget/product-toolbar/product-toolbar";
+
+export const ProductEditToolbar = () => (
+		<ProductToolbar>
+			<ProductEditActions />
+		</ProductToolbar>
+	);
+```
