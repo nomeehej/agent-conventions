@@ -44,6 +44,8 @@ readWhen: `biome`의 층 규칙이나 역할 폴더, 루트 폴더를 바꿀 때
 | 삼항으로 돌려주는 `{status}` | 플러그인이 `return`과 화살표 본문만 봅니다 |
 | function의 `fetch`, `Math.random()`, `process.env`, `console` | 가져오지 않고 쓰는 전역이라 가져오기 검사에 걸리지 않습니다 |
 | 바깥 호출이 트랜잭션 안에 있는지 | 어느 객체가 바깥인지 모릅니다 |
+| 트랜잭션 안의 바깥 `database`를 둘째 인자, 객체, 다른 이름에 담아 쓴 곳 | 플러그인이 속성, 메서드, 첫 인자만 봅니다 |
+| 콜백 안에서 `database`라는 지역 변수를 다시 선언한 곳(허용인데 보고함) | 플러그인이 매개변수의 이름만 구분합니다 |
 | 후속 처리가 service 밖에 있는지 | 뜻을 봐야 압니다 |
 
 참고: [Biome 문서: noRestrictedImports](https://biomejs.dev/linter/rules/no-restricted-imports/),
@@ -244,13 +246,36 @@ or {
 language js
 
 or {
-	`$database.transaction(async ($transaction) => $body)`,
-	`$database.transaction(($transaction) => $body)`
+	JsStaticMemberExpression(object = $object) as $found,
+	`$_($object, $...)` as $found,
+	`$_<$_>($object, $...)` as $found,
+	`$_?.($object, $...)` as $found,
+	`new $_($object, $...)` as $found
 } where {
-	$body <: contains `$call($first, $...)` as $found where {
-		$first <: `$database`
+	$found <: within JsCallExpression() as $outer where {
+		$outer <: or {
+			`$database.transaction($callback, $...)`,
+			`$database.transaction<$_>($callback, $...)`,
+			`$database?.transaction($callback, $...)`
+		},
+		$object <: `$database`,
+		$callback <: or { JsArrowFunctionExpression(), JsFunctionExpression() },
+		$found <: within $callback
 	},
-	register_diagnostic(span = $found, message = "트랜잭션 안에서는 받은 transaction을 넘깁니다.")
+	$found <: not within or {
+		JsArrowFunctionExpression(parameters = $parameters),
+		JsFunctionExpression(parameters = $parameters),
+		JsFunctionDeclaration(parameters = $parameters),
+		JsMethodObjectMember(parameters = $parameters),
+		JsMethodClassMember(parameters = $parameters)
+	} as $scope where {
+		$scope <: within $callback,
+		$parameters <: contains JsIdentifierBinding() as $binding where {
+			$binding <: $object,
+			$binding <: not within or { TsFunctionType(), TsMethodSignatureTypeMember() }
+		}
+	},
+	register_diagnostic(span = $found, message = "트랜잭션 안에서는 받은 transaction을 씁니다. 예: transaction.select()")
 }
 ```
 

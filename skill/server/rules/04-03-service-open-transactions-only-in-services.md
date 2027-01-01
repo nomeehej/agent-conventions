@@ -1,7 +1,7 @@
 ---
 layer: full
 readWhen: 행을 둘 이상 잠그거나 고칠 때, 쓰기나 부른 service의 결과로 거절을 알 때, 잠글 행이 없을 때
-checkedBy: Biome(설정 인자가 없는 트랜잭션 콜백에서 첫 인자로 넘긴 바깥 `database`)
+checkedBy: Biome(트랜잭션 콜백 안에서 바깥 `database`의 속성과 메서드를 쓰거나 첫 인자로 넘긴 곳)
 ---
 
 # service만 여는 트랜잭션과 잠금의 순서
@@ -251,4 +251,41 @@ import type {Transaction} from "@/database/database";
 
 export const lockStocks = (transaction: Transaction, productIds: string[]) =>
 	transaction.select().from(stockTable).where(inArray(stockTable.productId, productIds)).orderBy(asc(stockTable.productId)).for("no key update");
+```
+
+**Incorrect 4 (격리 수준을 적은 트랜잭션에서 한 읽기를 바깥 `database`로 해서 두 읽기의 시점이 달라집니다):**
+
+```ts
+// src/module/gift/_service/get-gift-summary.ts
+export const getGiftSummary = (database: Database, params: {userId: string}) =>
+	database.transaction(
+		async (transaction) => {
+			const orders = await loadOrders(transaction, {owner: params.userId});
+			const giftCount = await countGifts(database, {receiverId: params.userId});
+
+			return {orders, giftCount};
+		},
+		{isolationLevel: "repeatable read"},
+	);
+```
+
+**Correct 4 (두 읽기에 받은 `transaction`을 넘깁니다):**
+
+```ts
+// src/module/gift/_service/get-gift-summary.ts
+import {countGifts} from "@/module/gift/_query/count-gifts";
+import {loadOrders} from "@/module/order/_query/load-orders";
+
+import type {Database} from "@/database/database";
+
+export const getGiftSummary = (database: Database, params: {userId: string}) =>
+	database.transaction(
+		async (transaction) => {
+			const orders = await loadOrders(transaction, {owner: params.userId});
+			const giftCount = await countGifts(transaction, {receiverId: params.userId});
+
+			return {orders, giftCount};
+		},
+		{isolationLevel: "repeatable read"},
+	);
 ```
