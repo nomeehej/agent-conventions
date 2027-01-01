@@ -35,7 +35,7 @@ const writeCliSkillFixture = async (skillRootDir: string, skillName: string): Pr
 	await mkdir(rulesDir, {recursive: true});
 	await writeFile(path.join(skillDir, "SKILL.md"), "# CLI Fixture\n\n<!-- rules:start -->\n<!-- rules:end -->\n", "utf8");
 	await writeFile(
-		path.join(rulesDir, "01-01-fixture-rule.md"),
+		path.join(rulesDir, "01-01.md"),
 		"---\nlayer: brief\n---\n\n# 표본\n\n요지입니다.\n\n**Correct (바른 예입니다):**\n\n```ts\ngood();\n```\n",
 		"utf8",
 	);

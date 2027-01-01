@@ -173,13 +173,10 @@ test("parseRuleBody keeps a Markdown example that holds its own fences in one bl
 test("the example lint config extends the tooling rules' own config and plugin files", async () => {
 	const skillDir = buildSkillPaths("typescript").skillDir;
 	const used = JSON.parse(await readFile(path.join(skillDir, "..", "examples.biome.json"), "utf8"));
-	const exampleDir = "./typescript/examples/tooling-configure-biome-to-enforce-these-rules";
+	const exampleDir = "./typescript/examples/07-01";
 
 	assert.deepEqual(used.extends, [`${exampleDir}/01-correct.json`]);
-	assert.deepEqual(used.plugins, [
-		`${exampleDir}/02-correct-2.grit`,
-		"./react/examples/tooling-enable-the-biome-react-domain/02-correct-4.grit",
-	]);
+	assert.deepEqual(used.plugins, [`${exampleDir}/02-correct-2.grit`, "./react/examples/13-01/02-correct-4.grit"]);
 	assert.equal(used.linter, undefined, "rules live only in the example file");
 });
 
@@ -189,7 +186,7 @@ test("the example tsconfig skips exactly the fragments the example lint config s
 	const typecheck = JSON.parse(await readFile(path.join(skillDir, "examples.tsconfig.json"), "utf8"));
 	const skipped = lint.files.includes
 		.filter((pattern: string) => pattern.startsWith("!"))
-		.map((pattern: string) => pattern.replace("!**/", "*/examples/"));
+		.map((pattern: string) => pattern.replace("!**/", ""));
 
 	assert.deepEqual(typecheck.exclude, skipped);
 });
@@ -198,7 +195,7 @@ test("the example stylelint config extends the css tooling rule's own config wit
 	const skillDir = path.join(buildSkillPaths("css").skillDir, "..");
 	const used = (await import(path.join(skillDir, "stylelint.config.ts"))) as {default: {extends: string[]; rules: Record<string, unknown>}};
 
-	assert.deepEqual(used.default.extends, ["./css/examples/tooling-configure-stylelint-to-enforce-these-rules/01-correct.js"]);
+	assert.deepEqual(used.default.extends, ["./css/examples/09-01/01-correct.js"]);
 	assert.deepEqual(Object.keys(used.default.rules).sort(), ["custom-property-pattern"]);
 });
 

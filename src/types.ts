@@ -51,7 +51,6 @@ export interface LoadedSkillDocument {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 파일 하나
 //
-// prefix     파일명에서 번호를 뺀 이름의 첫 부분입니다. prefix가 같은 규칙은 같은 섹션입니다.
 // title      본문의 `# ` 제목입니다. 없는 경우, 빈 문자열입니다.
 // body       frontmatter를 제외한 본문입니다.
 // layer      에이전트가 규칙을 읽는 방법입니다. `check`, `brief`, `full` 가운데 하나입니다.
@@ -60,7 +59,6 @@ export interface LoadedSkillDocument {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface SkillRule {
 	fileName: string;
-	prefix: string;
 	title: string;
 	body: string;
 	layer?: string;

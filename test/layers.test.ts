@@ -33,13 +33,7 @@ const body = [
 //
 // @desc  층의 항목만 다른 규칙 하나를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const buildRule = (keys: Partial<SkillRule>): SkillRule => ({
-	fileName: "01-02-naming-fixture.md",
-	prefix: "naming",
-	title: "표본",
-	body,
-	...keys,
-});
+const buildRule = (keys: Partial<SkillRule>): SkillRule => ({fileName: "01-02.md", title: "표본", body, ...keys});
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 층을 확인할 문서
@@ -90,9 +84,9 @@ test("a layered skill rejects a rule without its title, its layer or its gist", 
 test("the entrypoint list replaces only the text between the markers and ends with the fully checked rules", () => {
 	const source = "앞\n\n<!-- rules:start -->\n옛 목록\n<!-- rules:end -->\n\n뒤\n";
 	const rules = [
-		buildRule({fileName: "01-01-a.md", layer: "check", checkedBy: "Biome"}),
-		buildRule({fileName: "01-02-b.md", layer: "brief", checkedBy: "Biome"}),
-		buildRule({fileName: "01-03-c.md", layer: "full", readWhen: "표를 볼 때"}),
+		buildRule({fileName: "01-01.md", layer: "check", checkedBy: "Biome"}),
+		buildRule({fileName: "01-02.md", layer: "brief", checkedBy: "Biome"}),
+		buildRule({fileName: "01-03.md", layer: "full", readWhen: "표를 볼 때"}),
 	];
 	const rendered = renderSkillEntrypoint(source, rules);
 	const positions = ["**1.3** ", "## 검사가 보는 규칙", "**1.2** ", "**1.1** "].map((text) => rendered.indexOf(text));
@@ -111,8 +105,8 @@ test("the entrypoint list replaces only the text between the markers and ends wi
 test("the entrypoint list has no checked section when no rule is checked", () => {
 	const source = "<!-- rules:start -->\n<!-- rules:end -->\n";
 	const rules = [
-		buildRule({fileName: "01-01-a.md", layer: "brief"}),
-		buildRule({fileName: "01-02-b.md", layer: "full", readWhen: "표를 볼 때"}),
+		buildRule({fileName: "01-01.md", layer: "brief"}),
+		buildRule({fileName: "01-02.md", layer: "full", readWhen: "표를 볼 때"}),
 	];
 	const rendered = renderSkillEntrypoint(source, rules);
 
@@ -173,7 +167,7 @@ test("validate rejects a list over the size that survives compaction also when n
 
 	await mkdir(path.join(skillDir, "rules"), {recursive: true});
 	await writeFile(path.join(skillDir, "SKILL.md"), `${front}${"가".repeat(7100)}\n\n<!-- rules:start -->\n<!-- rules:end -->\n`);
-	await writeFile(path.join(skillDir, "rules", "01-01-naming-fixture.md"), `---\nlayer: brief\n---\n\n${body}\n`);
+	await writeFile(path.join(skillDir, "rules", "01-01.md"), `---\nlayer: brief\n---\n\n${body}\n`);
 
 	try {
 		await assert.rejects(() => validateSkill(buildSkillPaths("fixture", root)), /over 7000/);

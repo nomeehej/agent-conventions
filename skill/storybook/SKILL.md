@@ -43,9 +43,9 @@ story가 렌더하는 JSX(데코레이터, `render`, preview)를 바꾸면 React
 
 ## 판단하는 규칙
 
-규칙의 원문은 `rules/NN-MM-*.md`입니다. 1.2는 `rules/01-02-*.md`입니다.
-다른 문서가 규칙 ID로 가리키면 `rules/*-<ID>.md`입니다.
+규칙의 원문은 `rules/NN-MM.md`입니다. 1.2는 `rules/01-02.md`입니다.
 `원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다.
+원문이 여럿 필요하면 한 번에 함께 엽니다.
 
 **1.1** `stories`는 `../src/component/**/*.stories.tsx` 하나만 두고 CLI가 만든 예제 story, MDX, 쓰지 않는 addon을 지웁니다.
 addon은 `addon-designs`, `addon-vitest`, `addon-a11y` 셋이고 `core.disableTelemetry`는 `true`입니다.

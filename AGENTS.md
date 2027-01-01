@@ -75,7 +75,7 @@ build tooling은 [docs/tooling.md](./docs/tooling.md).
 ## 4. Editing Rules
 
 1. `SKILL.md`와 `rules/`를 먼저 훑어 현재 구성을 확인합니다.
-2. `rules/NN-MM-*.md`나 `SKILL.md`의 앞부분을 고칩니다.
+2. `rules/NN-MM.md`나 `SKILL.md`의 앞부분을 고칩니다.
    틀은 [CONTRIBUTING.md](./CONTRIBUTING.md) 1.1절입니다.
 3. 공통 규칙은 companion skill로 보냅니다.
    framework, project 예외만 local overlay에 둡니다.

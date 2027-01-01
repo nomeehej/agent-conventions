@@ -2,7 +2,7 @@ import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 
 import {assertRealSkillDirectory, buildSkillPaths, isBuildableSkill} from "./config.js";
-import {isLayeredEntrypoint, parseEntrypointCompanions, toRuleStableId} from "./layers.js";
+import {isLayeredEntrypoint, parseEntrypointCompanions} from "./layers.js";
 import type {LoadedSkillDocument, SkillPaths, SkillRule} from "./types.js";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -97,7 +97,6 @@ export const readSkillRules = async (skillPaths: SkillPaths): Promise<SkillRule[
 
 		rules.push({
 			fileName,
-			prefix: toRuleStableId(fileName).split("-")[0] ?? "",
 			title: /^# (.+)$/m.exec(body)?.[1] ?? "",
 			body,
 			layer: frontmatter.layer,

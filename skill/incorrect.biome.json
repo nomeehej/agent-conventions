@@ -7,14 +7,14 @@
 			"**/examples/**/*-incorrect*.tsx",
 			"**/examples/**/*-incorrect*.js",
 			"**/examples/**/*-incorrect*.json",
-			"!**/composition-render-one-branch-with-and/01-incorrect.tsx",
-			"!**/composition-render-one-branch-with-and/03-incorrect.tsx",
-			"!**/composition-use-activity-only-to-preserve-mounted-subtrees/01-incorrect.tsx",
-			"!**/composition-use-activity-only-to-preserve-mounted-subtrees/03-incorrect-2.tsx",
-			"!**/perf-defer-heavy-renders-with-measured-evidence/01-incorrect.tsx",
-			"!**/runtime-avoid-ad-hoc-loading-branches/03-incorrect.tsx",
-			"!**/runtime-place-error-boundaries-by-blast-radius/01-incorrect.tsx",
-			"!**/absence-do-not-guard-what-types-guarantee/03-incorrect.ts"
+			"!**/react/examples/05-08/01-incorrect.tsx",
+			"!**/react/examples/05-08/03-incorrect.tsx",
+			"!**/react/examples/05-05/01-incorrect.tsx",
+			"!**/react/examples/05-05/03-incorrect-2.tsx",
+			"!**/react/examples/10-03/01-incorrect.tsx",
+			"!**/react/examples/07-02/03-incorrect.tsx",
+			"!**/react/examples/07-03/01-incorrect.tsx",
+			"!**/typescript/examples/05-03/03-incorrect.ts"
 		]
 	},
 	"linter": {

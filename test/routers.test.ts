@@ -3,7 +3,7 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 
 import {buildSkillPaths} from "../src/config.js";
-import {maxSkillBodyChars, parseEntrypointCompanions} from "../src/layers.js";
+import {maxSkillBodyChars, parseEntrypointCompanions, toRuleNumber} from "../src/layers.js";
 import {readSkillRuleFileNames} from "../src/parser.js";
 import {assertMentions, splitFrontmatter} from "./helpers/router-contract.js";
 
@@ -13,15 +13,15 @@ import {assertMentions, splitFrontmatter} from "./helpers/router-contract.js";
 // layeredMentions  스킬마다 `SKILL.md`의 본문에 있어야 하는 글입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const layeredMentions: Record<string, string[]> = {
-	blueprint: ["`rules/NN-MM-*.md`", "sample/"],
-	comment: ["`rules/NN-MM-*.md`", "**상자**", "check.ts"],
-	css: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
-	figma: ["`rules/NN-MM-*.md`", "**라이브러리 파일**"],
-	react: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**소유자**"],
-	server: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**모듈**"],
-	storybook: ["`convention-typescript`", "`rules/NN-MM-*.md`"],
-	testing: ["`convention-typescript`", "`rules/NN-MM-*.md`", "**층**"],
-	typescript: ["`convention-comment`", "`rules/NN-MM-*.md`", "**소유자**"],
+	blueprint: ["`rules/NN-MM.md`", "sample/"],
+	comment: ["`rules/NN-MM.md`", "**상자**", "check.ts"],
+	css: ["`convention-comment`", "`rules/NN-MM.md`", "**소유자**"],
+	figma: ["`rules/NN-MM.md`", "**라이브러리 파일**"],
+	react: ["`convention-typescript`", "`rules/NN-MM.md`", "**소유자**"],
+	server: ["`convention-typescript`", "`rules/NN-MM.md`", "**모듈**"],
+	storybook: ["`convention-typescript`", "`rules/NN-MM.md`"],
+	testing: ["`convention-typescript`", "`rules/NN-MM.md`", "**층**"],
+	typescript: ["`convention-comment`", "`rules/NN-MM.md`", "**소유자**"],
 };
 
 for (const [skillName, mentions] of Object.entries(layeredMentions)) {
@@ -31,7 +31,7 @@ for (const [skillName, mentions] of Object.entries(layeredMentions)) {
 		const {body} = splitFrontmatter(source);
 		const fileNames = await readSkillRuleFileNames(skillPaths);
 		const listed = [...body.matchAll(/^\*\*(\d+)\.(\d+)\*\* /gm)].map(([, section = "", order = ""]) => `${section}.${order}`);
-		const numbers = fileNames.map((fileName) => fileName.split("-", 2).map(Number).join("."));
+		const numbers = fileNames.map((fileName) => toRuleNumber(fileName));
 		const checkedStart = body.indexOf("## 검사가 보는 규칙");
 		const judgedEnd = checkedStart === -1 ? body.indexOf("<!-- rules:end -->") : checkedStart;
 

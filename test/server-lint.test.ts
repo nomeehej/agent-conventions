@@ -58,10 +58,8 @@ const report_line = /^::error title=plugin,file=([^,]+),line=(\d+),/;
 
 const lintWithPlugin = async (files: Record<string, string>): Promise<string[]> => {
 	const skillPaths = buildSkillPaths("server");
-	const ruleNames = await readSkillRuleFileNames(skillPaths);
-	const toolingName = ruleNames.find((name) => name.startsWith("07-01-")) ?? "";
-	const tooling = await readFile(path.join(skillPaths.rulesDir, toolingName), "utf8");
-	const plugin = listRuleExampleFiles(tooling, toolingName).find(
+	const tooling = await readFile(path.join(skillPaths.rulesDir, "07-01.md"), "utf8");
+	const plugin = listRuleExampleFiles(tooling, "07-01").find(
 		(example) => example.filePath.endsWith(".grit") && example.code.includes(".transaction<"),
 	);
 	assert.ok(plugin);

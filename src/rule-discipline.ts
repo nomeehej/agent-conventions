@@ -141,7 +141,7 @@ const listGistExamples = (rule: SkillRule): RuleExample[] => {
 // @constraint  Incorrect 예제는 의도적으로 규칙을 위반하므로, 들여쓰기와 금지한 낱말을 제외한 코드의 내용은 Correct 예제만 확인합니다.
 // @constraint  Correct만 여러 파일로 나뉘는 짝이 있으므로, 짝의 블록 수는 확인하지 않습니다.
 // @constraint  클래스의 메서드는 축약형으로 적으므로, 클래스가 있는 코드에서는 objectLiteralMethod를 확인하지 않습니다.
-// @constraint  `naming-import-by-absolute-path`에 따라, `.css`는 상대 경로로 가져와도 허용합니다.
+// @constraint  typescript 2.5에 따라, `.css`는 상대 경로로 가져와도 허용합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const collectRuleViolations = (rule: SkillRule): string[] => {
 	const violations: string[] = [];

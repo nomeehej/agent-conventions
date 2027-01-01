@@ -34,7 +34,7 @@ const broken_config = "biome.json을 읽을 수 없습니다. Biome처럼 주석
 // 지역 함수의 알림에 쓰는 상수
 //
 // handler_name    이벤트 핸들러의 이름입니다. 핸들러는 JSX에 전달되는 함수이므로 알리지 않습니다.
-// branch_minimum  함수로 두는 판정의 분기 수입니다. 규칙 `functions-extract-helpers-only-when-the-boundary-is-real`이 정합니다.
+// branch_minimum  함수로 두는 판정의 분기 수입니다. 규칙 3.3이 정합니다.
 // depth_maximum   쓰는 자리로 옮긴 코드에 허용되는 콜백과 블록의 깊이입니다. 같은 규칙이 정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const notice_option = "--notice";

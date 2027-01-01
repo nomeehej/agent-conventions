@@ -95,13 +95,12 @@ export const parseRuleGist = (body: string): RuleGist => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 규칙의 stable ID 변환
+// 규칙 파일명의 앞부분
 //
-// @desc     규칙의 파일명에서 번호와 확장자를 제외한 이름을 반환합니다.
-// @example  ("03-02-name-things.md") → "name-things"
-// @example  ("name-things.md") → "name-things"
+// @desc     규칙의 파일명에서 확장자를 제외한 이름을 반환합니다.
+// @example  ("03-02.md") → "03-02"
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const toRuleStableId = (fileName: string): string => fileName.replace(/\.md$/, "").replace(/^\d+-\d+-/, "");
+export const toRuleStem = (fileName: string): string => fileName.replace(/\.md$/, "");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 층에 맞지 않는 항목의 조회
@@ -140,10 +139,10 @@ export const assertRuleLayers = (document: LoadedSkillDocument): void => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙의 번호
 //
-// @desc  파일명 `NN-MM-*.md`의 번호를 `N.M`으로 반환합니다.
+// @desc  파일명 `NN-MM.md`의 번호를 `N.M`으로 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const toRuleNumber = (fileName: string): string => {
-	const [section = "", order = ""] = fileName.split("-");
+	const [section = "", order = ""] = toRuleStem(fileName).split("-");
 
 	return `${Number(section)}.${Number(order)}`;
 };
@@ -193,9 +192,9 @@ export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): strin
 		listStartMarker,
 		"## 판단하는 규칙",
 		[
-			"규칙의 원문은 `rules/NN-MM-*.md`입니다. 1.2는 `rules/01-02-*.md`입니다.",
-			"다른 문서가 규칙 ID로 가리키면 `rules/*-<ID>.md`입니다.",
+			"규칙의 원문은 `rules/NN-MM.md`입니다. 1.2는 `rules/01-02.md`입니다.",
 			"`원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다.",
+			"원문이 여럿 필요하면 한 번에 함께 엽니다.",
 		].join("\n"),
 		...judged.map(renderListItem),
 		...(checked.length > 0 ? checkedIntro : []),

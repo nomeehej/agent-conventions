@@ -2,11 +2,11 @@
 	"$schema": "https://biomejs.dev/schemas/2.5.7/schema.json",
 	"root": true,
 	"extends": [
-		"./typescript/examples/tooling-configure-biome-to-enforce-these-rules/01-correct.json"
+		"./typescript/examples/07-01/01-correct.json"
 	],
 	"plugins": [
-		"./typescript/examples/tooling-configure-biome-to-enforce-these-rules/02-correct-2.grit",
-		"./react/examples/tooling-enable-the-biome-react-domain/02-correct-4.grit"
+		"./typescript/examples/07-01/02-correct-2.grit",
+		"./react/examples/13-01/02-correct-4.grit"
 	],
 	"files": {
 		"includes": [
@@ -14,19 +14,19 @@
 			"**/examples/**/*-correct*.tsx",
 			"**/examples/**/*-correct*.js",
 			"**/examples/**/*-correct*.json",
-			"!**/composition-render-one-branch-with-and/02-correct.tsx",
-			"!**/composition-render-one-branch-with-and/04-correct.tsx",
-			"!**/composition-render-one-branch-with-and/07-correct.tsx",
-			"!**/composition-use-activity-only-to-preserve-mounted-subtrees/02-correct.tsx",
-			"!**/composition-use-activity-only-to-preserve-mounted-subtrees/04-correct-2.tsx",
-			"!**/perf-defer-heavy-renders-with-measured-evidence/04-correct.tsx",
-			"!**/perf-defer-heavy-renders-with-measured-evidence/05-correct.tsx",
-			"!**/runtime-avoid-ad-hoc-loading-branches/04-correct.tsx",
-			"!**/runtime-avoid-ad-hoc-loading-branches/06-correct.tsx",
-			"!**/runtime-place-error-boundaries-by-blast-radius/02-correct.tsx",
-			"!**/state-calculate-derived-values-during-render/02-correct.tsx",
-			"!**/absence-do-not-guard-what-types-guarantee/04-correct.ts",
-			"!**/absence-check-once-at-the-boundary/03-correct.tsx"
+			"!**/react/examples/05-08/02-correct.tsx",
+			"!**/react/examples/05-08/04-correct.tsx",
+			"!**/react/examples/05-08/07-correct.tsx",
+			"!**/react/examples/05-05/02-correct.tsx",
+			"!**/react/examples/05-05/04-correct-2.tsx",
+			"!**/react/examples/10-03/04-correct.tsx",
+			"!**/react/examples/10-03/05-correct.tsx",
+			"!**/react/examples/07-02/04-correct.tsx",
+			"!**/react/examples/07-02/06-correct.tsx",
+			"!**/react/examples/07-03/02-correct.tsx",
+			"!**/react/examples/08-01/02-correct.tsx",
+			"!**/typescript/examples/05-03/04-correct.ts",
+			"!**/typescript/examples/05-04/03-correct.tsx"
 		]
 	},
 	"overrides": [
@@ -50,7 +50,11 @@
 		},
 		{
 			"includes": [
-				"**/tooling-*/**"
+				"**/comment/examples/09-*/**",
+				"**/css/examples/09-*/**",
+				"**/react/examples/13-*/**",
+				"**/server/examples/07-*/**",
+				"**/typescript/examples/07-*/**"
 			],
 			"linter": {
 				"rules": {
@@ -63,9 +67,9 @@
 		{
 			"includes": [
 				"**/examples/**/*.stories.tsx",
-				"**/storybook/examples/setup-*/**",
-				"**/test-fail-stories-on-accessibility-violations/02-correct.tsx",
-				"**/test-fix-the-time-a-story-reads/02-correct-1.tsx"
+				"**/storybook/examples/01-*/**",
+				"**/storybook/examples/06-03/02-correct.tsx",
+				"**/storybook/examples/06-04/02-correct-1.tsx"
 			],
 			"linter": {
 				"rules": {

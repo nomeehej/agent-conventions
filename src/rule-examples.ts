@@ -2,7 +2,7 @@ import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 
 import {buildSkillPaths, isBuildableSkill, listSkillNames} from "./config.js";
-import {gistLanguages, toRuleStableId} from "./layers.js";
+import {gistLanguages, toRuleStem} from "./layers.js";
 import {readSkillRuleFileNames} from "./parser.js";
 
 const examplePattern = /^\*\*(Incorrect|Correct)\b/;
@@ -11,7 +11,7 @@ const extensionByLanguage: Record<string, string> = {text: "txt", yaml: "yml"};
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 규칙 파일에서 꺼낸 코드 블록
 //
-// filePath  검사할 때 만드는 파일의 경로입니다. [format: <규칙 ID>/NN-kind.ext]
+// filePath  검사할 때 만드는 파일의 경로입니다. [format: NN-MM/NN-kind.ext]
 // line      규칙 파일에서 코드의 첫 줄 번호입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface RuleExampleFile {
@@ -25,7 +25,7 @@ export interface RuleExampleFile {
 //
 // @desc  예시의 순서로 번호를 붙인 코드 블록을 반환하며, 첫 예시보다 앞에 있는 짧은 예의 언어 블록은 번호 `00`의 바른 예로 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampleFile[] => {
+export const listRuleExampleFiles = (source: string, ruleStem: string): RuleExampleFile[] => {
 	const lines = source.split("\n");
 	const groups: {kind: string; blocks: {lang: string; code: string; line: number}[]}[] = [{kind: "correct", blocks: []}];
 
@@ -39,7 +39,7 @@ export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampl
 
 		const [, marker = "", lang = ""] = fence;
 		const end = lines.findIndex((line, position) => position > index && line.trimEnd() === marker);
-		if (end < 0) throw new Error(`${ruleId}: the code block opened at line ${index + 1} is not closed.`);
+		if (end < 0) throw new Error(`${ruleStem}: the code block opened at line ${index + 1} is not closed.`);
 
 		if (groups.length > 1 || gistLanguages.has(lang)) {
 			groups.at(-1)?.blocks.push({lang, code: `${lines.slice(index + 1, end).join("\n")}\n`, line: index + 2});
@@ -55,7 +55,7 @@ export const listRuleExampleFiles = (source: string, ruleId: string): RuleExampl
 			const extension = extensionByLanguage[block.lang] ?? block.lang;
 			const name = `${String(order).padStart(2, "0")}-${group.kind}${suffix}${testSuffix}.${extension}`;
 
-			return {filePath: `${ruleId}/${name}`, code: block.code, line: block.line};
+			return {filePath: `${ruleStem}/${name}`, code: block.code, line: block.line};
 		}),
 	);
 };
@@ -76,7 +76,7 @@ export const writeRuleExamples = async (skillRootDir: string): Promise<Map<strin
 		for (const fileName of await readSkillRuleFileNames(skillPaths)) {
 			const source = await readFile(path.join(skillPaths.rulesDir, fileName), "utf8");
 
-			for (const example of listRuleExampleFiles(source, toRuleStableId(fileName))) {
+			for (const example of listRuleExampleFiles(source, toRuleStem(fileName))) {
 				const examplePath = `${skillName}/examples/${example.filePath}`;
 				const targetPath = path.join(skillRootDir, examplePath);
 

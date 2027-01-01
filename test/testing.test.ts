@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 
 import {buildSkillPaths, isBuildableSkill, listSkillNames, packagePaths} from "../src/config.js";
-import {toRuleStableId} from "../src/layers.js";
+import {toRuleStem} from "../src/layers.js";
 import {readSkillDocument, readSkillRuleFileNames} from "../src/parser.js";
 import {listRuleExampleFiles} from "../src/rule-examples.js";
 import {assertMentions, blockContaining, splitFrontmatter} from "./helpers/router-contract.js";
@@ -22,7 +22,7 @@ const readExamples = async (skillName: string): Promise<{path: string; source: s
 		(await readSkillRuleFileNames(skillPaths)).map(async (fileName) => {
 			const source = await readFile(path.join(skillPaths.rulesDir, fileName), "utf8");
 
-			return listRuleExampleFiles(source, toRuleStableId(fileName));
+			return listRuleExampleFiles(source, toRuleStem(fileName));
 		}),
 	);
 
@@ -54,8 +54,8 @@ test("Testing always opens only TypeScript and opens React, CSS and server only 
 //
 // @constraint  경로 줄이 없는 블록은 이름에 `.test`, `.spec`이 붙지 않으므로, 사례가 있는 블록도 함께 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const commentStageExample = "case-describe-one-observable-behavior/05-incorrect.spec.ts";
-const repeatedStageExample = "case-describe-one-observable-behavior/07-incorrect.spec.ts";
+const commentStageExample = "02-01/05-incorrect.spec.ts";
+const repeatedStageExample = "02-01/07-incorrect.spec.ts";
 const caseTitle = /(?:^\s*test(?:\.fixme)?|\))\((["`])(.*[가-힣].*?)\1, /gm;
 const caseStart = /^(?=[ \t]*test(?:\(|\.each\(|\.skipIf\(|\.fixme\())/gm;
 
@@ -125,22 +125,22 @@ test("Korean test titles in every skill example end in 합쇼체", async () => {
 test("Testing exposes suite selection, component tests and generated API composition as reader-facing rules", async () => {
 	const document = await readSkillDocument(buildSkillPaths("testing"));
 
-	for (const id of [
-		"scope-separate-test-level-from-suite-purpose",
-		"network-compose-generated-contracts-through-owned-builders",
-		"network-share-handlers-across-browser-and-node",
-		"scope-state-why-a-case-needs-a-browser",
-		"vitest-assert-only-what-a-simulated-dom-computes",
-		"component-assert-the-state-each-action-reaches",
-		"component-fail-on-accessibility-violations",
-		"component-render-and-act-with-testing-library",
-		"case-keep-cases-that-need-what-the-layer-starts",
-		"case-judge-existing-cases-with-evidence",
-		"case-provide-stage-functions-for-each-runner",
+	for (const title of [
+		"테스트 층과 smoke, sanity 선별 목적의 구분",
+		"생성 계약 위의 도메인 builder와 endpoint handler 조립",
+		"브라우저와 Node의 공유 handler 목록 연결",
+		"브라우저 사례에 까닭 태그를 남기는 기준",
+		"흉내 낸 DOM에서 단언할 결과의 기준",
+		"조작과 같은 사례에 두는 부품 상태 단언",
+		"접근성 위반을 실패로 처리하는 부품 테스트",
+		"부품 테스트의 렌더와 조작 도구, 사례 사이의 정리",
+		"층마다 남기는 사례와 남기지 않는 사례의 기준",
+		"기존 사례의 네 판정과 지우기 전에 적는 증거",
+		"Given, When, Then 함수를 내보내는 러너별 지원 파일",
 	]) {
 		assert.ok(
-			document.rules.some((rule) => rule.fileName.endsWith(`-${id}.md`)),
-			`${id} is missing`,
+			document.rules.some((rule) => rule.title === title),
+			`"${title}" is missing`,
 		);
 	}
 });

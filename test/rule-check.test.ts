@@ -73,8 +73,8 @@ const listExampleFailures = async (skill: string): Promise<string[]> => {
 
 	const failures = stems.map(async (stem) => {
 		const check = path.join(checkDir, `${stem}.ts`);
-		const ruleName = readdirSync(path.join(skill, "rules")).find((name) => name.startsWith(`${stem}-`));
-		if (ruleName === undefined) return [`${check}: no rule file`];
+		const ruleName = `${stem}.md`;
+		if (!existsSync(path.join(skill, "rules", ruleName))) return [`${check}: no rule file`];
 
 		const checkModule: {findFaults: RuleCheck; unseenExamples?: string[]} = await import(pathToFileURL(check).href);
 		const examples = listRuleExampleFiles(readFileSync(path.join(skill, "rules", ruleName), "utf8"), stem)
@@ -190,7 +190,7 @@ const buildLinkedProject = (): {skills: string; project: string} => {
 
 		for (const [stem, source] of Object.entries(sources)) {
 			writeFileSync(path.join(skills, skill, "check", `${stem}.ts`), source);
-			writeFileSync(path.join(skills, skill, "rules", `${stem}-values-read-fields.md`), rule);
+			writeFileSync(path.join(skills, skill, "rules", `${stem}.md`), rule);
 		}
 	}
 
@@ -235,7 +235,7 @@ test("the example test reports a check that does not fit the examples of its rul
 
 test("a rule number adds the check of that rule, also through a linked folder", () => {
 	const check = ".claude/skills/convention-typescript/check.ts";
-	const rule = ".claude/skills/convention-typescript/rules/99-01-values-read-fields.md";
+	const rule = ".claude/skills/convention-typescript/rules/99-01.md";
 	const fault = `src/order.ts:2 99.1 객체를 풀지 않고 읽습니다. 예: order.id (${rule})`;
 	const plain = run(check, ["src"], linked.project);
 	const ruled = run(check, ["--rule", "99.1", "src"], linked.project);
@@ -248,7 +248,7 @@ test("a rule number adds the check of that rule, also through a linked folder", 
 
 test("a skill with rule checks only runs them over the files that it names", () => {
 	const check = ".claude/skills/convention-react/check.ts";
-	const rule = ".claude/skills/convention-react/rules/99-01-values-read-fields.md";
+	const rule = ".claude/skills/convention-react/rules/99-01.md";
 	const fault = `src/order.ts:2 99.1 객체를 풀지 않고 읽습니다. 예: order.id (${rule})`;
 
 	assert.deepEqual(run(check, ["src"], linked.project), {status: 1, output: "쓰는 법: node check.ts --rule 3.8,4.3 <파일이나 폴더>\n"});

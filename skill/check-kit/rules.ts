@@ -137,10 +137,9 @@ export const loadRules = async (args: string[], skillUrl: string): Promise<{rule
 		split.numbers.map(async (number) => {
 			const rulesDir = join(dirname(process.argv[1] ?? ""), "rules");
 			const stem = toFileStem(number);
-			const ruleName = readdirSync(rulesDir).find((name) => name.startsWith(`${stem}-`)) ?? `${stem}-*.md`;
 			const check: {findFaults: RuleCheck} = await import(toCheckUrl(number).href);
 
-			return {number, ruleFile: relative(process.cwd(), join(rulesDir, ruleName)), findFaults: check.findFaults};
+			return {number, ruleFile: relative(process.cwd(), join(rulesDir, `${stem}.md`)), findFaults: check.findFaults};
 		}),
 	);
 

@@ -45,7 +45,7 @@ const writeSkill = async (skillRootDir: string, skillName: string, fixture: Skil
 		[`# ${skillName}`, "", "## 함께 여는 스킬", "", ...companions, "", "<!-- rules:start -->", "<!-- rules:end -->", ""].join("\n"),
 	);
 
-	for (const ruleName of fixture.ruleNames ?? ["01-01-fixture-rule"]) {
+	for (const ruleName of fixture.ruleNames ?? ["01-01"]) {
 		await writeFile(path.join(skillDir, "rules", `${ruleName}.md`), toRuleSource(fixture.gist ?? "요지입니다."));
 	}
 };
@@ -109,7 +109,7 @@ test("the build fills the rule list, and the check reports a stale list without 
 		await buildSkill(owner);
 		assert.equal(await readFile(owner.skillEntrypointPath, "utf8"), built);
 
-		await writeFile(path.join(leaf.rulesDir, "01-01-fixture-rule.md"), toRuleSource("바뀐 요지입니다."));
+		await writeFile(path.join(leaf.rulesDir, "01-01.md"), toRuleSource("바뀐 요지입니다."));
 		const leafList = await readFile(leaf.skillEntrypointPath, "utf8");
 		await assert.rejects(() => checkGeneratedSkill(owner), /leaf: stale generated rule list/);
 		assert.equal(await readFile(leaf.skillEntrypointPath, "utf8"), leafList);
@@ -238,14 +238,12 @@ test("a diamond of companions validates and resolves each skill once", async () 
 	});
 });
 
-test("the rule numbers of a section run from 1 without a gap in one section number", async () => {
+test("the rule numbers of a section run from 1 without a gap", async () => {
 	const cases: [string[], RegExp][] = [
-		[["01-01-fixture-a", "01-03-fixture-b"], /run 1\.\.2; found 1, 3/],
-		[["01-01-fixture-a", "02-02-fixture-b"], /more than one filename section number/],
-		[["fixture-a"], /filename must be "NN-MM-"/],
-		[["01-01-규칙 이름"], /filename must be "NN-MM-"/],
-		[["01-01-alpha-a", "01-01-beta-a"], /repeats the rule number or ID "1\.1"/],
-		[["01-01-fixture-a", "01-02-fixture-a"], /repeats the rule number or ID "fixture-a"/],
+		[["01-01", "01-03"], /section 01 rule numbers must run 1\.\.2; found 1, 3/],
+		[["01-01", "02-02"], /section 02 rule numbers must run 1\.\.1; found 2/],
+		[["fixture-a"], /filename must be "NN-MM\.md"/],
+		[["01-01-fixture-a"], /filename must be "NN-MM\.md"/],
 	];
 
 	for (const [ruleNames, message] of cases) {

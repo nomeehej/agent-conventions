@@ -14,7 +14,7 @@ const packageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".
 // @desc  제목과 본문이 전달된 값인 규칙 하나를 확인하며, 위반이 없는 경우 빈 문자열을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const disciplineMessage = (body: string, title: string = "상태 관찰"): string => {
-	const rule = {fileName: "01-01-state-observe.md", prefix: "state", title, body, layer: "brief"};
+	const rule = {fileName: "01-01.md", title, body, layer: "brief"};
 
 	try {
 		assertRuleDiscipline({skillName: "fixture", companions: [], rules: [rule]});
@@ -49,10 +49,7 @@ test("rule discipline requires numbered example pairs to match one Incorrect wit
 });
 
 test("rule discipline refuses each verb that the naming rule forbids, and allows make only in a fixture or a mock", async () => {
-	const namingRule = await readFile(
-		path.join(packageDir, "skill/typescript/rules/03-09-functions-name-functions-by-what-comes-out.md"),
-		"utf8",
-	);
+	const namingRule = await readFile(path.join(packageDir, "skill/typescript/rules/03-09.md"), "utf8");
 	const forbiddenRows = namingRule.split("| 쓰지 않는 동사 | 대신 쓰는 동사 |\n| --- | --- |\n")[1].split("\n\n")[0].split("\n");
 	const forbiddenVerbs = forbiddenRows.flatMap((row) => [...row.split("|")[1].matchAll(/`([a-z]+)`/g)].map((match) => match[1]));
 	const verbMessage = (filePath: string, name: string): string =>
