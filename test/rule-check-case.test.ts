@@ -33,6 +33,8 @@ import {findFaults as findStartFaults} from "../skill/server/check/06-01.ts";
 import {findFaults as findLocatorFaults} from "../skill/testing/check/05-01.ts";
 import {findFaults as findRequestFaults} from "../skill/testing/check/06-02.ts";
 import {findFaults as findEndpointFaults} from "../skill/testing/check/10-01.ts";
+import {findFaults as findTitleFaults} from "../skill/testing/check/02-01.ts";
+import {findFaults as findSingleUseFaults} from "../skill/typescript/check/03-03.ts";
 import {findFaults as findPickFaults} from "../skill/typescript/check/01-02.ts";
 import {findFaults as findCallbackFaults} from "../skill/typescript/check/01-04.ts";
 import {findFaults as findContractKindFaults} from "../skill/typescript/check/01-07.ts";
@@ -781,5 +783,56 @@ test("a cap on the larger of two values is not a clamp", () => {
 		"const height = Math.min(600, Math.max(left.height, right.height));",
 		"const page = Math.min(last_page, Math.max(current, 1)); // hit",
 		"const safe = Math.max(1, Math.min(current, last)); // hit",
+	]);
+});
+
+test("a case title that is not a sentence is reported, and a sentence with a label is not", () => {
+	assertHits(findTitleFaults, "src/order.test.ts", [
+		'test("빈 목록", () => {}); // hit',
+		'test("빈 목록이면 0원이다", () => {}); // hit',
+		'test("빈 목록이면 0원을 반환합니다", () => {});',
+		'test("빈 목록이면 0원을 반환합니다: 관리자", () => {});',
+		'test("opens 주문 상세 내역", () => {});',
+		'describe("주문이 없을 때", () => {});',
+		'test.each([{name: "빈 목록"}])("$name", () => {}); // hit',
+		'test.each([{name: "빈 목록이면 0원입니다"}])("$name", () => {});',
+		'test.each([{total: 0}])("빈 목록: $total", () => {}); // hit',
+	]);
+});
+
+test("a function that is called once is reported only where its body can move to the call", () => {
+	assertHits(findSingleUseFaults, "src/order.ts", [
+		"export const buildView = (rows: number[]) => {",
+		"\tconst countRows = () => rows.length; // hit",
+		"\tconst count = countRows();",
+		"\treturn {count};",
+		"};",
+		"export const saveView = async () => {",
+		"\tconst readClock = () => Date.now();",
+		"\tawait save();",
+		"\tconst finishedAt = readClock();",
+		"\treturn finishedAt;",
+		"};",
+		"export const runAction = async () => {",
+		"\tconst loadRows = async () => {",
+		'\t\t"use server";',
+		"\t\treturn readRows();",
+		"\t};",
+		"\treturn await loadRows();",
+		"};",
+		"export const watchOrders = (socket: Socket, views: View[]) => {",
+		'\tsocket.on("change", (event) => {',
+		"\t\tevent.orders.forEach((order) => {",
+		"\t\t\tviews.forEach((view) => {",
+		"\t\t\t\tconst saveLines = () => {",
+		"\t\t\t\t\torder.lines.forEach((line) => {",
+		"\t\t\t\t\t\tif (line.amount > 0) view.save(line);",
+		"\t\t\t\t\t});",
+		"\t\t\t\t};",
+		"\t\t\t\tsaveLines();",
+		"\t\t\t});",
+		"\t\t});",
+		"\t});",
+		"};",
 	]);
 });

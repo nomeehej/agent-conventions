@@ -10,6 +10,7 @@ import {isTestFile, listDeclared, listNodes} from "./syntax.ts";
 // banned_verbs  쓰지 않는 동사와, 대신 쓰는 동사, 그 동사의 예입니다.
 // fixture_verb  fixture와 mock의 데이터를 만드는 함수에 쓰는 동사입니다.
 // key_name      `productListQueryKey`처럼 쿼리 키의 이름으로 끝나는 함수의 이름입니다.
+// key_getter    키를 만들면서 `get`으로 지은 이름입니다. 괄호는 `get` 뒤의 대상입니다.
 // key_verbs     쿼리 키로 끝나는 이름의 첫 낱말로 허용하는 동사입니다.
 // first_word    camelCase 이름의 첫 낱말입니다. 대문자로 시작하는 컴포넌트와 타입의 이름은 일치하지 않습니다.
 //
@@ -41,6 +42,7 @@ const banned_verbs = [
 ];
 const fixture_verb = "make";
 const key_name = /[a-z]QueryKey$/;
+const key_getter = /^get([A-Z]\w*QueryKey)$/;
 const key_verbs = new RegExp(
 	`^(?:${[
 		"get|find|pick|resolve|extract|list|collect|read|load|fetch|create|build|generate|merge|with|clone|define|make",
@@ -90,7 +92,7 @@ const readHead = (value: Node | null | undefined): string | undefined => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 키를 만드는 함수의 이름 조회
 //
-// @desc        키의 첫 글을 이름으로 삼은 함수 선언과 const 함수의 이름을 반환합니다.
+// @desc        키의 첫 글을 이름으로 삼았거나 `get`으로 지은, 배열을 바로 반환하는 함수 선언과 const 함수의 이름을 반환합니다.
 // @constraint  extendQueryKey처럼 키를 받아 바꾸는 함수는 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listKeyBuilders = (node: Node): string[] => {
@@ -99,9 +101,12 @@ const listKeyBuilders = (node: Node): string[] => {
 			? body.body.map((item) => (item.type === "ReturnStatement" ? readHead(item.argument) : undefined))
 			: [readHead(body)];
 	const named = (name: string, body: Node | null | undefined): string[] => {
-		const [resource = ""] = first_word.exec(name) ?? [];
+		const [first = ""] = first_word.exec(name) ?? [];
+		const [, target] = key_getter.exec(name) ?? [];
+		const resource = target ? `${target.charAt(0).toLowerCase()}${target.slice(1)}` : name;
+		const [subject = first] = first_word.exec(resource) ?? [];
 
-		return resource && heads(body).some((head) => head?.startsWith(resource)) ? [name] : [];
+		return subject && heads(body).some((head) => head?.startsWith(subject)) ? [name] : [];
 	};
 
 	if (node.type === "FunctionDeclaration") return named(node.id?.name ?? "", node.body as Node | null);
@@ -113,7 +118,7 @@ const listKeyBuilders = (node: Node): string[] => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 함수 이름의 동사 검사
 //
-// @desc        이름이 쓰지 않는 동사로 시작하는 함수와, 동사 없이 키의 첫 글과 `QueryKey`로 이름을 지은 함수를 위반으로 반환합니다.
+// @desc        이름이 쓰지 않는 동사로 시작하는 함수와, 동사 없이나 `get`으로 쿼리 키의 배열을 만드는 함수를 위반으로 반환합니다.
 // @constraint  호출에 넘긴 객체의 키와 같은 이름은 바깥의 계약이 정한 이름으로 처리합니다.
 // @constraint  fixture와 mock, 테스트 파일의 make는 제외합니다.
 // @caution     03-incorrect의 예제는 쓰는 동사를 뜻에 맞지 않게 쓴 이름이므로, 검사로 판단하지 않습니다.
@@ -129,6 +134,10 @@ export const findFaults: RuleCheck = (file: CheckedFile) => {
 		.flatMap((declared) => {
 			const [verb = ""] = first_word.exec(declared.name) ?? [];
 			const banned = banned_verbs.find((entry) => entry.verbs.test(verb));
+			const [, target] = key_getter.exec(declared.name) ?? [];
+			if (target && builders.has(declared.name)) {
+				return [{start: declared.start, message: `쿼리 키의 배열을 만드는 함수는 get이 아니라 build로 짓습니다. 예: build${target}`}];
+			}
 			if (banned === undefined && builders.has(declared.name) && key_name.test(declared.name) && !key_verbs.test(verb)) {
 				const built = `build${declared.name.charAt(0).toUpperCase()}${declared.name.slice(1)}`;
 
