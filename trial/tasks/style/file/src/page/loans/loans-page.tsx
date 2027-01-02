@@ -23,7 +23,7 @@ export const LoansPage = (props: LoansPageProps) => {
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	// 대출 화면의 핸들러
 	//
-	// handleReturnButtonClick  누른 행의 대출을 반납합니다.
+	// handleReturnButtonClick  버튼이 눌린 행의 대출을 반납합니다.
 	// ---------------------------------------------------------------------------------------------------------------------------------------
 	const handleReturnButtonClick =
 		(loanId: string): MouseEventHandler<HTMLButtonElement> =>

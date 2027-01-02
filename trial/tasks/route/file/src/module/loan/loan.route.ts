@@ -1,8 +1,8 @@
+import {http_status} from "@/constant/http-status";
 import {answerRefusal} from "@/http/answer-refusal";
 import {buildErrorContent} from "@/http/build-error-content";
 import {createApiRoute} from "@/http/create-api-route";
 import {createApiRouter} from "@/http/create-api-router";
-import {http_status} from "@/http/_constant/http-status";
 import {buildLoanResponse} from "@/module/loan/_function/build-loan-response";
 import {readLoan} from "@/module/loan/_service/read-loan";
 import {loanParamSchema, loanSchema} from "@/module/loan/loan.schema";
@@ -10,7 +10,7 @@ import {loanParamSchema, loanSchema} from "@/module/loan/loan.schema";
 import type {Database} from "@/database/database";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 대출 API의 route
+// 대출 route 생성
 //
 // @desc  대출의 주소를 연결한 router를 생성합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------

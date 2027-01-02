@@ -1,6 +1,7 @@
 import {ErrorBoundary as ReactErrorBoundary} from "react-error-boundary";
 
 import type {ReactNode} from "react";
+import type {ErrorBoundaryProps as ReactErrorBoundaryProps} from "react-error-boundary";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // ErrorBoundary 컴포넌트의 프롭스
@@ -8,7 +9,7 @@ import type {ReactNode} from "react";
 // fallback  하위 트리에서 오류가 발생한 경우, 하위 트리 대신 표시되는 화면입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface ErrorBoundaryProps {
-	fallback: ReactNode;
+	fallback: ReactErrorBoundaryProps["fallback"];
 	children: ReactNode;
 }
 

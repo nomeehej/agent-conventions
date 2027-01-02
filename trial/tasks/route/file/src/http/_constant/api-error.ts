@@ -1,6 +1,4 @@
-import {http_status} from "@/http/_constant/http-status";
-
-import type {ApiErrorCode} from "@/http/_type/api-error-code";
+import {http_status} from "@/constant/http-status";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // API 오류의 상수
@@ -16,7 +14,7 @@ export const api_error_statuses = {
 	no_loan: http_status.not_found,
 	server_error: http_status.internal_server_error,
 } as const;
-export const api_error_summaries: Record<ApiErrorCode, string> = {
+export const api_error_summaries: Record<keyof typeof api_error_statuses, string> = {
 	invalid_request: "요청이 계약과 다름",
 	no_session: "로그인 없음",
 	no_access: "역할 부족",
