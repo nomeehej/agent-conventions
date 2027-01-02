@@ -249,11 +249,25 @@ test("a component holds five boxes at most, and each names only what its section
 	assert.deepEqual(readFaults(screen("Field", "isEmpty")), ["화면의 상자에는 값과 함수를 구역보다 먼저 적습니다(isEmpty)"]);
 });
 
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// service 표본의 조건
+//
+// opens  본문을 감싸는 호출의 이름입니다.
+// lines  본문의 줄 수입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface ServiceSample {
+	titles?: string[];
+	rows?: string[];
+	opens?: string;
+	lines?: number;
+	head?: string;
+}
+
 test("a long service with a transaction holds one box for each of its four sections", () => {
 	const place = "상자는 선언의 바로 위, 컴포넌트와 훅의 본문, 트랜잭션이 있고 본문이 30줄 이상인 service의 본문에만 둡니다";
 	const order = "service의 상자는 조회, 저장, 후속, 결과의 차례로 하나씩 둡니다";
 	const name = "service의 구획은 조회, 저장, 후속, 결과입니다. 제목을 `의 조회`처럼 끝냅니다";
-	const service = (params: {titles?: string[]; rows?: string[]; opens?: string; lines?: number; head?: string}) => {
+	const service = (params: ServiceSample) => {
 		const {
 			titles = ["재고의 조회", "재고의 저장", "재고의 결과"],
 			rows = ["row", "saved", "count"],

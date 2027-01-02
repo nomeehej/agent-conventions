@@ -37,6 +37,10 @@ const constant_name = /^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/;
 const changes_array = /^(?:push|pop|shift|unshift|splice)$/;
 
 const destructuring_message = "객체를 풀지 않고 필드를 이어 읽습니다. 예: const {name} = product; 대신 쓰는 곳에 product.name";
+const translation_message = [
+	'useTranslation에서는 t만 풉니다. 예: const {t: tError} = useTranslation("error");',
+	"다른 필드는 const translation = useTranslation()으로 받아 translation.i18n처럼 읽습니다",
+].join(" ");
 const alias_message = "필드나 상수에 이름만 붙인 const를 지우고 쓰는 곳에 그대로 적습니다. 예: product.price";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -141,20 +145,33 @@ const listBindings = (node: Node): Binding[] => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 값을 만든 호출의 이름 조회
+//
+// @desc  이름으로 바로 부른 호출의 이름을 반환하며, await와 타입 단언은 벗겨 읽습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readCalled = (source: Node | null | undefined): string => {
+	if (source?.type === "AwaitExpression") return readCalled(source.argument);
+	if (source?.type === "TSAsExpression" || source?.type === "TSNonNullExpression") return readCalled(source.expression);
+	if (source?.type === "TSSatisfiesExpression") return readCalled(source.expression);
+
+	return source?.type === "CallExpression" && source.callee.type === "Identifier" ? source.callee.name : "";
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 구조분해의 예외 확인
 //
 // @desc  값을 만든 호출과 꺼내는 필드가 예외 목록의 항목과 일치하는 경우, 참을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const isAllowed = (pattern: Node, source: Node | null | undefined): boolean => {
-	const value = source?.type === "AwaitExpression" ? source.argument : source;
-	const call = value?.type === "CallExpression" ? readRootName(value.callee) : "";
+const isAllowed = (pattern: Node, binding: Binding): boolean => {
+	const call = binding.target === pattern ? readCalled(binding.source) : "";
 	const keys = (pattern.type === "ObjectPattern" ? pattern.properties : []).map((property) => {
-		if (property.type !== "Property" || property.key.type !== "Identifier" || property.value.type !== "Identifier") return undefined;
+		if (property.type !== "Property" || property.computed) return undefined;
+		if (property.key.type !== "Identifier" || property.value.type !== "Identifier") return undefined;
 
-		const [field, name] = [property.key.name, property.value.name];
-		const isKept = name === field || (name.startsWith(field) && /^[A-Z]/.test(name.slice(field.length)));
+		const suffix = property.value.name.slice(property.key.name.length);
+		const isKept = property.value.name.startsWith(property.key.name) && (suffix === "" || /^[A-Z]/.test(suffix));
 
-		return isKept ? field : undefined;
+		return isKept ? property.key.name : undefined;
 	});
 
 	return exceptions.some((exception) => exception.call === call && keys.every((key) => key !== undefined && exception.keys?.includes(key)));
@@ -174,18 +191,23 @@ const listDestructurings = (nodes: Node[]): Fault[] => {
 		.filter((binding) => !fixtures.has(binding.target))
 		.filter((binding) => !(binding.source?.type === "AwaitExpression" && binding.source.argument.type === "ImportExpression"))
 		.flatMap((binding) =>
-			listNodes(binding.target).filter(
-				(node) =>
-					node.type === "ObjectPattern" &&
-					node.properties.length > 0 &&
-					!node.properties.some((property) => property.type === "RestElement") &&
-					!isAllowed(node, binding.source),
-			),
+			listNodes(binding.target)
+				.filter(
+					(node) =>
+						node.type === "ObjectPattern" &&
+						node.properties.length > 0 &&
+						!node.properties.some((property) => property.type === "RestElement") &&
+						!isAllowed(node, binding),
+				)
+				.map((pattern) => ({pattern, isTranslation: readCalled(binding.source) === "useTranslation"})),
 		);
 
-	return [...new Set(patterns)]
-		.filter((pattern) => !patterns.some((other) => other !== pattern && other.start <= pattern.start && pattern.end <= other.end))
-		.map((pattern) => ({start: pattern.start, message: destructuring_message}));
+	const isInside = (pattern: Node): boolean =>
+		patterns.some((other) => other.pattern !== pattern && other.pattern.start <= pattern.start && pattern.end <= other.pattern.end);
+
+	return patterns
+		.filter((found) => !isInside(found.pattern))
+		.map((found) => ({start: found.pattern.start, message: found.isTranslation ? translation_message : destructuring_message}));
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -252,12 +274,27 @@ const listCompared = (nodes: Node[], name: string, source: string): string[] =>
 	});
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// const가 받아 둔 값
+//
+// text      받아 둔 식의 코드 글입니다.
+// fields    식에서 이어 읽는 필드의 이름입니다.
+// changed   파일에서 값을 바꾸는 식의 글입니다.
+// compared  그 이름과 비교하는 식의 글입니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+interface Snapshot {
+	text: string;
+	fields: string[];
+	changed: string[];
+	compared: string[];
+}
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 저장해 둔 값의 확인
 //
 // @desc        바뀌기 전의 값을 보관하는 const인 경우 참을 반환합니다.
 // @constraint  전역 객체의 필드, 파일에서 바꾸는 값, 선언한 함수 안에서 받아 둔 값과 원래 식을 비교하는 값이 해당합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const isSnapshotOf = (params: {text: string; fields: string[]; changed: string[]; compared: string[]}): boolean => {
+const isSnapshotOf = (params: Snapshot): boolean => {
 	const segments = params.text.split(/\?\.|\./);
 	const prefixes = segments.map((_, index) => segments.slice(0, index + 1).join("."));
 

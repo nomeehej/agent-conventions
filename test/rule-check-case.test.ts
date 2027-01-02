@@ -433,5 +433,31 @@ test("only the t of useTranslation is taken out of its object", () => {
 		"const {i18n} = useTranslation(); // hit",
 		"const {t} = useFormat(); // hit",
 		"const {t} = translation; // hit",
+		"const {t} = useTranslation() as Translation;",
+		"const {t} = useTranslation.getFixed(); // hit",
+		"const [{t}] = useTranslation(); // hit",
+		"const {[t]: tKey} = useTranslation(); // hit",
+	]);
+});
+
+test("an object type of four fields or more has a name, and a shorter one stays at the parameter", () => {
+	assertHits(findParameterFaults, "src/page/orders/order-label.tsx", [
+		"const format = (params: {paidAt: Date; now: Date}) => params;",
+		"const label = (order: {id: string; price: number; currency: string}) => order;",
+		"const summary = (order: {id: string; buyer: string; price: number; currency: string}) => order; // hit",
+		"const optional = (order: {id: string; buyer?: string; price?: number; currency?: string}) => order; // hit",
+		"const joined = (order: Order & {a: string; b: string; c: string; d: string}) => order; // hit",
+		"const Card = (props: {id: string; buyer: string; price: number; currency: string}) => props;",
+		"const named = (order: OrderSummary) => order;",
+		"rows.map((row: {id: string; buyer: string; price: number; currency: string}) => row); // hit",
+		"const save = (orders: readonly {id: string; buyer: string; price: number; currency: string}[]) => orders; // hit",
+		"const client = {open: (order: {id: string; buyer: string; price: number; currency: string}) => order}; // hit",
+		"const Panel = memo((props: {id: string; buyer: string; price: number; currency: string}) => props);",
+		"export default memo(function (props: {id: string; buyer: string; price: number; currency: string}) { return null; });",
+		"const renderRow = (row: {id: string; buyer: string; price: number; currency: string}) => <tr />;",
+		"const listed = (rows: Array<{id: string; buyer: string; price: number; currency: string}>) => rows; // hit",
+		"type Open = (session: {id: string; buyer: string; price: number; currency: string}) => void; // hit",
+		"const keyed = (key: keyof {id: string; buyer: string; price: number; currency: string}) => key;",
+		"const typed = (api: {read(id: string): void; read(id: number): void; get size(): number; set size(value: number); name: string}) => api;",
 	]);
 });

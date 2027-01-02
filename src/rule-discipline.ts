@@ -72,6 +72,7 @@ const emptyVerbDeclaration =
 const fixturePath = /^\/\/ \S*\/(?:_fixture|mock)\//;
 const relativeImport = /^\s*import\s[^"']*["']\.\.?\//;
 const objectDestructuringDeclaration = /^\s*(?:const|let|var)\s*\{/;
+const translationDestructuring = /^\s*const\s*\{\s*t(?::\s*t[A-Z]\w*)?\s*\}\s*=\s*useTranslation\(/;
 const objectDestructuringParameter = /=\s*(?:async\s*)?\(\s*\{[^}]*\}\s*(?::|\))/;
 const nonButtonClick = /<(?:li|div|span|td|tr|section|article)\b[^>]*\bonClick=/;
 const literalFallback = /(?:\?\?|\|\|)\s*(?:"[^"]*"|'[^']*'|\d+(?:\.\d+)?|\{\})/;
@@ -280,7 +281,9 @@ const collectRuleViolations = (rule: SkillRule): string[] => {
 
 				if (!hasClass && objectLiteralMethod.test(line)) violations.push(`Correct 예제의 객체 멤버는 화살표 프로퍼티다: "${line.trim()}"`);
 
-				if (objectDestructuringDeclaration.test(line) || objectDestructuringParameter.test(line)) {
+				const isDestructuring = objectDestructuringDeclaration.test(line) && !translationDestructuring.test(line);
+
+				if (isDestructuring || objectDestructuringParameter.test(line)) {
 					violations.push(`Correct 예제는 객체를 구조분해하지 않고 체인으로 읽는다: "${line.trim()}"`);
 				}
 
