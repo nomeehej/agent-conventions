@@ -10,7 +10,8 @@ import {version_current, version_none} from "../src/trial/_constant/version.js";
 import {parseCheckOutput, runChecks, selectSkills} from "../src/trial/checks.js";
 import {parseDiff, readAddedLines} from "../src/trial/diff.js";
 import {prepareTrial, readTasks} from "../src/trial/prepare.js";
-import {mergeScores, renderReport} from "../src/trial/report.js";
+import {mergeScores, renderReport, testDifference} from "../src/trial/report.js";
+import {buildVerdictPrompt, parseVerdictAnswer} from "../src/trial/verdict.js";
 import {parseReviewAnswer} from "../src/trial/review.js";
 import {scoreTrial} from "../src/trial/score.js";
 import type {RunScore} from "../src/trial/score.js";
@@ -165,7 +166,11 @@ test("the review answer keeps each rule, file and line once, and drops what does
 	const answer = `\`\`\`json\n${JSON.stringify({
 		violations: [valid, valid, {...valid, rule: "typescript 99.9"}, {...valid, line: 1}, {...valid, file: "src/b.ts"}],
 	})}\n\`\`\``;
-	const result = parseReviewAnswer({answer, rules: [{id: "typescript 4.3", text: "t"}], added: new Map([["src/a.ts", new Set([2])]])});
+	const result = parseReviewAnswer({
+		answer,
+		rules: [{id: "typescript 4.3", text: "t", original: "o"}],
+		added: new Map([["src/a.ts", new Set([2])]]),
+	});
 
 	assert.deepEqual(
 		result.findings.map((finding) => [finding.rule, finding.file, finding.line]),
@@ -226,10 +231,31 @@ test("score counts only what the run added, and reads a saved review answer in i
 
 	assert.equal(second[0]?.check.length, 2);
 	assert.deepEqual(
-		second[0]?.review?.map((finding) => finding.rule),
+		second[0]?.first?.map((finding) => finding.rule),
 		["typescript 2.1"],
 	);
-	assert.equal(second[0]?.rejected.length, 1);
+	assert.equal(second[0]?.review, undefined);
+
+	const verdictPrompt = await readFile(path.join(made.outDir, "verdict", "function.md"), "utf8");
+	assert.equal(verdictPrompt.includes(run.id), false);
+	assert.equal(verdictPrompt.includes('<rule id="typescript 2.1">'), true);
+	assert.equal(verdictPrompt.includes('<rule id="typescript 2.2">'), false);
+
+	const place = {change: 1, file, line: added};
+	await writeFile(
+		path.join(made.outDir, second[0]?.verdictFile ?? ""),
+		JSON.stringify({
+			shapes: [{rule: "typescript 2.1", shape: "s", why: "w", violates: true, places: [place, {...place, line: added - 2}]}],
+		}),
+		"utf8",
+	);
+	const judged = await scoreTrial({outDir: made.outDir, trial: made.trial, review: "file", reviewModel: "opus", isAgain: false});
+
+	assert.deepEqual(
+		judged[0]?.review?.map((finding) => [finding.rule, finding.line]),
+		[["typescript 2.1", added]],
+	);
+	assert.equal(judged[0]?.rejected.length, 1);
 
 	await appendFile(path.join(run.workDir, file), "\nexport const third_value = 3;\n", "utf8");
 	const third = await scoreTrial({outDir: made.outDir, trial: made.trial, review: "file", reviewModel: "opus", isAgain: false});
@@ -237,6 +263,53 @@ test("score counts only what the run added, and reads a saved review answer in i
 	assert.equal(third[0]?.review, undefined);
 	assert.notEqual(third[0]?.answerFile, first[0]?.answerFile);
 	assert.equal(existsSync(answerPath), true);
+});
+
+test("the verdict of a task covers all its runs, with the rules that the first review named in any task", async () => {
+	const made = await prepare({versions: [version_none, version_current], tasks: [await findTask("function"), await findTask("component")]});
+	const score = () => scoreTrial({outDir: made.outDir, trial: made.trial, review: "file", reviewModel: "opus", isAgain: false});
+	const files: Record<string, string> = {function: "src/page/loans/_function/calculate-overdue-days.ts", component: "src/service/loan.ts"};
+	const added: Record<string, number> = {};
+
+	for (const run of made.trial.runs) {
+		const target = path.join(run.workDir, files[run.task] ?? "");
+		const source = await readFile(target, "utf8");
+		added[run.id] = source.split("\n").length + 1;
+		await appendFile(target, "\nexport const new_value = 2;\n", "utf8");
+	}
+
+	const first = await score();
+
+	for (const [index, item] of first.entries()) {
+		const violations = index === 0 ? [{rule: "typescript 2.1", file: files[item.task], line: 1, why: "w"}] : [];
+		await writeFile(path.join(made.outDir, "run", item.id, item.answerFile ?? ""), JSON.stringify({violations}), "utf8");
+	}
+
+	const pending = await score();
+	const runs = pending.filter((item) => item.task === "component").toSorted((a, b) => a.id.localeCompare(b.id));
+	const prompt = await readFile(path.join(made.outDir, "verdict", "component.md"), "utf8");
+
+	assert.equal(prompt.includes('<rule id="typescript 2.1">'), true);
+
+	const last = runs.at(-1);
+	const place = {change: 2, file: files.component, line: added[last?.id ?? ""]};
+	await writeFile(
+		path.join(made.outDir, last?.verdictFile ?? ""),
+		JSON.stringify({shapes: [{rule: "typescript 2.1", shape: "s", why: "w", violates: true, places: [place]}]}),
+		"utf8",
+	);
+	const judged = await score();
+
+	assert.deepEqual(
+		judged.filter((item) => item.task === "component").map((item) => [item.id, item.review?.length]),
+		pending.filter((item) => item.task === "component").map((item) => [item.id, item.id === last?.id ? 1 : 0]),
+	);
+
+	await writeFile(path.join(made.outDir, last?.verdictFile ?? ""), "{", "utf8");
+	const broken = await score();
+
+	assert.equal(broken.find((item) => item.id === last?.id)?.flags.includes("리뷰 답 해석 실패"), true);
+	assert.equal(existsSync(path.join(made.outDir, `${last?.verdictFile}.failed`)), true);
 });
 
 test("the session record gives the tokens, the convention text it read, and the calls outside the folder", () => {
@@ -403,8 +476,8 @@ test("a rule written in another form is still read in the review answer", () => 
 			],
 		},
 		rules: [
-			{id: "typescript 4.3", text: "t"},
-			{id: "typescript 4.5", text: "t"},
+			{id: "typescript 4.3", text: "t", original: "o"},
+			{id: "typescript 4.5", text: "t", original: "o"},
 		],
 		added: new Map([["src/a.ts", new Set([2])]]),
 	});
@@ -414,6 +487,34 @@ test("a rule written in another form is still read in the review answer", () => 
 		["typescript 4.5", "typescript 4.3"],
 	);
 	assert.equal(result.rejected.length, 1);
+});
+
+test("the verdict gives each change its own places, and counts a shape only when it breaks the rule", () => {
+	const rules = [{id: "typescript 4.3", text: "t", original: "# 원문"}];
+	const change = {files: [], counted: [], added: new Map([["src/a.ts", new Set([2, 3])]])};
+	const place = {change: 2, file: "src/a.ts", line: 2};
+	const shape = {rule: "typescript 4.3", shape: "s", why: "w", violates: true};
+	const results = parseVerdictAnswer({
+		rules,
+		changes: [change, change],
+		answer: {
+			shapes: [
+				{...shape, places: [place, place, {...place, change: 1, line: 3}, {...place, change: 3}, {...place, line: 9}]},
+				{...shape, violates: false, places: [{...place, line: 3}]},
+			],
+		},
+	});
+
+	assert.deepEqual(
+		results.map((result) => result.findings.map((finding) => finding.line)),
+		[[3], [2]],
+	);
+	assert.deepEqual(
+		results.map((result) => result.rejected.length),
+		[1, 1],
+	);
+	assert.throws(() => parseVerdictAnswer({rules, changes: [change], answer: "{}"}));
+	assert.equal(buildVerdictPrompt({rules, changes: [change, change]}).includes("# 변경 2"), true);
 });
 
 test("the table keeps the two kinds of findings apart and leaves failed runs out of the means", () => {
@@ -438,6 +539,42 @@ test("the table keeps the two kinds of findings apart and leaves failed runs out
 	assert.match(report, /\| 리뷰 위반 \| 어긴 규칙 \|/);
 	assert.match(report, /\| none \| style \| 1\/2 \| 1 \| 2 \| 2 \| 1,000 \| 100 \| 4 \| 0 \| 1 \| 1 \| - \| - \| 실행 실패 \|/);
 	assert.match(report, /\| none \| 과제 합계 \| 3 \| 2 \| 4 \| 4 \| 2,000 \| 200 \| 8 \| 0 \| 2 \| 2 \|/);
+});
+
+test("the permutation test gives the share of relabelings within the tasks that differ at least as much", () => {
+	const apart = {before: [3, 4], after: [1, 2]};
+
+	assert.deepEqual(testDifference([apart]), {difference: -2, p: 2 / 6});
+	assert.deepEqual(testDifference([apart, apart, apart]), {difference: -6, p: 2 / 216});
+	assert.deepEqual(testDifference([{before: [1, 1], after: [1, 1]}]), {difference: 0, p: 1});
+});
+
+test("the report compares two versions over the tasks that both finished", () => {
+	const score = (run: {version: string; task: string; count: number}): RunScore => ({
+		id: `${run.version}-${run.task}`,
+		task: run.task,
+		version: run.version,
+		check: [],
+		review: Array.from({length: run.count}, (_value, line) => ({skill: "css", rule: "css 4.1", file: "a.css", line, message: "m"})),
+		other: [],
+		rejected: [],
+		conventionTokens: 0,
+		flags: [],
+	});
+	const scores = ["a", "b", "c", "d", "e", "f"].flatMap((task) => [
+		score({version: "old", task, count: 2}),
+		score({version: "old", task, count: 3}),
+		score({version: "new", task, count: 0}),
+		score({version: "new", task, count: 1}),
+	]);
+	const alone = score({version: "old", task: "alone", count: 9});
+	const failed = {...score({version: "new", task: "a", count: 9}), flags: ["실행 실패"]};
+	const report = renderReport([...scores, alone, failed]);
+
+	assert.match(report, /과제 6개의 합계에서 `new`의 값에서 `old`의 값을 뺀 차이/);
+	assert.match(report, /\| 리뷰 위반 \| -12 \| 0\.000043 \| 예 \|/);
+	assert.match(report, /\| 입력 토큰 \| - \| - \| - \|/);
+	assert.doesNotMatch(renderReport(scores.filter((item) => item.version === "old")), /흔들림/);
 });
 
 test("check output, box edges, and lines that the task files hold are not read as convention files", () => {

@@ -107,7 +107,7 @@ const score = async (outDir: string): Promise<void> => {
 
 	await writeFile(path.join(outDir, "score.md"), `${report}\n`, "utf8");
 	console.log(report);
-	console.log(`\n위반과 리뷰 요청: ${path.join(outDir, "score.json")}, ${path.join(outDir, "run")}`);
+	console.log(`\n위반과 리뷰 요청: ${path.join(outDir, "score.json")}, ${path.join(outDir, "run")}, ${path.join(outDir, "verdict")}`);
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

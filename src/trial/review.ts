@@ -13,38 +13,26 @@ import type {AddedLines, Finding} from "./types.js";
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 리뷰의 상수
 //
-// check_tool     스킬의 검사가 일부를 확인하는 규칙의 표시입니다.
-// line_width     리뷰에 보여 주는 줄 번호의 너비입니다.
-// rule_name      답에 적힌 규칙의 이름입니다. `04-05`, `-4.5`, 뒤에 붙인 제목도 읽습니다.
-// answer_schema  리뷰 모델의 답의 형식입니다.
+// check_tool  스킬의 검사가 일부를 확인하는 규칙의 표시입니다.
+// line_width  리뷰에 보여 주는 줄 번호의 너비입니다.
+// rule_name   답에 적힌 규칙의 이름입니다. `04-05`, `-4.5`, 뒤에 붙인 제목도 읽습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const check_tool = "check.ts";
 const line_width = 5;
 const rule_name = /^(?:convention-)?([a-z]+)[\s:_-]*(\d{1,2})[.-](\d{1,2})/;
-const answer_schema = {
-	type: "object",
-	properties: {
-		violations: {
-			type: "array",
-			items: {
-				type: "object",
-				properties: {rule: {type: "string"}, file: {type: "string"}, line: {type: "integer"}, why: {type: "string"}},
-				required: ["rule", "file", "line", "why"],
-			},
-		},
-	},
-	required: ["violations"],
-};
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 리뷰할 규칙
 //
 // id         `typescript 4.3` 꼴의 이름입니다.
+// text       첫 리뷰에 보내는 제목과 요지입니다.
+// original   판정에 보내는 원문입니다.
 // checkedBy  규칙의 일부를 확인하는 도구입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface ReviewRule {
 	id: string;
 	text: string;
+	original: string;
 	checkedBy?: string;
 }
 
@@ -62,7 +50,7 @@ export interface ReviewAnswer {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 리뷰할 규칙의 조회
 //
-// @desc  스킬마다 검사가 전부 확인하지 않는 규칙의 제목과 요지를 반환합니다.
+// @desc  스킬마다 검사가 전부 확인하지 않는 규칙의 제목, 요지, 원문을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const readReviewRules = async (skills: string[]): Promise<ReviewRule[]> => {
 	const groups = await Promise.all(
@@ -80,6 +68,7 @@ export const readReviewRules = async (skills: string[]): Promise<ReviewRule[]> =
 						return {
 							id: `${skill} ${toRuleNumber(rule.fileName)}`,
 							text: [rule.title, ...gist.lines, ...example].join("\n"),
+							original: rule.body,
 							checkedBy: rule.checkedBy,
 						};
 					});
@@ -94,7 +83,7 @@ export const readReviewRules = async (skills: string[]): Promise<ReviewRule[]> =
 //
 // @desc  파일마다 바꾼 뒤의 줄 번호를 붙인 줄을 반환하며, 더한 줄은 `+`, 지운 줄은 `-`로 표시합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const renderDiff = (files: FileDiff[]): string =>
+export const renderDiff = (files: FileDiff[]): string =>
 	files
 		.map((file) => {
 			const hunks = file.hunks.map((hunk) =>
@@ -106,18 +95,32 @@ const renderDiff = (files: FileDiff[]): string =>
 		.join("\n\n");
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 도구가 확인하는 부분의 표시
+//
+// @desc  검사가 일부를 확인하는 규칙 뒤에 붙일 줄을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const renderPartial = (rule: ReviewRule): string =>
+	rule.checkedBy?.includes(check_tool) ? `\n도구가 확인하는 부분: ${rule.checkedBy}` : "";
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 도구가 이미 센 위반의 표시
+//
+// @desc  검사가 센 위반을 한 줄씩 반환하며, 없으면 `없음`을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const renderCounted = (counted: Finding[]): string => {
+	const lines = counted.map((finding) => `- ${finding.rule ?? finding.skill} ${finding.file}:${finding.line} ${finding.message}`);
+
+	return lines.length === 0 ? "없음" : lines.join("\n");
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 리뷰 요청의 작성
 //
 // @desc        규칙의 요지, 도구가 이미 센 위반, 줄 번호를 붙인 변경으로 리뷰 요청을 만들어 반환합니다.
 // @constraint  리뷰가 판을 알 수 없도록, 스킬의 판과 실행의 이름은 적지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const buildReviewPrompt = (rules: ReviewRule[], files: FileDiff[], counted: Finding[]): string => {
-	const ruleTexts = rules.map((rule) => {
-		const partial = rule.checkedBy?.includes(check_tool) ? `\n도구가 확인하는 부분: ${rule.checkedBy}` : "";
-
-		return `## ${rule.id} ${rule.text}${partial}`;
-	});
-	const countedLines = counted.map((finding) => `- ${finding.rule ?? finding.skill} ${finding.file}:${finding.line} ${finding.message}`);
+	const ruleTexts = rules.map((rule) => `## ${rule.id} ${rule.text}${renderPartial(rule)}`);
 
 	return [
 		"코드 변경 하나를 아래 규칙으로 검토합니다. 파일을 읽거나 명령을 실행하지 않고 이 글만 봅니다.",
@@ -135,7 +138,7 @@ export const buildReviewPrompt = (rules: ReviewRule[], files: FileDiff[], counte
 		"",
 		"# 도구가 이미 센 위반",
 		"",
-		countedLines.length === 0 ? "없음" : countedLines.join("\n"),
+		renderCounted(counted),
 		"",
 		"# 변경",
 		"",
@@ -161,6 +164,18 @@ interface ParseReviewParams {
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 답에 적힌 규칙의 이름
+//
+// @desc     `04-05`나 `convention-typescript 4.5`처럼 적힌 이름을 `typescript 4.5` 꼴로 반환합니다.
+// @example  ("convention-typescript 04-05 뜻") → "typescript 4.5"
+// -----------------------------------------------------------------------------------------------------------------------------------------
+export const readRuleId = (text: unknown): string => {
+	const [, skill, section, order] = rule_name.exec(String(text ?? "")) ?? [];
+
+	return `${skill} ${Number(section)}.${Number(order)}`;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 리뷰의 답 해석
 //
 // @desc  답의 JSON에서 규칙, 파일, 줄이 맞는 위반을 한 번씩 반환하며, 맞지 않는 항목은 따로 반환합니다.
@@ -172,8 +187,7 @@ export const parseReviewAnswer = (params: ParseReviewParams): ReviewAnswer => {
 
 	const ids = new Set(params.rules.map((rule) => rule.id));
 	const items = parsed.violations.map((item) => {
-		const [, skill, section, order] = rule_name.exec(String(item?.rule ?? "")) ?? [];
-		const rule = `${skill} ${Number(section)}.${Number(order)}`;
+		const rule = readRuleId(item?.rule);
 		const file = String(item?.file ?? "").replace(/^(?:\.\/|after\/)/, "");
 		const line = Number(item?.line);
 		const isKnown = ids.has(rule) && params.added.get(file)?.has(line) === true;
@@ -231,10 +245,12 @@ export const dropCounted = (params: DropCountedParams): Finding[] => {
 //
 // prompt  리뷰 요청입니다.
 // model   리뷰 모델입니다.
+// schema  답의 형식입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export interface AskReviewerParams {
 	prompt: string;
 	model: string;
+	schema: object;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -271,7 +287,7 @@ export const askReviewer = async (params: AskReviewerParams): Promise<ReviewRepl
 			"--output-format",
 			"json",
 			"--json-schema",
-			JSON.stringify(answer_schema),
+			JSON.stringify(params.schema),
 		];
 		const result = await runClaude({args, prompt: params.prompt, cwd: emptyDir});
 		if (result.status !== 0) throw new Error(`리뷰 모델을 실행하지 못했습니다: ${result.stderr || result.stdout}`);
