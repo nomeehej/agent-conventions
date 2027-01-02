@@ -121,6 +121,17 @@ test("the entrypoint list has no checked section when no rule is checked", () =>
 	assert.match(rendered, /원문: 표를 볼 때\n\n```ts\nconst value = 1;\n```\n\n<!-- rules:end -->/);
 });
 
+test("the entrypoint list points at the read conditions only when a rule has one", () => {
+	const source = "<!-- rules:start -->\n<!-- rules:end -->\n";
+	const conditioned = renderSkillEntrypoint(source, [buildRule({fileName: "01-01.md", layer: "full", readWhen: "표를 볼 때"})]);
+	const plain = renderSkillEntrypoint(source, [buildRule({fileName: "01-01.md", layer: "brief"})]);
+
+	assert.match(conditioned, /`원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다\./);
+	assert.equal(conditioned.includes("요지만으로 정할 수 없는 경우에만"), false);
+	assert.match(plain, /요지만으로 정할 수 없는 경우에만 그 파일을 엽니다\./);
+	assert.equal(plain.includes("원문:"), false);
+});
+
 test("a number in prose must be a rule, and code, links and versions are not numbers", () => {
 	const source =
 		"3.8을 따르고 comment 4.1을 봅니다. 없는 9.9와 comment 7.7, `comment` 6.6.\n`1.5px`와 [문서](https://x.dev/2.3) v4.2.1\n```ts\n8.8\n```";

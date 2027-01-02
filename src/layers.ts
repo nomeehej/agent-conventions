@@ -177,6 +177,7 @@ const renderListItem = (rule: SkillRule): string => {
 // @desc        두 표시 사이를 규칙의 목록으로 바꾼 글을 반환하며, 표시 밖은 그대로 둡니다.
 // @constraint  압축 뒤에 잘려도 되도록, 도구가 없는 규칙, 일부를 확인하는 규칙, 전부 확인하는 규칙의 차례로 적습니다.
 // @constraint  도구가 확인하는 규칙이 없으면, 읽을 내용이 없는 제목과 안내를 적지 않습니다.
+// @constraint  원문을 읽을 상황을 적은 규칙이 없으면, 가리킬 줄이 없는 `원문:`의 안내를 적지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): string => {
 	const [head = "", afterStart = ""] = source.split(listStartMarker);
@@ -189,14 +190,13 @@ export const renderSkillEntrypoint = (source: string, rules: SkillRule[]): strin
 		checkedSectionHeading,
 		"`check.ts --all`과 컨벤션 설정을 켠 린트가 위반을 알리므로 `직접 확인:`의 부분만 더 확인합니다.\n둘 중 하나라도 돌리지 못하면 전부 직접 확인합니다.",
 	];
+	const openingGuide = rules.some((rule) => rule.readWhen !== undefined)
+		? ["`원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다.", "원문이 여럿 필요하면 한 번에 함께 엽니다."]
+		: ["요지만으로 정할 수 없는 경우에만 그 파일을 엽니다."];
 	const blocks = [
 		listStartMarker,
 		"## 판단하는 규칙",
-		[
-			"규칙의 원문은 `rules/NN-MM.md`입니다. 1.2는 `rules/01-02.md`입니다.",
-			"`원문:`의 상황이면 그 파일을 예제까지 읽고 고칩니다.",
-			"원문이 여럿 필요하면 한 번에 함께 엽니다.",
-		].join("\n"),
+		["규칙의 원문은 `rules/NN-MM.md`입니다. 1.2는 `rules/01-02.md`입니다.", ...openingGuide].join("\n"),
 		...judged.map(renderListItem),
 		...(checked.length > 0 ? checkedIntro : []),
 		...checked.map(renderListItem),
