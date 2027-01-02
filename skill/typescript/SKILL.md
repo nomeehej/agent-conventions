@@ -59,9 +59,6 @@ interface OrderDraft {
 }
 ```
 
-**1.2** 기존 타입의 일부 필드는 `Pick` 대신 `interface`에 `원본["필드"]`로 적고 `?`, `readonly`를 직접 붙입니다.
-원문: 원본의 필드 추가를 따라야 하거나 필드 값을 좁혀 받을 때
-
 **1.3** 기존 호출 계약이 있거나 바꿔 꽂히는 구현이 둘 이상이면 함수 변수에 타입을 붙입니다.
 그 밖에는 매개변수 타입을 직접 적습니다.
 
@@ -69,21 +66,9 @@ interface OrderDraft {
 const openSelectedRow: RowActions["onSelect"] = (row) => openRow(row.id);
 ```
 
-**1.4** 콜백과 프레임워크 계약의 매개변수는 쓰지 않아도 모두 적고 `_` 접두사를 붙입니다.
-인라인 콜백도 같습니다.
-
-```ts
-const ignoreSelect: RowActions["onSelect"] = (_row) => {};
-```
-
 **2.1** 프로젝트 전반의 상수는 루트 `constant/<주제>.ts`에 `<주제>_<이름>`으로 하나씩 내보냅니다.
 한 파일만 쓰면 그 파일 위쪽에 둡니다.
 여러 파일이 쓰는 화면 문장의 주제는 `copy`입니다.
-
-**2.3** 파일과 단수 폴더는 `kebab-case`, 타입과 컴포넌트는 `PascalCase`입니다.
-모듈 최상위의 불변 데이터 상수와 그 안의 키는 `snake_case`, 함수와 지역 값은 `camelCase`입니다.
-외부 계약이 정한 이름과 키는 원래 표기를 둡니다.
-원문: 역할이 애매하거나 프레임워크가 정한 폴더, 파일 이름을 쓸 때
 
 **2.7** 타입 이름은 값의 역할과 수명을 나타내고 폴더가 알려 주는 도메인은 반복하지 않습니다.
 `VM`, `ViewModel`, 막연한 `Model`은 쓰지 않습니다.
@@ -110,12 +95,6 @@ const ignoreSelect: RowActions["onSelect"] = (_row) => {};
 **4.5** 조회표(객체, `Map`)는 대응 자체가 도메인이나 외부 계약일 때만 선언 위에 근거를 적고 둡니다.
 라벨, 아이콘, 색처럼 그 밖의 값은 사용처에서 조건으로 선택합니다.
 
-**4.6** `filter` 두 번, `reduce`, `Map`과 반복문으로 나누거나 모으거나 세기 전처럼 값 보조를 직접 짜기 전에 `es-toolkit`에서
-찾고 `lodash`는 새로 들이지 않습니다
-(`partition`, `groupBy`, `uniqBy`, `sumBy`, `mapValues`, `range`, `difference`, `debounce`, `clamp`).
-중복 제거, 그룹, 복사, 최대와 최소는 표준 메서드가 있어도 `es-toolkit`을 쓰고, 그 밖에 표준 메서드 하나로 끝나면 둡니다.
-원문: 기존 코드를 `es-toolkit` 함수로 바꿀 때
-
 **4.8** 같은 판정, 정규화, 포맷은 값이 들어오는 경계에서 한 번 해 필드로 전달합니다.
 사용처는 다시 하거나 공유 보조 함수로 빼지 않고 그 필드를 읽습니다.
 외부 응답과 DTO는 바꾸지 않고, 소유자가 둘이면 3.6을 따릅니다.
@@ -123,10 +102,6 @@ const ignoreSelect: RowActions["onSelect"] = (_row) => {};
 ```ts
 const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 ```
-
-**5.1** 없는 값은 `0`, `""`, `[]`가 사실일 때만 리터럴로 채우며 `0`, `""`는 조회 바로 뒤에만 적습니다.
-다른 기본값은 파서의 `.withDefault`에서도 선언된 이름을 씁니다.
-원문: `??`가 이어지거나 `||`를 쓸 때
 
 **5.2** 기본값은 필요할 때만, 값이 들어오는 경계에서 한 번 채웁니다.
 원문: 같은 기본값을 둘 이상이 읽거나 경계에서 채우지 못할 때
@@ -145,6 +120,18 @@ const rows = orders.map((order) => ({...order, tone: getOrderTone(order)}));
 
 `check.ts --all`과 컨벤션 설정을 켠 린트가 위반을 알리므로 `직접 확인:`의 부분만 더 확인합니다.
 둘 중 하나라도 돌리지 못하면 전부 직접 확인합니다.
+
+**1.2** 기존 타입의 일부 필드는 `Pick` 대신 `interface`에 `원본["필드"]`로 적고 `?`, `readonly`를 직접 붙입니다.
+원문: 원본의 필드 추가를 따라야 하거나 필드 값을 좁혀 받을 때
+직접 확인: 원본의 필드 추가를 따라야 하는지, 좁혀 받는 타입
+
+**1.4** 콜백과 프레임워크 계약의 매개변수는 쓰지 않아도 모두 적고 `_` 접두사를 붙입니다.
+인라인 콜백도 같습니다.
+직접 확인: 그 밖의 콜백, 일부만 적은 매개변수, 커링한 핸들러의 마지막 콜백
+
+```ts
+const ignoreSelect: RowActions["onSelect"] = (_row) => {};
+```
 
 **1.5** 모르는 값은 `unknown`으로 받아 좁히고 앱 밖의 값은 스키마로 검증합니다.
 `as`, `!`, `any`, `@ts-expect-error`로 검사를 우회하지 않으며, 라이브러리 타입이 틀려 필요하면 이유를 남깁니다.
@@ -171,6 +158,12 @@ type UserRole = "admin" | "member";
 // page/product-detail/_constant/legend.ts
 export const legend_hit_tolerance_px = 6;
 ```
+
+**2.3** 파일과 단수 폴더는 `kebab-case`, 타입과 컴포넌트는 `PascalCase`입니다.
+모듈 최상위의 불변 데이터 상수와 그 안의 키는 `snake_case`, 함수와 지역 값은 `camelCase`입니다.
+외부 계약이 정한 이름과 키는 원래 표기를 둡니다.
+원문: 역할이 애매하거나 프레임워크가 정한 폴더, 파일 이름을 쓸 때
+직접 확인: 그 밖의 이름, 상수 안의 키, 파일과 타입의 표기
 
 **2.4** 파일에서 직접 가져오고 선언 앞의 `export`로 내보냅니다.
 `index.ts` 배럴과 파일 끝의 `export {…}` 목록은 만들지 않지만 부품을 모은 객체는 괜찮습니다.
@@ -242,6 +235,13 @@ const label = `${product.name} (${product.id})`;
 일반 연산의 `0`, `1`, `2`, 인덱스, 단위의 `10`, `24`, `60`, 테스트의 표본과 기대값은 그대로 적습니다.
 직접 확인: 객체 속성과 기본 매개변수의 숫자, 상수의 이름
 
+**4.6** `filter` 두 번, `reduce`, `Map`과 반복문으로 나누거나 모으거나 세기 전처럼 값 보조를 직접 짜기 전에 `es-toolkit`에서
+찾고 `lodash`는 새로 들이지 않습니다
+(`partition`, `groupBy`, `uniqBy`, `sumBy`, `mapValues`, `range`, `difference`, `debounce`, `clamp`).
+중복 제거, 그룹, 복사, 최대와 최소는 표준 메서드가 있어도 `es-toolkit`을 쓰고, 그 밖에 표준 메서드 하나로 끝나면 둡니다.
+원문: 기존 코드를 `es-toolkit` 함수로 바꿀 때
+직접 확인: 그 밖에 직접 짠 값 보조
+
 **4.7** 날짜는 `dayjs`로 다루고 `new Date(text)`, `toLocaleDateString`, `moment`는 쓰지 않으며 형식은 상수로 둡니다.
 서버가 확정한 문자열은 그대로 보이며, 입력 검증, 타임존, 월 계산은 원문의 표를 따릅니다.
 직접 확인: `new Date(값)`, 손으로 이은 날짜, 입력 검증, 타임존, 월 계산
@@ -249,5 +249,10 @@ const label = `${product.name} (${product.id})`;
 ```ts
 const dueDate = dayjs(order.orderedAt).add(1, "day");
 ```
+
+**5.1** 없는 값은 `0`, `""`, `[]`가 사실일 때만 리터럴로 채우며 `0`, `""`는 조회 바로 뒤에만 적습니다.
+다른 기본값은 파서의 `.withDefault`에서도 선언된 이름을 씁니다.
+원문: `??`가 이어지거나 `||`를 쓸 때
+직접 확인: `0`, `""`, `[]`가 사실인지, 삼항의 대체값, 참과 거짓
 
 <!-- rules:end -->

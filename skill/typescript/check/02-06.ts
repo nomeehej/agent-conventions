@@ -11,6 +11,7 @@ import {isTestFile, listNodes} from "./syntax.ts";
 // tool_config    앱의 config를 가져올 수 없는 도구의 설정 파일입니다.
 // env_root       환경 값을 담은 객체입니다.
 // wrapping_call  읽은 값의 형을 바꾸는 함수입니다.
+// parser_method  스키마가 값을 확인하는 메서드입니다.
 // system_key     운영체제, 터미널, CI 실행기가 정하는 값의 키입니다. 프로젝트의 설정이 아닙니다.
 // exported_name  config/env.ts에서 내보내는 이름의 접두사입니다.
 // flag_name      기능 플래그의 접두사입니다. config/feature.ts에 둡니다.
@@ -20,6 +21,7 @@ const env_file = /(?:^|\/)config\/env\.[cm]?[jt]sx?$/;
 const tool_config = /\.config\.[cm]?[jt]s$/;
 const env_root = /^(?:process|import\.meta)\.env$/;
 const wrapping_call = /^(?:Number|Boolean|String|parseInt|parseFloat)$/;
+const parser_method = /^(?:safeParse|parse)(?:Async)?$/;
 const system_key =
 	/^(?:PATH|HOME|SHELL|USER|USERNAME|LANG|PWD|TMP|TEMP|TMPDIR|NODE_OPTIONS|TERM|TZ|SystemRoot|ComSpec|CI|NO_COLOR|FORCE_COLOR|APPDATA|LOCALAPPDATA|USERPROFILE|(?:XDG|GITHUB|RUNNER)_\w+)$/;
 const exported_name = /^env_/;
@@ -72,17 +74,53 @@ const listWritten = (node: Node): Node[] => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 운영체제와 CI의 키만 담은 스키마의 판정
+//
+// @desc  객체를 받아 만든 스키마의 키가 모두 운영체제와 CI의 값인 경우 참을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const holdsSystemKeys = (schema: Node | undefined, source: string): boolean => {
+	if (schema?.type !== "CallExpression") return false;
+
+	const {callee} = schema;
+	if (callee.type === "MemberExpression" && callee.object.type === "CallExpression") return holdsSystemKeys(callee.object, source);
+
+	const [shape] = schema.arguments;
+	if (shape?.type !== "ObjectExpression" || shape.properties.length === 0) return false;
+
+	return shape.properties.every(
+		(property) =>
+			property.type === "Property" &&
+			system_key.test(property.key.type === "Literal" ? String(property.key.value) : source.slice(property.key.start, property.key.end)),
+	);
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 환경 값을 읽는 위치의 목록 조회
 //
-// @desc        키를 읽는 식과 process.env를 구조분해하는 선언을 반환합니다.
+// @desc        키를 읽는 식, process.env를 구조분해하는 선언, 통째로 parse하는 호출을 반환합니다.
 // @constraint  운영체제, 터미널, CI 실행기가 정하는 값은 프로젝트의 설정이 아니므로 제외합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listReads = (nodes: Node[], source: string): Node[] => {
 	const written = new Set(nodes.flatMap(listWritten));
+	const declared = nodes.flatMap((node): [string, Node][] =>
+		node.type === "VariableDeclarator" && node.id.type === "Identifier" && node.init ? [[node.id.name, node.init]] : [],
+	);
 
 	return nodes.filter((node) => {
 		if (node.type === "VariableDeclarator") {
 			return node.id.type === "ObjectPattern" && !!node.init && env_root.test(source.slice(node.init.start, node.init.end));
+		}
+		if (node.type === "CallExpression") {
+			const {callee} = node;
+			const isParse =
+				callee.type === "MemberExpression" && callee.property.type === "Identifier" && parser_method.test(callee.property.name);
+			if (!isParse || !node.arguments.some((argument) => env_root.test(source.slice(argument.start, argument.end)))) return false;
+
+			const {object} = callee;
+
+			const schemas = object.type === "Identifier" ? declared.filter(([name]) => name === object.name).map(([, init]) => init) : [object];
+
+			return !schemas.some((schema) => holdsSystemKeys(schema, source));
 		}
 
 		const key = readEnvKey(node, source);

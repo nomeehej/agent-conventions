@@ -143,6 +143,13 @@ test("an exported function or type has a box, and a function box has a descripti
 	assert.deepEqual(readFaults(["export interface Row {", "\tonHand: number;", "}"]), missing("Row"));
 	assert.deepEqual(readFaults([read.replace("export ", ""), "export const row_limit = 5;"]), []);
 	assert.deepEqual(readFaults([...box(desc), read]), []);
+	assert.deepEqual(readFaults(["export const rowSchema = z.object({id: z.string()});"]), missing("rowSchema"));
+	assert.deepEqual(readFaults(["export const rowListSchema = rowSchema.array().openapi(description);"]), missing("rowListSchema"));
+	assert.deepEqual(readFaults(["const rowSchema = z.object({id: z.string()});", "export const row_schema = readSchema();"]), []);
+	assert.deepEqual(readFaults([...box("id  행의 ID입니다."), "export const rowSchema = z.object({id: z.string()});"]), []);
+	const pair = ["export const nameSchema = z.string();", "export const noteSchema = z.string();"];
+	assert.deepEqual(readFaults([...box("noteSchema  여러 줄로 적을 수 있습니다."), ...pair]), []);
+	assert.deepEqual(readFaults([...box("@caution  순서대로 실행합니다."), ...pair]), missing("noteSchema"));
 	assert.deepEqual(readFaults([...box("@ref  ACQ-1"), read]), ["함수의 상자에는 @desc를 적습니다(readRow)"]);
 	assert.deepEqual(readFaults([read.replace("export ", ""), "type Row = string;", "export {readRow};", "export type {Row};"]), [
 		...missing("readRow"),

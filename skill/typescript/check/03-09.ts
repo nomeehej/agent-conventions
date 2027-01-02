@@ -9,6 +9,8 @@ import {isTestFile, listDeclared, listNodes} from "./syntax.ts";
 //
 // banned_verbs  쓰지 않는 동사와, 대신 쓰는 동사, 그 동사의 예입니다.
 // fixture_verb  fixture와 mock의 데이터를 만드는 함수에 쓰는 동사입니다.
+// key_name      `productListQueryKey`처럼 쿼리 키의 이름으로 끝나는 함수의 이름입니다.
+// key_verbs     쿼리 키로 끝나는 이름의 첫 낱말로 허용하는 동사입니다.
 // first_word    camelCase 이름의 첫 낱말입니다. 대문자로 시작하는 컴포넌트와 타입의 이름은 일치하지 않습니다.
 //
 // @caution  render, search, print, cut, inspect는 실제 코드에서 화면 그리기, 검색 조작, 출력, 끊기, 명령의 이름처럼 다른 뜻으로 씁니다.
@@ -38,6 +40,18 @@ const banned_verbs = [
 	{verbs: /^(?:do|process|manage|perform|execute)$/, use: "결과나 효과를 나타내는 동사", example: "filterActiveUsers(rows)"},
 ];
 const fixture_verb = "make";
+const key_name = /[a-z]QueryKey$/;
+const key_verbs = new RegExp(
+	`^(?:${[
+		"get|find|pick|resolve|extract|list|collect|read|load|fetch|create|build|generate|merge|with|clone|define|make",
+		"to|parse|format|stringify|encode|decode|escape|normalize|replace|mask|trim|truncate|pad|wrap|unwrap|split|join",
+		"filter|sort|group|move|insert|append|count|sum|calculate|measure|compare|clamp|round",
+		"is|has|can|should|check|validate|assert|ensure|detect|match|handle|use|on",
+		"add|remove|delete|set|reset|clear|update|save|write|open|close|show|hide|start|stop|enable|disable|lock|unlock",
+		"register|unregister|subscribe|unsubscribe|send|receive|import|export|upload|download",
+		"apply|run|sync|wait|retry|cancel|log|focus|scroll|toggle|mark|record|notify|copy|rename|restore|undo|invalidate|refetch|prefetch",
+	].join("|")})$`,
+);
 const first_word = /^[a-z]+(?=[A-Z0-9_]|$)/;
 
 export const unseenExamples = ["03-incorrect"];
@@ -60,9 +74,46 @@ const listContractNames = (node: Node): string[] => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 배열의 첫 글 조회
+//
+// @desc     바로 적은 배열의 첫 항목이 글인 경우 그 글을 반환합니다.
+// @example  ["loans", id] as const → "loans"
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readHead = (value: Node | null | undefined): string | undefined => {
+	if (value?.type === "TSAsExpression" || value?.type === "TSSatisfiesExpression") return readHead(value.expression);
+
+	const [head] = value?.type === "ArrayExpression" ? value.elements : [];
+
+	return head?.type === "Literal" && typeof head.value === "string" ? head.value : undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 키를 만드는 함수의 이름 조회
+//
+// @desc        키의 첫 글을 이름으로 삼은 함수 선언과 const 함수의 이름을 반환합니다.
+// @constraint  extendQueryKey처럼 키를 받아 바꾸는 함수는 제외합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listKeyBuilders = (node: Node): string[] => {
+	const heads = (body: Node | null | undefined): (string | undefined)[] =>
+		body?.type === "BlockStatement"
+			? body.body.map((item) => (item.type === "ReturnStatement" ? readHead(item.argument) : undefined))
+			: [readHead(body)];
+	const named = (name: string, body: Node | null | undefined): string[] => {
+		const [resource = ""] = first_word.exec(name) ?? [];
+
+		return resource && heads(body).some((head) => head?.startsWith(resource)) ? [name] : [];
+	};
+
+	if (node.type === "FunctionDeclaration") return named(node.id?.name ?? "", node.body as Node | null);
+	if (node.type !== "VariableDeclarator" || node.id.type !== "Identifier") return [];
+
+	return node.init?.type === "ArrowFunctionExpression" ? named(node.id.name, node.init.body as Node) : [];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 함수 이름의 동사 검사
 //
-// @desc        이름이 쓰지 않는 동사로 시작하는 함수를 위반으로 반환합니다.
+// @desc        이름이 쓰지 않는 동사로 시작하는 함수와, 동사 없이 키의 첫 글과 `QueryKey`로 이름을 지은 함수를 위반으로 반환합니다.
 // @constraint  호출에 넘긴 객체의 키와 같은 이름은 바깥의 계약이 정한 이름으로 처리합니다.
 // @constraint  fixture와 mock, 테스트 파일의 make는 제외합니다.
 // @caution     03-incorrect의 예제는 쓰는 동사를 뜻에 맞지 않게 쓴 이름이므로, 검사로 판단하지 않습니다.
@@ -70,6 +121,7 @@ const listContractNames = (node: Node): string[] => {
 export const findFaults: RuleCheck = (file: CheckedFile) => {
 	const nodes = listNodes(file.program);
 	const contracts = new Set(nodes.flatMap(listContractNames));
+	const builders = new Set(nodes.flatMap(listKeyBuilders));
 
 	return nodes
 		.flatMap(listDeclared)
@@ -77,6 +129,11 @@ export const findFaults: RuleCheck = (file: CheckedFile) => {
 		.flatMap((declared) => {
 			const [verb = ""] = first_word.exec(declared.name) ?? [];
 			const banned = banned_verbs.find((entry) => entry.verbs.test(verb));
+			if (banned === undefined && builders.has(declared.name) && key_name.test(declared.name) && !key_verbs.test(verb)) {
+				const built = `build${declared.name.charAt(0).toUpperCase()}${declared.name.slice(1)}`;
+
+				return [{start: declared.start, message: `함수 이름은 동사로 시작합니다. 쿼리 키를 만드는 함수는 build로 짓습니다. 예: ${built}`}];
+			}
 			if (banned === undefined || (verb === fixture_verb && isTestFile(file.path))) return [];
 
 			return [{start: declared.start, message: `함수 이름의 ${verb}를 ${banned.use}(으)로 바꿉니다. 예: ${banned.example}`}];

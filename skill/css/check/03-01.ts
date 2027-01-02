@@ -9,10 +9,12 @@ import {listAttributes, listResultExpressions, unwrapExpression} from "./class-n
 // base_rank      `clsx()`에서 수정자가 아닌 클래스의 차례입니다.
 // modifier_rank  수정자의 차례입니다.
 // given_rank     받은 `className`의 차례입니다.
+// combiner       클래스를 조합하는 함수의 이름입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const base_rank = 0;
 const modifier_rank = 1;
 const given_rank = 2;
+const combiner = /^(?:clsx|cn|cx|classnames|classNames)$/;
 const message =
 	'`className`은 `clsx("a__root", isOn && "a__root--on", props.className)`의 차례로 적습니다. `+`, `join()`, 삼항은 쓰지 않습니다';
 
@@ -101,8 +103,8 @@ const isWrittenDirectly = (expression: Expression): boolean => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const isWrongClass = (expression: Expression): boolean => {
 	const node = unwrapExpression(expression);
-	const isClsx = node.type === "CallExpression" && node.callee.type === "Identifier" && node.callee.name === "clsx";
-	if (!isClsx) return isWrittenDirectly(node);
+	const isCombiner = node.type === "CallExpression" && node.callee.type === "Identifier" && combiner.test(node.callee.name);
+	if (!isCombiner) return isWrittenDirectly(node);
 
 	const ranks = node.arguments.map(findRank).filter((rank) => rank !== undefined);
 

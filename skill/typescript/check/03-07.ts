@@ -11,15 +11,18 @@ import {isFunction, listChildren, listNodes, readsVariable, readWriteTarget} fro
 // iterating_method  콜백을 그 자리에서 실행하는 배열 메서드입니다. 콜백 안의 누적도 바깥 함수의 조립입니다.
 // fills_array       배열에 항목을 더하는 메서드입니다.
 // takes_array       배열에서 항목을 꺼내는 메서드입니다. 꺼내는 배열은 스택이나 대기열입니다.
+// copies_array      새 배열을 돌려주는 메서드입니다.
 // loop_statement    반복문입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const iterating_method = /^(?:forEach|map|filter|reduce|reduceRight|flatMap|some|every|find|findIndex|sort|toSorted)$/;
 const fills_array = /^(?:push|unshift)$/;
 const takes_array = /^(?:pop|shift|splice)$/;
+const copies_array = /^(?:slice|concat|filter|map|flatMap|toSorted|toReversed|split)$/;
 const loop_statement = /^(?:For|ForOf|ForIn|While|DoWhile)Statement$/;
 
 const ternary_message = '삼항을 겹치지 않고 조건마다 return하는 함수로 씁니다. 예: if (order.isCancelled) return "취소";';
-const let_message = "넓은 범위의 let을 다시 대입하지 않고 const 하나로 만듭니다. 예: const total = sumBy(lines, (line) => line.amount);";
+const let_message =
+	"넓은 범위의 let을 다시 대입하지 않고 const 하나로 만들며, 갈래가 셋 이상이면 return하는 함수로 씁니다. 예: const total = sumBy(lines, (line) => line.amount);";
 const push_message = "push로 채우지 않고 한 번에 만듭니다. 예: const ids = orders.map((order) => order.id); 조건부 항목은 filter";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -50,7 +53,7 @@ const readScope = (node: Node): Node | undefined => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 누적 후보의 목록 조회
 //
-// @desc  함수의 본문이나 파일 바로 아래에서 선언한 let과 빈 배열이나 배열 리터럴을 받은 변수를 반환합니다.
+// @desc  함수의 본문이나 파일 바로 아래에서 선언한 let과 배열 리터럴이나 다른 배열의 복사본을 받은 변수를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listCandidates = (node: Node): Candidate[] => {
 	const scope = readScope(node);
@@ -64,7 +67,13 @@ const listCandidates = (node: Node): Candidate[] => {
 
 			const value = declared.item.init?.type === "TSAsExpression" ? declared.item.init.expression : declared.item.init;
 			const isNewArray = value?.type === "NewExpression" && value.callee.type === "Identifier" && value.callee.name === "Array";
-			const isArray = value?.type === "ArrayExpression" || isNewArray;
+			const isCopy =
+				value?.type === "CallExpression" &&
+				value.callee.type === "MemberExpression" &&
+				value.callee.property.type === "Identifier" &&
+				(copies_array.test(value.callee.property.name) ||
+					(value.callee.property.name === "from" && value.callee.object.type === "Identifier" && value.callee.object.name === "Array"));
+			const isArray = value?.type === "ArrayExpression" || isNewArray || isCopy;
 			if (declared.statement.kind !== "let" && !isArray) return [];
 
 			return [{name: declared.item.id.name, isArray, scope}];

@@ -24,7 +24,7 @@ const lifted_contract = "HTTP 계약은 상수로 빼지 않고 .openapi의 첫 
 //
 // contracts   `createApiRoute(…)`와 zod-openapi의 `createRoute(…)` 호출입니다.
 // connects    `.openapi(계약, 핸들러)` 호출입니다.
-// mounts      `.route(앞부분, create…Route(…))` 호출입니다.
+// mounts      `.route(앞부분, create…Route(…))` 호출이며, 만든 route를 변수에 담아 넘긴 호출도 포함합니다.
 // schemas     객체 스키마를 만드는 호출입니다.
 // statements  `router.openapi(…);`처럼 호출 하나가 문장인 위치입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -55,6 +55,25 @@ const readCreator = (call: CallExpression): string =>
 		: readName(call.callee);
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 함수의 판정과 조회
+//
+// @desc  이름을 따로 두는 함수인지 판정하고, 노드를 감싼 가장 안쪽 함수와 매개변수의 이름을 찾습니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const isOwnScope = (node: Node): boolean => /Function/.test(node.type) && "params" in node;
+
+const findScope = (functions: Node[], node: Node): Node | undefined =>
+	functions.findLast((scope) => scope.start <= node.start && node.end <= scope.end);
+
+const listNamed = (pattern: Node): string[] => {
+	const names: string[] = [];
+	visitNodes<Node>(pattern, (node) => {
+		if (node.type === "Identifier") names.push(node.name);
+	});
+
+	return names;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 파일의 계약 호출 수집
 //
 // @desc  계약을 만드는 호출, 연결하는 호출, 앞부분을 붙이는 호출, 스키마를 만드는 호출을 모아 반환합니다.
@@ -65,7 +84,19 @@ const collectCalls = (program: Program): RouteCalls => {
 		.some(({name}) => name === "createRoute");
 	const calls: RouteCalls = {contracts: [], connects: [], mounts: [], schemas: [], statements: []};
 
+	const functions: Node[] = [];
+	const bound: {name: string; scope: Node; isRoute: boolean}[] = [];
+
 	visitNodes<Node>(program, (node) => {
+		if (isOwnScope(node)) functions.push(node);
+		if (isOwnScope(node) && "params" in node) {
+			for (const name of (node.params as Node[]).flatMap(listNamed)) bound.push({name, scope: node, isRoute: false});
+		}
+		if (node.type === "VariableDeclarator") {
+			const isRoute = node.init?.type === "CallExpression" && created_route.test(readCreator(node.init));
+
+			bound.push({name: readName(node.id), scope: findScope(functions, node) ?? program, isRoute});
+		}
 		if (node.type === "ExpressionStatement" && readMethod(node.expression) === "openapi") {
 			calls.statements.push({owner: readOwner(node.expression), start: node.start});
 		}
@@ -77,8 +108,14 @@ const collectCalls = (program: Program): RouteCalls => {
 
 		if (name === "createApiRoute" || (name === "createRoute" && isZodRoute)) calls.contracts.push(node);
 		if (method === "openapi" && second !== undefined && second.type !== "ObjectExpression") calls.connects.push(node);
-		if (method === "route" && first !== undefined && second?.type === "CallExpression") {
-			if (created_route.test(readCreator(second))) calls.mounts.push(node);
+		if (method === "route" && first !== undefined && second !== undefined) {
+			const [nearest] = bound
+				.filter((item) => second.type === "Identifier" && item.name === second.name)
+				.filter((item) => item.scope.start <= node.start && node.end <= item.scope.end)
+				.toSorted((left, right) => left.scope.end - left.scope.start - (right.scope.end - right.scope.start));
+			const isHeld = nearest?.isRoute === true;
+
+			if (isHeld || (second.type === "CallExpression" && created_route.test(readCreator(second)))) calls.mounts.push(node);
 		}
 		if (schema_builder.test(name)) calls.schemas.push(node);
 	});

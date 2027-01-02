@@ -29,6 +29,8 @@ import type {SyntaxNode} from "../check-kit/tree.ts";
 // tool_comment          도구가 정한 자리에 두는 지시입니다. 앞의 `//`, `/*`, `/**`를 제외한 글입니다.
 // legal_notice          파일의 첫 주석에 두는 라이선스 고지입니다.
 // component_name        본문에 상자를 둘 수 있는 컴포넌트와 훅의 이름입니다.
+// schema_name           zod의 스키마를 담은 이름입니다.
+// schema_root           스키마를 만드는 식이 시작하는 이름입니다.
 // component_wrapper     인자가 함수의 이름이어도 컴포넌트를 반환하는 React의 함수입니다.
 // transaction_method    트랜잭션을 여는 메서드의 이름입니다. Prisma의 `$transaction`을 포함합니다.
 // test_call             `test.use(…)` 같은 설정을 제외한, 테스트와 그 묶음의 호출입니다.
@@ -58,6 +60,10 @@ const tool_comment =
 	/^\/\s*<(?:reference|amd-)|^\*?\s*(?:@ts-|@vite-|@vitest-|@jsx|@refresh|[@#]__PURE__|biome-|eslint-|oxlint-|prettier-|stylelint-|webpack[A-Z]\w*:|c8 |v8 |istanbul |#(?:end)?region)/;
 const legal_notice = /^!|@license|@preserve|\bcopyright\b|SPDX-License-Identifier/i;
 const component_name = /^(?:[A-Z]|use[A-Z])/;
+const schema_name = /Schema$/;
+const schema_root = /^z$|Schema$/;
+const derived_method =
+	/^(?:extend|merge|pick|omit|partial|required|array|optional|nullable|strict|passthrough|catchall|describe|default|refine|superRefine|transform|or|and|brand|readonly|meta|openapi|safeExtend|loose|strip|pipe|catch|prefault|check|overwrite)$/;
 const component_wrapper = /^(?:React\.)?(?:memo|forwardRef)$/;
 const transaction_method = /^\$?transaction$/;
 const hook_name = /^use[A-Z]/;
@@ -366,14 +372,46 @@ const readWrappedName = (value: SyntaxNode | null | undefined): string | undefin
 	isComponentCall(value) ? readWrappedName(value?.arguments?.[0]) : value?.name;
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 호출이 이어진 식의 첫 이름
+//
+// @desc  `z.object({…}).strict()`의 `z`처럼 호출과 속성이 이어진 식이 시작하는 이름을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const readChainRoot = (value: SyntaxNode | null | undefined): string | undefined => {
+	if (value?.type === "Identifier") return value.name;
+	if (value?.type === "CallExpression") {
+		const callee = value.callee as SyntaxNode;
+
+		return callee.type === "Identifier" ? undefined : readChainRoot(callee);
+	}
+
+	return value?.type === "MemberExpression" ? readChainRoot(value.object as SyntaxNode) : undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 스키마의 판정
+//
+// @desc  이름이 `Schema`로 끝나고 `z`나 다른 스키마에서 이어 만든 값인 경우, 참을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const isSchema = (name: string, value: SyntaxNode | null | undefined): boolean => {
+	if (!schema_name.test(name) || value?.type !== "CallExpression") return false;
+
+	const root = readChainRoot(value) ?? "";
+	const method = ((value.callee as SyntaxNode).property as SyntaxNode | undefined)?.name ?? "";
+
+	return root === "z" || (schema_root.test(root) && derived_method.test(method));
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 선언
 //
-// kind  callable은 함수와 컴포넌트와 훅, type은 타입, const는 그 밖의 변수입니다.
+// kind      callable은 함수와 컴포넌트와 훅, type은 타입, const는 그 밖의 변수입니다.
+// isSchema  `productSchema`처럼 zod의 스키마를 담은 변수입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 interface Declaration {
 	name: string;
 	kind: "callable" | "type" | "const" | "other";
 	isExported: boolean;
+	isSchema?: boolean;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -395,13 +433,13 @@ const readDeclaration = (statement: SyntaxNode): Declaration => {
 	const isCallable = callable_declaration.test(declaration.type) || readFunction(value) !== undefined;
 	if (isCallable || isBuiltHook || isComponentCall(value)) return {name, kind: "callable", isExported};
 
-	return {name, kind: variable === undefined ? "other" : "const", isExported};
+	return {name, kind: variable === undefined ? "other" : "const", isExported, isSchema: isSchema(name, value)};
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 상자가 필요한 선언의 조회
 //
-// @desc        `export {name}`, `export default name`, `export default memo(name)`을 포함하여, 내보낸 함수와 타입을 반환합니다.
+// @desc        `export {name}`, `export default name`, `export default memo(name)`을 포함하여, 내보낸 함수, 타입, 스키마를 반환합니다.
 // @constraint  오버로드는 첫 번째 시그니처만 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const listExports = (program: SyntaxNode) => {
@@ -413,7 +451,7 @@ const listExports = (program: SyntaxNode) => {
 	});
 	const declarations = body
 		.map((statement) => ({statement, ...readDeclaration(statement)}))
-		.filter(({name, kind, isExported}) => /^(?:type|callable)$/.test(kind) && (isExported || names.includes(name)));
+		.filter(({name, kind, isExported, isSchema}) => (/^(?:type|callable)$/.test(kind) || isSchema) && (isExported || names.includes(name)));
 
 	return declarations.filter(
 		({name, kind}, index) => declarations.findIndex((other) => other.name === name && other.kind === kind) === index,
@@ -542,6 +580,7 @@ interface Target {
 	statement: SyntaxNode;
 	declaration: Declaration;
 	section: SyntaxNode[];
+	constants: SyntaxNode[];
 	code: string;
 }
 
@@ -629,10 +668,23 @@ const findTarget = (box: Run, {holders, boxes, source}: {holders: Holder[]; boxe
 		const constants = apart < 0 ? rest : rest.slice(0, apart);
 		const last = (holder.isInner ? rest.at(-1) : (constants.at(-1) ?? statement)) as SyntaxNode;
 
-		return {holder, statement, declaration, section: rest, code: source.slice(statement.start, last.end)};
+		return {holder, statement, declaration, section: rest, constants, code: source.slice(statement.start, last.end)};
 	}
 
 	return undefined;
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
+// 묶음의 상자가 설명하는 스키마
+//
+// @desc        이어진 선언의 이름을 이름 줄에 적은 상자인 경우, 그 묶음의 스키마를 반환합니다.
+// @constraint  필드를 적은 스키마 하나의 상자는 바로 아래의 스키마만 설명합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listNamedSchemas = (box: Box, {constants}: Target): SyntaxNode[] => {
+	const names = constants.map((item) => readDeclaration(item).name);
+	const isGroupBox = box.rows.some(({name}) => name !== undefined && names.includes(name));
+
+	return isGroupBox ? constants.filter((item) => readDeclaration(item).isSchema) : [];
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -760,8 +812,10 @@ const checkSource = ({path, source, indentWidth, parseSync, toFixCommand}: Check
 		const earlierTitles = innerTitles.get(holder) ?? [];
 		const [owner, limit] = holder.isService ? ["service", service_sections.length] : ["컴포넌트와 훅", inner_box_limit];
 
+		const owned = holder.isInner ? [] : [statement, ...listNamedSchemas(box, target)];
+
 		if (holder.isInner) innerTitles.set(holder, [...earlierTitles, box.title]);
-		else described.set(statement, run);
+		for (const item of owned) described.set(item, run);
 
 		const findRowFaults = (): string[] => {
 			if (holder.isService) return findServiceFaults(box, target, earlierTitles);

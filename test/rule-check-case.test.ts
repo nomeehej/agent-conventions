@@ -4,6 +4,8 @@ import {parseSync} from "oxc-parser";
 
 import {readCheckedFile} from "../skill/check-kit/parser.ts";
 import type {RuleCheck} from "../skill/check-kit/rules.ts";
+import {findFaults as findFallbackTextFaults} from "../skill/react/check/07-01.ts";
+import {findFaults as findBodyFaults} from "../skill/testing/check/10-05.ts";
 import {findFaults as findLocalValueFaults} from "../skill/typescript/check/03-08.ts";
 import {findFaults as findConstantFaults} from "../skill/comment/check/01-03.ts";
 import {findFaults as findNameFaults} from "../skill/react/check/01-02.ts";
@@ -31,15 +33,21 @@ import {findFaults as findStartFaults} from "../skill/server/check/06-01.ts";
 import {findFaults as findLocatorFaults} from "../skill/testing/check/05-01.ts";
 import {findFaults as findRequestFaults} from "../skill/testing/check/06-02.ts";
 import {findFaults as findEndpointFaults} from "../skill/testing/check/10-01.ts";
+import {findFaults as findPickFaults} from "../skill/typescript/check/01-02.ts";
+import {findFaults as findCallbackFaults} from "../skill/typescript/check/01-04.ts";
 import {findFaults as findContractKindFaults} from "../skill/typescript/check/01-07.ts";
 import {findFaults as findOwnerFaults} from "../skill/typescript/check/02-02.ts";
+import {findFaults as findConstantNameFaults} from "../skill/typescript/check/02-03.ts";
 import {findFaults as findEnvironmentFaults} from "../skill/typescript/check/02-06.ts";
 import {findFaults as findArrowFaults} from "../skill/typescript/check/03-01.ts";
 import {findFaults as findParameterFaults} from "../skill/typescript/check/03-02.ts";
 import {findFaults as findAssemblyFaults} from "../skill/typescript/check/03-07.ts";
+import {findFaults as findVerbFaults} from "../skill/typescript/check/03-09.ts";
 import {findFaults as findSortFaults} from "../skill/typescript/check/04-01.ts";
 import {findFaults as findChainFaults} from "../skill/typescript/check/04-03.ts";
+import {findFaults as findClampFaults} from "../skill/typescript/check/04-06.ts";
 import {findFaults as findDateFaults} from "../skill/typescript/check/04-07.ts";
+import {findFaults as findFillFaults} from "../skill/typescript/check/05-01.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 검사 사례
@@ -522,5 +530,256 @@ test("a value that is read once by the next statement is written in place", () =
 		"\tconst ids = new Set(loans.map(readId));",
 		"\treturn loans.filter((loan) => ids.has(loan.id));",
 		"};",
+	]);
+});
+
+test("the setter of URL state takes a function when the next value reads the current one", () => {
+	assertHits(findUpdaterFaults, "src/page/loans/loan-list-section.tsx", [
+		"export const LoanListSection = () => {",
+		"\tconst [urlParams, setUrlParams] = useQueryStates(loan_url_parsers);",
+		'\tconst [page, setPage] = useQueryState("page", parseAsInteger);',
+		"\tconst [searchParams, setSearchParams] = useSearchParams();",
+		"\tsetUrlParams({page: urlParams.page + 1}); // hit",
+		"\tsetPage(Math.max(1, page - 1)); // hit",
+		'\tsetSearchParams({q: searchParams.get("q") ?? ""}); // hit',
+		"\tsetUrlParams((current) => ({page: current.page + 1}));",
+		"\tsetUrlParams({status, page: 1});",
+		"\tsetPage(nextPage);",
+		"\tsetPage(await fetchNextPage(page));",
+		"};",
+	]);
+});
+
+test("a Pick of written field names is an interface, and a Pick of a type parameter stays", () => {
+	assertHits(findPickFaults, "src/type/user.ts", [
+		'type UserPreview = Pick<UserRecord, "id" | "name">; // hit',
+		'const readName = (user: Pick<UserRecord, "name">) => user.name; // hit',
+		'type Preview<Row extends {id: string}> = Pick<Row, "id">;',
+		"type Fields<Key extends keyof UserRecord> = Pick<UserRecord, Key>;",
+		'type Rest = Omit<UserRecord, "id">;',
+	]);
+});
+
+test("a constant of a module has a snake_case name", () => {
+	assertHits(findConstantNameFaults, "src/constant/loan.ts", [
+		"export const LOAN_STATUSES = statuses; // hit",
+		"const LATE_FEE_PER_DAY = 100; // hit",
+		'export const loanStatuses = ["all", "borrowed"] as const; // hit',
+		"const maxPageSize = 100; // hit",
+		"const emailPattern = /@/; // hit",
+		"export const retryPolicy = {maxAttempts: 3} as const; // hit",
+		"export const loan_statuses = statuses;",
+		"export const maxDuration = 60;",
+		"const queryClient = new QueryClient();",
+		"const chartOptions = {animationDuration: 200};",
+		"const buildRow = () => row;",
+		"const isEnabled = true;",
+		'export const Route = createFileRoute("/loans")({component: LoansPage});',
+		"export const GET = async () => response;",
+		"const readRow = () => {",
+		"\tconst rowLimit = 5;",
+		"};",
+	]);
+});
+
+test("a function that builds a query key starts with a verb", () => {
+	assertHits(findVerbFaults, "src/service/loan.ts", [
+		'export const loanListQueryKey = () => ["loans"] as const; // hit',
+		'export function memberQueryKey(id: string) { return ["members", id]; } // hit',
+		'export const buildLoanListQueryKey = () => ["loans"] as const;',
+		"export const getLoanQueryKey = (id: string) => [id];",
+		"const invalidateLoanListQueryKey = () => client.invalidateQueries();",
+		"const options = {queryKey: () => keys};",
+	]);
+});
+
+test("a range that nests Math.min and Math.max is a clamp", () => {
+	assertHits(findClampFaults, "src/page/loans/loan-list-section.tsx", [
+		"const previous = Math.max(1, Math.min(page - 1, last_page)); // hit",
+		"const next = Math.min(Math.max(page + 1, 1), last_page); // hit",
+		"const fee = Math.min(days * day_fee, fee_limit);",
+		"const longest = Math.max(first, Math.max(second, third));",
+		"const low = Math.min(...values, Math.max(first, second));",
+	]);
+});
+
+test("a value that fills a missing one is a declared name, unless it is empty", () => {
+	assertHits(findFillFaults, "src/page/loans/_constant/url-parsers.ts", [
+		'const status = parseAsStringLiteral(statuses).withDefault("all"); // hit',
+		"const page = parseAsInteger.withOptions({shallow: false}).withDefault(1); // hit",
+		'const email = settings.email ?? "help@example.com"; // hit',
+		'const name = user.nickname || "-"; // hit',
+		"const build = (size = 10) => size; // hit",
+		"const count = counts.get(status) ?? 0;",
+		"const first = text?.indexOf(mark) ?? -1;",
+		"const step = (deepest ?? -1) + 1; // hit",
+		'const text = lines[index] ?? "";',
+		"const rows = response.rows ?? [];",
+		"const isOpen = props.isOpen ?? false;",
+		"const value = params.size ?? pagination_default_page_size;",
+		"const parsed = parseAsInteger.withDefault(pagination_default_page);",
+		'const schema = z.string().default("all");',
+	]);
+	assertHits(findFillFaults, "src/page/loans/_function/build-row.test.ts", ['const build = (title = "행") => title;']);
+});
+
+test("a callback of TanStack Query writes its parameters, and a callback of an unknown contract is left", () => {
+	assertHits(findCallbackFaults, "src/service/loan.ts", [
+		'const listQuery = {queryKey: ["loans"], queryFn: () => request("/loans")}; // hit',
+		"useQuery({queryFn: () => request(path)}); // hit",
+		"useMutation({",
+		"\tmutationFn: () => postLogout(), // hit",
+		"\tonSuccess: async () => {}, // hit",
+		"\tonError: (_error, _variables) => {},",
+		"});",
+		"mutationLoanReturn.mutate(loan.id, {onSuccess: () => setOpen(false)}); // hit",
+		"openModal({onSuccess: () => {}});",
+		"const builder = {queryFn: () => ({data: 1})};",
+		"useMutation({mutationFn: saveLoan, onSettled: invalidateLoans});",
+	]);
+});
+
+test("a ternary or a wrong order inside a function like clsx is reported", () => {
+	assertHits(findClassNameFaults, "src/page/orders-page.tsx", [
+		'const a = <div className={cn("a__root", props.isOn ? "a__root--on" : "a__root--off")} />; // hit',
+		'const b = <div className={classNames(props.className, "a__root")} />; // hit',
+		'const c = <div className={cn("a__root", props.isOn && "a__root--on", props.className)} />;',
+		"const d = <div className={cn(buttonVariants({size}), props.className)} />;",
+	]);
+});
+
+test("a held route mounted under a prefix is reported", () => {
+	assertHits(findContractFaults, "src/app.ts", [
+		"const orderRoute = createOrderRoute(database);",
+		'app.route("/orders", orderRoute); // hit',
+		'app.route("/", orderRoute);',
+		'app.route("/api/auth", authApp);',
+	]);
+});
+
+test("a push onto a copy of an array is reported, and a string slice is not", () => {
+	assertHits(findAssemblyFaults, "src/util/list.ts", [
+		"const listColumns = (isAdmin: boolean) => {",
+		"\tconst columns = base_columns.slice();",
+		'\tif (isAdmin) columns.push("owner"); // hit',
+		"\tconst tail = path.slice(1);",
+		"\treturn [columns, tail];",
+		"};",
+	]);
+});
+
+test("the whole env object passed to a schema is a read outside config/env.ts", () => {
+	assertHits(findEnvironmentFaults, "src/service/client.ts", [
+		"const env = schema.parse(process.env); // hit",
+		"const checked = envSchema.safeParse(import.meta.env); // hit",
+		"const child = spawn(command, {env: {...process.env}});",
+		"const body = schema.parse(response);",
+	]);
+});
+
+test("a contract that a type or a call decides keeps its callbacks", () => {
+	assertHits(findCallbackFaults, "src/page/loans/loan-options.ts", [
+		"const cached: CachedListOptions = {queryKey, queryFn: () => readLoans()};",
+		"const build = (): CachedListOptions => ({queryKey, queryFn: () => readLoans()});",
+		"const list = defineResource({list: {queryKey, queryFn: () => readLoans()}});",
+		"const checked = {queryKey, queryFn: () => readLoans()} satisfies CachedListOptions;",
+		"const loose = {queryKey, queryFn: () => readLoans()}; // hit",
+	]);
+});
+
+test("an overlap of two spans is not a clamp", () => {
+	assertHits(findClampFaults, "src/page/loans/loan-span.ts", [
+		"const start = Math.max(row.from, Math.min(selection.from, selection.to));",
+		"const edge = Math.max(Math.min(a, b), Math.min(...ends));",
+		"const page = Math.max(1, Math.min(next, lastPage)); // hit",
+	]);
+});
+
+test("a key function that returns no array keeps its verb", () => {
+	assertHits(findVerbFaults, "src/page/loans/loan-query-key.ts", [
+		"export const hashQueryKey = (key: QueryKey) => JSON.stringify(key);",
+		'export const loanQueryKey = () => ["loans"] as const; // hit',
+	]);
+});
+
+test("a schema of system keys may parse process.env", () => {
+	assertHits(findEnvironmentFaults, "script/ci.ts", [
+		"const schema = z.object({CI: z.string(), GITHUB_SHA: z.string()});",
+		"const ci = schema.parse(process.env);",
+		"const app = z.object({API_URL: z.string()}).parse(process.env); // hit",
+	]);
+});
+
+test("a route name of another scope is not a held route", () => {
+	assertHits(findContractFaults, "src/app.ts", [
+		"const build = () => {",
+		"\tconst route = createOrderRoute(db);",
+		'\treturn app.route("/orders", route); // hit',
+		"};",
+		'const mount = (route: Hono) => app.route("/api/auth", route);',
+	]);
+});
+
+test("a Suspense fallback written as text is reported, and a loading component stays", () => {
+	assertHits(findFallbackTextFaults, "src/page/orders/orders-page.tsx", [
+		"const a = <Suspense fallback={<p>불러오는 중입니다.</p>}><List /></Suspense>; // hit",
+		'const b = <React.Suspense fallback="Loading"><List /></React.Suspense>; // hit',
+		'const c = <Suspense fallback={<p>{t("loading")}</p>}><List /></Suspense>; // hit',
+		"const d = <Suspense fallback={<Spinner />}><List /></Suspense>;",
+		'const e = <Suspense fallback={<div className="skeleton" />}><List /></Suspense>;',
+		'const f = <Suspense fallback={<div><span className="sr-only">Loading</span><i /></div>}><List /></Suspense>;',
+		'const g = <ErrorBoundary fallback="error"><List /></ErrorBoundary>;',
+		"const h = <Suspense fallback={null}><List /></Suspense>;",
+	]);
+});
+
+test("a route test reads the response body with the schema before it compares", () => {
+	assertHits(findBodyFaults, "src/module/loan/loan.route.integration.test.ts", [
+		'test("reads", async () => {',
+		"\tconst order = (await response.json()) as Order; // hit",
+		"\texpect(order.id).toBe(1);",
+		"\tconst {secret} = (await response.json()) as {secret: string};",
+		"\tconst invite = (await response.json()) as Invite;",
+		"\tawait join(invite.secret);",
+		"});",
+		"const readAll = async () => (await response.json()) as Loan[];",
+		'expect(await response.json()).toStrictEqual({code: "no_loan"}); // hit',
+		"await expect(response.json()).resolves.toEqual({}); // hit",
+		"const body: unknown = await response.json();",
+		"const raw = (await response.json()) as unknown;",
+		"expect(loanSchema.parse(await response.json())).toBeDefined();",
+		"expect(body).toStrictEqual({});",
+	]);
+});
+
+test("a fallback tag that holds a value or nothing is not text", () => {
+	assertHits(findFallbackTextFaults, "src/page/orders/orders-page.tsx", [
+		"const a = <Suspense fallback={<div>{rows}</div>}><List /></Suspense>;",
+		"const b = <Suspense fallback={<ul>{list.map(renderRow)}</ul>}><List /></Suspense>;",
+		'const c = <Suspense fallback={<div className="skeleton">&nbsp;</div>}><List /></Suspense>;',
+		'const d = <Suspense fallback={<div>{" "}</div>}><List /></Suspense>;',
+		'const e = <Suspense fallback={t("loading")}><List /></Suspense>; // hit',
+	]);
+});
+
+test("a request body and a specification comparison are not response assertions", () => {
+	assertHits(findBodyFaults, "src/module/order/order.route.test.ts", [
+		'expect(await request.json()).toStrictEqual({to: "kim"});',
+		"expect(await response.json()).toStrictEqual(committedSpec);",
+		'expect(await spec.json()).toMatchObject({openapi: "3.1.0"});',
+		'test("reads", async () => {',
+		"\tconst order = (await created.json()) as Order;",
+		'\texpect(sentMail.order).toBe("1");',
+		"\texpect((await app.request(order.url)).status).toBe(200);",
+		'\texpect(((await other.json()) as Order).id).toBe("2"); // hit',
+		"});",
+	]);
+});
+
+test("a cap on the larger of two values is not a clamp", () => {
+	assertHits(findClampFaults, "src/page/loans/loan-height.ts", [
+		"const height = Math.min(600, Math.max(left.height, right.height));",
+		"const page = Math.min(last_page, Math.max(current, 1)); // hit",
+		"const safe = Math.max(1, Math.min(current, last)); // hit",
 	]);
 });
