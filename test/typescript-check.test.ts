@@ -95,6 +95,8 @@ test("every Correct example and the code of this repository pass the check", asy
 		return copy;
 	});
 
+	cpSync(path.join(repoDir, "biome.json"), path.join(examplesDir, "biome.json"));
+
 	const examples = runCheck(copies);
 	const code = runCheck(checkedCode);
 

@@ -3,6 +3,7 @@ import {dirname, isAbsolute, join, relative, sep} from "node:path";
 
 import {readCheckedFile} from "./parser.ts";
 import type {CheckedFile, ParseSync} from "./parser.ts";
+import {findProjectRoot, toPathFrom} from "./project.ts";
 import {fail_code} from "./report.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -95,11 +96,12 @@ interface SourceFile {
 // 생성된 파일의 판정
 //
 // @desc     파일이 생성 도구의 폴더에 있거나 머리글의 주석에 생성된 파일이라는 글이 있는 경우, 참을 반환합니다.
-// @caution  작업 폴더의 상위 폴더 이름으로 파일이 빠지지 않도록, 작업 폴더 안에 있는 파일의 폴더만 확인합니다.
+// @caution  프로젝트 밖의 폴더 이름으로 파일이 빠지지 않도록, 프로젝트 루트 안에 있는 파일의 폴더만 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const isGenerated = (file: SourceFile): boolean => {
-	const local = relative(process.cwd(), realpathSync(file.path));
-	const folders = isAbsolute(local) || local.startsWith(`..${sep}`) ? [] : local.split(sep).slice(0, -1);
+	const real = realpathSync(file.path);
+	const local = toPathFrom({folder: findProjectRoot(real), path: real});
+	const folders = isAbsolute(local) || local.startsWith("../") ? [] : local.split("/").slice(0, -1);
 	if (folders.some((folder) => generated_folder.test(folder))) return true;
 
 	const [head = ""] = /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/.*))*/.exec(file.source) ?? [];
@@ -176,7 +178,7 @@ export const loadRules = async (
 // 규칙 검사의 실행
 //
 // @desc        파일마다 규칙의 검사를 실행하여, 위반을 파일과 위치의 차례로 반환합니다.
-// @constraint  검사에는 작업 폴더를 기준으로 `/`로 나눈 경로를 전달합니다.
+// @constraint  검사에는 프로젝트 루트를 기준으로 한 경로를 전달하며, 위반에는 작업 폴더를 기준으로 한 경로를 적습니다.
 // @constraint  구문 오류로 읽지 못한 파일은 위반이 없는 파일로 처리하지 않고, 그 사실을 위반으로 반환합니다.
 // @caution     생성된 파일은 손으로 고치지 않으므로 검사하지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
@@ -188,7 +190,8 @@ export const findRuleFaults = <Rule extends SelectedRule>(rules: Rule[], paths: 
 		if (isGenerated({path, source})) return [];
 
 		const shownPath = relative(process.cwd(), path).split(sep).join("/");
-		const file = readCheckedFile(shownPath, source, parseSync);
+		const root = findProjectRoot(path);
+		const file = {...readCheckedFile(toPathFrom({folder: root, path}), source, parseSync), root};
 		if (file.failure !== undefined) {
 			return [{path: shownPath, line: 1, message: `구문 오류가 있어 규칙을 검사하지 못했습니다: ${file.failure}`}];
 		}

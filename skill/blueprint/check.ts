@@ -668,4 +668,5 @@ const faults = docs.flatMap((doc) =>
 );
 for (const doc of docs) console.log(`${briefOf(cards, doc).join("\n")}\n`);
 console.log(`문제 ${faults.length}${faults.length > 0 ? `\n${faults.map((fault) => `  ${fault}`).join("\n")}` : ""}`);
+console.log(`파일 ${files.length}개를 검사했습니다`);
 if (faults.length > 0) process.exit(failCode);

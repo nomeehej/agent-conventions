@@ -1,5 +1,5 @@
-import {existsSync, readFileSync, writeFileSync} from "node:fs";
-import {join, relative} from "node:path";
+import {readFileSync, writeFileSync} from "node:fs";
+import {relative} from "node:path";
 import type {Comment} from "oxc-parser";
 
 import {all_option, runAll} from "../check-kit/all.ts";
@@ -7,6 +7,7 @@ import {isEntry} from "../check-kit/entry.ts";
 import {listFiles} from "../check-kit/files.ts";
 import {findParser, missing_parser} from "../check-kit/parser.ts";
 import type {ParseSync} from "../check-kit/parser.ts";
+import {findBiomeConfig} from "../check-kit/project.ts";
 import {fail_code, formatViolation, printSummary} from "../check-kit/report.ts";
 import type {Violation} from "../check-kit/report.ts";
 import {isGenerated, loadRules, runRules} from "../check-kit/rules.ts";
@@ -100,13 +101,13 @@ const box_example = [
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 탭의 너비 조회
 //
-// @desc  `biome.json`의 `indentWidth`를 읽어 탭 하나를 계산하는 열의 수를 반환합니다.
+// @desc  파일에 가장 가까운 `biome.json`의 `indentWidth`를 읽어 탭 하나를 계산하는 열의 수를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readIndentWidth = (): number => {
-	const path = join(process.cwd(), "biome.json");
-	const setting = existsSync(path) ? indent_width_setting.exec(readFileSync(path, "utf8")) : null;
+const readIndentWidth = (path: string): number => {
+	const settings = findBiomeConfig(path).files.map((file) => indent_width_setting.exec(file.text)?.[1]);
+	const width = settings.findLast((setting) => setting !== undefined);
 
-	return setting === null ? default_indent_width : Number(setting[1]);
+	return width === undefined ? default_indent_width : Number(width);
 };
 
 const measureWidth = (text: string): number => text.length + (text.match(wide_character)?.length ?? 0);
@@ -824,15 +825,13 @@ interface FindOwnFaultsParams {
 // @desc        파일마다 상자와 주석을 확인하여 위반을 반환합니다.
 // @constraint  `isFixed`이면 열을 맞춘 본문을 저장한 후 다시 확인합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-export const findOwnFaults = (paths: string[], params: FindOwnFaultsParams): Violation[] => {
-	const indentWidth = readIndentWidth();
-
-	return paths.flatMap((path) => {
+export const findOwnFaults = (paths: string[], params: FindOwnFaultsParams): Violation[] =>
+	paths.flatMap((path) => {
 		const raw = readFileSync(path, "utf8");
 		const source = raw.replace(/^\ufeff/, "");
 		if (isGenerated({path, source})) return [];
 
-		const shared = {path, indentWidth, parseSync: params.parseSync, toFixCommand: params.toFixCommand};
+		const shared = {path, indentWidth: readIndentWidth(path), parseSync: params.parseSync, toFixCommand: params.toFixCommand};
 		const result = checkSource({...shared, source});
 		if (!params.isFixed || result.fixed === source) return result.violations;
 
@@ -840,7 +839,6 @@ export const findOwnFaults = (paths: string[], params: FindOwnFaultsParams): Vio
 
 		return checkSource({...shared, source: result.fixed}).violations;
 	});
-};
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 올바른 상자의 예

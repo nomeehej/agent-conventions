@@ -1,5 +1,4 @@
-import {existsSync, readFileSync} from "node:fs";
-import {dirname, join, relative} from "node:path";
+import {readFileSync} from "node:fs";
 import type {Root, Rule} from "postcss";
 
 import {listFiles} from "../../check-kit/files.ts";
@@ -53,26 +52,14 @@ const listTokens = (root: Root): Tokens => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// 저장소의 루트
-//
-// @desc  전달된 폴더부터 위로 `.git`이 있는 폴더를 찾아 반환하며, 없는 경우 작업 폴더를 반환합니다.
-// -----------------------------------------------------------------------------------------------------------------------------------------
-const findRepositoryRoot = (folder: string): string => {
-	if (existsSync(join(folder, ".git"))) return folder;
-
-	return dirname(folder) === folder ? process.cwd() : findRepositoryRoot(dirname(folder));
-};
-
-// -----------------------------------------------------------------------------------------------------------------------------------------
 // 프로젝트의 토큰 조회
 //
-// @desc     저장소의 모든 스타일시트에서 토큰을 읽어 반환합니다.
-// @caution  패키지 폴더에서 실행해도 다른 폴더의 토큰 파일을 읽도록, 작업 폴더가 아니라 저장소의 루트에서 찾습니다.
+// @desc     프로젝트 루트 아래의 모든 스타일시트에서 토큰을 읽어 반환합니다.
+// @caution  패키지 폴더에서 실행해도 다른 폴더의 토큰 파일을 읽도록, 작업 폴더가 아니라 파일의 프로젝트 루트에서 찾습니다.
 // @caution  구문 오류가 있는 파일은 토큰을 읽지 않으며, 그 파일을 검사하는 경우에 오류가 표시됩니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readProjectTokens = (): Tokens => {
-	const root = relative(process.cwd(), findRepositoryRoot(process.cwd()));
-	const found = listFiles(root || ".", /\.css$/).map((path) => {
+const readProjectTokens = (root: string): Tokens => {
+	const found = listFiles(root, /\.css$/).map((path) => {
 		const source = readFileSync(path, "utf8");
 
 		try {
@@ -87,7 +74,7 @@ const readProjectTokens = (): Tokens => {
 	return {common: found.flatMap((tokens) => tokens.common), registered: found.flatMap((tokens) => tokens.registered)};
 };
 
-const project_tokens: {read?: Tokens} = {};
+const project_tokens = new Map<string, Tokens>();
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // `var()` 대체값 검사
@@ -99,11 +86,13 @@ export const findFaults: RuleCheck = (file) => {
 	const root = parseStyle(file);
 	if (root === undefined) return [];
 
-	project_tokens.read ??= readProjectTokens();
+	const folder = file.root ?? process.cwd();
+	const project = project_tokens.get(folder) ?? readProjectTokens(folder);
+	project_tokens.set(folder, project);
 
 	const own = listTokens(root);
-	const common = new Set([...project_tokens.read.common, ...own.common]);
-	const registered = new Set([...project_tokens.read.registered, ...own.registered]);
+	const common = new Set([...project.common, ...own.common]);
+	const registered = new Set([...project.registered, ...own.registered]);
 	const faults: {start: number; message: string}[] = [];
 
 	root.walkDecls((decl) => {

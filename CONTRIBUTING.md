@@ -110,8 +110,8 @@ readWhen: 원문을 읽어야 하는 상황. `~할 때`로 끝맺습니다
 `--rule`과 `--all`이 없으면 새 검사는 돌지 않으며, 규칙 검사만 있는 `check.ts`는 쓰는 법을 출력하고 종료 코드 1로 끝납니다.
 
 1. `skill/<종류>/check/03-08.ts`에서 `findFaults`를 내보냅니다. 타입은 `skill/check-kit/rules.ts`의 `RuleCheck`입니다.
-2. `findFaults`는 파일 하나(`path`, `source`, `program`, `comments`)를 받아 위반마다 `start`와 `message`를 반환합니다.
-   `path`는 작업 폴더를 기준으로 `/`로 나눈 경로입니다. CSS 파일에는 `program`이 없습니다.
+2. `findFaults`는 파일 하나(`path`, `root`, `source`, `program`, `comments`)를 받아 위반마다 `start`와 `message`를 반환합니다.
+   `path`는 프로젝트 루트인 `root`를 기준으로 `/`로 나눈 경로입니다. CSS 파일에는 `program`이 없습니다.
    트리는 `check-kit/tree.ts`의 `visitNodes<Node>`로 돌고 `Node`는 `oxc-parser`의 타입입니다. 괄호는 트리에 남지 않습니다.
 3. `message`는 고치는 방법과 짧은 예를 담은 한 줄입니다.
    경로, 줄 번호, 규칙 번호, 규칙 파일의 경로는 `check-kit`이 붙입니다.

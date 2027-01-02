@@ -85,11 +85,13 @@ Hono, Zod OpenAPI Hono, Drizzle은 서버 예제의 실제 API 타입 검사를 
 Vitest, Playwright, MSW, Testing Library, axe-core는 테스트 예제의 실제 API 타입 검사를 위한 개발 의존성입니다.
 `skill/typescript/check.ts`가 `if`의 형식과 빈 줄을 검사합니다.
 `--notice`를 붙이면 합치거나 옮길 지역 함수의 후보도 표시하며, 종료 코드는 바뀌지 않습니다.
-사용하는 프로젝트는 프로젝트 루트에서 `node <스킬 폴더>/check.ts src`로 실행합니다. `comment`의 검사도 같습니다.
+사용하는 프로젝트는 `node <스킬 폴더>/check.ts src`로 실행합니다. `comment`의 검사도 같습니다.
+`biome.json`과 경로의 판정은 작업 폴더가 아니라 검사하는 파일의 프로젝트를 기준으로 하므로, 프로젝트 안의 어느 폴더에서 실행해도 결과가 같습니다.
 검사는 `.ts` 파일이라 Node 22.18.0 이상에서 실행합니다.
 머리말에 생성 안내가 있는 파일과 `__generated__`, `__kubb`, `.gen`, `generated` 폴더의 파일은 `comment`, `typescript`의 검사와 `--rule`의 검사에서 빠집니다.
 `--rule 3.8,4.3`은 그 번호의 규칙 검사를 더합니다.
 `--all`은 실행한 스킬과 같은 폴더에 있는 스킬의 검사를 번호 없이, 번호와 함께 모두 실행합니다.
+`check-kit/all.ts`를 직접 실행해도 같습니다.
 파일마다 그 파일을 소유한 스킬의 검사만 돌며, 기준은 `skill/check-kit/owner.ts`의 상자에 있습니다.
 같은 방법으로 고치는 위반은 방법을 한 번 적고 파일마다 줄 번호를 잇습니다.
 `oxc-parser`는 두 검사가 코드를 읽는 개발 의존성입니다.

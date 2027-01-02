@@ -1,11 +1,12 @@
-import {existsSync, readFileSync} from "node:fs";
-import {join, relative, sep} from "node:path";
+import {readFileSync} from "node:fs";
 
 import {all_option, runAll} from "../check-kit/all.ts";
 import {isEntry} from "../check-kit/entry.ts";
 import {listFiles} from "../check-kit/files.ts";
 import {findParser, missing_parser} from "../check-kit/parser.ts";
 import type {ParseSync} from "../check-kit/parser.ts";
+import {findBiomeConfig, toPathFrom} from "../check-kit/project.ts";
+import type {BiomeFile} from "../check-kit/project.ts";
 import {fail_code, formatViolation, printSummary} from "../check-kit/report.ts";
 import type {Violation} from "../check-kit/report.ts";
 import {isGenerated, loadRules, runRules} from "../check-kit/rules.ts";
@@ -30,7 +31,7 @@ const block_types = new Set(["Program", "BlockStatement", "SwitchCase"]);
 const exit_types = /^(?:Return|Throw|Continue|Break)Statement$/;
 const checked_file = /(?<!\.d)\.(?:ts|tsx|mts|cts)$/;
 const usage = "쓰는 법: node check.ts [--notice] <파일이나 폴더>";
-const broken_config = "biome.json을 읽을 수 없습니다. Biome처럼 주석과 끝 쉼표가 없는 JSON만 읽습니다.";
+const broken_config = "을 읽을 수 없습니다. Biome처럼 주석과 끝 쉼표가 없는 JSON만 읽습니다.";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 지역 함수의 알림에 쓰는 상수
@@ -121,33 +122,31 @@ const buildGlobSource = (glob: string): string =>
 	});
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
-// Biome 설정 조회
+// 설정 파일 하나의 항목
 //
-// @desc        프로젝트의 `biome.json`을 반환하며, 파일이 없는 경우 빈 설정을 반환합니다.
-// @constraint  Biome과 같이, 파일의 맨 앞에 있는 BOM은 허용합니다.
+// @desc        설정과 그 `overrides`의 항목을 반환합니다.
+// @constraint  Biome처럼 주석과 끝 쉼표가 없는 JSON만 읽습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const readBiomeConfig = (): BiomeSection & {overrides?: BiomeSection[]} => {
-	const path = join(process.cwd(), "biome.json");
-	if (!existsSync(path)) return {};
-
+const listSections = (file: BiomeFile): BiomeSection[] => {
 	try {
-		return JSON.parse(readFileSync(path, "utf8").replace(/^\uFEFF/, ""));
+		const config: BiomeSection & {overrides?: BiomeSection[]} = JSON.parse(file.text);
+
+		return [{...config, includes: ["**"]}, ...(config.overrides ?? [])];
 	} catch (error) {
-		throw new Error(broken_config, {cause: error});
+		throw new Error(`${file.path}${broken_config}`, {cause: error});
 	}
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 줄 너비 설정의 목록 조회
 //
-// @desc        `biome.json`의 `lineWidth`와 `overrides`의 `lineWidth`를 적용할 경로의 패턴과 함께 적힌 순서대로 반환합니다.
+// @desc        설정의 `lineWidth`와 `overrides`의 `lineWidth`를 적용할 경로의 패턴과 함께 적힌 순서대로 반환합니다.
 // @constraint  Biome과 같이, 한 항목에서는 `javascript.formatter`의 값이 `formatter`의 값보다 우선합니다.
-// @caution     `biome.jsonc`와 `extends`로 가져온 설정은 읽지 않습니다.
+// @caution     `biome.jsonc`와 패키지 이름으로 가져온 설정은 읽지 않습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listWidthSettings = (): WidthSetting[] => {
-	const config = readBiomeConfig();
-
-	return [{...config, includes: ["**"]}, ...(config.overrides ?? [])]
+const listWidthSettings = (files: BiomeFile[]): WidthSetting[] =>
+	files
+		.flatMap(listSections)
 		.map(({includes, formatter, javascript}) => ({
 			lineWidth: javascript?.formatter?.lineWidth ?? formatter?.lineWidth,
 			globs: (includes ?? []).map((glob) => ({
@@ -156,17 +155,19 @@ const listWidthSettings = (): WidthSetting[] => {
 			})),
 		}))
 		.filter(({lineWidth}) => lineWidth !== undefined && lineWidth !== null);
-};
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 파일에 적용되는 줄 너비의 판정
 //
-// @desc        파일의 경로에 맞는 설정 가운데 마지막 설정의 너비를 반환합니다.
+// @desc        파일에 가장 가까운 `biome.json`에서, 파일의 경로에 맞는 설정 가운데 마지막 설정의 너비를 반환합니다.
 // @constraint  Biome과 같이, 한 설정에서는 경로에 마지막으로 맞은 패턴이 포함과 제외를 정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const resolveLineWidth = (path: string, widthSettings: WidthSetting[]): number => {
-	const name = relative(process.cwd(), path).split(sep).join("/");
-	const setting = widthSettings.findLast(({globs}) => globs.findLast(({pattern}) => pattern.test(name))?.isExcluded === false);
+const resolveLineWidth = (path: string): number => {
+	const config = findBiomeConfig(path);
+	const name = toPathFrom({folder: config.folder, path});
+	const setting = listWidthSettings(config.files).findLast(
+		({globs}) => globs.findLast(({pattern}) => pattern.test(name))?.isExcluded === false,
+	);
 
 	return setting?.lineWidth ?? default_line_width;
 };
@@ -537,12 +538,11 @@ const checkSource = (parseSync: ParseSync, {path, source, lineWidth, isNoticed}:
 // @desc  파일마다 분기의 형식과 문장 사이의 빈 줄을 확인하여, 위반과 지역 함수의 알림을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const findOwnFaults = (files: string[], parseSync: ParseSync, isNoticed: boolean) => {
-	const widthSettings = listWidthSettings();
 	const results = files.flatMap((path) => {
 		const source = readFileSync(path, "utf8");
 		if (isGenerated({path, source: source.replace(/^\uFEFF/, "")})) return [];
 
-		return [checkSource(parseSync, {path, source, lineWidth: resolveLineWidth(path, widthSettings), isNoticed})];
+		return [checkSource(parseSync, {path, source, lineWidth: resolveLineWidth(path), isNoticed})];
 	});
 
 	return {violations: results.flatMap((result) => result.violations), notices: results.flatMap((result) => result.notices)};

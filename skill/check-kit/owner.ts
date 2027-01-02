@@ -3,6 +3,7 @@ import {dirname, join, resolve} from "node:path";
 import type {Program} from "oxc-parser";
 
 import {isTestPath} from "./match.ts";
+import {findProjectRoot, toPathFrom} from "./project.ts";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 파일을 소유한 스킬의 판정 기준
@@ -76,6 +77,7 @@ const isServerPackage = (folder: string): boolean => {
 //
 // @desc        확장자, 경로, 가져오는 곳을 확인하여 파일을 검사할 스킬을 반환합니다.
 // @constraint  검사하지 않는 확장자이면 빈 목록입니다.
+// @constraint  테스트와 러너 설정은 작업 폴더가 아니라 프로젝트 루트를 기준으로 한 경로로 판정합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const listOwners = (path: string, program: Program | undefined): SkillKind[] => {
 	if (!checked_file.test(path)) return [];
@@ -91,6 +93,7 @@ export const listOwners = (path: string, program: Program | undefined): SkillKin
 				statement.specifiers.every((item) => item.type === "ImportSpecifier" && item.importKind === "type")
 			),
 	);
+	const local = toPathFrom({folder: findProjectRoot(path), path});
 	const isReact = path.endsWith(".tsx") || sources.some((source) => react_import.test(source));
 	const owned: Record<SkillKind, boolean> = {
 		comment: true,
@@ -98,7 +101,7 @@ export const listOwners = (path: string, program: Program | undefined): SkillKin
 		react: isReact,
 		css: isReact || sources.some((source) => class_import.test(source)),
 		server: values.some((statement) => server_import.test(statement.source.value)) || isServerPackage(dirname(resolve(path))),
-		testing: isTestPath(path) || runner_file.test(path) || sources.some((source) => test_import.test(source)),
+		testing: isTestPath(local) || runner_file.test(local) || sources.some((source) => test_import.test(source)),
 	};
 
 	return skill_kinds.filter((kind) => owned[kind]);

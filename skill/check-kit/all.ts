@@ -2,6 +2,7 @@ import {existsSync, readdirSync, readFileSync} from "node:fs";
 import {dirname, join, relative, resolve, sep} from "node:path";
 import {pathToFileURL} from "node:url";
 
+import {isEntry} from "./entry.ts";
 import {listFiles} from "./files.ts";
 import {checked_file, listOwners, skill_kinds} from "./owner.ts";
 import type {SkillKind} from "./owner.ts";
@@ -270,7 +271,7 @@ export const runAll = async (skillDir = dirname(process.argv[1] ?? "")): Promise
 	);
 	const targets = [...files].flatMap((path) => {
 		const program = path.endsWith(".css") ? undefined : parser.parseSync(path, readFileSync(path, "utf8")).program;
-		const kinds = listOwners(toShownPath(path), program).filter((kind) => skills.has(kind));
+		const kinds = listOwners(path, program).filter((kind) => skills.has(kind));
 
 		return kinds.length > 0 ? [{path, kinds}] : [];
 	});
@@ -317,3 +318,5 @@ export const runAll = async (skillDir = dirname(process.argv[1] ?? "")): Promise
 	printSummary(targets.length, failures.size + findings.length);
 	if (skipped.size > 0 || missing.length > 0) process.exitCode = fail_code;
 };
+
+if (isEntry(import.meta.url)) void runAll();

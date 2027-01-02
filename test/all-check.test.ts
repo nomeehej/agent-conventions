@@ -47,9 +47,10 @@ for (const [name, code] of Object.entries(projectFiles)) {
 //
 // @desc  시험 프로젝트에서 링크한 `check.ts`를 node로 실행하여, 종료 코드와 출력을 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const run = (skill: string, args: string[]): {status: number | null; output: string} => {
-	const script = path.join(".claude", "skills", `convention-${skill}`, "check.ts");
-	const result = spawnSync(process.execPath, [script, ...args], {cwd: workDir, encoding: "utf8", timeout: checkTimeoutMs});
+const run = (skill: string, args: string[], folder = ""): {status: number | null; output: string} => {
+	const cwd = path.join(workDir, folder);
+	const script = path.relative(cwd, path.join(workDir, ".claude", "skills", `convention-${skill}`, "check.ts"));
+	const result = spawnSync(process.execPath, [script, ...args], {cwd, encoding: "utf8", timeout: checkTimeoutMs});
 
 	return {status: result.status, output: `${result.stdout}${result.stderr}`};
 };
@@ -133,4 +134,66 @@ test("--all checks the paths that exist and names the ones that do not", () => {
 	assert.equal(result.status, 1, result.output);
 	assert.equal(result.output.includes("없는 경로입니다: src/gone.ts"), true, result.output);
 	assert.equal(result.output.includes("파일 1개"), true, result.output);
+});
+
+test("check-kit/all.ts and command.ts run on their own do the check of the linked skills", () => {
+	symlinkSync(path.join(repoDir, "skill", "check-kit"), path.join(workDir, ".claude", "skills", "check-kit"));
+	const script = path.join(".claude", "skills", "check-kit", "all.ts");
+	const runDirect = (args: string[]) => {
+		const result = spawnSync(process.execPath, [script, ...args], {cwd: workDir, encoding: "utf8", timeout: checkTimeoutMs});
+
+		return {status: result.status, output: `${result.stdout}${result.stderr}`};
+	};
+	const expected = run("comment", ["--all", "src"]);
+
+	assert.deepEqual(runDirect(["--all", "src"]), expected);
+	assert.deepEqual(runDirect(["src"]), expected);
+	assert.deepEqual(runDirect([]), {status: 1, output: "쓰는 법: node check.ts --all <파일이나 폴더>\n"});
+
+	const command = path.join(".claude", "skills", "check-kit", "command.ts");
+	const result = spawnSync(process.execPath, [command, "src"], {cwd: workDir, encoding: "utf8", timeout: checkTimeoutMs});
+
+	assert.deepEqual({status: result.status, output: `${result.stdout}${result.stderr}`}, expected);
+});
+
+test("the project of the checked file decides the result, not the folder of the run", () => {
+	const files: Record<string, string> = {
+		"nested/package.json": "{}\n",
+		"nested/biome.json": '{"formatter": {"lineWidth": 120}}\n',
+		"nested/src/page/order/long.ts": `const read = () => {\n\tif (value) {\n\t\treturn "${"a".repeat(90)}";\n\t}\n};\n`,
+	};
+	for (const [name, code] of Object.entries(files)) {
+		mkdirSync(path.dirname(path.join(workDir, name)), {recursive: true});
+		writeFileSync(path.join(workDir, name), code);
+	}
+
+	const fromRoot = run("typescript", ["--all", "nested/src/page/order/long.ts"]);
+	const fromInside = run("typescript", ["--all", "long.ts"], "nested/src/page/order");
+
+	assert.deepEqual(listReportedPaths(fromRoot.output, "typescript"), ["nested/src/page/order/long.ts"]);
+	assert.deepEqual(listReportedPaths(fromInside.output, "typescript"), ["long.ts"]);
+	assert.equal(fromInside.output.replaceAll("long.ts", "nested/src/page/order/long.ts"), fromRoot.output);
+});
+
+test("a nested biome.json takes the width of the root only when it extends it", () => {
+	const source = `const read = () => {\n\tif (value) {\n\t\treturn "${"a".repeat(90)}";\n\t}\n};\n`;
+	const files: Record<string, string> = {
+		"mono/package.json": "{}\n",
+		"mono/biome.json": '{"formatter": {"lineWidth": 120}}\n',
+		"mono/extended/biome.json": '{"root": false, "extends": "//"}\n',
+		"mono/extended/long.ts": source,
+		"mono/alone/biome.json": '{"root": false}\n',
+		"mono/alone/long.ts": source,
+		"mono/by-path/biome.json": '{"root": false, "extends": ["../biome.json"]}\n',
+		"mono/by-path/long.ts": source,
+	};
+	for (const [name, code] of Object.entries(files)) {
+		mkdirSync(path.dirname(path.join(workDir, name)), {recursive: true});
+		writeFileSync(path.join(workDir, name), code);
+	}
+
+	assert.deepEqual(listReportedPaths(run("typescript", ["--all", "mono"]).output, "typescript"), [
+		"mono/by-path/long.ts",
+		"mono/extended/long.ts",
+	]);
 });

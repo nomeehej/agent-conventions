@@ -1,4 +1,5 @@
 import {all_option, runAll} from "./all.ts";
+import {isEntry} from "./entry.ts";
 import {listFiles} from "./files.ts";
 import {findParser, missing_parser} from "./parser.ts";
 import {fail_code, printSummary} from "./report.ts";
@@ -46,3 +47,5 @@ export const runRuleCommand = async (params: RunRuleCommandParams): Promise<void
 
 	printSummary(files.length, violations.length);
 };
+
+if (isEntry(import.meta.url)) void runAll();
