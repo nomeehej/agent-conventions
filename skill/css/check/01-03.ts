@@ -24,9 +24,10 @@ const size_word = /^(?:gap|margin|padding|width|height|space|spacing|size|radius
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const isStructureName = (className: string): boolean => {
 	const [, , element = "", modifier = ""] = own_class.exec(className) ?? [];
-	const words = [element, modifier].flatMap((part) => part.replace(role_word, "").split(/(?=[A-Z])/)).map((word) => word.toLowerCase());
-
-	return words.some((word) => structure_words.has(word) || size_word.test(word));
+	return [element, modifier]
+		.flatMap((part) => part.replace(role_word, "").split(/(?=[A-Z])/))
+		.map((word) => word.toLowerCase())
+		.some((word) => structure_words.has(word) || size_word.test(word));
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------

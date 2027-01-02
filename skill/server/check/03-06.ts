@@ -60,8 +60,9 @@ const readCreator = (call: CallExpression): string =>
 // @desc  계약을 만드는 호출, 연결하는 호출, 앞부분을 붙이는 호출, 스키마를 만드는 호출을 모아 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const collectCalls = (program: Program): RouteCalls => {
-	const imported = listImports(program).filter(({source}) => source === "@hono/zod-openapi");
-	const isZodRoute = imported.some(({name}) => name === "createRoute");
+	const isZodRoute = listImports(program)
+		.filter(({source}) => source === "@hono/zod-openapi")
+		.some(({name}) => name === "createRoute");
 	const calls: RouteCalls = {contracts: [], connects: [], mounts: [], schemas: [], statements: []};
 
 	visitNodes<Node>(program, (node) => {

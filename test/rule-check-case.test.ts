@@ -4,6 +4,7 @@ import {parseSync} from "oxc-parser";
 
 import {readCheckedFile} from "../skill/check-kit/parser.ts";
 import type {RuleCheck} from "../skill/check-kit/rules.ts";
+import {findFaults as findLocalValueFaults} from "../skill/typescript/check/03-08.ts";
 import {findFaults as findConstantFaults} from "../skill/comment/check/01-03.ts";
 import {findFaults as findNameFaults} from "../skill/react/check/01-02.ts";
 import {findFaults as findHookFaults} from "../skill/react/check/01-06.ts";
@@ -459,5 +460,67 @@ test("an object type of four fields or more has a name, and a shorter one stays 
 		"type Open = (session: {id: string; buyer: string; price: number; currency: string}) => void; // hit",
 		"const keyed = (key: keyof {id: string; buyer: string; price: number; currency: string}) => key;",
 		"const typed = (api: {read(id: string): void; read(id: number): void; get size(): number; set size(value: number); name: string}) => api;",
+	]);
+});
+
+test("a value that is read once by the next statement is written in place", () => {
+	assertHits(findLocalValueFaults, "src/page/loans/_function/build-titles.tsx", [
+		"const readTitles = (loans: Loan[]) => {",
+		"\tconst openLoans = loans.filter(isOpen); // hit",
+		"\treturn openLoans.map(readTitle).toSorted();",
+		"};",
+		"const readRow = (id: string) => {",
+		"\tconst row = findRow(id); // hit",
+		"\treturn row;",
+		"};",
+		"const readMore = (loans: Loan[]) => {",
+		"\tconst lateDays = loans.map(readDays);",
+		"\treturn Math.max(0, ...lateDays);",
+		"};",
+		"const readTypedQuery = (id: string) => {",
+		"\\tconst query = useQuery<Loan>(readOptions(id));",
+		"\\treturn query;",
+		"};",
+		"const readNeither = (loan: Loan) => {",
+		"\\tconst isNeither = !(loan.isPaid || loan.isVoid);",
+		"\\treturn isNeither;",
+		"};",
+		"const readField = (form: Form) => {",
+		"\\tconst field = createField(form);",
+		"\\treturn field.render(<field.Label />);",
+		"};",
+		"const readBody = (id: string): Body => {",
+		"\\tconst body = {id, extra: true};",
+		"\\treturn body;",
+		"};",
+		"const readKeys = () => {",
+		"\\tconst list = new Map;",
+		"\\treturn list.keys();",
+		"};",
+		"const readKept = async (loans: Loan[]) => {",
+		"\tconst saved = await save(loans);",
+		"\treturn saved;",
+		"};",
+		"const readHooked = () => {",
+		"\tconst query = useLoanQuery();",
+		"\treturn query;",
+		"};",
+		"const readTwice = (loans: Loan[]) => {",
+		"\tconst open = loans.filter(isOpen);",
+		"\treturn open.map((loan) => open.indexOf(loan));",
+		"};",
+		"const readTyped = (loans: Loan[]) => {",
+		"\tconst open: Loan[] = loans.filter(isOpen);",
+		"\treturn open;",
+		"};",
+		"const readLater = (loans: Loan[]) => {",
+		"\tconst open = loans.filter(isOpen);",
+		"\tlog(loans);",
+		"\treturn open;",
+		"};",
+		"const readInside = (loans: Loan[]) => {",
+		"\tconst ids = new Set(loans.map(readId));",
+		"\treturn loans.filter((loan) => ids.has(loan.id));",
+		"};",
 	]);
 });

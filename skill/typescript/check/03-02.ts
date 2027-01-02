@@ -44,30 +44,33 @@ const readParamName = (param: ParamPattern): string => {
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
+// 값으로 전달되는 식의 목록 조회
+//
+// @desc  호출의 인자, JSX 식, 객체의 속성 값, 호출에 넘긴 객체의 축약 속성으로 적힌 식을 반환합니다.
+// -----------------------------------------------------------------------------------------------------------------------------------------
+const listPassedValues = (node: Node): Node[] => {
+	if (node.type === "CallExpression" || node.type === "NewExpression") {
+		return node.arguments.flatMap((argument): Node[] => {
+			if (argument.type !== "ObjectExpression") return [argument as Node];
+
+			return argument.properties.flatMap((property) =>
+				property.type === "Property" && property.shorthand ? [property.value as Node] : [],
+			);
+		});
+	}
+	if (node.type === "JSXExpressionContainer") return [node.expression as Node];
+
+	return node.type === "Property" && !node.shorthand ? [node.value as Node] : [];
+};
+
+// -----------------------------------------------------------------------------------------------------------------------------------------
 // 값으로 전달되는 이름의 목록 조회
 //
-// @desc        호출의 인자, JSX 식, 객체의 속성 값, 호출에 넘긴 객체의 축약 속성으로 적힌 이름을 반환합니다.
+// @desc        값으로 전달되는 식 가운데 이름으로 적은 것을 반환합니다.
 // @constraint  이런 함수는 받는 쪽의 계약을 따릅니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const listPassedNames = (node: Node): string[] => {
-	const passed = (() => {
-		if (node.type === "CallExpression" || node.type === "NewExpression") {
-			return node.arguments.flatMap((argument): Node[] => {
-				if (argument.type !== "ObjectExpression") return [argument as Node];
-
-				return argument.properties.flatMap((property) =>
-					property.type === "Property" && property.shorthand ? [property.value as Node] : [],
-				);
-			});
-		}
-		if (node.type === "JSXExpressionContainer") return [node.expression];
-		if (node.type === "Property" && !node.shorthand) return [node.value];
-
-		return [];
-	})();
-
-	return passed.flatMap((value) => (value.type === "Identifier" ? [value.name] : []));
-};
+const listPassedNames = (node: Node): string[] =>
+	listPassedValues(node).flatMap((value) => (value.type === "Identifier" ? [value.name] : []));
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 매개변수의 타입 조회
@@ -205,10 +208,10 @@ export const findFaults: RuleCheck = (file: CheckedFile) => {
 	const passed = new Set(nodes.flatMap(listPassedNames));
 	const overloaded = new Set(nodes.flatMap((node) => (node.type === "TSDeclareFunction" ? [node.id?.name ?? ""] : [])));
 
-	const own = nodes
+	const crowded = nodes
 		.flatMap(listDeclared)
-		.filter((declared) => !component_name.test(declared.name) && !passed.has(declared.name) && !overloaded.has(declared.name));
-	const crowded = own.filter((declared) => shouldTakeObject(declared, file.source));
+		.filter((declared) => !component_name.test(declared.name) && !passed.has(declared.name) && !overloaded.has(declared.name))
+		.filter((declared) => shouldTakeObject(declared, file.source));
 	const wide = listWideTypes(nodes, file.source);
 
 	return [

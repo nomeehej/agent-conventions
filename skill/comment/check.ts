@@ -104,8 +104,9 @@ const box_example = [
 // @desc  파일에 가장 가까운 `biome.json`의 `indentWidth`를 읽어 탭 하나를 계산하는 열의 수를 반환합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 const readIndentWidth = (path: string): number => {
-	const settings = findBiomeConfig(path).files.map((file) => indent_width_setting.exec(file.text)?.[1]);
-	const width = settings.findLast((setting) => setting !== undefined);
+	const width = findBiomeConfig(path)
+		.files.map((file) => indent_width_setting.exec(file.text)?.[1])
+		.findLast((setting) => setting !== undefined);
 
 	return width === undefined ? default_indent_width : Number(width);
 };

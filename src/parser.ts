@@ -34,8 +34,7 @@ const parseScalarValue = (rawValueSource: string, key: string): string => {
 // @desc  규칙 파일을 frontmatter와 본문으로 나누어 반환하며, 허용하지 않는 키나 형식인 경우 오류를 발생시킵니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const parseFrontmatter = (source: string): {frontmatter: Record<string, string>; body: string} => {
-	const normalizedSource = source.replace(/\r\n/g, "\n");
-	const match = normalizedSource.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+	const match = source.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
 	if (!match) throw new Error("Missing or unmatched frontmatter block.");
 
 	const [, frontmatterSource = "", body = ""] = match;

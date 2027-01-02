@@ -268,19 +268,18 @@ const readDeclared = (node: SyntaxNode): Declared[] => {
 	const params = [ownName, ...(node.params ?? []), node.param].flatMap(readPatternNames).map((name) => ({name}));
 
 	const cases = node.type === "SwitchStatement" ? (node.cases ?? []).map((item) => item.consequent) : [];
-	const statements = [node.type === "Program" || node.type === "BlockStatement" ? node.body : [], node.init, node.left, ...cases]
+	const declared = [node.type === "Program" || node.type === "BlockStatement" ? node.body : [], node.init, node.left, ...cases]
 		.flat()
 		.filter(isNode)
-		.map((statement) => statement.declaration ?? statement);
+		.map((statement) => statement.declaration ?? statement)
+		.flatMap((statement) => {
+			if (statement.type === "FunctionDeclaration") return [{name: statement.id?.name as string, statement, body: statement}];
+			if (statement.type !== "VariableDeclaration") return [];
 
-	const declared = statements.flatMap((statement) => {
-		if (statement.type === "FunctionDeclaration") return [{name: statement.id?.name as string, statement, body: statement}];
-		if (statement.type !== "VariableDeclaration") return [];
-
-		return (statement.declarations ?? []).flatMap(({id, init}) =>
-			readPatternNames(id).map((name) => ({name, statement, body: init && function_types.test(init.type) ? init : undefined})),
-		);
-	});
+			return (statement.declarations ?? []).flatMap(({id, init}) =>
+				readPatternNames(id).map((name) => ({name, statement, body: init && function_types.test(init.type) ? init : undefined})),
+			);
+		});
 
 	return [...params, ...declared];
 };

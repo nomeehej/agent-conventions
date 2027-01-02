@@ -62,12 +62,12 @@ const isConstant = (statement: Statement): boolean => {
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const findFaults: RuleCheck = ({source, program}) => {
 	const body = (program?.body ?? []) as Statement[];
-	const apart = body.filter((statement, index) => {
-		const previous = body[index - 1];
-		if (previous === undefined || !isConstant(previous) || !isConstant(statement)) return false;
+	return body
+		.filter((statement, index) => {
+			const previous = body[index - 1];
+			if (previous === undefined || !isConstant(previous) || !isConstant(statement)) return false;
 
-		return group_break.test(source.slice(previous.end, statement.start));
-	});
-
-	return apart.map(({start}) => ({start, message}));
+			return group_break.test(source.slice(previous.end, statement.start));
+		})
+		.map(({start}) => ({start, message}));
 };

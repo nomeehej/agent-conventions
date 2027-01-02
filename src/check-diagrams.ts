@@ -45,45 +45,46 @@ export const checkDiagrams = async (): Promise<DiagramReport[]> => {
 		if (!(await isBuildableSkill(skillName))) continue;
 
 		for (const rule of await readSkillRules(buildSkillPaths(skillName))) {
-			const fences = parseRuleBody(rule.body).prose.filter((node) => node.type === "code" && node.lang === "mermaid");
+			parseRuleBody(rule.body)
+				.prose.filter((node) => node.type === "code" && node.lang === "mermaid")
+				.forEach((fence, index) => {
+					if (fence.type !== "code") return;
 
-			fences.forEach((fence, index) => {
-				if (fence.type !== "code") return;
+					const parenthesizedLabel = [...fence.code.matchAll(/(?<=[[({])"([^"\n]*)"/g)].find((match) => /[()]/.test(match[1] ?? ""));
+					if (parenthesizedLabel) {
+						reports.push({
+							skill: skillName,
+							ruleId: rule.fileName,
+							index,
+							columns: 0,
+							rows: 0,
+							error: `라벨에 괄호: ${parenthesizedLabel[0]}`,
+						});
+						return;
+					}
 
-				const parenthesizedLabel = [...fence.code.matchAll(/(?<=[[({])"([^"\n]*)"/g)].find((match) => /[()]/.test(match[1] ?? ""));
-				if (parenthesizedLabel) {
-					reports.push({
-						skill: skillName,
-						ruleId: rule.fileName,
-						index,
-						columns: 0,
-						rows: 0,
-						error: `라벨에 괄호: ${parenthesizedLabel[0]}`,
-					});
-					return;
-				}
-
-				try {
-					const grid = renderMermaidASCII(widenCjk(fence.code), {paddingX: 3, paddingY: 2, boxBorderPadding: 1, colorMode: "none"});
-					const lines = grid.replace(/\s+$/, "").split("\n");
-					reports.push({
-						skill: skillName,
-						ruleId: rule.fileName,
-						index,
-						columns: Math.max(...lines.map((line) => line.length)),
-						rows: lines.length,
-					});
-				} catch (error) {
-					reports.push({
-						skill: skillName,
-						ruleId: rule.fileName,
-						index,
-						columns: 0,
-						rows: 0,
-						error: error instanceof Error ? error.message : String(error),
-					});
-				}
-			});
+					try {
+						const lines = renderMermaidASCII(widenCjk(fence.code), {paddingX: 3, paddingY: 2, boxBorderPadding: 1, colorMode: "none"})
+							.replace(/\s+$/, "")
+							.split("\n");
+						reports.push({
+							skill: skillName,
+							ruleId: rule.fileName,
+							index,
+							columns: Math.max(...lines.map((line) => line.length)),
+							rows: lines.length,
+						});
+					} catch (error) {
+						reports.push({
+							skill: skillName,
+							ruleId: rule.fileName,
+							index,
+							columns: 0,
+							rows: 0,
+							error: error instanceof Error ? error.message : String(error),
+						});
+					}
+				});
 		}
 	}
 
