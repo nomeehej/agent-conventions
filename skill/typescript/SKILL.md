@@ -231,7 +231,7 @@ const rows = sortBy(orders, ["orderedAt", "id"]);
 ```
 
 **4.3** 객체 필드는 구조분해나 별칭 없이 `product.name`처럼 읽습니다.
-배열과 튜플, 러너의 fixture 매개변수만 풀어 씁니다.
+배열과 튜플, 러너의 fixture 매개변수, `useTranslation`의 `t`만 풀어 씁니다.
 
 ```ts
 const label = `${product.name} (${product.id})`;

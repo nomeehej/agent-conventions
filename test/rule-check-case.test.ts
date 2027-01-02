@@ -421,3 +421,17 @@ test("a breakpoint above a wrapped class block and an order inside a layer are r
 		"@media not (width < 1024px) { .a__x { top: 0; } } /* hit */",
 	]);
 });
+
+test("only the t of useTranslation is taken out of its object", () => {
+	assertHits(findChainFaults, "src/page/loans/loan-list-section.tsx", [
+		"const {t} = useTranslation();",
+		'const {t} = useTranslation("loan");',
+		"const {t, i18n} = useTranslation(); // hit",
+		"const {t: translate} = useTranslation(); // hit",
+		'const {t: tError} = useTranslation("error");',
+		"const {t: tone} = useTranslation(); // hit",
+		"const {i18n} = useTranslation(); // hit",
+		"const {t} = useFormat(); // hit",
+		"const {t} = translation; // hit",
+	]);
+});

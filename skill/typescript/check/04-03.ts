@@ -10,7 +10,7 @@ import {isFunction, listNodes, readsVariable, readWriteTarget} from "./syntax.ts
 //
 // path  예외인 파일의 경로입니다. 구조분해와 별칭을 모두 허용합니다.
 // call  값을 만든 호출의 이름입니다. keys와 함께 적으며, 그 호출의 결과를 풀어 읽는 구조분해만 허용합니다.
-// keys  call의 결과에서 꺼내도 되는 필드입니다.
+// keys  call의 결과에서 꺼내도 되는 필드입니다. 새 이름은 `tError`처럼 필드 이름 뒤에 대문자로 이어 짓습니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 interface Exception {
 	path?: RegExp;
@@ -28,7 +28,7 @@ interface Exception {
 // constant_name   snake_case로 적은 선언된 상수의 이름입니다.
 // changes_array   배열을 제자리에서 바꾸는 메서드입니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
-const exceptions: Exception[] = [];
+const exceptions: Exception[] = [{call: "useTranslation", keys: ["t"]}];
 const runner_name = /^(?:test|it|setup|teardown|(?:before|after)(?:Each|All)|\w*(?:Test|It)|Given|When|Then|And|But|Before|After)$/;
 const global_root = /^(?:window|document|process|globalThis|navigator|location|history)$/;
 const volatile_field =
@@ -148,11 +148,16 @@ const listBindings = (node: Node): Binding[] => {
 const isAllowed = (pattern: Node, source: Node | null | undefined): boolean => {
 	const value = source?.type === "AwaitExpression" ? source.argument : source;
 	const call = value?.type === "CallExpression" ? readRootName(value.callee) : "";
-	const keys = pattern.type === "ObjectPattern" ? pattern.properties.map((property) => ("key" in property ? property.key : undefined)) : [];
+	const keys = (pattern.type === "ObjectPattern" ? pattern.properties : []).map((property) => {
+		if (property.type !== "Property" || property.key.type !== "Identifier" || property.value.type !== "Identifier") return undefined;
 
-	return exceptions.some(
-		(exception) => exception.call === call && keys.every((key) => key?.type === "Identifier" && exception.keys?.includes(key.name)),
-	);
+		const [field, name] = [property.key.name, property.value.name];
+		const isKept = name === field || (name.startsWith(field) && /^[A-Z]/.test(name.slice(field.length)));
+
+		return isKept ? field : undefined;
+	});
+
+	return exceptions.some((exception) => exception.call === call && keys.every((key) => key !== undefined && exception.keys?.includes(key)));
 };
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
