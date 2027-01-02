@@ -1,7 +1,7 @@
 import {clsx} from "clsx";
 import {useId} from "react";
 
-import "@/page/members/member-detail-modal.css";
+import "./member-detail-modal.css";
 
 import type {MouseEventHandler} from "react";
 

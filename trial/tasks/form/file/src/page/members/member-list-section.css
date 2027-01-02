@@ -1,0 +1,23 @@
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+/* 회원 목록의 스타일                                                                                                                     */
+/*                                                                                                                                        */
+/* memberListSection__root      회원 목록의 표입니다.                                                                                     */
+/* memberListSection__headCell  표 머리글의 셀입니다. 왼쪽으로 정렬되며, 본문보다 흐린 색으로 표시됩니다.                                 */
+/* memberListSection__cell      표 본문의 셀입니다. 안쪽 여백은 머리글의 셀과 같습니다.                                                   */
+/* -------------------------------------------------------------------------------------------------------------------------------------- */
+.memberListSection__root {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.memberListSection__headCell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+	text-align: left;
+	color: var(--app-color-muted);
+}
+
+.memberListSection__cell {
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--app-color-border);
+}

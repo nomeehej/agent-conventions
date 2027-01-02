@@ -1,7 +1,7 @@
 import {useSuspenseQuery} from "@tanstack/react-query";
 import {z} from "zod";
 
-import {request} from "@/service/request";
+import {sendRequest} from "@/service/send-request";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출의 응답 계약
@@ -26,5 +26,5 @@ export type Loan = z.infer<typeof loanSchema>;
 export const useGetMemberLoanListSuspense = (memberId: string) =>
 	useSuspenseQuery({
 		queryKey: ["member", memberId, "loans"],
-		queryFn: (_context) => request(`/members/${memberId}/loans`, z.array(loanSchema)),
+		queryFn: (_context) => sendRequest(`/members/${memberId}/loans`, z.array(loanSchema)),
 	});

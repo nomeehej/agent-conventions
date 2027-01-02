@@ -3,7 +3,8 @@ import {Suspense} from "react";
 
 import {LoanListSkeleton} from "@/page/loans/loan-list-skeleton";
 import {LoanListSection} from "@/page/loans/loan-list-section";
-import "@/page/loans/loans-page.css";
+
+import "./loans-page.css";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출 화면

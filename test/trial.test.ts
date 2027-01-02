@@ -54,7 +54,7 @@ test("the files of every task pass every check of its skills", async () => {
 
 	assert.deepEqual(
 		tasks.map((task) => task.name),
-		["component", "function", "large", "route", "style", "test"],
+		["component", "form", "function", "large", "route", "style", "test", "write"],
 	);
 
 	for (const run of made.trial.runs) {

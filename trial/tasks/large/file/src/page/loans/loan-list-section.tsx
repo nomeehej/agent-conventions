@@ -1,7 +1,8 @@
 import {clsx} from "clsx";
 
 import {useGetLoanListSuspense} from "@/service/loan";
-import "@/page/loans/loan-list-section.css";
+
+import "./loan-list-section.css";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출 목록 영역

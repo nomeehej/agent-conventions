@@ -1,6 +1,6 @@
 import {clsx} from "clsx";
 
-import "@/page/loans/loans-page.css";
+import "./loans-page.css";
 
 import type {MouseEventHandler} from "react";
 

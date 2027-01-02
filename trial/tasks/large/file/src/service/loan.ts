@@ -1,7 +1,7 @@
 import {useSuspenseQuery} from "@tanstack/react-query";
 import {z} from "zod";
 
-import {request} from "@/service/request";
+import {sendRequest} from "@/service/send-request";
 
 // -----------------------------------------------------------------------------------------------------------------------------------------
 // 대출의 응답 계약
@@ -30,4 +30,4 @@ export const loanListSchema = z.object({items: z.array(loanSchema)});
 // @desc  대출을 반납일의 순서로 조회합니다.
 // -----------------------------------------------------------------------------------------------------------------------------------------
 export const useGetLoanListSuspense = () =>
-	useSuspenseQuery({queryKey: ["loans"], queryFn: (_context) => request("/loans", loanListSchema)});
+	useSuspenseQuery({queryKey: ["loans"], queryFn: (_context) => sendRequest("/loans", loanListSchema)});
